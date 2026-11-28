@@ -31,8 +31,6 @@ output is a superset of what it wrote before.
   hand, instead of the `NullReferenceException` or `ArgumentOutOfRangeException` thrown while slicing a
   frame that has no markup. A child component, an element built in code, text and an empty child are all
   covered; the supported case, one literal element, renders exactly as before.
-  The start tag is also scanned with quoted attribute values skipped, so a `>` inside one no longer ends
-  the tag early, and `class` is matched as an attribute name rather than any substring.
 
 ### Theming
 
