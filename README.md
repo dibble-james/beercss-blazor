@@ -159,6 +159,24 @@ changing.
 
 Corner rounding on buttons, cards and the fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — with the older `Round` bool kept as a shorthand for `Rounding.Round`.
 
+### Shape, Wave and Ripple
+
+These three add their class by rewriting one literal element you put inside them:
+
+```razor
+<Shape ShapeType="@ShapeTypes.Puffy"><div class="medium"></div></Shape>
+```
+
+The element has to arrive as markup, because there is nothing else to rewrite: a child component is a
+frame with no markup of its own, and an element built with `OpenElement` is element frames rather than
+markup. Both throw an `InvalidOperationException` naming the component and the class it wanted, as does
+plain text; a fragment built with `AddMarkupContent` works. The class goes on the first top-level element,
+so keep exactly one in there; put the class on the element yourself when you cannot:
+
+```razor
+<div class="medium shape puffy"></div>
+```
+
 - [x] Align
 - [x] Appbar
 - [x] Badge

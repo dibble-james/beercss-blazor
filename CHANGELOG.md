@@ -24,6 +24,17 @@ the same token names at element scope, which outranks `:root`, so a consumer pal
 replaced by the built-in one for everything inside the component. The signature is unchanged and the
 output is a superset of what it wrote before.
 
+### Diagnostics
+
+- **`Shape`**, **`Wave`** and **`Ripple`** — a `ChildContent` the class injector cannot rewrite now fails
+  with an `InvalidOperationException` that names the component, the constraint and the class to write by
+  hand, instead of the `NullReferenceException` or `ArgumentOutOfRangeException` thrown while slicing a
+  frame that has no markup. A child component, an element built with `OpenElement`, text and an empty
+  child are all covered; the supported case, one literal element, renders exactly as before.
+  The start tag is scanned with quoted attribute values skipped, so a `>` inside one no longer ends the tag
+  early, and `class` is matched as an attribute name rather than any substring, so `data-class` is left
+  alone.
+
 ### Theming
 
 - **`BeerMode`** — `Light` (the default) or `Dark`. There is deliberately no automatic mode: BeerCSS's

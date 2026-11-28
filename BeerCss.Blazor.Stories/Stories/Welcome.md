@@ -34,3 +34,5 @@ This storybook runs on **BeerCSS 5.0.3**, the same version the wrapper targets a
 Media is the one element with no wrapper type: `media.min.css` sizes plain `<img>`, `<svg>` and `<video>` elements, so those stay plain markup, and its `round`, `circle` and `square` modifiers need the form helper loaded alongside. Those elements have their own canvas too — the `Media` story ([canvas](iframe.html?id=media--elements&viewMode=story)).
 
 Icons come either as a Material Symbols ligature inside `Icon`, or from another font through a class on the same element: `<Icon class="fa-solid fa-user">person</Icon>`. Both forms are on the `Components/Icon` stories.
+
+`Shape`, `Wave` and `Ripple` add their class by rewriting the single element inside them, so give them one literal element: `<Shape ShapeType="@ShapeTypes.Puffy"><div class="medium"></div></Shape>`. A child component, an element built with `OpenElement`, or text throws an `InvalidOperationException` naming the constraint instead of corrupting the markup, while a fragment built with `AddMarkupContent` works — put the class on the element yourself in that case.
