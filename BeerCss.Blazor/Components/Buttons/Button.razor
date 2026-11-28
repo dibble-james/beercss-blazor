@@ -39,7 +39,23 @@
 
     [Parameter]
     public bool InverseLink { get; set; }
-    
+
+    /// <summary>Adds BeerCSS's <c>wave</c> animation to the button.</summary>
+    [Parameter]
+    public bool Wave { get; set; }
+
+    /// <summary>Speed of the <see cref="Wave"/> animation. <see cref="Speed.Default"/> adds no prefix.</summary>
+    [Parameter]
+    public Speed WaveSpeed { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>ripple</c> animation to the button.</summary>
+    [Parameter]
+    public bool Ripple { get; set; }
+
+    /// <summary>Speed of the <see cref="Ripple"/> animation. <see cref="Speed.Default"/> adds no prefix.</summary>
+    [Parameter]
+    public Speed RippleSpeed { get; set; }
+
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
@@ -65,6 +81,8 @@
         .AddClass(Size.ToCssClass())
         .AddClass(Elevation.ToCssClass())
         .AddClass(Color.ToCssClass())
+        .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
+        .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);
 
     private Dictionary<string, object> Attributes() 

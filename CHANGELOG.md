@@ -1,9 +1,21 @@
 # Changelog
 
-Additive releases only: nothing is removed or renamed between minor versions, and existing shorthand
-parameters keep working.
+Additive releases, apart from the removals listed under 0.4.0: nothing else is removed or renamed between
+minor versions, and existing shorthand parameters keep working.
 
 ## 0.4.0 — unreleased
+
+### Removed
+
+- **`Wave`** and **`Ripple`** — the two wrapper components are gone. They added their class by rewriting
+  the one literal element inside them, so they could never wrap `Button`, `Chip` or any other component;
+  the class was the whole feature. Use the new parameters below, or put `class="wave"` / `class="ripple"`
+  on the element yourself.
+
+### Components
+
+- **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
+  `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
 
 ### Rendering change
 

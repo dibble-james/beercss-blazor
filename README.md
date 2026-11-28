@@ -159,9 +159,9 @@ changing.
 
 Corner rounding on buttons, cards and the fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — with the older `Round` bool kept as a shorthand for `Rounding.Round`.
 
-### Shape, Wave and Ripple
+### Shape
 
-These three add their class by rewriting one literal element you put inside them:
+`Shape` adds its class by rewriting the one literal element you put inside it:
 
 ```razor
 <Shape ShapeType="@ShapeTypes.Puffy"><div class="medium"></div></Shape>
@@ -176,6 +176,9 @@ so keep exactly one in there; put the class on the element yourself when you can
 ```razor
 <div class="medium shape puffy"></div>
 ```
+
+`Shape` is the only component that rewrites its child. `Wave` and `Ripple` are parameters on `Button` and
+`Chip` — `Wave`, `WaveSpeed`, `Ripple`, `RippleSpeed` — and a class on anything else: `<a class="wave">`.
 
 - [x] Align
 - [x] Appbar
