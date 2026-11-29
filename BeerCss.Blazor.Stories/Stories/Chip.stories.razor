@@ -1,6 +1,9 @@
 @attribute [Stories("Components/Chip")]
 
 <Stories TComponent="Chip">
+    <ArgType For="_ => _.WaveSpeed" Control="ControlType.Select" DefaultValue="Speed.Default" />
+    <ArgType For="_ => _.RippleSpeed" Control="ControlType.Select" DefaultValue="Speed.Default" />
+
     <Story Name="Default">
         <Arguments>
             <Arg For="x => x.ChildContent" Value="_childContent" />
@@ -16,6 +19,18 @@
         </Arguments>
         <Template>
             <Chip @attributes="context.Args" />
+        </Template>
+    </Story>
+    <Story Name="Wave and ripple">
+        <Template>
+            <div class="row wrap">
+                <Chip Wave>Wave</Chip>
+                <Chip Wave WaveSpeed="Speed.Slow">Slow wave</Chip>
+                <Chip Wave WaveSpeed="Speed.Fast">Fast wave</Chip>
+                <Chip Ripple>Ripple</Chip>
+                <Chip Ripple RippleSpeed="Speed.Slow">Slow ripple</Chip>
+                <Chip Ripple RippleSpeed="Speed.Fast">Fast ripple</Chip>
+            </div>
         </Template>
     </Story>
     <Story Name="Prefix">
