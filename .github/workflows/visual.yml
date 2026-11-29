@@ -18,7 +18,10 @@ jobs:
   # and so the wall clock stays where it was: the halves run in parallel and it is machine minutes that
   # double, not time. The tag is declared in support/captures.ts beside the capture that owns the mode,
   # so this selection cannot drift from the matrix.
-  visual-tests:
+  # The id is not `visual-tests` because the job below carries the required check name; this one keeps
+  # the `visual-tests (<mode>)` check names it has always reported.
+  visual-tests-matrix:
+    name: visual-tests (${{ matrix.mode }})
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     strategy:
@@ -62,6 +65,22 @@ jobs:
             visual-tests/test-results
             visual-tests/playwright-report
           retention-days: 30
+
+  # The ruleset on main requires a check named exactly `visual-tests`, but a matrix job reports as
+  # `visual-tests (<mode>)`, so that context never appears and the pull request stays blocked. This job
+  # owns the required name and only succeeds when both halves did: it runs after the matrix, which keeps
+  # the halves parallel.
+  visual-tests:
+    if: always()
+    needs: visual-tests-matrix
+    runs-on: ubuntu-latest
+    steps:
+      # A skipped matrix (a manual baseline run) is not a failure; anything else is.
+      - name: Fail when either mode did not pass
+        if: needs.visual-tests-matrix.result != 'success' && needs.visual-tests-matrix.result != 'skipped'
+        run: |
+          echo "The visual tests did not pass: ${{ needs.visual-tests-matrix.result }}"
+          exit 1
 
   # Deliberately not the matrix above: this captures every mode in one run, because the baselines land
   # in one directory and are committed as one change.
