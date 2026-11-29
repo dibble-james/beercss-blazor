@@ -6,10 +6,14 @@
     <ArgType For="_ => _.Elevation" Control="ControlType.Select" DefaultValue="Elevation.NoElevate" />
     <ArgType For="_ => _.Color" Control="ControlType.Select" DefaultValue="Color.Default" />
     <ArgType For="_ => _.Rounding" Control="ControlType.Select" DefaultValue="Rounding.Default" />
+    <ArgType For="_ => _.WaveSpeed" Control="ControlType.Select" DefaultValue="Speed.Default" />
+    <ArgType For="_ => _.RippleSpeed" Control="ControlType.Select" DefaultValue="Speed.Default" />
 
     <Story Name="Default">
         <Arguments>
             <Arg For="x => x.ChildContent" Value="_childContent" />
+            <Arg For="x => x.Wave" Value="false" />
+            <Arg For="x => x.Ripple" Value="false" />
         </Arguments>
         <Template>
             <Button @attributes="context.Args"></Button>
@@ -25,6 +29,18 @@
                 <Button Rounding="Rounding.RightRound">Right round</Button>
                 <Button Rounding="Rounding.NoRoundLeft">No round left</Button>
                 <Button Rounding="Rounding.NoRoundRight">No round right</Button>
+            </div>
+        </Template>
+    </Story>
+    <Story Name="Wave and ripple">
+        <Template>
+            <div class="row wrap">
+                <Button Wave>Wave</Button>
+                <Button Wave WaveSpeed="Speed.Slow">Slow wave</Button>
+                <Button Wave WaveSpeed="Speed.Fast">Fast wave</Button>
+                <Button Ripple>Ripple</Button>
+                <Button Ripple RippleSpeed="Speed.Slow">Slow ripple</Button>
+                <Button Ripple RippleSpeed="Speed.Fast">Fast ripple</Button>
             </div>
         </Template>
     </Story>
