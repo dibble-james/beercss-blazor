@@ -7,6 +7,8 @@
     <Story Name="Default">
         <Arguments>
             <Arg For="x => x.ChildContent" Value="_childContent" />
+            <Arg For="x => x.Wave" Value="false" />
+            <Arg For="x => x.Ripple" Value="false" />
         </Arguments>
         <Template>
             <Chip @attributes="context.Args" />
