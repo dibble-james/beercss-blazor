@@ -8,8 +8,9 @@
 // `global.setup.mjs` calls this at the start of every test run: Playwright has started the demo and
 // has not yet loaded the specs, so the catalog is written from the app the run is about to capture.
 // Running this file directly (`npm run stories`) does the same thing outside a run, publishing and
-// serving the demo itself, for when you want the committed copy current without capturing anything;
-// editor test discovery reads that copy, since it never runs the setup hook.
+// serving the demo itself, for the tools that read the catalog without running the suite: editor test
+// discovery and `playwright test --list` both do, and neither runs the setup hook. The file is
+// gitignored, so a fresh clone has none until one of those writes it.
 import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';

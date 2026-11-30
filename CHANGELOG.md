@@ -90,10 +90,12 @@ suffix — and the two modes run as separate jobs, so a dark-only regression fai
 
 The story list is read from the app instead of the story sources: the suite asks
 `window.BlazingStory.getStoryIndex()` in headless Chromium and writes `visual-tests/stories.json` from
-the answer before it collects its tests, so the matrix is always the app's own inventory and the
-committed copy cannot drift from it. `npm run stories` does the same outside a run, for the copy
-editors read. This needs Blazing Story `1.0.0-preview.98`, the release that keeps the index API
-working in a trimmed published app.
+the answer before it collects its tests, so the matrix is always the app's own inventory. The catalog
+is no longer committed — it is written by the run and gitignored, since a copy in the tree could only
+disagree with the app — and `npm run stories` writes it outside a run, which is what editor test
+discovery and `playwright test --list` need, neither of them running the setup hook. This needs
+Blazing Story `1.0.0-preview.98`, the release that keeps the index API working in a trimmed published
+app.
 
 The capture waits on the same API's `window.BlazingStory.readyView()` instead of the app's internal
 `_blazing_story_ready_for_visible` class and `.default-background` element, and the stylesheet the

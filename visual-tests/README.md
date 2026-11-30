@@ -36,11 +36,13 @@ response survives IL trimming.
 
 Every run writes it. `global.setup.mjs` asks the app for the index after Playwright has started the
 demo and before it collects the test files, so a local run, a pull request and a baseline dispatch are
-all measured against the stories the app actually contains: there is no committed list in between that
-could go stale between a story being added and the next run. The file is still committed because
-editor test discovery reads it and never runs the setup hook; `npm run stories` rewrites it on its own,
-publishing and serving the demo itself, when you want that committed copy current without running the
-suite.
+all measured against the stories the app actually contains. Nothing is committed: the file is
+gitignored, because a copy in the tree could only ever disagree with the app it is supposed to
+describe.
+
+`npm run stories` writes it without running the suite, publishing and serving the demo itself. That is
+what a fresh clone needs for editor test discovery or `npx playwright test --list`: neither runs the
+setup hook, so neither has a catalog until one of them writes it.
 
 `npm run stories` honours `BEERCSS_DEMO_URL` too, and otherwise publishes and serves the demo itself,
 exactly as the test run does.
