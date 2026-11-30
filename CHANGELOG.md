@@ -25,6 +25,10 @@ minor versions, and existing shorthand parameters keep working.
   present, and then threw on `Add`. `Disabled` now sets `disabled` and clearing it removes the
   attribute. `EditContext` is also null-conditional, like `TextField`, so a slider rendered outside an
   `EditForm` no longer throws.
+- **`Switch`**, **`DateField`**, **`NumberField`** and **`SelectField`** — each called
+  `EditContext.IsValid` unconditionally while rendering, so any of them outside an `EditForm` threw and
+  took the page with it. They are null-conditional now, matching `TextField`: with no form there is no
+  validation output, and the input renders. Each has a `No EditForm` story so the case is captured.
 
 ### Components
 

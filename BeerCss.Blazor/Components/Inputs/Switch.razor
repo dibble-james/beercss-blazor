@@ -62,7 +62,7 @@
                 <span>@ToggleIcon</span>
             </label>
         </nav>
-        @if (!EditContext.IsValid(this.FieldIdentifier))
+        @if (!(EditContext?.IsValid(this.FieldIdentifier) ?? true))
         {
             <output class="invalid">@EditContext.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
         }
