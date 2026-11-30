@@ -26,6 +26,19 @@
         </Template>
     </Story>
 
+    <Story Name="Disabled">
+        <Arguments>
+            <Arg For="x => x.Min" Value="1" />
+            <Arg For="x => x.Max" Value="100" />
+            <Arg For="x => x.Disabled" Value="true" />
+        </Arguments>
+        <Template>
+            <EditForm Context="form" Model="_value">
+                <Slider T="int" @attributes="context.Args" @bind-Value="_value" />
+            </EditForm>
+        </Template>
+    </Story>
+
     <Story Name="Invalid">
         <Template>
             <EditForm Context="form" EditContext="_editContext">

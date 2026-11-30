@@ -12,8 +12,25 @@ minor versions, and existing shorthand parameters keep working.
   the class was the whole feature. Use the new parameters below, or put `class="wave"` / `class="ripple"`
   on the element yourself.
 
+### Fixes
+
+- **`Chip`** — rendered `button` instead of `chip`, so the chip's own rules never ran and `<Chip>` was a
+  second `<Button>`: `fill`, `border`, `transparent`, the two sizes and the elevation were all being
+  read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix
+  icon) is unchanged. The class is the only thing that moved, so the chip's appearance changes with it.
+- **`Menu`** — `bottom` is keyed on `VerticalPosition.Bottom` rather than `Top`, so the default
+  `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` remains
+  tracked separately in #33.
+- **`Slider`** — `Disabled` never reached the input: the guard only ran when the attribute was already
+  present, and then threw on `Add`. `Disabled` now sets `disabled` and clearing it removes the
+  attribute. `EditContext` is also null-conditional, like `TextField`, so a slider rendered outside an
+  `EditForm` no longer throws.
+
 ### Components
 
+- **`Menu`** — `Active` renders BeerCSS's `active` class, the state Beer's JavaScript toggles on click,
+  so a menu can be open when it renders. The two new menu stories use it to show the bottom and top
+  placements side by side.
 - **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
   `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
 
