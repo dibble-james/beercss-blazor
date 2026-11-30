@@ -18,6 +18,18 @@
         </Template>
     </Story>
 
+    <Story Name="No EditForm">
+        <Template>
+            <SelectField TValue="string" @attributes="context.Args" @bind-Value="_value">
+                <option value="val1">Value 1</option>
+                <option value="val2">Value 2</option>
+                <option value="val3">Value 3</option>
+                <option value="val4">Value 4</option>
+                <option value="val5">Value 5</option>
+            </SelectField>
+        </Template>
+    </Story>
+
     <Story Name="Help text">
         <Arguments>
             <Arg For="x => x.HelpText" Value="_helpText" />

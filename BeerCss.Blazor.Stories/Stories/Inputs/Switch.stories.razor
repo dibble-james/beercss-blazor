@@ -9,6 +9,11 @@
             </EditForm>
         </Template>
     </Story>
+    <Story Name="No EditForm">
+        <Template>
+            <Switch @attributes="context.Args" @bind-Value="_value" />
+        </Template>
+    </Story>
     <Story Name="Icon">
         <Template>
             <EditForm Context="form" Model="_value">

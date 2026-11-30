@@ -12,6 +12,12 @@
         </Template>
     </Story>
 
+    <Story Name="No EditForm">
+        <Template>
+            <NumberField TValue="int" @attributes="context.Args" @bind-Value="_value" />
+        </Template>
+    </Story>
+
     <Story Name="Help text">
         <Arguments>
             <Arg For="x => x.HelpText" Value="_helpText" />
