@@ -34,11 +34,13 @@ headless Chromium and calls `window.BlazingStory.getStoryIndex()`, keeping the e
 as type `story`. That API works in the published app from Blazing Story `1.0.0-preview.98`, where its
 response survives IL trimming.
 
-The file is committed so `npx playwright test` and editor test discovery work without publishing
-first. After adding, renaming or deleting a story, run `npm run stories` and commit the result:
-`tests/stories.spec.ts` fails the run when the committed list and the app disagree, naming the
-difference. The CI run regenerates the list before Playwright collects the tests, so a pull request is
-always measured against the stories it actually contains.
+Every run writes it. `global.setup.mjs` asks the app for the index after Playwright has started the
+demo and before it collects the test files, so a local run, a pull request and a baseline dispatch are
+all measured against the stories the app actually contains: there is no committed list in between that
+could go stale between a story being added and the next run. The file is still committed because
+editor test discovery reads it and never runs the setup hook; `npm run stories` rewrites it on its own,
+publishing and serving the demo itself, when you want that committed copy current without running the
+suite.
 
 `npm run stories` honours `BEERCSS_DEMO_URL` too, and otherwise publishes and serves the demo itself,
 exactly as the test run does.

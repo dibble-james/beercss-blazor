@@ -51,11 +51,6 @@ jobs:
       # with zero-height text and the baselines would be blank.
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      # Playwright collects the test files, and so the story catalog, before it starts its webServer:
-      # the catalog has to come from the app ahead of the run. Generating it here instead of trusting
-      # the committed file means a story added by the pull request is always in the matrix.
-      - name: Generate the story index
-        run: npm run stories
       - name: Run the visual tests
         run: npx playwright test ${{ matrix.mode == 'dark' && '--grep @dark' || '--grep-invert @dark' }}
       # A failure leaves the actual, expected and diff image of every failing story in test-results,
@@ -111,8 +106,6 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Generate the story index
-        run: npm run stories
       - name: Update the baselines
         run: npx playwright test --update-snapshots
       # Download these, review them, and commit them: the runner has no way to push them itself.

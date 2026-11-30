@@ -59,6 +59,11 @@ export default defineConfig({
     },
   },
 
+  // The story catalog the matrix is built from is written here, from the running app, before
+  // Playwright loads the specs: it starts webServer first and runs global setup before it collects
+  // tests, so `support/stories.ts` always reads the stories this run actually contains.
+  globalSetup: './global.setup.mjs',
+
   // Publishes the story app and serves the published wwwroot as static files: the baselines come
   // from the asset graph that ships, not from the WebAssembly dev server.
   webServer: demoURL
