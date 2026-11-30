@@ -24,6 +24,25 @@ The run publishes the app itself: `scripts/serve-demo.mjs` runs
 It shells out to `dotnet` on the `PATH` (or `DOTNET_HOST_PATH` when set), so a .NET 10 SDK has to be
 available.
 
+### The story list
+
+`stories.json` is the test matrix: every story the app contains, with the id that addresses it on its
+canvas and the `[Stories("Kind")]` group it belongs to. Nothing parses the story sources.
+
+`npm run stories` writes it the way the app builds its own sidebar: it publishes the demo, opens it in
+headless Chromium and calls `window.BlazingStory.getStoryIndex()`, keeping the entries the app reports
+as type `story`. That API works in the published app from Blazing Story `1.0.0-preview.98`, where its
+response survives IL trimming.
+
+The file is committed so `npx playwright test` and editor test discovery work without publishing
+first. After adding, renaming or deleting a story, run `npm run stories` and commit the result:
+`tests/stories.spec.ts` fails the run when the committed list and the app disagree, naming the
+difference. The CI run regenerates the list before Playwright collects the tests, so a pull request is
+always measured against the stories it actually contains.
+
+`npm run stories` honours `BEERCSS_DEMO_URL` too, and otherwise publishes and serves the demo itself,
+exactly as the test run does.
+
 ### Just one component
 
 ```bash
@@ -55,13 +74,18 @@ scrollable page) exists for layout-critical kinds and covers `Components/Inputs/
 stories have a `<story id>--narrow.png` baseline beside their canonical one. A kind that has not
 opted in adds no captures and no baselines.
 
-Before the capture the test waits for the Blazor app to render, for `document.fonts.ready`, for
-BlazingStory to finish its canvas preparation (`html._blazing_story_ready_for_visible` once the
-`.default-background` backdrop is gone), and then freezes what a stylesheet cannot: animations and
-carets are disabled by an injected sheet, `<video>`/`<audio>` elements are paused and rewound (the
-shapes story embeds an autoplaying video), and an SVG used as a `mask-image` or `background-image` that
-still contains SMIL animation is replaced with a copy minus those elements, at its first frame (the
-same story masks with a `loading-indicator.svg` whose path is morphed by `<animate>`).
+Before the capture the test waits for the Blazor app to render, for `document.fonts.ready`, and for
+Blazing Story's `window.BlazingStory.readyView()`, which resolves once the canvas has rendered and its
+opening backdrop transition has finished — so nothing here reads the app's internal ready class or its
+`.default-background` element. The app only awaits fonts and stylesheets on its manager page, not on a
+canvas, which is why `document.fonts.ready` stays.
+
+It then freezes what no stylesheet can: `<video>`/`<audio>` elements are paused and rewound (the shapes
+story embeds an autoplaying video), and an SVG used as a `mask-image` or `background-image` that still
+contains SMIL animation is replaced with a copy minus those elements, at its first frame (the same story
+masks with a `loading-indicator.svg` whose path is morphed by `<animate>`). CSS animations and
+transitions are disabled, and the caret hidden, by the screenshot options (`animations: 'disabled'`,
+`caret: 'hide'`) rather than by an injected stylesheet.
 
 Playwright then retries the screenshot until two consecutive captures match, so a frame taken
 mid-render can never become a baseline.

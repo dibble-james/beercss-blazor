@@ -1,10 +1,4 @@
 /**
- * Kills animation and carets so a capture depends only on layout and paint.
- */
-export const freezeStyles =
-  '*,*::before,*::after{animation:none!important;transition:none!important;animation-play-state:paused!important;caret-color:transparent!important}';
-
-/**
  * A stylesheet cannot stop a playing video, and the shapes story embeds one. Pausing and rewinding
  * every media element pins it to a single frame, so the capture no longer depends on how far
  * playback happened to get.
@@ -74,19 +68,4 @@ export async function freezeAnimatedImages(): Promise<void> {
   const style = document.createElement('style');
   style.textContent = rules.join('\n');
   document.head.append(style);
-}
-
-/**
- * BlazingStory fades a full-page backdrop out and only then marks the document ready; capturing
- * before that yields a blank or half-faded canvas. Newer versions fade it with an opacity transition
- * (`.default-background.init-level-1` → `opacity: 0`) instead of hiding it with `display: none`, so
- * either end state counts as gone.
- */
-export function storyReady(): boolean {
-  if (!document.documentElement.classList.contains('_blazing_story_ready_for_visible')) return false;
-  const backdrop = document.querySelector('.default-background');
-  if (!backdrop) return true;
-
-  const style = getComputedStyle(backdrop);
-  return style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0';
 }

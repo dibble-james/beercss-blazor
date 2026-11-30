@@ -1,7 +1,11 @@
 import { defineConfig } from '@playwright/test';
 import { defaultViewport } from './support/captures';
 
-const port = 4173;
+// `scripts/demo.mjs` serves the demo and reads the same variable, and the server it starts inherits
+// this environment: one setting moves the server, the readiness poll below and baseURL together. A
+// port hard-coded here instead would leave the run polling an address the server was never told to
+// listen on.
+const port = process.env.BEERCSS_DEMO_PORT ?? '4173';
 const localURL = `http://127.0.0.1:${port}`;
 
 // Point the run at a demo you already have running instead of publishing and serving one.
