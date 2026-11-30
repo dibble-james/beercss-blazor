@@ -1,53 +1,41 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 export interface Story {
   /** Story id, which is also the baseline file name. */
   id: string;
-  /** The `[Stories("Kind")]` group the story belongs to. */
+  /** The `[Stories("Kind")]` group the story belongs to, called its title by the app. */
   kind: string;
   /** The `<Story Name="Name" />` entry inside that group. */
   name: string;
 }
 
-const repoRoot = path.resolve(__dirname, '../..');
-const storiesDirectory = path.join(repoRoot, 'BeerCss.Blazor.Stories', 'Stories');
-
-const KIND = /\[Stories\("([^"]+)"\)\]/;
-const NAME = /<Story\s+Name="([^"]*)"/g;
-
-// BlazingStory's own id segment (see its NavigationPath.Create): every run of non-word
-// characters becomes one '-'. Deliberately not trimmed, so ids match the app exactly.
-// .NET's \w is [\p{L}\p{Mn}\p{Nd}\p{Pc}], which is what this spells out.
-const NOT_WORD = /[^\p{L}\p{Mn}\p{Nd}\p{Pc}]+/gu;
-
-const normalize = (value: string) => value.replace(NOT_WORD, '-');
+const storyIndexFile = path.join(__dirname, '..', 'stories.json');
 
 /**
- * The story list, read from the story sources rather than hardcoded, so a story added, renamed or
- * removed changes the test matrix without anyone editing this project.
+ * The story list, read from the catalog `scripts/story-index.mjs` writes out of the running app.
+ * Nothing here parses the story sources: the app is the authority on which stories exist, what they
+ * are called and what ids address them, so the matrix cannot drift from what the canvas renders.
  */
 function load(): Story[] {
-  const files = readdirSync(storiesDirectory, { recursive: true, encoding: 'utf8' })
-    .filter((entry) => entry.endsWith('.razor'))
-    .map((entry) => path.join(storiesDirectory, entry))
-    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-
-  const stories: Story[] = [];
-  for (const file of files) {
-    const text = readFileSync(file, 'utf8');
-
-    const kind = KIND.exec(text)?.[1];
-    if (!kind) continue;
-
-    for (const match of text.matchAll(NAME)) {
-      const name = match[1];
-      stories.push({ id: `${normalize(kind)}--${normalize(name)}`.toLowerCase(), kind, name });
-    }
+  let index: BlazingStoryStoryIndex;
+  try {
+    // The generator writes the index in the shape the app reports it, docs pages already left out.
+    index = JSON.parse(readFileSync(storyIndexFile, 'utf8')) as BlazingStoryStoryIndex;
+  } catch {
+    throw new Error(
+      `Could not read '${storyIndexFile}'. Run 'npm run stories' to write it from the app.`,
+    );
   }
 
+  const stories = Object.values(index.entries).map((entry) => ({
+    id: entry.id,
+    kind: entry.title,
+    name: entry.name,
+  }));
+
   if (stories.length === 0) {
-    throw new Error(`No stories found under '${storiesDirectory}'.`);
+    throw new Error(`'${storyIndexFile}' lists no stories. Run 'npm run stories' to rewrite it.`);
   }
 
   const seen = new Set<string>();
@@ -61,11 +49,11 @@ function load(): Story[] {
     throw new Error(`Duplicate story ids: ${[...duplicates].join(', ')}.`);
   }
 
-  // Stable order keeps the test run and the written baselines reproducible.
+  // The generator sorts, and sorting again keeps the test run and the written baselines reproducible
+  // even if the file was edited by hand.
   return stories.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 export const stories: Story[] = load();
 
-export const repoPath = repoRoot;
 export const baselinesDirectory = path.join(__dirname, '..', 'baselines');
