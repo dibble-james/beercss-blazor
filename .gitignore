@@ -423,7 +423,7 @@ visual-tests/test-results/
 visual-tests/playwright-report/
 # visual-tests/baselines/ is committed: it is what the CI run compares every story against.
 # The story catalog is written from the app at the start of every run, so a committed copy could only
-# disagree with the app it describes. `npm run stories` writes it without running the suite.
+# disagree with the app it describes.
 visual-tests/stories.json
 # Published story demo served by the visual tests
 .demo-publish/

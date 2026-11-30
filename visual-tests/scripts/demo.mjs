@@ -71,29 +71,3 @@ export function startDemoServer() {
     { stdio: 'inherit' },
   );
 }
-
-/** Resolves once the demo answers, rejects if the server exits or never does. */
-export async function waitForDemo(server) {
-  const exited = new Promise((_, reject) =>
-    server.once('exit', (code) => reject(new Error(`The demo server exited with code ${code}.`))),
-  );
-  // The other side of the race below settles first in the normal case, and an unobserved rejection
-  // would end the process when the server is deliberately stopped afterwards.
-  exited.catch(() => {});
-
-  const ready = (async () => {
-    for (let attempt = 0; attempt < 300; attempt += 1) {
-      try {
-        const response = await fetch(localURL);
-        if (response.ok) return;
-      } catch {
-        // Not listening yet.
-      }
-      await new Promise((resolve) => setTimeout(resolve, 200));
-    }
-
-    throw new Error(`The demo did not answer at ${localURL}.`);
-  })();
-
-  await Promise.race([ready, exited]);
-}

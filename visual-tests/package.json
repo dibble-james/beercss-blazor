@@ -3,7 +3,6 @@
   "private": true,
   "description": "Screenshots every BlazingStory story and compares it with a baseline",
   "scripts": {
-    "stories": "node scripts/story-index.mjs",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
     "install-browser": "playwright install chromium",

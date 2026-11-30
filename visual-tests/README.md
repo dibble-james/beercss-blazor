@@ -29,7 +29,7 @@ available.
 `stories.json` is the test matrix: every story the app contains, with the id that addresses it on its
 canvas and the `[Stories("Kind")]` group it belongs to. Nothing parses the story sources.
 
-`npm run stories` writes it the way the app builds its own sidebar: it publishes the demo, opens it in
+`scripts/story-index.mjs` writes it the way the app builds its own sidebar: it opens the demo in
 headless Chromium and calls `window.BlazingStory.getStoryIndex()`, keeping the entries the app reports
 as type `story`. That API works in the published app from Blazing Story `1.0.0-preview.98`, where its
 response survives IL trimming.
@@ -40,12 +40,9 @@ all measured against the stories the app actually contains. Nothing is committed
 gitignored, because a copy in the tree could only ever disagree with the app it is supposed to
 describe.
 
-`npm run stories` writes it without running the suite, publishing and serving the demo itself. That is
-what a fresh clone needs for editor test discovery or `npx playwright test --list`: neither runs the
-setup hook, so neither has a catalog until one of them writes it.
-
-`npm run stories` honours `BEERCSS_DEMO_URL` too, and otherwise publishes and serves the demo itself,
-exactly as the test run does.
+Nothing outside a run writes it, so a fresh clone has no catalog until the suite has run once. That is
+the cost of having one writer: editor test discovery and `npx playwright test --list` load the specs
+without running the setup hook, so both need a run to have happened, and the missing file says so.
 
 ### Just one component
 
