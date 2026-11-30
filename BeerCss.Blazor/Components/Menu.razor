@@ -29,6 +29,13 @@
     [Parameter]
     public bool FullScreen { get; set; }
 
+    /// <summary>
+    /// Renders BeerCSS's <c>active</c> class, which is what shows the menu. Beer's own JavaScript
+    /// toggles it on click; this parameter is for a menu that is open when it renders.
+    /// </summary>
+    [Parameter]
+    public bool Active { get; set; }
+
     [Parameter]
     public VerticalPosition Vertical { get; set; } = VerticalPosition.Bottom;
 
@@ -58,8 +65,9 @@
     .AddClass("transparent", Transparent)
     .AddClass("docked", Docked)
     .AddClass("max", FullScreen)
+    .AddClass("active", Active)
     .AddClass("top", Vertical == VerticalPosition.Top)
-    .AddClass("bottom", Vertical == VerticalPosition.Top)
+    .AddClass("bottom", Vertical == VerticalPosition.Bottom)
     .AddClass("left", Horizontal == HorizontalPosition.Left)
     .AddClass("right-align", Horizontal == HorizontalPosition.Right)
     .AddClass("right", Horizontal == HorizontalPosition.Right);

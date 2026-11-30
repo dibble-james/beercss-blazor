@@ -13,8 +13,33 @@
                                 ])" />
         </Template>
     </Story>
+    <Story Name="Open bottom">
+        <Template>
+            <div style="padding: 2rem 4rem 14rem;">
+                <Menu Active Vertical="VerticalPosition.Bottom" MenuItems="_items">
+                    <span>Menu</span>
+                </Menu>
+            </div>
+        </Template>
+    </Story>
+    <Story Name="Open top">
+        <Template>
+            <div style="padding: 14rem 4rem 2rem;">
+                <Menu Active Vertical="VerticalPosition.Top" MenuItems="_items">
+                    <span>Menu</span>
+                </Menu>
+            </div>
+        </Template>
+    </Story>
 </Stories>
 
 @code {
     RenderFragment _content = @<text>Menu</text>;
+
+    List<MenuItem> _items =
+    [
+        new LinkMenuItem("Link", "/"),
+        new LinkMenuItem("Another link", "/"),
+        new LinkMenuItem("Yes another link", "/"),
+    ];
 }
