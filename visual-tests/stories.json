@@ -277,6 +277,12 @@
       "name": "Invalid",
       "type": "story"
     },
+    "components-inputs-date--no-editform": {
+      "id": "components-inputs-date--no-editform",
+      "title": "Components/Inputs/Date",
+      "name": "No EditForm",
+      "type": "story"
+    },
     "components-inputs-file--default": {
       "id": "components-inputs-file--default",
       "title": "Components/Inputs/File",
@@ -305,6 +311,12 @@
       "id": "components-inputs-number--invalid",
       "title": "Components/Inputs/Number",
       "name": "Invalid",
+      "type": "story"
+    },
+    "components-inputs-number--no-editform": {
+      "id": "components-inputs-number--no-editform",
+      "title": "Components/Inputs/Number",
+      "name": "No EditForm",
       "type": "story"
     },
     "components-inputs-radio--disabled-item": {
@@ -353,6 +365,12 @@
       "id": "components-inputs-select--invalid",
       "title": "Components/Inputs/Select",
       "name": "Invalid",
+      "type": "story"
+    },
+    "components-inputs-select--no-editform": {
+      "id": "components-inputs-select--no-editform",
+      "title": "Components/Inputs/Select",
+      "name": "No EditForm",
       "type": "story"
     },
     "components-inputs-slider--default": {
@@ -407,6 +425,12 @@
       "id": "components-inputs-switch--invalid",
       "title": "Components/Inputs/Switch",
       "name": "Invalid",
+      "type": "story"
+    },
+    "components-inputs-switch--no-editform": {
+      "id": "components-inputs-switch--no-editform",
+      "title": "Components/Inputs/Switch",
+      "name": "No EditForm",
       "type": "story"
     },
     "components-inputs-text--default": {
