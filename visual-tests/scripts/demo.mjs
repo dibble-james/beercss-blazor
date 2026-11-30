@@ -13,6 +13,8 @@ const require = createRequire(import.meta.url);
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const publishDirectory = path.join(repoRoot, '.demo-publish');
+// `playwright.config.ts` reads the same variable for its readiness poll and baseURL, so the server and
+// the run cannot end up on different ports.
 export const port = process.env.BEERCSS_DEMO_PORT ?? '4173';
 
 /** A demo the caller already has running, which skips publishing and serving entirely. */
