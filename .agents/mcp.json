@@ -10,7 +10,10 @@
         "--context=desktop-app",
         "--agent-interface=tools",
         "--open-web-dashboard=false"
-      ]
+      ],
+      "env": {
+        "PATH": ".dotnet:$PATH"
+      }
     }
   }
 }
