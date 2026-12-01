@@ -1,0 +1,148 @@
+namespace BeerCss.Blazor.Tests;
+
+using Bunit;
+using BeerCss.Blazor.Common;
+using BeerCss.Blazor.Components;
+using Microsoft.AspNetCore.Components;
+using Xunit;
+
+/// <summary>
+/// Stepper navigation, which a screenshot cannot show: the visual suite captures one arrangement of
+/// circles, never the click that selects a step, the event behind it, or the layout each orientation
+/// and title combination produces.
+/// </summary>
+public sealed class StepperTests : BunitContext
+{
+    private static readonly string[] AscendingIndices = new[] { "1", "2", "3" };
+
+    private static readonly string[] Titles = new[] { "Previous", "Current", "Next" };
+
+    /// <summary>Three steps as the Horizontal and Vertical stories build them.</summary>
+    private static Stepper.Step[] ThreeSteps() => new Stepper.Step[]
+    {
+        new(1, "Previous", false, true),
+        new(2, "Current", false, false),
+        new(3, "Next", true, false),
+    };
+
+    private IRenderedComponent<Stepper> RenderStepper(
+        Stepper.Step[] steps,
+        Orientation orientation = Orientation.Horizontal,
+        Color color = Color.Default,
+        EventCallback<Stepper.Step> onStepSelected = default) =>
+        Render<Stepper>(stepper => stepper
+            .Add(p => p.Steps, steps)
+            .Add(p => p.Orientation, orientation)
+            .Add(p => p.Color, color)
+            .Add(p => p.OnStepSelected, onStepSelected));
+
+    [Fact]
+    public void RendersOneButtonPerStepWithASeparatorBetweenThem()
+    {
+        var cut = RenderStepper(ThreeSteps());
+
+        Assert.Single(cut.FindAll("nav"));
+        Assert.Equal(3, cut.FindAll("nav button").Count);
+
+        // A divider joins each step to the next, so n steps take n - 1 of them and none trails the last.
+        Assert.Equal(2, cut.FindAll("nav hr.max").Count);
+    }
+
+    [Fact]
+    public void StepsRenderInIndexOrder()
+    {
+        var cut = RenderStepper(new Stepper.Step[]
+        {
+            new(3, null, false, false),
+            new(1, null, false, false),
+            new(2, null, false, false),
+        });
+
+        var numbers = cut.FindAll("nav button").Select(button => button.TextContent.Trim()).ToArray();
+
+        Assert.Equal(AscendingIndices, numbers);
+    }
+
+    [Fact]
+    public void CompleteStepsShowDoneAndTheOthersTheirIndex()
+    {
+        var buttons = RenderStepper(ThreeSteps()).FindAll("nav button");
+
+        Assert.Equal("done", buttons[0].TextContent.Trim());
+        Assert.Equal("done", buttons[0].QuerySelector("i")!.TextContent);
+
+        Assert.Equal("2", buttons[1].TextContent.Trim());
+        Assert.Null(buttons[1].QuerySelector("i"));
+    }
+
+    [Fact]
+    public void DisabledStepsCarryTheDisabledAttribute()
+    {
+        var buttons = RenderStepper(ThreeSteps()).FindAll("nav button");
+
+        Assert.False(buttons[1].HasAttribute("disabled"));
+        Assert.True(buttons[2].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void ClickingAStepSelectsIt()
+    {
+        Stepper.Step? selected = null;
+        var steps = ThreeSteps();
+        var cut = RenderStepper(
+            steps,
+            onStepSelected: EventCallback.Factory.Create<Stepper.Step>(this, (Stepper.Step step) => selected = step));
+
+        cut.FindAll("nav button")[1].Click();
+
+        // The step itself travels, not a copy: the caller matches it against its own array.
+        Assert.Same(steps[1], selected);
+    }
+
+    [Fact]
+    public void HorizontalRendersTheTitleAfterItsButton()
+    {
+        var cut = RenderStepper(ThreeSteps());
+
+        var titles = cut.FindAll("nav div").Select(title => title.TextContent.Trim()).ToArray();
+
+        Assert.Equal(Titles, titles);
+        Assert.Empty(cut.FindAll(".center-align"));
+    }
+
+    [Fact]
+    public void VerticalWrapsEachStepInACenteredBlock()
+    {
+        var cut = RenderStepper(ThreeSteps(), orientation: Orientation.Vertical);
+
+        var blocks = cut.FindAll("nav .center-align");
+
+        Assert.Equal(3, blocks.Count);
+        Assert.Equal("Previous", blocks[0].QuerySelector("button + .small-margin")!.TextContent.Trim());
+        Assert.Equal("Next", blocks[2].QuerySelector(".small-margin")!.TextContent.Trim());
+    }
+
+    [Fact]
+    public void StepsWithoutTitlesRenderOnlyTheirButton()
+    {
+        // The Simple story: no titles, so no layout around the circles either way.
+        var cut = RenderStepper(new Stepper.Step[]
+        {
+            new(1, null, false, true),
+            new(2, null, false, false),
+        });
+
+        Assert.Equal(2, cut.FindAll("nav button").Count);
+        Assert.Empty(cut.FindAll("nav div"));
+    }
+
+    [Fact]
+    public void ColorReachesTheButton()
+    {
+        var button = RenderStepper(ThreeSteps(), color: Color.Primary).Find("nav button");
+
+        Assert.Contains("circle", button.ClassList);
+        Assert.Contains("small", button.ClassList);
+        Assert.Contains("primary", button.ClassList);
+    }
+}
