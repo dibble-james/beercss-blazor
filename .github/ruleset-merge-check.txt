@@ -1,0 +1,1 @@
+Temporary check: no-bypass Main ruleset reports a green PR as mergeable.
