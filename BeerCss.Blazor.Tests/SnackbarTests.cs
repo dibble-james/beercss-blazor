@@ -43,7 +43,7 @@ public sealed class SnackbarTests : BunitContext
     }
 
     [Fact]
-    public async Task ClickingRemovesTheSnackbar()
+    public void ClickingRemovesTheSnackbar()
     {
         var cut = RenderSnackbar(TimeSpan.FromMinutes(5));
         var snackbar = cut.WaitForElement(".snackbar", WaitLimit);
@@ -51,7 +51,6 @@ public sealed class SnackbarTests : BunitContext
         snackbar.Click();
 
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll(".snackbar")), WaitLimit);
-        await Task.CompletedTask;
     }
 
     [Fact]
