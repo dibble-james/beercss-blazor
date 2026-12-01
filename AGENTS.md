@@ -20,12 +20,14 @@ This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-l
 
 **Check that Serena is installed and connected before doing any work** — `/mcp` in Claude Code, the tools view in VS Code Copilot, or `uvx --from serena-agent serena --version` in a shell. If it is not available, install `uv`, reconnect the MCP server, and say so in your first reply; do not silently work without it.
 
+**Check the .NET SDK before activating the project** — `dotnet --version`, or `./.dotnet/dotnet --version` for a project-local install. If there is none, install one as described under Prerequisites and say so in your first reply; do not silently work without symbols.
+
 **Then start Serena, in this order:**
 
 1. Call **`initial_instructions`**. It returns Serena's operating instructions and your session id — a short hex string such as `` your session id is `7b99d581` ``. Keep it; the tools that create or switch state require it.
 2. Call **`activate_project`** with `session` set to that id and `project` set to `beercss-blazor` (or the repo path). This binds the session to `.serena/project.yml` and starts the C# language server.
 3. Only then use the symbol tools — `get_symbols_overview`, `find_symbol`, `find_referencing_symbols` and the editing tools. Before step 2 they fail with `No active project`.
 
-No `.serena/project.yml` is committed here yet, so the first activation writes one: check that it selects the `csharp` language server and commit it, so every client gets the same setup. Machine-local overrides belong in `.serena/project.local.yml`, which is gitignored.
+`.serena/project.yml` is committed and selects the `csharp` language server, so activation starts Roslyn with no per-client setup: edit that file in a PR rather than letting a client rewrite it. Machine-local overrides belong in `.serena/project.local.yml`, which is gitignored.
 
 The first symbol call after activation takes roughly ten seconds while Roslyn loads the solution; later calls are immediate. Do not retry or fall back to reading whole files because of that first slow `find_symbol`. `get_current_config` reports which project is active mid-session.
