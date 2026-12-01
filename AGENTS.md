@@ -26,6 +26,6 @@ This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-l
 2. Call **`activate_project`** with `session` set to that id and `project` set to `beercss-blazor` (or the repo path). This binds the session to `.serena/project.yml` and starts the C# language server.
 3. Only then use the symbol tools — `get_symbols_overview`, `find_symbol`, `find_referencing_symbols` and the editing tools. Before step 2 they fail with `No active project`.
 
-No `.serena/project.yml` is committed here yet, so the first activation writes one: check that it selects the `csharp` language server and commit it, so every client gets the same setup. Machine-local overrides belong in `.serena/project.local.yml`, which is gitignored.
+`.serena/project.yml` is committed and selects the `csharp` language server, so activation starts Roslyn with no per-client setup: edit that file in a PR rather than letting a client rewrite it. Machine-local overrides belong in `.serena/project.local.yml`, which is gitignored.
 
 The first symbol call after activation takes roughly ten seconds while Roslyn loads the solution; later calls are immediate. Do not retry or fall back to reading whole files because of that first slow `find_symbol`. `get_current_config` reports which project is active mid-session.
