@@ -31,4 +31,9 @@
     <PackageReference Include="Vogen" Version="8.0.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- `Snackbar.CloseRequested` is internal: the test project asserts that a click cancels it. -->
+    <InternalsVisibleTo Include="BeerCss.Blazor.Tests" />
+  </ItemGroup>
+
 </Project>
