@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from", "serena-agent",
+        "--python", "3.13",
+        "serena",
+        "start-mcp-server",
+        "--context=desktop-app",
+        "--agent-interface=tools",
+        "--open-web-dashboard=false"
+      ]
+    }
+  }
+}
