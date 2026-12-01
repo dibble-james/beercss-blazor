@@ -20,7 +20,7 @@ This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-l
 
 **Check that Serena is installed and connected before doing any work** — `/mcp` in Claude Code, the tools view in VS Code Copilot, or `uvx --from serena-agent serena --version` in a shell. If it is not available, install `uv`, reconnect the MCP server, and say so in your first reply; do not silently work without it.
 
-**Check the .NET SDK before activating the project** — `dotnet --version`, or `./.dotnet/dotnet --version` for a project-local install, and install one as described under Prerequisites if there is none. Activation succeeds without it, but every symbol call afterwards fails with `Language server manager is not initialized`, so say so rather than working without symbols.
+**Check the .NET SDK before activating the project** — `dotnet --version`, or `./.dotnet/dotnet --version` for a project-local install. If there is none, install one as described under Prerequisites and say so in your first reply; do not silently work without symbols.
 
 **Then start Serena, in this order:**
 
