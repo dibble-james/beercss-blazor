@@ -6,7 +6,19 @@
     {
         Snackbars.Add(snackbar);
         await InvokeAsync(StateHasChanged);
-        await Task.Delay(snackbar.Timeout);
+
+        try
+        {
+            await Task.Delay(snackbar.Timeout, snackbar.CloseRequested);
+        }
+        catch (OperationCanceledException)
+        {
+            // Dismissed before the timeout expired: Close() is already hiding and removing it.
+        }
+
+        // Close() is idempotent, so when the click dismissed the snackbar first this waits for that
+        // close to finish instead of starting a second one, and the render below still follows the
+        // removal.
         await snackbar.Close();
         await InvokeAsync(StateHasChanged);
     }
