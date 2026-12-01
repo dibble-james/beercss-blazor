@@ -39,6 +39,11 @@ minor versions, and existing shorthand parameters keep working.
   later while the final render still follows the removal. `Timeout` is validated where it is set: a
   negative value throws `ArgumentOutOfRangeException` naming the parameter rather than failing inside
   `Task.Delay` afterwards. The rendered markup is unchanged.
+- **`Stepper`** — an unsorted `Steps` array put the dividers in the wrong places: each step was
+  compared to `Steps[^1]`, the last item of the array as the caller passed it, instead of the last
+  step drawn. With `[3, 1, 2]` the steps rendered 1, 2, 3 but the dividers landed after 1 and after 3,
+  leaving 2 joined to 3 by nothing and a rule trailing the last circle. The order and the dividers now
+  come from the same ordered sequence, so only the last step drawn goes without one.
 
 ### Components
 

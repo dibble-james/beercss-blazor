@@ -15,8 +15,16 @@
 }
 
 <nav>
-    @foreach (var step in Steps.OrderBy(x => x.Index))
+    @{
+        // Callers may hand the steps over in any order, so both the order and the divider placement
+        // come from this sequence rather than from the array the steps arrived in.
+        var orderedSteps = Steps.OrderBy(step => step.Index).ToArray();
+    }
+
+    @for (var index = 0; index < orderedSteps.Length; index++)
     {
+        var step = orderedSteps[index];
+
         if (step.Title is not null && Orientation == Orientation.Horizontal)
         {
             <StepperButton Color="Color" Step="step" OnStepSelect="OnStepSelected" />
@@ -34,7 +42,7 @@
             <StepperButton Color="Color" Step="step" OnStepSelect="OnStepSelected" />
         }
 
-        if (step != Steps[^1])
+        if (index < orderedSteps.Length - 1)
         {
             <hr class="max">
         }

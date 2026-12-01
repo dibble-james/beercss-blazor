@@ -15,6 +15,9 @@ public sealed class StepperTests : BunitContext
 {
     private static readonly string[] AscendingIndices = new[] { "1", "2", "3" };
 
+    /// <summary>Three steps drawn in order, each joined to the next and nothing after the last.</summary>
+    private static readonly string[] ButtonsAndDividers = new[] { "button", "hr", "button", "hr", "button" };
+
     private static readonly string[] Titles = new[] { "Previous", "Current", "Next" };
 
     /// <summary>Three steps as the Horizontal and Vertical stories build them.</summary>
@@ -61,6 +64,24 @@ public sealed class StepperTests : BunitContext
         var numbers = cut.FindAll("nav button").Select(button => button.TextContent.Trim()).ToArray();
 
         Assert.Equal(AscendingIndices, numbers);
+    }
+
+    [Fact]
+    public void DividersSeparateTheStepsInIndexOrderWhenUnsorted()
+    {
+        // The divider used to be placed by comparing each step to the last item of the array it
+        // arrived in, so an unsorted array put one after the last step and left a gap elsewhere.
+        var cut = RenderStepper(new Stepper.Step[]
+        {
+            new(3, null, false, false),
+            new(1, null, false, false),
+            new(2, null, false, false),
+        });
+
+        var children = cut.Find("nav").Children.Select(child => child.TagName.ToLowerInvariant()).ToArray();
+
+        Assert.Equal(ButtonsAndDividers, children);
+        Assert.Equal(AscendingIndices, cut.FindAll("nav button").Select(button => button.TextContent.Trim()).ToArray());
     }
 
     [Fact]
