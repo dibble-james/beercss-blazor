@@ -1,0 +1,1 @@
+Temporary check: verifies the Main ruleset reports a green PR as mergeable.
