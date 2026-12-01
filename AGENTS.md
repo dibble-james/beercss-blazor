@@ -2,7 +2,7 @@
 
 ## Serena MCP
 
-This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-level) code retrieval and editing, set up in two places: `.mcp.json` at the repo root (project scope, Claude Code) and `.vscode/mcp.json` (workspace scope, VS Code / GitHub Copilot). The command, arguments and `PATH` are all in those files; this page covers what they do not handle.
+This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-level) code retrieval and editing, set up for three clients: `.mcp.json` at the repo root (project scope, Claude Code), `.vscode/mcp.json` (workspace scope, VS Code / GitHub Copilot), and `.agents/mcp.json` (project scope, Freebuff, which reads it from the project root, then the parent directory, then `~/.agents/mcp.json`, later files winning). The command, arguments and `PATH` are all in those files; this page covers what they do not handle.
 
 ### Prerequisites
 
@@ -51,8 +51,10 @@ Symbol tools are the wrong tool for markup, styling and prose, and that is most 
 
 ### When the tools are absent
 
-The symbol tools arrive with the client: a session only has them when its MCP client connected `.mcp.json` or `.vscode/mcp.json`. A session without them is not a reason to stop, and not a reason to improvise.
+The symbol tools exist only in a session whose client read one of those files and approved the server. Which file that is differs per client, and a session without them is not a reason to stop, and not a reason to improvise.
 
+- **Know which file your client reads.** Claude Code reads `.mcp.json`; VS Code and Copilot read `.vscode/mcp.json`; Freebuff reads `.agents/mcp.json` in the project root, then `../.agents/mcp.json`, then `~/.agents/mcp.json`, later files overriding earlier ones — so a global `~/.agents/mcp.json` silently replaces this project's entry — and only after the server is approved in Settings → MCP (Desktop keeps that state in `~/.freebuff/mcp.json`). A server that works in one client and not another is usually a file the other client never looks at.
+- **Freebuff reaches servers through a gateway.** Its agent gets `search_mcp_tools` and `call_mcp_tool`, not `find_symbol` directly: find the tool with `search_mcp_tools`, then call it through `call_mcp_tool`. If neither of those two is in your tool list, that chat has no MCP at all, whatever the config files say.
 - **Say so in your first reply**, in one line — "no Serena tools in this session, working from files and the compiler" — and then do the work with file reads, search and the build. Do not work silently without symbols, and do not spend turns establishing that they are missing.
 - **A missing client is not a missing install.** `uvx --from serena-agent serena --version` tells you whether the server can run at all, and installing `uv` is what makes that check possible; neither puts the tools on your list, because the list comes from the client. If the tools are not there, say which client is missing them. Do not hand-launch `start-mcp-server`, call Roslyn directly, or otherwise build a substitute for a tool you cannot reach.
 - **A slow call is not an absent one.** Ten seconds on the first `find_symbol` is Roslyn loading the solution, not a failure; give it the ten seconds rather than falling back to grep mid-task.
