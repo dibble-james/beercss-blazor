@@ -1,0 +1,36 @@
+name: Tests
+
+# The bUnit tests are the only gate that covers component behaviour. The visual suite proves what a
+# story renders, not what the lifecycle promises: a snackbar that closes twice or leaks its timer
+# renders exactly the same image, so only these tests can fail for it.
+#
+# No paths filter, for the same reason Nuget has none: once this check is required, a workflow that
+# does not start leaves the check "Expected" forever, blocking every PR that changes no C#.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The ruleset requires checks by name, and a job without a name reports as its id, so the name is
+  # what a reviewer sees on the pull request.
+  test:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # `global.json` pins 10.0.100 with `latestFeature`, so this resolves the SDK the solution needs.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore dependencies
+        run: dotnet restore BeerCss.Blazor.slnx
+      # The solution, not one project: a future test project is picked up without touching this file.
+      # `--no-restore` leaves restoring to the step above, so a feed problem fails there and not
+      # halfway through the tests.
+      - name: Run the tests
+        run: dotnet test BeerCss.Blazor.slnx --no-restore --nologo
