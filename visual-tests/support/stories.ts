@@ -16,6 +16,11 @@ const storyIndexFile = path.join(__dirname, '..', 'stories.json');
  * The story list, read from the catalog `scripts/story-index.mjs` writes out of the running app.
  * Nothing here parses the story sources: the app is the authority on which stories exist, what they
  * are called and what ids address them, so the matrix cannot drift from what the canvas renders.
+ *
+ * `global.setup.mjs` writes the file before Playwright loads this module, so a run always reads the
+ * catalog it just generated. Nothing else writes it: the file is not committed, so anything that reads
+ * it without running the suite — `playwright test --list`, editor test discovery — needs a run to have
+ * happened first.
  */
 function load(): Story[] {
   let index: BlazingStoryStoryIndex;
@@ -24,7 +29,8 @@ function load(): Story[] {
     index = JSON.parse(readFileSync(storyIndexFile, 'utf8')) as BlazingStoryStoryIndex;
   } catch {
     throw new Error(
-      `Could not read '${storyIndexFile}'. Run 'npm run stories' to write it from the app.`,
+      `Could not read '${storyIndexFile}'. It is written by global setup at the start of a run, so ` +
+        `running the suite once ('npm test') creates it.`,
     );
   }
 
@@ -35,7 +41,9 @@ function load(): Story[] {
   }));
 
   if (stories.length === 0) {
-    throw new Error(`'${storyIndexFile}' lists no stories. Run 'npm run stories' to rewrite it.`);
+    throw new Error(
+      `'${storyIndexFile}' lists no stories. Running the suite once ('npm test') rewrites it.`,
+    );
   }
 
   const seen = new Set<string>();

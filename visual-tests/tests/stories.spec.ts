@@ -16,38 +16,10 @@ if (only.length > 0 && selected.length === 0) {
 }
 
 /**
- * The catalog is generated from the app, so a story added, renamed or deleted without regenerating it
- * would be captured under an id the canvas no longer resolves, or not captured at all. This is what
- * keeps the committed `stories.json` honest, the way the orphan-baseline check keeps the PNGs honest.
- */
-test('the story catalog matches the app', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'load', timeout: 60_000 });
-  await page.waitForFunction(() => typeof window.BlazingStory !== 'undefined', null, {
-    timeout: 60_000,
-  });
-
-  const index = await page.evaluate(() => window.BlazingStory!.getStoryIndex());
-
-  const fromApp = Object.fromEntries(
-    Object.values(index.entries)
-      .filter((entry) => entry.type === 'story')
-      .map((entry) => [entry.id, `${entry.title} -- ${entry.name}`]),
-  );
-  const fromCatalog = Object.fromEntries(
-    stories.map((story) => [story.id, `${story.kind} -- ${story.name}`]),
-  );
-
-  expect(
-    fromCatalog,
-    "stories.json no longer matches the stories the app contains: run 'npm run stories' and commit the result",
-  ).toEqual(fromApp);
-});
-
-/**
  * Blazor replaces a component that throws with its error banner, and the layout's <Beer> root
- * survives, so the guard above would not notice: the capture would quietly become a picture of the
- * error. Two select baselines were exactly that before those stories stopped passing a null model
- * to EditForm.
+ * survives, so the root check in `openStory` would not notice: the capture would quietly become a
+ * picture of the error. Two select baselines were exactly that before those stories stopped passing
+ * a null model to EditForm.
  */
 async function failOnErrorBanner(page: Page, storyId: string): Promise<void> {
   const banner = page.locator('#blazor-error-ui');
