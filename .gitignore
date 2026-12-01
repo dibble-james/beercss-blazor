@@ -402,7 +402,13 @@ FodyWeavers.xsd
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+!.vscode/mcp.json
 !.vscode/*.code-snippets
+
+# Serena MCP (see AGENTS.md): the local .NET SDK the MCP configs put on PATH,
+# and per-machine overrides of the committed Serena project config
+.dotnet/
+.serena/project.local.yml
 
 # Local History for Visual Studio Code
 .history/
