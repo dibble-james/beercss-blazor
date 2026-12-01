@@ -1,4 +1,8 @@
 @code {
+    private readonly CancellationTokenSource _closeRequested = new();
+    private readonly Lock _closeGate = new();
+    private Task? _closeTask;
+
     [Parameter]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(10);
 
@@ -16,17 +20,52 @@
 
     private bool IsOpen { get; set; } = true;
 
-    public async Task Close()
+    /// <summary>
+    /// Signalled when the snackbar is dismissed, so a timeout waiting on it stops waiting for a
+    /// snackbar that is already on its way out.
+    /// </summary>
+    /// <remarks>
+    /// The source is cancelled but not disposed: the provider's timeout may still be registered on
+    /// the token when the close finishes, and a source without a wait handle holds no unmanaged
+    /// resource.
+    /// </remarks>
+    internal CancellationToken CloseRequested => _closeRequested.Token;
+
+    /// <summary>
+    /// Closes the snackbar: cancels the pending timeout, hides it, waits out its close animation and
+    /// removes it. Safe to call any number of times — the first call runs that sequence and every
+    /// later call returns the same task instead of running it again.
+    /// </summary>
+    public Task Close()
     {
+        lock (_closeGate)
+        {
+            return _closeTask ??= CloseAsync();
+        }
+    }
+
+    private async Task CloseAsync()
+    {
+        _closeRequested.Cancel();
+
         await this.InvokeAsync(() => this.IsOpen = false);
         await Task.Delay(TimeSpan.FromSeconds(1));
         await (Provider?.RemoveSnackbar(this) ?? Task.CompletedTask);
-    }        
+    }
 
     public CssBuilder CssClass => new CssBuilder()
         .AddClass("active", IsOpen)
         .AddClass("snackbar")
         .AddClass(Color.ToCssClass());
+
+    protected override void OnParametersSet()
+    {
+        if (Timeout < TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(Timeout), Timeout, "Snackbar.Timeout must not be negative.");
+        }
+    }
 
     protected async override Task OnAfterRenderAsync(bool isFirstRender)
     {

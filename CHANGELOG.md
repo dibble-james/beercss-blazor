@@ -29,6 +29,16 @@ minor versions, and existing shorthand parameters keep working.
   `EditContext.IsValid` unconditionally while rendering, so any of them outside an `EditForm` threw and
   took the page with it. They are null-conditional now, matching `TextField`: with no form there is no
   validation output, and the input renders. Each has a `No EditForm` story so the case is captured.
+- **`Snackbar`** — dismissing one closed it twice and left its timeout running. The provider renders a
+  click handler that calls `Close()`, and its own timer calls it again, so a click re-ran the
+  one-second delay and removed an entry that was already gone, while the first close could not stop
+  the timer: every dismissed snackbar kept a live `Task.Delay` for the rest of its `Timeout`, and on
+  Blazor Server that timer belonged to a circuit that might already be gone. `Close()` now runs the
+  cancel, delay and removal once and hands every later caller the same task, and the provider's
+  timeout waits on a token the snackbar cancels, so a click ends the timer instead of letting it fire
+  later while the final render still follows the removal. `Timeout` is validated where it is set: a
+  negative value throws `ArgumentOutOfRangeException` naming the parameter rather than failing inside
+  `Task.Delay` afterwards. The rendered markup is unchanged.
 
 ### Components
 
