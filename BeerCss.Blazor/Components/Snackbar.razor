@@ -1,6 +1,6 @@
 @code {
     private readonly CancellationTokenSource _closeRequested = new();
-    private readonly object _closeGate = new();
+    private readonly Lock _closeGate = new();
     private Task? _closeTask;
 
     [Parameter]
