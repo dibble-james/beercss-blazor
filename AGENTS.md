@@ -81,9 +81,13 @@ Symbol tools are the wrong tool for markup, styling and prose, and that is most 
 A cloud session has no MCP tools, so it starts the server itself and calls it with [`mcp2cli`](https://mcp2cli.dev) — a Rust bridge that exposes each server tool as a command, passing arguments straight through.
 
 ```bash
-curl -fsSL https://mcp2cli.dev/install.sh | sh    # prebuilt static binary → ~/.local/bin/mcp2cli
+# v0.2.3 is the release these commands were verified against; the installer
+# takes a release tag, so drop MCP2CLI_VERSION to follow the latest instead.
+curl -fsSL https://mcp2cli.dev/install.sh | MCP2CLI_VERSION=v0.2.3 sh
 mcp2cli --version                                  # 0.2.3
 ```
+
+The pin matters: the argument names and the exit-code behaviour below were checked against `0.2.3` only, and an unknown tag fails the install (exit 1) rather than falling back to the latest release.
 
 Keep the name `mcp2cli`: the binary derives its config name from `argv[0]`, so a rename to `mcp2cli-rs` fails with `config 'mcp2cli-rs' not found`.
 
