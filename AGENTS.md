@@ -29,13 +29,19 @@ curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --version 10.0.100 
 ./.dotnet/dotnet restore BeerCss.Blazor.slnx
 ```
 
-Install it into `.dotnet/` at the repo root and keep it there: `.agents/mcp.json` gives the server `"PATH": ".dotnet:$PATH"`, so this SDK is the first `dotnet` it finds. Serena resolves `dotnet` through `shutil.which` and ignores `DOTNET_ROOT`, so that entry is the only reason a project-local install is visible to it at all.
+Install it into `.dotnet/` at the repo root and keep it there; `.dotnet/` is gitignored. The restore is what lets Roslyn load every project — `BeerCss.Blazor`, `BeerCss.Blazor.Stories` and `BeerCss.Blazor.Tests`.
 
-The `.dotnet` part is deliberately relative. `shutil.which` resolves a relative `PATH` entry against the server's working directory, which is the repo root — the directory `.agents/mcp.json` is read from. Do not write `$PWD` or any other project-root variable there: Freebuff expands `$NAME` references from its own environment and refuses to load the server when one is missing, and a client launched from the GUI need not export `$PWD`. `$PATH` is the only reference left, and every client sets it. If a client ever starts the server outside the repo root, the relative entry misses and an SDK on the system `PATH` is used instead — install one there in that case.
+**`tools/sym` needs no PATH setup.** It prepends the repo's `.dotnet` and `~/.local/bin` to `PATH` before launching the server, so a cloud session works after these two steps and nothing else.
 
-This has been checked with nothing but the project-local SDK, on a machine with no `dotnet` on `PATH`: with this exact config the server launched its language server as `['.dotnet/dotnet', '…/Microsoft.CodeAnalysis.LanguageServer.dll', '--stdio']` and Roslyn loaded `BeerCss.Blazor.slnx` and answered a `get_symbols_overview` call. The unmodified `PATH` resolves no `dotnet` at all in that state, so the relative entry is what makes it work.
+**Local clients need the SDK on `PATH`.** Desktop and the CLI launch the server themselves, and Serena finds `dotnet` through `shutil.which`, ignoring `DOTNET_ROOT`. `.agents/mcp.json` passes the client's own `PATH` through as `"PATH": "$PATH"` — a whole-value reference, which is the only form Freebuff expands — so the SDK has to be somewhere that client's environment already searches:
 
-The restore is what lets Roslyn load every project, both `BeerCss.Blazor` and `BeerCss.Blazor.Stories`, and `.dotnet/` is gitignored.
+```bash
+export PATH="$PWD/.dotnet:$HOME/.local/bin:$PATH"   # after cd-ing to the repo
+```
+
+A mid-string reference is **not** expanded. `".dotnet:$PATH"` reaches the server as that literal string, so neither `uvx` nor `dotnet` resolves; that was the old value here and it never worked. Do not put one back.
+
+Verified in this repo: the SDK installs as `10.0.100`, `restore` restores all three projects, and with `.dotnet` first on `PATH` and no system `dotnet` at all, the server activates `beercss-blazor` and answers `get_symbols_overview`, `find_symbol`, `find_referencing_symbols`, `find_implementations` and `get_diagnostics_for_file`, and applies `rename_symbol`, `replace_symbol_body`, `insert_before_symbol` and `insert_after_symbol`, while `safe_delete_symbol` deletes an unreferenced symbol and refuses a referenced one without touching the file.
 
 ### 3. Start the Serena MCP server
 
@@ -49,9 +55,13 @@ Approve the `serena` server declared in `.agents/mcp.json` in your client — in
 
 The first symbol call after activation takes roughly ten seconds while Roslyn loads the solution; later calls are immediate. Do not retry or fall back to reading whole files because of that first slow `find_symbol`. `get_current_config` reports which project is active mid-session.
 
-If the server will not start or its tools are not in your list, finish steps 1 and 2, say so in one line in your first reply — "no Serena tools in this session, working from files and the compiler" — and carry on with file reads, search and the build. Do not work silently without symbols, and do not spend turns proving they are missing.
+If the server will not start or its tools are not in your list, check which client you are in before falling back. **A cloud session never has MCP tools.** Freebuff reaches servers only through `search_mcp_tools`/`call_mcp_tool`, and a Cloud chat takes those from a computer's published tool list — never from this workspace — so nothing in this repository can put `find_symbol` in one. In a cloud session use **`tools/sym`** instead: it starts this same server over stdio and is the sanctioned surface there. Steps 1 and 2 still apply, because `tools/sym` launches that server and needs both.
+
+Elsewhere — no symbol tools and no working `tools/sym` because `uv` or the SDK is missing — finish steps 1 and 2, say so in one line in your first reply ("no symbol tools in this session, working from files and the compiler") and carry on with file reads, search and the build. Do not work silently without symbols, and do not spend turns proving they are missing.
 
 ## When to use the symbol tools
+
+In a cloud session there are no MCP tools, and `tools/sym` is the same surface: `sym find` is `find_symbol`, `sym refs` is `find_referencing_symbols`, `sym rename` is `rename_symbol`. See "Symbol work in a cloud session" below for the mapping and the commands.
 
 Reach for a symbol tool whenever what you need is a symbol rather than a location:
 
@@ -68,11 +78,41 @@ Do not substitute a cheaper-looking tool for a symbol:
 
 Symbol tools are the wrong tool for markup, styling and prose, and that is most of this repo's surface. A `.razor` edit that only moves elements or classes, CSS, `CHANGELOG.md`, `README.md`, story markup and workflow YAML have no symbols to resolve: read those files directly. A change that spans a `.razor` file and the `[Parameter]` members in its code block wants both — `find_symbol` for the members and their call sites, then a direct read of the markup.
 
+## Symbol work in a cloud session
+
+`tools/sym` is the client for a cloud session. It starts the Serena server declared in `.agents/mcp.json` over stdio and exposes its tools as subcommands, from the repo root:
+
+```bash
+tools/sym overview BeerCss.Blazor/Common/BeerMode.cs --depth 1
+tools/sym find BeerMode --depth 1
+tools/sym find BeerTheme/GetTheme --in BeerCss.Blazor/Common/BeerTheme.cs --body
+tools/sym refs BeerMode --in BeerCss.Blazor/Common/BeerMode.cs
+tools/sym impls HeadingBase --in BeerCss.Blazor/Components/Typography/HeadingBase.cs
+tools/sym diag BeerCss.Blazor/Common/BeerTheme.cs --min-severity 2
+tools/sym rename BeerTheme/GetTheme GetThemeClass --in BeerCss.Blazor/Common/BeerTheme.cs
+tools/sym replace BeerTheme/GetTheme --in BeerCss.Blazor/Common/BeerTheme.cs --body-file - < new-body.cs
+tools/sym insert-after BeerTheme/GetTheme --in BeerCss.Blazor/Common/BeerTheme.cs --body '...'
+tools/sym insert-before BeerTheme --in BeerCss.Blazor/Common/BeerTheme.cs --body '...'
+tools/sym delete <Symbol> --in <file>   # refuses if referenced; exits 1
+tools/sym status      # active project and language server state
+```
+
+- **Every invocation takes 8–15 seconds**, nearly all of it Roslyn loading the solution and answering (`refs` is the slowest). That is the cost of the answer, not a failure, and not a reason to fall back to grep. Narrow with `--in` and batch related questions into one command (`--depth`, `--body`) instead of running several.
+- **`rename` is the only sanctioned rename.** It updates every C# reference across the solution. It resolves the name you give it first, so `BeerTheme/GetTheme` works and an ambiguous name is refused rather than guessed. Serena reports an error *after* it has applied the rename; `tools/sym` re-resolves the symbol and exits 0 with a notice, so never retry a rename that prints one — read `git diff` instead. Never rename a symbol with `sed`, a rewrite of the file, or `rg`-guided hand edits; those silently miss call sites in other projects and in `.razor` markup, which Roslyn will not touch either — check markup yourself when the symbol appears in a component.
+- **`refs` before any delete, rename, move or signature change**, so every call site is updated in the same pass. `delete` enforces this itself: it refuses a symbol that still has references, prints the file and line of each, and changes nothing — and it is a refusal, so `tools/sym` exits 1 and nothing shows in `git diff`. Clear the call sites first.
+- **`replace` takes the whole symbol, verbatim.** What you pass replaces the declaration line as well, so include the signature, and it is written at the original indentation with your inner lines left exactly as given — indent them to the member's depth yourself. A body supplied at column 0 under a class still compiles but raises `IDE0055` in `diag`.
+- **`overview` before adding** a component, parameter or enum value in a folder, so the new one matches its neighbours.
+- **Symbol operations see C# only.** `impls` finds a C# subclass such as `H1 : HeadingBase`, but a component that implements an interface through `@implements IHaveTitle` in `.razor` is invisible to it — it answers `[]`, not an error. `rename` and `refs` miss markup for the same reason, so check `.razor` by hand whenever the symbol appears in a component.
+- `--in` takes a repo-relative or absolute path; results and `relative_path` are always repo-relative.
+- If `sym` reports `No active project` or the server log, the SDK or `uv` is missing: run steps 1 and 2 rather than reaching for grep.
+
+Grep and file reads remain correct for markup, CSS, `CHANGELOG.md`, `README.md`, story files and workflow YAML, and for text that has no symbol at all.
+
 ## When the tools are absent
 
 The symbol tools exist only in a session whose client read `.agents/mcp.json` and approved the server, so a session without them is not a reason to stop and not a reason to improvise.
 
 - **Freebuff reaches servers through a gateway.** Its docs describe an agent-facing pair — `search_mcp_tools` to find a tool, `call_mcp_tool` to invoke it — rather than `find_symbol` appearing in the tool list by name. Freebuff also reads `../.agents/mcp.json` and `~/.agents/mcp.json` after this one, later files winning, so a global entry can override the project's. If neither gateway tool is in your list, that chat has no MCP.
 - **A missing client is not a missing install.** `uvx --from serena-agent serena --version` tells you whether the server can run at all, and installing `uv` is what makes that check possible; neither puts the tools on your list, because the list comes from the client. Say which client is missing them.
-- **Diagnose the server, do not stand in for it.** Probing the configured command by hand — `initialize` and `tools/list` over stdio — is worth doing when a client does not show the server, because it separates a bad config from a client that never read it. Building a substitute is not: no hand-driving Roslyn, no wrapper that fakes `find_symbol`, no treating the probe's tool names as tools you can call.
+- **Diagnose the server, do not stand in for it.** Probing the configured command by hand — `initialize` and `tools/list` over stdio — is worth doing when a client does not show the server, because it separates a bad config from a client that never read it. Building a substitute is not: no ad-hoc wrapper script, no hand-driving Roslyn for individual tasks, no treating the probe's tool names as tools you can call. The one exception is `tools/sym`, which is committed, documented above, and is the client this repo sanctions when the client has no MCP — use it rather than growing a second one.
 - **A slow call is not an absent one.** Ten seconds on the first `find_symbol` is Roslyn loading the solution, not a failure; give it the ten seconds rather than falling back to grep mid-task.

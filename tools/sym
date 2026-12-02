@@ -1,0 +1,558 @@
+#!/usr/bin/env python3
+"""sym — Roslyn-backed symbol search and editing for sessions without MCP tools.
+
+A cloud session has no MCP client, so it cannot call the Serena server declared in
+.agents/mcp.json directly. This script starts that same server over stdio and exposes
+its tools as subcommands, so symbol questions are answered by the compiler instead of
+by grep, and renames go through Roslyn instead of a text rewrite.
+
+Run `tools/sym --help`, or `tools/sym <command> --help`.
+
+Every invocation starts the server and loads the solution: expect 8-15s, most of it
+Roslyn. That is normal; it is not a reason to fall back to grep.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import queue
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+DEFAULT_TIMEOUT = float(os.environ.get("SYM_TIMEOUT", "180"))
+
+EDIT_TOOLS = {
+    "rename_symbol",
+    "replace_symbol_body",
+    "insert_before_symbol",
+    "insert_after_symbol",
+    "safe_delete_symbol",
+}
+
+
+def die(message: str, code: int = 2) -> "None":
+    print("sym: " + message, file=sys.stderr)
+    raise SystemExit(code)
+
+
+def repo_root() -> str:
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, check=True,
+        )
+        if out.stdout.strip():
+            return out.stdout.strip()
+    except Exception:
+        pass
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class Serena:
+    """Minimal stdio MCP client for the Serena server."""
+
+    def __init__(self, repo: str) -> None:
+        self.repo = repo
+        self.home = os.path.expanduser("~")
+
+        uvx = shutil.which("uvx") or os.path.join(self.home, ".local", "bin", "uvx")
+        if not (os.path.exists(uvx) or shutil.which(uvx)):
+            die(
+                "uvx not found — run AGENTS.md step 1:\n"
+                "  curl -LsSf https://astral.sh/uv/install.sh | sh"
+            )
+
+        local_dotnet = os.path.join(repo, ".dotnet")
+        if not os.path.exists(os.path.join(local_dotnet, "dotnet")) and not shutil.which("dotnet"):
+            die(
+                "no .NET SDK found — run AGENTS.md step 2:\n"
+                "  curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- "
+                "--version 10.0.100 --install-dir .dotnet"
+            )
+
+        env = dict(os.environ)
+        env["PATH"] = os.pathsep.join(
+            [local_dotnet, os.path.join(self.home, ".local", "bin"), env.get("PATH", "")]
+        )
+
+        self._log = tempfile.NamedTemporaryFile(
+            prefix="sym-serena-", suffix=".log", delete=False
+        )
+        self._log_path = self._log.name
+        cmd = [
+            uvx, "--from", "serena-agent", "--python", "3.13", "serena",
+            "start-mcp-server", "--context=desktop-app",
+            "--agent-interface=tools", "--open-web-dashboard=false",
+            "--project", repo,
+        ]
+        self.proc = subprocess.Popen(
+            cmd, cwd=repo, env=env,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=self._log, text=True, bufsize=1,
+        )
+        self._lines: "queue.Queue[dict]" = queue.Queue()
+        threading.Thread(target=self._read_stdout, daemon=True).start()
+        self._id = 0
+        self._session = None
+        self._initialize()
+
+    # -- transport ---------------------------------------------------------
+
+    def _read_stdout(self) -> None:
+        assert self.proc.stdout is not None
+        for line in self.proc.stdout:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                self._lines.put(json.loads(line))
+            except json.JSONDecodeError:
+                continue  # a log line that leaked onto stdout
+
+    def _reply(self, message: dict) -> None:
+        payload = {"jsonrpc": "2.0", "id": message["id"], "result": {}}
+        if message.get("method") == "roots/list":
+            payload["result"] = {"roots": []}
+        assert self.proc.stdin is not None
+        self.proc.stdin.write(json.dumps(payload) + "\n")
+        self.proc.stdin.flush()
+
+    def _notify(self, method: str, params: dict) -> None:
+        assert self.proc.stdin is not None
+        self.proc.stdin.write(
+            json.dumps({"jsonrpc": "2.0", "method": method, "params": params}) + "\n"
+        )
+        self.proc.stdin.flush()
+
+    def request(self, method: str, params: dict, timeout: float = None) -> dict:
+        self._id += 1
+        rid = self._id
+        assert self.proc.stdin is not None
+        try:
+            self.proc.stdin.write(
+                json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params})
+                + "\n"
+            )
+            self.proc.stdin.flush()
+        except (BrokenPipeError, ValueError):
+            die("the Serena server exited.\n" + self.log_tail(), 1)
+
+        limit = timeout or DEFAULT_TIMEOUT
+        deadline = time.time() + limit
+        while time.time() < deadline:
+            try:
+                message = self._lines.get(timeout=max(0.05, deadline - time.time()))
+            except queue.Empty:
+                break
+            if "method" in message and "id" in message:
+                self._reply(message)
+                continue
+            if message.get("id") == rid:
+                return message
+        die(
+            "Serena did not answer %s within %ds.\n%s" % (method, int(limit), self.log_tail()),
+            1,
+        )
+
+    def log_tail(self, lines: int = 25) -> str:
+        try:
+            with open(self._log_path, "r", errors="replace") as handle:
+                text = handle.read().strip().splitlines()
+            return "--- server log ---\n" + "\n".join(text[-lines:]) if text else ""
+        except OSError:
+            return ""
+
+    # -- MCP calls ---------------------------------------------------------
+
+    def _initialize(self) -> None:
+        response = self.request(
+            "initialize",
+            {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "tools/sym", "version": "1"},
+            },
+            timeout=300,
+        )
+        if "error" in response:
+            die("Serena rejected initialize.\n" + self.log_tail(), 1)
+        self._notify("notifications/initialized", {})
+
+    @staticmethod
+    def _text(response: dict) -> str:
+        result = response.get("result", {})
+        content = result.get("content") or []
+        return "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
+
+    def _activate(self) -> bool:
+        """Activate this repo. Needed only when startup activation did not take."""
+        if self._session is None:
+            instructions = self.request("tools/call", {"name": "initial_instructions", "arguments": {}})
+            text = self._text(instructions)
+            marker = "session id is `"
+            if marker not in text:
+                return False
+            self._session = text.split(marker, 1)[1].split("`", 1)[0].strip()
+        response = self.request(
+            "tools/call",
+            {
+                "name": "activate_project",
+                "arguments": {"project": self.repo, "session": self._session},
+            },
+        )
+        return "error" not in response and not response.get("result", {}).get("isError")
+
+    def attempt(self, name: str, arguments: dict):
+        """Call a tool. Returns (ok, text) and never exits on a tool-level error."""
+        response = self.request("tools/call", {"name": name, "arguments": arguments})
+        if "error" in response:
+            return False, "Serena rejected %s: %s" % (name, json.dumps(response["error"])[:400])
+
+        def failed(reply: dict) -> bool:
+            return bool(reply.get("result", {}).get("isError")) or "No active project" in self._text(reply)
+
+        if failed(response) and self._activate():
+            response = self.request("tools/call", {"name": name, "arguments": arguments})
+            if "error" in response:
+                return False, "Serena rejected %s: %s" % (
+                    name, json.dumps(response["error"])[:400]
+                )
+        text = self._text(response)
+        if failed(response):
+            return False, explain(text)
+        return True, text
+
+    def call(self, name: str, arguments: dict) -> str:
+        ok, text = self.attempt(name, arguments)
+        if not ok:
+            die(text, 1)
+        return text
+
+    def close(self) -> None:
+        try:
+            if self.proc.stdin:
+                self.proc.stdin.close()
+        except Exception:
+            pass
+        self.proc.terminate()
+        try:
+            self.proc.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+        try:
+            os.unlink(self._log_path)
+        except OSError:
+            pass
+
+
+def snapshot(repo: str) -> str:
+    """Working-tree state, so a failed edit that still wrote can be reported."""
+    try:
+        return subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repo, capture_output=True, text=True,
+        ).stdout
+    except Exception:
+        return ""
+
+
+def resolve_symbol(client: "Serena", pattern: str, relative_path: str) -> str:
+    """Turn a partial name into the exact name_path rename_symbol requires.
+
+    Serena's rename both matches loosely and edits before it fails: a short name such
+    as `BeerTheme/GetTheme` renames the declaration and then raises 'No symbol
+    matching', leaving the call sites untouched. Resolving first turns that into a
+    clean, unambiguous answer, and an ambiguous name is refused rather than guessed.
+    """
+    listing = client.call(
+        "find_symbol",
+        {"name_path_pattern": pattern, "relative_path": relative_path, "depth": 0},
+    )
+    try:
+        found = json.loads(listing)
+    except json.JSONDecodeError:
+        return pattern
+    symbols = [
+        entry for entry in found
+        if isinstance(entry, dict) and entry.get("kind") != "File" and entry.get("name_path")
+    ]
+    if len(symbols) == 1:
+        return symbols[0]["name_path"]
+    if not symbols:
+        die(
+            "no symbol matching %r in %s — run `tools/sym find %s`" %
+            (pattern, relative_path, pattern),
+            1,
+        )
+    die(
+        "%r is ambiguous (%d symbols); pass the exact name_path:\n%s"
+        % (pattern, len(symbols), "\n".join(
+            "  %s  (%s)" % (entry["name_path"], entry.get("kind", "?")) for entry in symbols
+        )),
+        1,
+    )
+
+
+def symbol_exists(client: "Serena", leaf: str, relative_path: str) -> bool:
+    listing = client.call(
+        "find_symbol",
+        {"name_path_pattern": leaf, "relative_path": relative_path, "depth": 0},
+    )
+    try:
+        entries = json.loads(listing)
+    except json.JSONDecodeError:
+        return False
+    return any(
+        isinstance(entry, dict)
+        and entry.get("kind") != "File"
+        and entry.get("name_path", "").rsplit("/", 1)[-1] == leaf
+        for entry in entries
+    )
+
+
+def rename_landed(client: "Serena", relative_path: str, old_leaf: str, new_leaf: str) -> bool:
+    """Serena's rename applies the edit and then raises while re-resolving the OLD
+    name. Treat it as done only when the new symbol exists and the old one is gone."""
+    return symbol_exists(client, new_leaf, relative_path) and not symbol_exists(
+        client, old_leaf, relative_path
+    )
+
+
+def explain(text: str) -> str:
+    """Serena prefixes a tool failure with one useful line, then a traceback."""
+    lines = [line for line in text.strip().splitlines() if line.strip()]
+    summary = lines[0] if lines else "the server returned an error"
+    if "No active project" in text:
+        return summary + "\nrun the session start steps (uv and the .NET SDK), then retry."
+    if "No symbol matching" in text:
+        return summary + "\nrun `tools/sym find <pattern>` to get the exact name_path; rename needs all of it."
+    return summary
+
+
+def rel(path: str, repo: str) -> str:
+    absolute = path if os.path.isabs(path) else os.path.join(repo, path)
+    relative = os.path.relpath(os.path.abspath(absolute), repo)
+    if relative.startswith(".."):
+        die("%s is outside the project root" % path)
+    return relative
+
+
+def body_from(args) -> str:
+    if args.body_file:
+        if args.body_file == "-":
+            return sys.stdin.read()
+        try:
+            with open(args.body_file, "r") as handle:
+                return handle.read()
+        except OSError as error:
+            die("cannot read %s: %s" % (args.body_file, error))
+    return args.body
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="sym",
+        description="Roslyn symbol search and edits through the Serena server.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("overview", help="top-level symbols in a file")
+    p.add_argument("path")
+    p.add_argument("--depth", type=int, default=None, help="descend N levels (0 = top level)")
+
+    p = sub.add_parser("find", help="find a symbol by name path pattern")
+    p.add_argument("pattern")
+    p.add_argument("--in", dest="in_path", default="", help="file or directory to search")
+    p.add_argument("--body", action="store_true", help="include the source body")
+    p.add_argument("--info", action="store_true", help="include signature/docstring")
+    p.add_argument("--depth", type=int, default=0, help="descend N levels (default 0)")
+
+    p = sub.add_parser("refs", help="find references to a symbol")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True, help="file containing the symbol")
+
+    p = sub.add_parser("impls", help="find implementations of a symbol")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True, help="file containing the symbol")
+    p.add_argument("--info", action="store_true")
+
+    p = sub.add_parser("diag", help="diagnostics for a file")
+    p.add_argument("path")
+    p.add_argument("--min-severity", type=int, default=2, help="1=error 2=warning 3=info 4=hint")
+
+    p = sub.add_parser("rename", help="RENAME a symbol across the solution (Roslyn)")
+    p.add_argument("name_path")
+    p.add_argument("new_name")
+    p.add_argument("--in", dest="in_path", required=True)
+
+    p = sub.add_parser("replace", help="replace a symbol's body")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True)
+    p.add_argument("--body", default=None)
+    p.add_argument("--body-file", default=None, help="file, or - for stdin")
+
+    p = sub.add_parser("insert-before", help="insert code before a symbol")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True)
+    p.add_argument("--body", default=None)
+    p.add_argument("--body-file", default=None, help="file, or - for stdin")
+
+    p = sub.add_parser("insert-after", help="insert code after a symbol")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True)
+    p.add_argument("--body", default=None)
+    p.add_argument("--body-file", default=None, help="file, or - for stdin")
+
+    p = sub.add_parser("delete", help="delete a symbol and its references")
+    p.add_argument("name_path")
+    p.add_argument("--in", dest="in_path", required=True)
+
+    sub.add_parser("status", help="active project and language server state")
+    sub.add_parser("tools", help="list the server's tools")
+    return parser
+
+
+def dispatch(args, repo: str):
+    """Return (tool_name, arguments) for a parsed command line."""
+    if args.command == "overview":
+        arguments = {"relative_path": rel(args.path, repo)}
+        if args.depth is not None:
+            arguments["depth"] = args.depth
+        return "get_symbols_overview", arguments
+
+    if args.command == "find":
+        arguments = {
+            "name_path_pattern": args.pattern,
+            "include_body": bool(args.body),
+            "include_info": bool(args.info),
+            "depth": args.depth,
+        }
+        if args.in_path:
+            arguments["relative_path"] = rel(args.in_path, repo)
+        return "find_symbol", arguments
+
+    if args.command == "refs":
+        return "find_referencing_symbols", {
+            "name_path": args.name_path,
+            "relative_path": rel(args.in_path, repo),
+        }
+
+    if args.command == "impls":
+        return "find_implementations", {
+            "name_path": args.name_path,
+            "relative_path": rel(args.in_path, repo),
+            "include_info": bool(args.info),
+        }
+
+    if args.command == "diag":
+        return "get_diagnostics_for_file", {
+            "relative_path": rel(args.path, repo),
+            "min_severity": args.min_severity,
+        }
+
+    if args.command == "rename":
+        return "rename_symbol", {
+            "name_path": args.name_path,
+            "relative_path": rel(args.in_path, repo),
+            "new_name": args.new_name,
+        }
+
+    if args.command in ("replace", "insert-before", "insert-after"):
+        if (args.body is None) == (args.body_file is None):
+            die("%s needs exactly one of --body or --body-file" % args.command)
+        tool = {
+            "replace": "replace_symbol_body",
+            "insert-before": "insert_before_symbol",
+            "insert-after": "insert_after_symbol",
+        }[args.command]
+        return tool, {
+            "name_path": args.name_path,
+            "relative_path": rel(args.in_path, repo),
+            "body": body_from(args),
+        }
+
+    if args.command == "delete":
+        return "safe_delete_symbol", {
+            "name_path_pattern": args.name_path,
+            "relative_path": rel(args.in_path, repo),
+        }
+
+    if args.command == "status":
+        return "get_current_config", {}
+
+    if args.command == "tools":
+        return None, None
+
+    die("unknown command %s" % args.command)
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    repo = repo_root()
+    if not os.path.isdir(os.path.join(repo, ".serena")):
+        die("%s has no .serena/project.yml — run from inside the repository" % repo)
+
+    client = Serena(repo)
+    try:
+        tool, arguments = dispatch(args, repo)
+        if tool is None:
+            listing = client.request("tools/list", {})
+            names = [t["name"] for t in listing.get("result", {}).get("tools", [])]
+            print("\n".join(sorted(names)))
+            return 0
+        if tool == "rename_symbol":
+            arguments["name_path"] = resolve_symbol(
+                client, arguments["name_path"], arguments["relative_path"]
+            )
+        before = snapshot(repo) if tool in EDIT_TOOLS else None
+        ok, text = client.attempt(tool, arguments)
+        if not ok:
+            if tool == "rename_symbol" and rename_landed(
+                client,
+                arguments["relative_path"],
+                arguments["name_path"].rsplit("/", 1)[-1],
+                arguments["new_name"],
+            ):
+                print(
+                    "renamed %s -> %s (Serena reports an error after applying it; "
+                    "the tree is consistent)."
+                    % (arguments["name_path"], arguments["new_name"]),
+                    file=sys.stderr,
+                )
+                return 0
+            if before is not None and snapshot(repo) != before:
+                print(
+                    "sym: the working tree changed even though the call failed — "
+                    "run `git diff` before continuing.",
+                    file=sys.stderr,
+                )
+            die(text, 1)
+        if text:
+            print(text)
+            if not text.endswith("\n"):
+                print()
+        if tool == "safe_delete_symbol" and text.lstrip().startswith("Cannot delete"):
+            print(
+                "sym: nothing was deleted — the symbol still has references "
+                "(listed above). Remove them first.",
+                file=sys.stderr,
+            )
+            return 1
+        return 0
+    finally:
+        client.close()
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        raise SystemExit(130)

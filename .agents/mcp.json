@@ -12,7 +12,7 @@
         "--open-web-dashboard=false"
       ],
       "env": {
-        "PATH": ".dotnet:$PATH"
+        "PATH": "$PATH"
       }
     }
   }
