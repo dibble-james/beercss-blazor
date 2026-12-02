@@ -2,7 +2,7 @@
 
 ## Serena MCP
 
-This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-level) code retrieval and editing. The server is declared once, in `.agents/mcp.json`; the command, arguments and environment are in that file, and this page covers what it does not handle.
+This repo uses [Serena](https://github.com/oraios/serena) for semantic (symbol-level) code retrieval and editing. The server's command, arguments and environment live in `.agents/mcp.json`; the cloud-session recipe below repeats that command with the transport flags a client would otherwise supply, so a change to the entry — a `serena-agent` bump, a different `--context` — has to be made in both places. This page covers what the entry does not handle.
 
 ## At the start of every session
 
