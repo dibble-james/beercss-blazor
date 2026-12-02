@@ -41,6 +41,73 @@ def die(message: str, code: int = 2) -> "None":
     raise SystemExit(code)
 
 
+CONFIG_PATH = os.path.join(".agents", "mcp.json")
+SERVER_NAME = "serena"
+EOF_MARKER = "__sym_eof__"
+
+
+def load_server_entry(repo: str) -> dict:
+    """The `serena` entry from .agents/mcp.json: its command, args and env.
+
+    The repository declares its MCP server once, so this reads that declaration
+    rather than keeping a copy here: a version bump or a flag change in the entry
+    then changes what this client runs.
+    """
+    path = os.path.join(repo, CONFIG_PATH)
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            config = json.load(handle)
+    except FileNotFoundError:
+        die("no %s — run from inside the repository" % CONFIG_PATH)
+    except (OSError, json.JSONDecodeError) as error:
+        die("cannot read %s: %s" % (CONFIG_PATH, error))
+
+    servers = config.get("mcpServers") or config.get("servers") or {}
+    if not isinstance(servers, dict) or not servers:
+        die("%s declares no MCP servers" % CONFIG_PATH)
+    if isinstance(servers.get(SERVER_NAME), dict):
+        return servers[SERVER_NAME]
+    if len(servers) == 1:
+        only = next(iter(servers.values()))
+        if isinstance(only, dict):
+            return only
+    die(
+        "%s has no %r entry (found: %s)"
+        % (CONFIG_PATH, SERVER_NAME, ", ".join(sorted(servers)))
+    )
+
+
+def find_executable(command: str, home: str) -> "str | None":
+    """Resolve the entry's command the way a client would, plus uv's install dir."""
+    found = shutil.which(command)
+    if found:
+        return found
+    if os.path.sep in command:
+        return command if os.access(command, os.X_OK) else None
+    candidate = os.path.join(home, ".local", "bin", command)
+    return candidate if os.access(candidate, os.X_OK) else None
+
+
+def expand_env(value: str, where: str) -> str:
+    """Expand a whole-value `$VAR` the way Freebuff does, and nothing else.
+
+    The client expands only a value that is entirely a reference, and refuses to
+    start a server whose variable is unset; a mid-string reference such as
+    `.dotnet:$PATH` is passed through literally. Mirroring that keeps this client
+    reading the entry the same way the MCP client does.
+    """
+    if not value.startswith("$"):
+        return value
+    name = value[1:]
+    if name.startswith("{") and name.endswith("}"):
+        name = name[1:-1]
+    if not name or not name.replace("_", "").isalnum():
+        return value
+    if name not in os.environ:
+        die("%s references $%s, which is not set" % (where, name))
+    return os.environ[name]
+
+
 def repo_root() -> str:
     try:
         out = subprocess.run(
@@ -61,12 +128,18 @@ class Serena:
         self.repo = repo
         self.home = os.path.expanduser("~")
 
-        uvx = shutil.which("uvx") or os.path.join(self.home, ".local", "bin", "uvx")
-        if not (os.path.exists(uvx) or shutil.which(uvx)):
-            die(
-                "uvx not found — run AGENTS.md step 1:\n"
-                "  curl -LsSf https://astral.sh/uv/install.sh | sh"
-            )
+        entry = load_server_entry(repo)
+        declared = entry.get("command")
+        if not isinstance(declared, str) or not declared.strip():
+            die("%s: the %r entry declares no command" % (CONFIG_PATH, SERVER_NAME))
+        executable = find_executable(declared, self.home)
+        if executable is None:
+            if os.path.basename(declared) == "uvx":
+                die(
+                    "uvx not found — run AGENTS.md step 1:\n"
+                    "  curl -LsSf https://astral.sh/uv/install.sh | sh"
+                )
+            die("%r from %s is not on PATH" % (declared, CONFIG_PATH))
 
         local_dotnet = os.path.join(repo, ".dotnet")
         if not os.path.exists(os.path.join(local_dotnet, "dotnet")) and not shutil.which("dotnet"):
@@ -77,20 +150,25 @@ class Serena:
             )
 
         env = dict(os.environ)
+        for name, value in (entry.get("env") or {}).items():
+            env[str(name)] = expand_env(
+                str(value), "%s: %r entry env %s" % (CONFIG_PATH, SERVER_NAME, name)
+            )
         env["PATH"] = os.pathsep.join(
             [local_dotnet, os.path.join(self.home, ".local", "bin"), env.get("PATH", "")]
         )
+
+        # Bind the server to this checkout so activation does not need a round trip,
+        # unless the entry already chose a project.
+        args = [str(argument) for argument in entry.get("args") or []]
+        if not any(a == "--project" or a.startswith("--project=") for a in args):
+            args += ["--project", repo]
 
         self._log = tempfile.NamedTemporaryFile(
             prefix="sym-serena-", suffix=".log", delete=False
         )
         self._log_path = self._log.name
-        cmd = [
-            uvx, "--from", "serena-agent", "--python", "3.13", "serena",
-            "start-mcp-server", "--context=desktop-app",
-            "--agent-interface=tools", "--open-web-dashboard=false",
-            "--project", repo,
-        ]
+        cmd = [executable] + args
         self.proc = subprocess.Popen(
             cmd, cwd=repo, env=env,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -114,6 +192,10 @@ class Serena:
                 self._lines.put(json.loads(line))
             except json.JSONDecodeError:
                 continue  # a log line that leaked onto stdout
+        # Ordered after every real message, so a server that exits (a rejected
+        # argument in .agents/mcp.json, say) is reported at once instead of
+        # waiting out the request timeout.
+        self._lines.put({EOF_MARKER: True})
 
     def _reply(self, message: dict) -> None:
         payload = {"jsonrpc": "2.0", "id": message["id"], "result": {}}
@@ -150,6 +232,12 @@ class Serena:
                 message = self._lines.get(timeout=max(0.05, deadline - time.time()))
             except queue.Empty:
                 break
+            if message.get(EOF_MARKER):
+                die(
+                    "the Serena server exited before answering %s.\n%s"
+                    % (method, self.log_tail()),
+                    1,
+                )
             if "method" in message and "id" in message:
                 self._reply(message)
                 continue

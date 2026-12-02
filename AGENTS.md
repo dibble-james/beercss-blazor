@@ -31,7 +31,7 @@ curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --version 10.0.100 
 
 Install it into `.dotnet/` at the repo root and keep it there; `.dotnet/` is gitignored. The restore is what lets Roslyn load every project — `BeerCss.Blazor`, `BeerCss.Blazor.Stories` and `BeerCss.Blazor.Tests`.
 
-**`tools/sym` needs no PATH setup.** It prepends the repo's `.dotnet` and `~/.local/bin` to `PATH` before launching the server, so a cloud session works after these two steps and nothing else.
+**`tools/sym` needs no PATH setup.** It reads the server's command, args and env from `.agents/mcp.json`, then prepends the repo's `.dotnet` and `~/.local/bin` to `PATH` before launching it, so a cloud session works after these two steps and nothing else.
 
 **Local clients need the SDK on `PATH`.** Desktop and the CLI launch the server themselves, and Serena finds `dotnet` through `shutil.which`, ignoring `DOTNET_ROOT`. `.agents/mcp.json` passes the client's own `PATH` through as `"PATH": "$PATH"` — a whole-value reference, which is the only form Freebuff expands — so the SDK has to be somewhere that client's environment already searches:
 
@@ -80,7 +80,7 @@ Symbol tools are the wrong tool for markup, styling and prose, and that is most 
 
 ## Symbol work in a cloud session
 
-`tools/sym` is the client for a cloud session. It starts the Serena server declared in `.agents/mcp.json` over stdio and exposes its tools as subcommands, from the repo root:
+`tools/sym` is the client for a cloud session. It starts the Serena server declared in `.agents/mcp.json` over stdio and exposes its tools as subcommands, from the repo root. The command, arguments and env are read from that entry — bumping `serena-agent` or changing a flag there changes what `tools/sym` runs, with no second copy to keep in step. It adds `--project <repo>` unless the entry already passes one, and prepends `.dotnet` and `~/.local/bin` to the `PATH` it inherits after applying the entry's env:
 
 ```bash
 tools/sym overview BeerCss.Blazor/Common/BeerMode.cs --depth 1
