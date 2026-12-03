@@ -72,8 +72,8 @@
     DateOnly _value = DateOnly.FromDateTime(DateTime.Now);
      DateOnly _invalidValue = DateOnly.FromDateTime(DateTime.Now);
     TimeOnly _time = new(9, 30);
-    DateTime _moment = DateTime.Now;
-    DateOnly _month = DateOnly.FromDateTime(DateTime.Now);
+    DateTime _moment = new(2026, 12, 3, 9, 30, 0);
+    DateOnly _month = new(2026, 12, 1);
     TimeOnly _invalidTime = new(17, 0);
     string _helpText = "Help me!";
     EditContext? _editContext;
