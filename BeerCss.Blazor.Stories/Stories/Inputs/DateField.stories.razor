@@ -34,18 +34,59 @@
             </EditForm>
         </Template>
     </Story>
+
+    <Story Name="Time">
+        <Template>
+            <EditForm Context="form" Model="_time">
+                <DateField TValue="TimeOnly" Type="InputDateType.Time" @attributes="context.Args" @bind-Value="_time" Label="Start" />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Date and time">
+        <Template>
+            <EditForm Context="form" Model="_moment">
+                <DateField TValue="DateTime" Type="InputDateType.DateTimeLocal" @attributes="context.Args" @bind-Value="_moment" Label="Starts" />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Month">
+        <Template>
+            <EditForm Context="form" Model="_month">
+                <DateField TValue="DateOnly" Type="InputDateType.Month" @attributes="context.Args" @bind-Value="_month" Label="Billing month" />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Time invalid">
+        <Template>
+            <EditForm Context="form" EditContext="_invalidEditContext">
+                <DateField TValue="TimeOnly" Type="InputDateType.Time" @attributes="context.Args" @bind-Value="_invalidTime" Label="Start" />
+            </EditForm>
+        </Template>
+    </Story>
 </Stories>
 
 @code {
     DateOnly _value = DateOnly.FromDateTime(DateTime.Now);
      DateOnly _invalidValue = DateOnly.FromDateTime(DateTime.Now);
+    TimeOnly _time = new(9, 30);
+    DateTime _moment = new(2026, 12, 3, 9, 30, 0);
+    DateOnly _month = new(2026, 12, 1);
+    TimeOnly _invalidTime = new(17, 0);
     string _helpText = "Help me!";
-    EditContext? _editContext;    
+    EditContext? _editContext;
+    EditContext? _invalidEditContext;
 
     protected override void OnInitialized()
     {
         _editContext = new EditContext(_invalidValue!);
         var messageStore = new ValidationMessageStore(_editContext);
         messageStore.Add(() => _invalidValue!, "You ain't valid son");
+
+        _invalidEditContext = new EditContext(_invalidTime);
+        var timeMessageStore = new ValidationMessageStore(_invalidEditContext);
+        timeMessageStore.Add(() => _invalidTime, "You ain't valid son");
     }
 }

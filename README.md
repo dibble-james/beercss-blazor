@@ -180,6 +180,21 @@ so keep exactly one in there; put the class on the element yourself when you can
 `Shape` is the only component that rewrites its child. `Wave` and `Ripple` are parameters on `Button` and
 `Chip` — `Wave`, `WaveSpeed`, `Ripple`, `RippleSpeed` — and a class on anything else: `<a class="wave">`.
 
+### Date fields
+
+`DateField` is the field around the `input` that `InputDate<TValue>` builds, so it renders all four
+`InputDateType` values: `Date` (`type="date"`, the default), `DateTimeLocal`
+(`type="datetime-local"`), `Month` (`type="month"`) and `Time` (`type="time"`). The label, help
+text, prefix, suffix and validation output are the ones every other field gets:
+
+```razor
+<DateField TValue="TimeOnly" Type="InputDateType.Time" @bind-Value="_start" Label="Start" />
+```
+
+`TValue` is one of the types `InputDate<TValue>` accepts — `DateTime`, `DateTimeOffset`,
+`DateOnly`, `TimeOnly` — or a nullable form of one of them. `TimeSpan` is not one of them, and the
+field throws for it: a time input binds to a `TimeOnly`.
+
 - [x] Align
 - [x] Appbar
 - [x] Badge
@@ -197,6 +212,7 @@ so keep exactly one in there; put the class on the element yourself when you can
 - [x] Icon
 - [x] Inputs
   - [x] Checkbox
+  - [x] DateField
   - [x] Radio
 - [x] List
 - [x] Margin
