@@ -11,6 +11,15 @@ minor versions, and existing shorthand parameters keep working.
   the one literal element inside them, so they could never wrap `Button`, `Chip` or any other component;
   the class was the whole feature. Use the new parameters below, or put `class="wave"` / `class="ripple"`
   on the element yourself.
+- **`Card`**, **`Menu`** and **`Modal`** — three emitted classes no BeerCSS stylesheet defines are gone:
+  `Card` added `clickable` when `OnClick` had a delegate, `Menu` added `docked` when `Docked` was set,
+  and `Modal` added `modal` on every render. A search of the vendored 5.0.3 build and the previous
+  3.13.1 one finds no rule for any of the three — the Dialog documentation still lists `modal`, but the
+  5.0.3 stylesheet styles the `dialog` element (and `max` for the full-screen `Modal`) and never
+  `.modal`, so the class did nothing. The rendered markup no longer carries them. `Card.OnClick` still
+  handles the click and `Menu.Docked` is still a parameter, but neither adds a class; if you styled or
+  tested against one of the three, put `class="clickable"`, `class="docked"` or `class="modal"` on the
+  component yourself.
 
 ### Fixes
 

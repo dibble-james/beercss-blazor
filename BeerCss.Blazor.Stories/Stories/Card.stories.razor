@@ -14,6 +14,17 @@
         </Template>
     </Story>
 
+    <Story Name="On click">
+        <Arguments>
+            <Arg For="x => x.Title" Value="_title" />
+            <Arg For="x => x.Content" Value="_content" />
+            <Arg For="x => x.Header" Value="_header" />
+        </Arguments>
+        <Template>
+            <Card OnClick="() => { }" @attributes="context.Args"></Card>
+        </Template>
+    </Story>
+
     <Story Name="SVG Header">
         <Arguments>
             <Arg For="x => x.Title" Value="_title" />
