@@ -129,7 +129,9 @@ To accept a change, or to seed a new story:
    the workflow is on `main`. The capture mode is `all`, not the flag's default `changed`: in
    `changed` mode a capture is only written when it misses the comparison's tolerance, so a small
    change — a file name appearing in a field — would pass and silently keep the old baseline.
-2. Download the artifact, review the images, and commit them under `visual-tests/baselines/`.
+2. Download the artifact, review the images, and commit them under `visual-tests/baselines/`. The
+   artifact carries every capture whose bytes changed, which includes the sub-tolerance antialiasing
+   drift the comparison deliberately ignores, so commit only the images the change is about.
 3. Explain in the pull request why the rendering changed.
 
 A dispatch rewrites the baselines it captures but does not delete anything, so an orphaned PNG comes
