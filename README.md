@@ -214,6 +214,22 @@ text, prefix, suffix and validation output are the ones every other field gets:
 `DateOnly`, `TimeOnly` — or a nullable form of one of them. `TimeSpan` is not one of them, and the
 field throws for it: a time input binds to a `TimeOnly`.
 
+### Colour fields
+
+`ColorField` binds a hex colour string to BeerCSS's colour field:
+
+```razor
+<ColorField @bind-Value="_brand" Label="Brand colour" HelpText="Any hex value." />
+```
+
+A BeerCSS colour field is two inputs, and the component renders both: the `input type="color"` that
+opens the picker, and the read-only text input after it that shows the value. The 5.0.3 stylesheet
+hides the colour input — `opacity: 0`, stretched across the field — so the field itself is the click
+target and the native swatch is never drawn, and `beer.js` copies the chosen value into that text
+input. Leave the second one out and the field shows nothing at all. The label, help text, prefix,
+suffix, size, rounding and validation output are the ones every other field gets, and `Disabled`
+sets `disabled`, which is what dims the field.
+
 - [x] Align
 - [x] Appbar
 - [x] Badge
@@ -232,6 +248,7 @@ field throws for it: a time input binds to a `TimeOnly`.
 - [x] Icon
 - [x] Inputs
   - [x] Checkbox
+  - [x] ColorField
   - [x] DateField
   - [x] Radio
 - [x] List

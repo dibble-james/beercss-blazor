@@ -1,0 +1,51 @@
+@using BeerCss.Blazor.Components.Inputs
+@attribute [Stories("Components/Inputs/Color")]
+
+<Stories TComponent="ColorField">
+    <ArgType For="_ => _.Size" Control="ControlType.Select" DefaultValue="Size.Medium" />
+
+    <Story Name="Default">
+        <Template>
+            <EditForm Context="form" Model="_value">
+                <ColorField @attributes="context.Args" @bind-Value="_value" />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Label and help">
+        <Template>
+            <EditForm Context="form" Model="_value">
+                <ColorField @attributes="context.Args" @bind-Value="_value" Label="Colour" HelpText="Any hex value." />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Disabled">
+        <Template>
+            <EditForm Context="form" Model="_value">
+                <ColorField @attributes="context.Args" @bind-Value="_value" Label="Colour" Disabled />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Invalid">
+        <Template>
+            <EditForm Context="form" EditContext="_editContext">
+                <ColorField @attributes="context.Args" @bind-Value="_invalidValue" Label="Colour" />
+            </EditForm>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    string? _value = "#6750a4";
+    string? _invalidValue = "#ba1a1a";
+    EditContext? _editContext;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(_invalidValue!);
+        var messageStore = new ValidationMessageStore(_editContext);
+        messageStore.Add(() => _invalidValue!, "You ain't valid son");
+    }
+}

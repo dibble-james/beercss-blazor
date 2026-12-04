@@ -1,0 +1,113 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Diagnostics.CodeAnalysis
+@using BeerCss.Blazor.Common
+
+@inherits Microsoft.AspNetCore.Components.Forms.InputText
+
+@code {
+    [Parameter]
+    public bool Fill { get; set; }
+
+    /// <summary>
+    /// Corner rounding. Takes precedence over <see cref="Round"/> whenever it is not
+    /// <see cref="Rounding.Default"/>.
+    /// </summary>
+    [Parameter]
+    public Rounding Rounding { get; set; } = Rounding.Default;
+
+    /// <summary>
+    /// Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+    /// <see cref="Rounding"/> is set.
+    /// </summary>
+    [Parameter]
+    public bool Round { get; set; }
+
+    [Parameter]
+    public bool Border { get; set; }
+
+    [Parameter]
+    public Size Size { get; set; } = Size.Medium;
+
+    [Parameter]
+    public string? Label { get; set; }
+
+    [Parameter]
+    public string? HelpText { get; set; }
+
+    [Parameter]
+    public bool InProgress { get; set; }
+
+    [Parameter]
+    public RenderFragment? Prefix { get; set; }
+
+    [Parameter]
+    public RenderFragment? Suffix { get; set; }
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    private CssBuilder RealCssClass => new CssBuilder()
+        .AddClass("field")
+        .AddClass(CssClass)
+        .AddClass("fill", Fill)
+        .AddClass(RoundingExtensions.Resolve(Rounding, Round).ToCssClass())
+        .AddClass("border", Border)
+        .AddClass("prefix", Prefix is not null || InProgress)
+        .AddClass("suffix", Suffix is not null)
+        .AddClass("label", Label is not null)
+        .AddClass(Size.ToCssClass())
+        .AddClassFromAttributes(AdditionalAttributes);
+
+    private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        var attributes = this.AdditionalAttributes is not null
+            ? new Dictionary<string, object>(this.AdditionalAttributes)
+            : new Dictionary<string, object>();
+
+        attributes["type"] = "color";
+
+        if (this.Disabled)
+        {
+            attributes["disabled"] = "disabled";
+        }
+        else if (attributes.ContainsKey("disabled"))
+        {
+            attributes.Remove("disabled");
+        }
+
+        this.AdditionalAttributes = attributes;
+    }
+}
+
+<div class="@RealCssClass">
+    @if (InProgress)
+    {
+        <Progress Circle />
+    }
+    else if (Prefix is not null)
+    {
+        @Prefix
+    }
+    @RenderInput()
+    <input type="text" readonly value="@CurrentValue" />
+    @if (Label is not null)
+    {
+        <label>@Label</label>
+    }
+    @if (!(EditContext?.IsValid(this.FieldIdentifier) ?? true))
+    {
+        <output class="invalid">@EditContext.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
+    }
+    else if (HelpText is not null)
+    {
+        <output>@HelpText</output>
+    }
+    @if (Suffix is not null)
+    {
+        @Suffix
+    }
+</div>

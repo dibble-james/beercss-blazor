@@ -63,6 +63,11 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Components
 
+- **`ColorField`** — a hex colour string bound to BeerCSS's colour field. The stylesheet hides the
+  colour input (`opacity: 0`, stretched over the field) and the script copies its value into the text
+  input that follows, so the component renders both: the field is the picker's click target and the
+  read-only text input shows the value. It takes the label, help text, prefix, suffix, size,
+  rounding, `Disabled` and validation output the other fields have.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the
