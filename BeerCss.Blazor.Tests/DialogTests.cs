@@ -123,6 +123,8 @@ public sealed class DialogTests : BunitContext
 
         var dialog = cut.WaitForElement("dialog", WaitLimit);
 
+        // No stylesheet rule defines `modal`, but BeerCSS's script reads it to open the dialog
+        // with `showModal()`, so a modal carries the class even when it is not full screen.
         Assert.Contains("modal", dialog.ClassList);
         Assert.DoesNotContain("max", dialog.ClassList);
     }
