@@ -159,6 +159,21 @@ changing.
 
 Corner rounding on buttons, cards and the fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — with the older `Round` bool kept as a shorthand for `Rounding.Round`.
 
+### App bars
+
+`AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app
+bar when `Position` is `AppBarPosition.Bottom`, which renders the same bar, with the same `Headline`,
+`BackUri` and `IconUri`, on the page's `<footer>`:
+
+```razor
+<AppBar Position="AppBarPosition.Bottom" Headline="MyApp" IconUri="/favicon.png" />
+```
+
+Only the element changes. BeerCSS gives `header` and `footer` their own rows in the page grid, with
+`footer` below `main` and a taller minimum height, so the placement is the element rather than a class
+the component could add. The bottom navigation is a different thing: it is `<NavBar>`'s `nav.bottom`,
+the row below the footer.
+
 ### Shape
 
 `Shape` adds its class by rewriting the one literal element you put inside it:
@@ -232,6 +247,8 @@ sets `disabled`, which is what dims the field.
 
 - [x] Align
 - [x] Appbar
+  - [x] Top
+  - [x] Bottom
 - [x] Badge
 - [x] Buttons
   - [x] FAB

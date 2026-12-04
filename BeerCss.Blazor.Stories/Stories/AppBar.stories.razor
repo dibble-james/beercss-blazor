@@ -10,6 +10,14 @@
             <AppBar @attributes="context.Args" />
         </Template>
     </Story>
+    <Story Name="Bottom">
+        <Template>
+            <AppBar Position="AppBarPosition.Bottom"
+                     Headline="@_headline"
+                     IconUri="@_iconUrl"
+                     BackUri="/" />
+        </Template>
+    </Story>
 </Stories>
 
 @code {

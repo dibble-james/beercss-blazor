@@ -4,6 +4,15 @@
   [Parameter(CaptureUnmatchedValues = true)]
   public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
+  /// <summary>
+  /// Which end of the page the bar sits at. <see cref="AppBarPosition.Top"/> renders the
+  /// <c>header</c> this component has always rendered; <see cref="AppBarPosition.Bottom"/> renders
+  /// BeerCSS's bottom app bar — the same bar on the page's <c>footer</c> — with the same
+  /// <see cref="Headline"/>, <see cref="BackUri"/> and <see cref="IconUri"/>.
+  /// </summary>
+  [Parameter]
+  public AppBarPosition Position { get; set; }
+
   [Parameter]
   public string? Headline { get; set; }
 
@@ -16,10 +25,10 @@
   private CssBuilder CssClass => new CssBuilder()
   .AddClass("primary-container")
   .AddClassFromAttributes(AdditionalAttributes);
-}
 
-<header class="@CssClass" @attributes="AdditionalAttributes">
-  <nav>
+  // The bar is the same either way: BeerCSS decides which page region it occupies by the element
+  // around the nav, and gives `footer` its own row under `main`, so only that element changes.
+  private RenderFragment Bar => @<nav>
     @if (IconUri is not null)
     {
       <div class="icon">
@@ -42,5 +51,18 @@
         <NavLink Href="/">@Headline</NavLink>
       </h6>
     }
-  </nav>
-</header>
+  </nav>;
+}
+
+@if (Position == AppBarPosition.Bottom)
+{
+  <footer class="@CssClass" @attributes="AdditionalAttributes">
+    @Bar
+  </footer>
+}
+else
+{
+  <header class="@CssClass" @attributes="AdditionalAttributes">
+    @Bar
+  </header>
+}
