@@ -63,6 +63,10 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Components
 
+- **`AppBar`** — `Position` renders the bar on the page's `<footer>` instead of its `<header>`, which
+  is where BeerCSS puts the bottom app bar; it takes the same `Headline`, `BackUri` and `IconUri`.
+  `AppBarPosition.Top` is the default and the markup it renders is unchanged, so the existing
+  baselines stay as they are.
 - **`ColorField`** — a hex colour string bound to BeerCSS's colour field. The stylesheet hides the
   colour input (`opacity: 0`, stretched over the field) and the script copies its value into the text
   input that follows, so the component renders both: the field is the picker's click target and the

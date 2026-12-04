@@ -1,4 +1,5 @@
-.beer header nav button {
+/* Both app bars: the bottom one is the same bar on BeerCSS's `footer` page region. */
+.beer :is(header, footer) nav button {
     order: -1;
 }
 
