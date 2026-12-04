@@ -27,6 +27,13 @@ minor versions, and existing shorthand parameters keep working.
   second `<Button>`: `fill`, `border`, `transparent`, the two sizes and the elevation were all being
   read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix
   icon) is unchanged. The class is the only thing that moved, so the chip's appearance changes with it.
+- **`FileField`** — the text input beside the hidden file input was an editable `InputText` bound to
+  the component's own `FileName`, so the markup offered a name the caller could type while the file
+  input still held the file that was picked; `beer.js` set `readOnly` on it anyway. It is the
+  read-only twin `ColorField` renders now — `<input type="text" readonly>` — with no binding and no
+  `onchange` handler, which is what the script already expected to find there. The field is still
+  empty until a file is chosen, because the script clears the twin when the file input holds no
+  files, so the `FileField` markup is the only thing that changes and its baselines stay as they are.
 - **`Menu`** — `bottom` is keyed on `VerticalPosition.Bottom` rather than `Top`, so the default
   `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` is gone, in
   `### Removed` above.

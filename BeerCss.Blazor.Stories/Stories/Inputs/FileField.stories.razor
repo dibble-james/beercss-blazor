@@ -6,8 +6,8 @@
 
     <Story Name="Default">
         <Template>
-            <EditForm Context="form" Model="_value">
-                <FileField @attributes="context.Args" @bind-Value="_value" />
+            <EditForm Context="form" Model="_fileName">
+                <FileField @attributes="context.Args" @bind-FileName="_fileName" />
             </EditForm>
         </Template>
     </Story>
@@ -16,14 +16,14 @@
             <Arg For="x => x.HelpText" Value="_helpText" />
         </Arguments>
         <Template>
-            <EditForm Context="form" Model="_value">
-                <FileField TValue="int" @attributes="context.Args" @bind-Value="_value" />
+            <EditForm Context="form" Model="_fileName">
+                <FileField @attributes="context.Args" @bind-FileName="_fileName" />
             </EditForm>
         </Template>
     </Story>
 </Stories>
 
 @code {
-    string? _value = "file.txt";
+    string? _fileName = "file.txt";
     string _helpText = "Help me!";
 }

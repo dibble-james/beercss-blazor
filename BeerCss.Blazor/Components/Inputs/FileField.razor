@@ -49,6 +49,11 @@
     [Parameter]
     public EventCallback<InputFileChangeEventArgs>? OnFileChanged { get; set; }
 
+    /// <summary>
+    /// The name of the chosen file, kept for <see cref="OnFileChanged"/> handlers. The field shows
+    /// the names <c>beer.js</c> mirrors into the read-only text input beside the hidden file input,
+    /// not this value: the script owns that input and clears it when no file is selected.
+    /// </summary>
     public string? FileName { get; set; }
 
     protected override void OnInitialized()
@@ -86,7 +91,7 @@
         @Prefix
     }
     @RenderInput()
-    <InputText @bind-Value="FileName" />
+    <input type="text" readonly value="@FileName" />
     @if (Label is not null)
     {
         <label>@Label</label>
