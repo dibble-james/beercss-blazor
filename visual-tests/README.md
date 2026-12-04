@@ -88,6 +88,12 @@ masks with a `loading-indicator.svg` whose path is morphed by `<animate>`). CSS 
 transitions are disabled, and the caret hidden, by the screenshot options (`animations: 'disabled'`,
 `caret: 'hide'`) rather than by an injected stylesheet.
 
+A file input has no value until a file is chosen, and BeerCSS's field shows nothing until `beer.js`
+mirrors the chosen names into the read-only text input beside the hidden input. So the kinds listed in
+`support/files.ts` have a sample file selected with `setInputFiles` before the capture, and the test
+waits until the field shows its name: a `FileField` story captures a field with a file in it, not an
+empty one. A kind that is not listed keeps its untouched, empty state.
+
 Playwright then retries the screenshot until two consecutive captures match, so a frame taken
 mid-render can never become a baseline.
 

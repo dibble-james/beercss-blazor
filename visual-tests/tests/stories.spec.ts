@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { baselineName, captureTag, captureTitle, capturesFor, type Capture } from '../support/captures';
+import { chooseFiles } from '../support/files';
 import { freezeAnimatedImages, freezeMedia } from '../support/freeze';
-import { stories } from '../support/stories';
+import { stories, type Story } from '../support/stories';
 
 // Every story, or just the ones named in BEERCSS_STORY (comma separated ids) while iterating.
 const only = (process.env.BEERCSS_STORY ?? '')
@@ -32,7 +33,8 @@ async function failOnErrorBanner(page: Page, storyId: string): Promise<void> {
 }
 
 /** Opens a story's canvas and settles everything a capture depends on, leaving only the screenshot. */
-async function openStory(page: Page, storyId: string, capture: Capture): Promise<void> {
+async function openStory(page: Page, story: Story, capture: Capture): Promise<void> {
+  const storyId = story.id;
   // The canvas reads `theme` back out of its own URL and hands it to <Beer>; a light capture keeps the
   // URL it always had, so nothing about the existing baselines depends on this parameter.
   const theme = capture.mode === 'dark' ? '&theme=dark' : '';
@@ -80,6 +82,10 @@ async function openStory(page: Page, storyId: string, capture: Capture): Promise
   });
   await page.evaluate(() => window.BlazingStory!.readyView());
 
+  // A file input has no value until a file is chosen, so the kinds that show a chosen file pick it
+  // here: the field only shows a name once its input holds a file.
+  await chooseFiles(page, story.kind);
+
   // The WebAssembly app finishes its first render after load; give the final layout a beat to settle.
   await page.waitForTimeout(150);
 
@@ -95,7 +101,7 @@ for (const story of selected) {
     test(captureTitle(story, capture), { tag: captureTag(capture) }, async ({ page }) => {
       // The viewport belongs to the profile, so it is set before the first render rather than after.
       await page.setViewportSize(capture.viewport);
-      await openStory(page, story.id, capture);
+      await openStory(page, story, capture);
 
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
       // mid-render can never become a baseline.
