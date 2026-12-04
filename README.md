@@ -180,6 +180,25 @@ so keep exactly one in there; put the class on the element yourself when you can
 `Shape` is the only component that rewrites its child. `Wave` and `Ripple` are parameters on `Button` and
 `Chip` — `Wave`, `WaveSpeed`, `Ripple`, `RippleSpeed` — and a class on anything else: `<a class="wave">`.
 
+### Fieldsets
+
+`Fieldset` groups fields inside a native `fieldset`, with a `legend` when `Legend` is supplied and
+none when it is not:
+
+```razor
+<Fieldset Legend="Contact details">
+    <TextField @bind-Value="_first" Label="First name" />
+    <TextField @bind-Value="_last" Label="Last name" />
+</Fieldset>
+```
+
+BeerCSS styles the two elements and nothing else: its summary lists no helper for `fieldset` or
+`legend`, and the 5.0.3 stylesheet only gives the fieldset its border, padding and rounding, pulls
+the legend into that border and drops the top margin of the element after it. So `Fieldset` adds no
+class, and there is no `Disabled` or `HelpText` parameter — neither has a rule, and a `disabled`
+attribute is native HTML that disables the controls inside the fieldset. Attach `class` or
+`disabled` in the markup, where both reach the element.
+
 ### Date fields
 
 `DateField` is the field around the `input` that `InputDate<TValue>` builds, so it renders all four
@@ -208,6 +227,7 @@ field throws for it: a time input binds to a `TimeOnly`.
 - [x] Dialogs
 - [x] Divider
 - [x] Expansion
+- [x] Fieldset
 - [x] Grid
 - [x] Icon
 - [x] Inputs

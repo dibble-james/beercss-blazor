@@ -1,0 +1,22 @@
+@code {
+    /// <summary>
+    /// Rendered as the <c>legend</c>, and left out entirely when it is null: the browser draws the
+    /// legend in the fieldset's top border, so an empty one would still leave a gap in the line.
+    /// </summary>
+    [Parameter]
+    public string? Legend { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
+}
+
+<fieldset @attributes="AdditionalAttributes">
+    @if (Legend is not null)
+    {
+        <legend>@Legend</legend>
+    }
+    @ChildContent
+</fieldset>

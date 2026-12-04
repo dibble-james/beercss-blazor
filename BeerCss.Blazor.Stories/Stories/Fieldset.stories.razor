@@ -1,0 +1,29 @@
+@using BeerCss.Blazor.Components.Inputs
+@attribute [Stories("Components/Fieldset")]
+
+<Stories TComponent="Fieldset">
+    <Story Name="Default">
+        <Arguments>
+            <Arg For="x => x.Legend" Value="_legend" />
+        </Arguments>
+        <Template>
+            <EditForm Context="form" Model="_contact">
+                <Fieldset @attributes="context.Args">
+                    <TextField @bind-Value="_contact.FirstName" Label="First name" />
+                    <TextField @bind-Value="_contact.LastName" Label="Last name" />
+                </Fieldset>
+            </EditForm>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    string _legend = "Contact details";
+    Contact _contact = new();
+
+    class Contact
+    {
+        public string? FirstName { get; set; } = "Ada";
+        public string? LastName { get; set; } = "Lovelace";
+    }
+}

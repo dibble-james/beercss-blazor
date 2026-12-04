@@ -56,6 +56,12 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Components
 
+- **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
+  supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
+  border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the
+  component adds no class and has no `Disabled` or `HelpText` parameter. A `disabled` attribute in
+  the markup still disables the fields inside it, because that is the element's own behaviour, and a
+  `class` reaches the element untouched.
 - **`Menu`** — `Active` renders BeerCSS's `active` class, the state Beer's JavaScript toggles on click,
   so a menu can be open when it renders. The two new menu stories use it to show the bottom and top
   placements side by side.
