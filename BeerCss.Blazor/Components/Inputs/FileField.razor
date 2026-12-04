@@ -50,16 +50,11 @@
     public EventCallback<InputFileChangeEventArgs>? OnFileChanged { get; set; }
 
     /// <summary>
-    /// The name of the chosen file. It is the value of the read-only text input that follows the
-    /// hidden file input, because the file input itself shows nothing (the stylesheet makes it
-    /// <c>opacity: 0</c> and stretches it over the field). Bind it with <c>@bind-FileName</c> to
-    /// seed a name or to read the one the field picked.
+    /// The name of the chosen file, kept for <see cref="OnFileChanged"/> handlers. The field shows
+    /// the names <c>beer.js</c> mirrors into the read-only text input beside the hidden file input,
+    /// not this value: the script owns that input and clears it when no file is selected.
     /// </summary>
-    [Parameter]
     public string? FileName { get; set; }
-
-    [Parameter]
-    public EventCallback<string?> FileNameChanged { get; set; }
 
     protected override void OnInitialized()
     {
@@ -68,7 +63,6 @@
             async (InputFileChangeEventArgs newFile) =>
             {
                 FileName = newFile.File.Name;
-                await FileNameChanged.InvokeAsync(FileName);
                 await (OnFileChanged?.InvokeAsync(newFile) ?? Task.CompletedTask);
             });
     }
