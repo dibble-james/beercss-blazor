@@ -12,6 +12,12 @@
     [Parameter]
     public RenderFragment? Nav { get; set; }
 
+    /// <summary>
+    /// No BeerCSS stylesheet defines <c>modal</c>, but its script reads the class on a
+    /// <c>dialog</c> and opens it with <c>showModal()</c> rather than <c>show()</c>, so the class
+    /// is the modal behaviour — Escape and the backdrop cannot close it — and the class stays.
+    /// </summary>
     public override CssBuilder CssClass => base.CssClass
-        .AddClass("max", FullScreen);
+        .AddClass("max", FullScreen)
+        .AddClass("modal");
 }

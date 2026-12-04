@@ -117,15 +117,15 @@ public sealed class DialogTests : BunitContext
     }
 
     [Fact]
-    public void ModalWithoutFullScreenCarriesNoSizeClass()
+    public void ModalCarriesItsClassButNotMax()
     {
         var cut = RenderProvider(builder => BuildModal(builder, 0, open: true, fullScreen: false));
 
         var dialog = cut.WaitForElement("dialog", WaitLimit);
 
-        // `modal` was never a BeerCSS class (the dialog element is what is styled), so it must
-        // not come back, and a modal that is not full screen has no `max` either.
-        Assert.DoesNotContain("modal", dialog.ClassList);
+        // No stylesheet rule defines `modal`, but BeerCSS's script reads it to open the dialog
+        // with `showModal()`, so a modal carries the class even when it is not full screen.
+        Assert.Contains("modal", dialog.ClassList);
         Assert.DoesNotContain("max", dialog.ClassList);
     }
 
@@ -136,7 +136,7 @@ public sealed class DialogTests : BunitContext
 
         var dialog = cut.WaitForElement("dialog", WaitLimit);
 
-        Assert.DoesNotContain("modal", dialog.ClassList);
+        Assert.Contains("modal", dialog.ClassList);
         Assert.Contains("max", dialog.ClassList);
     }
 

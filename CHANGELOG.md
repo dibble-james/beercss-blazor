@@ -11,15 +11,15 @@ minor versions, and existing shorthand parameters keep working.
   the one literal element inside them, so they could never wrap `Button`, `Chip` or any other component;
   the class was the whole feature. Use the new parameters below, or put `class="wave"` / `class="ripple"`
   on the element yourself.
-- **`Card`**, **`Menu`** and **`Modal`** — three emitted classes no BeerCSS stylesheet defines are gone:
-  `Card` added `clickable` when `OnClick` had a delegate, `Menu` added `docked` when `Docked` was set,
-  and `Modal` added `modal` on every render. A search of the vendored 5.0.3 build and the previous
-  3.13.1 one finds no rule for any of the three — the Dialog documentation still lists `modal`, but the
-  5.0.3 stylesheet styles the `dialog` element (and `max` for the full-screen `Modal`) and never
-  `.modal`, so the class did nothing. The rendered markup no longer carries them. `Card.OnClick` still
-  handles the click and `Menu.Docked` is still a parameter, but neither adds a class; if you styled or
-  tested against one of the three, put `class="clickable"`, `class="docked"` or `class="modal"` on the
-  component yourself.
+- **`Card`** and **`Menu`** — two emitted classes BeerCSS never defines are gone: `Card` added
+  `clickable` when `OnClick` had a delegate, and `Menu` added `docked` when `Docked` was set. Neither
+  the 5.0.3 nor the 3.13.1 stylesheet or script mentions either class, so the class did nothing. The
+  rendered markup no longer carries them, and `Card.OnClick` still handles the click while
+  `Menu.Docked` is still a parameter, but neither adds a class; if you styled or tested against one,
+  put `class="clickable"` or `class="docked"` on the component yourself. `Modal` is the exception:
+  `modal` has no stylesheet rule either, but the script reads it on a `dialog` and opens the dialog
+  with `showModal()` rather than `show()`, so the class is what makes it a modal — Escape and the
+  backdrop cannot close it — and it stays.
 
 ### Fixes
 
@@ -28,8 +28,8 @@ minor versions, and existing shorthand parameters keep working.
   read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix
   icon) is unchanged. The class is the only thing that moved, so the chip's appearance changes with it.
 - **`Menu`** — `bottom` is keyed on `VerticalPosition.Bottom` rather than `Top`, so the default
-  `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` remains
-  tracked separately in #33.
+  `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` is gone, in
+  `### Removed` above.
 - **`Slider`** — `Disabled` never reached the input: the guard only ran when the attribute was already
   present, and then threw on `Add`. `Disabled` now sets `disabled` and clearing it removes the
   attribute. `EditContext` is also null-conditional, like `TextField`, so a slider rendered outside an
