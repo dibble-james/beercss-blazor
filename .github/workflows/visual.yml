@@ -106,8 +106,11 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      # `=all` rather than the flag's default `changed`: in `changed` mode a new capture is only
+      # written when it misses the comparison's tolerance, and a small change (a file name appearing
+      # in a field) is within `maxDiffPixelRatio` and would silently keep the old baseline.
       - name: Update the baselines
-        run: npx playwright test --update-snapshots
+        run: npx playwright test --update-snapshots=all
       # Download these, review them, and commit them: the runner has no way to push them itself.
       - name: Upload the baselines
         uses: actions/upload-artifact@v4

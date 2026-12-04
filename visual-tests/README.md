@@ -88,6 +88,12 @@ masks with a `loading-indicator.svg` whose path is morphed by `<animate>`). CSS 
 transitions are disabled, and the caret hidden, by the screenshot options (`animations: 'disabled'`,
 `caret: 'hide'`) rather than by an injected stylesheet.
 
+A file input has no value until a file is chosen, and BeerCSS's field shows nothing until `beer.js`
+mirrors the chosen names into the read-only text input beside the hidden input. So the kinds listed in
+`support/files.ts` have a sample file selected with `setInputFiles` before the capture, and the test
+waits until the field shows its name: a `FileField` story captures a field with a file in it, not an
+empty one. A kind that is not listed keeps its untouched, empty state.
+
 Playwright then retries the screenshot until two consecutive captures match, so a frame taken
 mid-render can never become a baseline.
 
@@ -116,12 +122,16 @@ fonts) is not a valid baseline and will fail the pull request run.
 
 To accept a change, or to seed a new story:
 
-1. Run the `Visual tests` workflow. It executes `npx playwright test --update-snapshots` and uploads
-   the resulting PNGs as the `baselines` artifact. A dispatch runs the version of the workflow on the
-   ref you give it, so point it at the branch that has your stories
+1. Run the `Visual tests` workflow. It executes `npx playwright test --update-snapshots=all` and
+   uploads the resulting PNGs as the `baselines` artifact. A dispatch runs the version of the
+   workflow on the ref you give it, so point it at the branch that has your stories
    (`gh workflow run visual.yml --ref <branch>`); the Actions "Run workflow" button only appears once
-   the workflow is on `main`.
-2. Download the artifact, review the images, and commit them under `visual-tests/baselines/`.
+   the workflow is on `main`. The capture mode is `all`, not the flag's default `changed`: in
+   `changed` mode a capture is only written when it misses the comparison's tolerance, so a small
+   change — a file name appearing in a field — would pass and silently keep the old baseline.
+2. Download the artifact, review the images, and commit them under `visual-tests/baselines/`. The
+   artifact carries every capture whose bytes changed, which includes the sub-tolerance antialiasing
+   drift the comparison deliberately ignores, so commit only the images the change is about.
 3. Explain in the pull request why the rendering changed.
 
 A dispatch rewrites the baselines it captures but does not delete anything, so an orphaned PNG comes
