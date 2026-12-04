@@ -27,6 +27,13 @@ minor versions, and existing shorthand parameters keep working.
   second `<Button>`: `fill`, `border`, `transparent`, the two sizes and the elevation were all being
   read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix
   icon) is unchanged. The class is the only thing that moved, so the chip's appearance changes with it.
+- **`FileField`** — the text input beside the hidden file input was an editable `InputText` bound to
+  the component's own `FileName`: typing in it renamed the file the field claimed without touching
+  the file it held, it needed an `EditContext`, and it stayed empty until something was picked, which
+  is what every story captured. It is the read-only twin `ColorField` renders now —
+  `<input type="text" readonly>` — and `FileName` is a parameter with a matching `FileNameChanged`
+  callback, so a name can be seeded with `@bind-FileName` and shows in the field. The `FileField`
+  stories bind one, and their baselines are recaptured.
 - **`Menu`** — `bottom` is keyed on `VerticalPosition.Bottom` rather than `Top`, so the default
   `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` is gone, in
   `### Removed` above.
