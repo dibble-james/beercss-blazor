@@ -23,6 +23,14 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Fixes
 
+- **`AppBar`** — the bar's icon was an overlay: an absolutely positioned link, shifted 2.5rem left of a
+  zero-width `div.icon`, so the logo was drawn against the bar's left edge; its 4rem image with a 5px
+  top margin made the bar taller and hung out of it; and in a bar with a `BackUri` that surface-coloured
+  circle landed on the arrow — hiding it and taking the clicks meant for it. The logo is now the bar's
+  mark: `div.icon` is out of the flow and centred on the nav's midpoint on both axes, its link is a
+  plain block, the image is 2.5rem so the 3.5rem surface circle stays inside BeerCSS's 4rem bar, and
+  the `Headline` is a title left-aligned after the back button instead of text centred in whatever
+  space the leading controls left over. Every app bar story's baselines moved with it.
 - **`Chip`** — rendered `button` instead of `chip`, so the chip's own rules never ran and `<Chip>` was a
   second `<Button>`: `fill`, `border`, `transparent`, the two sizes and the elevation were all being
   read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix
