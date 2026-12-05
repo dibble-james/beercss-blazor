@@ -23,6 +23,12 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Fixes
 
+- **`AppBar`** — an `IconUri` and a `BackUri` in the same bar used to land on top of each other: the
+  icon's link was absolutely positioned, shifted left and painted with a surface-coloured circle, while
+  the back button is ordered to the left of the nav, so the circle covered the arrow — hiding it and
+  taking the clicks meant for it. With a button in the bar the icon is now an ordinary flex item beside
+  it, so nothing positioned is left over the button. A bar with both was not a rendering any baseline
+  covered before; the icon-only and back-only bars render exactly as they did.
 - **`Chip`** — rendered `button` instead of `chip`, so the chip's own rules never ran and `<Chip>` was a
   second `<Button>`: `fill`, `border`, `transparent`, the two sizes and the elevation were all being
   read by the button component. It renders `chip` now, and the markup inside (prefix icon, text, suffix

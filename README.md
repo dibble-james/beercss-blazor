@@ -169,6 +169,9 @@ bar when `Position` is `AppBarPosition.Bottom`, which renders the same bar, with
 <AppBar Position="AppBarPosition.Bottom" Headline="MyApp" IconUri="/favicon.png" />
 ```
 
+`BackUri` and `IconUri` can be given together: the back button takes the left of the bar and the icon
+sits beside it, ahead of the headline, so neither covers the other.
+
 Only the element changes. BeerCSS gives `header` and `footer` their own rows in the page grid, with
 `footer` below `main` and a taller minimum height, so the placement is the element rather than a class
 the component could add. The bottom navigation is a different thing: it is `<NavBar>`'s `nav.bottom`,

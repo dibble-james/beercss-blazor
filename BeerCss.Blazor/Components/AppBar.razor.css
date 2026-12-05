@@ -9,8 +9,22 @@
     margin-top: 5px;
 }
 
+/*
+ * An icon and a back button in the same bar. The overlay link below is drawn over the left of the nav,
+ * and `order: -1` puts the button there, so the two would land in the same place: the arrow vanished
+ * under the icon's surface circle and the circle took the clicks meant for it. With a button in the
+ * bar the icon becomes an ordinary flex item after it — nothing positioned is left over the button,
+ * and both controls keep their own space.
+ */
 .beer div.icon:has(+ button) {
-    transform: translateX(-1.5rem);
+    transform: none;
+}
+
+.beer div.icon:has(+ button) ::deep a {
+    position: static;
+    transform: none;
+    padding: 0;
+    background: none;
 }
 
 .beer div.icon ::deep a {
