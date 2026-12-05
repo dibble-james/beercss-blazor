@@ -169,8 +169,9 @@ bar when `Position` is `AppBarPosition.Bottom`, which renders the same bar, with
 <AppBar Position="AppBarPosition.Bottom" Headline="MyApp" IconUri="/favicon.png" />
 ```
 
-`BackUri` and `IconUri` can be given together: the back button takes the left of the bar and the icon
-sits beside it, ahead of the headline, so neither covers the other.
+`BackUri` and `IconUri` can be given together: the back button takes the left of the bar, `Headline` is
+a title left-aligned after it, and `IconUri` is the bar's mark — the logo is centred in the bar on both
+axes, out of the row of controls, so neither the button nor the title can push it off centre.
 
 Only the element changes. BeerCSS gives `header` and `footer` their own rows in the page grid, with
 `footer` below `main` and a taller minimum height, so the placement is the element rather than a class

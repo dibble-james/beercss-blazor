@@ -1,42 +1,39 @@
 /* Both app bars: the bottom one is the same bar on BeerCSS's `footer` page region. */
+.beer :is(header, footer) nav {
+    position: relative;
+}
+
 .beer :is(header, footer) nav button {
     order: -1;
 }
 
-.beer div.icon {
-    position: relative;
-    margin: auto;
-    margin-top: 5px;
-}
-
 /*
- * An icon and a back button in the same bar. The overlay link below is drawn over the left of the nav,
- * and `order: -1` puts the button there, so the two would land in the same place: the arrow vanished
- * under the icon's surface circle and the circle took the clicks meant for it. With a button in the
- * bar the icon becomes an ordinary flex item after it — nothing positioned is left over the button,
- * and both controls keep their own space.
+ * The logo is the bar's brand mark, so it belongs in the middle of the bar rather than in the row of
+ * controls: a back button at the left or a headline after it must not push it off centre. The icon is
+ * taken out of the flow for that — the nav is its containing block, the bar's midpoint is 50% on both
+ * axes, and the button and the headline then lay out as if the icon were not there. Being out of the
+ * flow also means the icon cannot make the bar taller than the 4rem BeerCSS gives a header.
  */
-.beer div.icon:has(+ button) {
-    transform: none;
-}
-
-.beer div.icon:has(+ button) ::deep a {
-    position: static;
-    transform: none;
-    padding: 0;
-    background: none;
+.beer div.icon {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .beer div.icon ::deep a {
-    position: absolute;
+    display: block;
     border-radius: 100%;
     padding: 0.5rem;
-    transform: translateX(-2.5rem);
     background: var(--surface);
 }
 
+/*
+ * 2.5rem is the back button's own size, and with the link's padding the logo's surface circle is
+ * 3.5rem — inside the bar's 4rem, so the mark is centred in the bar and stays within it.
+ */
 .beer div.icon img {
-    height: 4rem;
+    height: 2.5rem;
     background: var(--surface-container-low);
     border-radius: 100%;
     transition: box-shadow 0.5s;

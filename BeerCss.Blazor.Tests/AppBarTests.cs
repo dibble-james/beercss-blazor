@@ -59,9 +59,9 @@ public sealed class AppBarTests : BunitContext
         var icon = bar.Children[0];
         var back = bar.Children[1];
 
-        // The stylesheet keys the icon's spacing on `div.icon:has(+ button)`, so the icon has to be the
-        // button's previous sibling for the rule that keeps the two apart to match at all; the button is
-        // drawn first by `order: -1` rather than by its place in the markup.
+        // The stylesheet draws the logo from the nav's midpoint rather than from its place in the flow,
+        // and the button is drawn first by `order: -1` rather than by its place in the markup, so the
+        // left slot is the button's whichever of the two comes first here.
         Assert.Equal("div", icon.TagName.ToLowerInvariant());
         Assert.NotNull(icon.QuerySelector("img"));
         Assert.Equal("button", back.TagName.ToLowerInvariant());
