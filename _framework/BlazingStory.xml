@@ -24,6 +24,24 @@
             The icon URL of the branding logo.
             </summary>
         </member>
+        <member name="T:BlazingStory.Components.Layouts.CenteredLayout">
+            <summary>
+            A preset layout component for Blazing Story that centers the story content
+            both horizontally and vertically within the preview frame.
+            </summary>
+        </member>
+        <member name="T:BlazingStory.Components.Layouts.FullFrameLayout">
+            <summary>
+            A preset layout component for Blazing Story that expands the story content
+            to fill the preview frame, applying a default margin on all sides.
+            </summary>
+        </member>
+        <member name="T:BlazingStory.Components.Layouts.NoMarginLayout">
+            <summary>
+            A preset layout component for Blazing Story that expands the story content
+            to fill the entire preview frame without any margin.
+            </summary>
+        </member>
         <member name="P:BlazingStory.Components.Stories`1.Layout">
             <summary>
             A type of the layout component to use when displaying these stories.
@@ -92,7 +110,7 @@
              <br/>
              <b>Example:</b><br/><code>
              @using static BlazingStory.Types.NavigationTreeOrderBuilder
-             
+            
              &lt;BlazingStoryApp
                  NavigationTreeOrder="@N["Welcome", "Components", N["Layouts", N["Header", "Footer"], "Button"], "Templates"]" /&gt;
              </code>
@@ -109,6 +127,11 @@
             [Preview feature] Gets or sets whether to enable hot reloading. (default: false)
             </summary>
         </member>
+        <member name="P:BlazingStory.Components.BlazingStoryApp.OnInitialize">
+            <summary>
+            An optional callback to initialize the Blazing Story. This is invoked during the component's initialization phase, allowing you to configure services, addons, or other settings before the app fully initializes.
+            </summary>
+        </member>
         <member name="T:BlazingStory.Configurations.BlazingStoryOptions">
             <summary>
             The configuration options for BlazingStory.
@@ -118,6 +141,31 @@
             <summary>
             [Preview feature] Gets or sets whether to enable hot reloading. (default: false)
             </summary>
+        </member>
+        <member name="P:BlazingStory.Configurations.BlazingStoryOptions.NavigationTreeOrder">
+             <summary>
+             Specifies a custom order for items in the sidebar navigation tree.
+             </summary>
+             <remarks>
+             Provide an ordered sequence of <see cref="T:BlazingStory.Types.NavigationTreeOrderEntry"/> values (typically built with <c>NavigationTreeOrderBuilder.N[ ... ]</c>) to declare the preferred order at each hierarchy level.<br/>
+             Rules:<br/>
+             - Docs and Story items under a component keep their original order and are always listed first.<br/>
+             - Items explicitly listed are placed in the given order. If an item is immediately followed by a <see cref="F:BlazingStory.Types.NavigationTreeOrderEntry.NodeType.SubItems"/> group, that group is applied recursively to that item's children.<br/>
+             - Remaining items not covered by the custom order are appended in the default order (alphabetical; components before custom pages).<br/>
+             <br/>
+             <b>Example:</b><br/><code>
+             @using static BlazingStory.Types.NavigationTreeOrderBuilder
+             
+             &lt;BlazingStoryApp
+                 NavigationTreeOrder="@N["Welcome", "Components", N["Layouts", N["Header", "Footer"], "Button"], "Templates"]" /&gt;
+             </code>
+             </remarks>
+             <example>
+             @using static BlazingStory.Types.NavigationTreeOrderBuilder
+            
+             &lt;BlazingStoryApp
+                 NavigationTreeOrder="@N["Welcome", "Components", N["Layouts", N["Header", "Footer"], "Button"], "Templates"]" /&gt;
+             </example>
         </member>
         <member name="T:BlazingStory.Internals.Components.Basics.HtmlElement">
             <summary>
@@ -152,6 +200,11 @@
             </summary>
             <param name="builder">The render tree builder.</param>
         </member>
+        <member name="T:BlazingStory.Internals.Components.Layouts.IntersectionView">
+            <summary>
+            A component that renders its child content only when it enters the browser viewport.
+            </summary>
+        </member>
         <member name="P:BlazingStory.Internals.Components.Preview.PreviewFrame.CurrentPreviewFrameUrl">
             <summary>
             Gets the initial preview frame URL.
@@ -162,52 +215,65 @@
             Initializes a new instance of the <see cref="T:BlazingStory.Internals.Components.Preview.PreviewFrame"/> class.
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Components.Preview.PreviewFrame.GetPreviewFrameUrl">
+        <member name="M:BlazingStory.Internals.Components.Preview.PreviewFrame.GetPreviewFrameUrlAsync">
             <summary>
             Gets the URL for the preview frame, from the component parameters(args).
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Extensions.ExtensionMethods.Exclude(System.Collections.Generic.IReadOnlyDictionary{System.String,System.Object},System.String[])">
+        <member name="M:BlazingStory.Internals.Components.Preview.PreviewFrame.FrameHeightChangeEventCallback(BlazingStory.Internals.Events.Args.FrameHeightChangeEventArgs)">
             <summary>
-            Returns a new dictionary that contains all the elements of the original dictionary except the ones with the specified keys.
+            Invoked when the frame height changes.
             </summary>
-            <param name="value">A dictionary to exclude the specified keys.</param>
-            <param name="keysToExclude">Key strings to exclude from the dictionary.</param>
-            <returns>A dictionary that contains all the elements of the original dictionary except the ones with the specified keys.</returns>
         </member>
-        <member name="M:BlazingStory.Internals.Extensions.ExtensionMethods.IsGenericTypeOf(System.Type,System.Type)">
+        <member name="T:BlazingStory.Internals.Events.Args.FrameHeightChangeEventArgs">
             <summary>
-            Returns the type is a generic type of the specified type.
+            Provides data for an event that occurs when the frame height changes.
             </summary>
-            <param name="targetType">A type object to compare with the specified generics type.</param>
-            <param name="genericsType">A generics type to compare with the specified type.</param>
-            <returns>Returns true if the specified type is the specified generics type. otherwise, false.</returns>
         </member>
-        <member name="M:BlazingStory.Internals.Extensions.IJSExtensions.ImportAsync(Microsoft.JSInterop.IJSRuntime,System.String)">
-            <summary>
-            Import a JavScript module from the specified path.
-            </summary>
-            <param name="jsRuntime">The <see cref="T:Microsoft.JSInterop.IJSRuntime"/> instance.</param>
-            <param name="modulePath">The path to the JavaScript module to import, like "./Component.razor.js".</param>
-            <returns></returns>
+        <member name="P:BlazingStory.Internals.Events.Args.FrameHeightChangeEventArgs.Height">
+            <summary>Gets or sets the frame height value (px).</summary>
         </member>
-        <member name="M:BlazingStory.Internals.Extensions.IJSExtensions.InvokeVoidIfConnectedAsync(Microsoft.JSInterop.IJSObjectReference,System.String,System.Object[])">
+        <member name="T:BlazingStory.Internals.JavaScriptAPI.BlazingStoryAPI">
             <summary>
-            Invoke a JavaScript function with the specified identifier.<br/>
-            This method will not throw an exception if the <see cref="T:Microsoft.JSInterop.IJSObjectReference"/> is disconnected.
+            Provides JavaScript-invokable methods that expose Blazing Story internals to the browser.
             </summary>
-            <param name="value">The <see cref="T:Microsoft.JSInterop.IJSObjectReference"/> instance.</param>
-            <param name="identifier">An identifier for the function to invoke.</param>
-            <param name="args">JSON-serializable arguments.</param>
         </member>
-        <member name="M:BlazingStory.Internals.Extensions.IJSExtensions.DisposeIfConnectedAsync(Microsoft.JSInterop.IJSObjectReference,System.String)">
+        <member name="M:BlazingStory.Internals.JavaScriptAPI.BlazingStoryAPI.#ctor(System.IServiceProvider)">
             <summary>
-            Dispose this <see cref="T:Microsoft.JSInterop.IJSObjectReference"/> object.<br/>
-            If <paramref name="methodToCallBeforeDispose"/> is not null, it will be invoked before disposing the object.<br/>
-            This method will not throw an exception if the <see cref="T:Microsoft.JSInterop.IJSObjectReference"/> is disconnected.
+            Initializes a new instance of <see cref="T:BlazingStory.Internals.JavaScriptAPI.BlazingStoryAPI"/> by resolving <see cref="T:BlazingStory.Internals.Services.Navigation.NavigationService"/> from the service provider.
             </summary>
-            <param name="value">The <see cref="T:Microsoft.JSInterop.IJSObjectReference"/> instance.</param>
-            <param name="methodToCallBeforeDispose">If specified, this method will be invoked before disposing the object.</param>
+            <param name="services">The application service provider.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.JavaScriptAPI.BlazingStoryAPI.GetStoryIndexAsync">
+            <summary>
+            Returns a Storybook-compatible Story Index built from the current navigation tree, cached after the first call.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.JavaScriptAPI.BlazingStoryAPI.ToStoryIndexEntry(BlazingStory.Internals.Models.NavigationTreeItem)">
+            <summary>
+            Converts a navigation tree item into a <see cref="T:BlazingStory.Internals.JavaScriptAPI.StoryIndexEntry"/>.
+            </summary>
+            <param name="item">The navigation tree item to convert.</param>
+        </member>
+        <member name="P:BlazingStory.Internals.JavaScriptAPI.StoryIndexEntry.Id">
+            <summary>
+            e.g."example-button--primary"
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.JavaScriptAPI.StoryIndexEntry.Title">
+            <summary>
+            e.g. "Example/Button"
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.JavaScriptAPI.StoryIndexEntry.Name">
+            <summary>
+            e.g. "Primary"
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.JavaScriptAPI.StoryIndexEntry.Type">
+            <summary>
+            e.g. "docs", "story"
+            </summary>
         </member>
         <member name="M:BlazingStory.Internals.Models.ComponentParameter.UpdateSummaryFromXmlDocCommentAsync">
             <summary>
@@ -313,12 +379,27 @@
             <param name="view">An argument for the <see cref="F:BlazingStory.Internals.Models.QueryRouteData.View"/> field</param>
             <param name="parameter">An argument for the <see cref="F:BlazingStory.Internals.Models.QueryRouteData.Parameter"/> field</param>
         </member>
-        <member name="F:BlazingStory.Internals.Models.Story.ComponentType">
+        <member name="P:BlazingStory.Internals.Models.Story.Title">
+            <summary>
+            Gets the display title of this story.
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.Models.Story.Name">
+            <summary>
+            Gets the name of this story.
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.Models.Story.Description">
+            <summary>
+            A render fragment that provides additional descriptive content for the story.
+            </summary>
+        </member>
+        <member name="P:BlazingStory.Internals.Models.Story.ComponentType">
             <summary>
             The type of the target UI component in this story.
             </summary>
         </member>
-        <member name="F:BlazingStory.Internals.Models.Story.NavigationPath">
+        <member name="P:BlazingStory.Internals.Models.Story.NavigationPath">
             <summary>
             Gets a navigation path string for this story.<br/>
             (ex. "examples-ui-button--primary")
@@ -340,7 +421,7 @@
             The type of the layout component to use when displaying these stories.
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Models.StoryContainer.#ctor(System.Type,System.Type,BlazingStory.Internals.Models.StoriesRazorDescriptor,System.IServiceProvider)">
+        <member name="M:BlazingStory.Internals.Models.StoryContainer.#ctor(System.Type,System.Type,BlazingStory.Abstractions.StoriesRazorDescriptor,System.IServiceProvider)">
             <summary>
             Initialize a new instance of <see cref="T:BlazingStory.Internals.Models.StoryContainer"/>.
             </summary>
@@ -354,19 +435,14 @@
             Update summary property text of this parameter by reading a XML document comment file.
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Pages.Canvas.Controls.ControlsPanel.GetParameters">
-            <summary>
-            Get parameters of the component from the current story.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Pages.Canvas.CanvasFrame.#ctor">
-            <summary>
-            Constructor
-            </summary>
-        </member>
         <member name="M:BlazingStory.Internals.Pages.Canvas.CanvasFrame.StoryContext_ShouldRender(System.Object,System.EventArgs)">
             <summary>
             When the state of the story has been changed, this canvas frame should be re-rendered.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Pages.Docs.StoryPreview.OnFrameHeightChanged(System.Int32)">
+            <summary>
+            Invoked when the frame height changes, and updates the style accordingly to prevent nested scrolling.
             </summary>
         </member>
         <member name="M:BlazingStory.Internals.Services.Command.Command.GetHotKeyName">
@@ -424,7 +500,7 @@
             Provides the source code of the stories from the razor files.
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Services.Docs.StoriesRazorSource.GetSourceCodeAsync(BlazingStory.Internals.Models.Story)">
+        <member name="M:BlazingStory.Internals.Services.Docs.StoriesRazorSource.GetSourceCodeAsync(BlazingStory.Abstractions.IStory)">
             <summary>
             Gets the source code of the given story.
             </summary>
@@ -439,7 +515,7 @@
             Removes the minimum indent from all lines of the given text.
             </summary>
         </member>
-        <member name="M:BlazingStory.Internals.Services.Docs.StoriesRazorSource.UpdateSourceTextWithArgument(BlazingStory.Internals.Models.Story,System.String)">
+        <member name="M:BlazingStory.Internals.Services.Docs.StoriesRazorSource.UpdateSourceTextWithArgumentAsync(BlazingStory.Abstractions.IStory,System.String)">
             <summary>
             Updates the source code of the given story with the arguments of the given story.
             </summary>
@@ -471,6 +547,97 @@
             <param name="title">A title to create the navigation path</param>
             <param name="name">A name to create the navigation path (optional)</param>
             <returns></returns>
+        </member>
+        <member name="T:BlazingStory.Internals.Services.Navigation.NavigationService">
+            <summary>
+            Manages navigation state, history, and search across stories, docs, and custom pages.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.GetRootAsync">
+            <summary>
+            Gets the root item of the currently built navigation tree.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.BuildNavigationTree(System.Collections.Generic.IEnumerable{BlazingStory.Internals.Models.StoryContainer},System.Collections.Generic.IEnumerable{BlazingStory.Internals.Models.CustomPageContainer},System.Collections.Generic.IList{BlazingStory.Types.NavigationTreeOrderEntry},System.String)">
+            <summary>
+            Builds the navigation tree from story containers and custom page containers and stores it in <see cref="F:BlazingStory.Internals.Services.Navigation.NavigationService._Root"/>.
+            </summary>
+            <param name="storyContainers">Story containers to include in the navigation tree.</param>
+            <param name="customPageContainers">Custom page containers to include in the navigation tree.</param>
+            <param name="customOrderings">Custom ordering rules for navigation tree items, or <c>null</c> for default ordering.</param>
+            <param name="expandedNavigationPath">Navigation path of the item that should be expanded, or <c>null</c> to expand none.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.GetNavigationUrl(BlazingStory.Internals.Models.INavigationPath)">
+            <summary>
+            Returns the URL for navigating to the specified navigation item.
+            </summary>
+            <param name="item">The navigation item to get the URL for.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.NavigateTo(BlazingStory.Internals.Models.INavigationPath)">
+            <summary>
+            Navigates the browser to the specified navigation item.
+            </summary>
+            <param name="item">The navigation item to navigate to.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.NavigateToDefaultStory(BlazingStory.Internals.Models.QueryRouteData)">
+            <summary>
+            Navigates to the first available story if no active navigation item matches the current route.
+            </summary>
+            <param name="routeData">The current route data used to determine the active item.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.TryGetActiveNavigationItem(BlazingStory.Internals.Models.QueryRouteData,BlazingStory.Internals.Models.NavigationTreeItem@,System.Collections.Generic.IEnumerable{BlazingStory.Internals.Models.NavigationTreeItem}@)">
+            <summary>
+            Tries to find the active navigation item matching the current route and returns all navigatable items.
+            </summary>
+            <param name="routeData">The current route data used to match the active item.</param>
+            <param name="activeItem">The matched active navigation item, or <c>null</c> if none matched.</param>
+            <param name="navigatableItems">All navigatable items (stories, docs, and custom pages) in the tree.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.NavigateToNextComponentItem(BlazingStory.Internals.Models.QueryRouteData,System.Boolean)">
+            <summary>
+            Navigates to the first story or docs item in the next or previous component relative to the currently active item.
+            </summary>
+            <param name="routeData">The current route data used to determine the active item.</param>
+            <param name="navigateToNext"><c>true</c> to navigate to the next component; <c>false</c> for the previous.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.NavigateToNextDocsOrStory(BlazingStory.Internals.Models.QueryRouteData,System.Boolean)">
+            <summary>
+            Navigates to the next or previous docs, story, or custom page item relative to the currently active item.
+            </summary>
+            <param name="routeData">The current route data used to determine the active item.</param>
+            <param name="navigateToNext"><c>true</c> to navigate to the next item; <c>false</c> for the previous.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.NotifyLastVisitedWasUnknown">
+            <summary>
+            Marks that the last visited navigation path did not match any known item.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.BackToLastNavigated">
+            <summary>
+            Navigates back to the last successfully visited item, or to the default story if none is recorded.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.GetHistoryItemsAsync">
+            <summary>
+            Returns the list of recently visited navigation items from history.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.AddHistoryAsync(BlazingStory.Internals.Models.NavigationTreeItem)">
+            <summary>
+            Records the specified navigation item as the most recently visited and adds it to history.
+            </summary>
+            <param name="active">The navigation item that was just visited.</param>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.ClearHistoryAsync">
+            <summary>
+            Clears all navigation history.
+            </summary>
+        </member>
+        <member name="M:BlazingStory.Internals.Services.Navigation.NavigationService.Search(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            Searches all navigatable items for entries whose caption contains any of the specified keywords.
+            </summary>
+            <param name="keywords">The keywords to search for, or <c>null</c> to return no results.</param>
         </member>
         <member name="T:BlazingStory.Internals.Services.Navigation.NavigationTreeBuilder">
             <summary>
@@ -539,7 +706,7 @@
             </summary>
             <param name="componentType">Type for getting summary text.</param>
         </member>
-        <member name="M:BlazingStory.Internals.Services.XmlDocComment.XmlDocCommentBase.GetInnerText(System.Xml.Linq.XElement)">
+        <member name="M:BlazingStory.Internals.Services.XmlDocComment.XmlDocCommentBase.GetInnerText(System.Xml.Linq.XElement,System.Type)">
             <summary>
             Get inner text of a XML document comment element.<br/>
             (e.g. <c>See also &lt;see cref="F:Foo.Bar.Fizz.Buzz"/&gt;</c> =&gt; <c>See also "Fizz.Buzz".</c>))
@@ -566,138 +733,6 @@
             </summary>
             <param name="httpClient"></param>
             <param name="logger"></param>
-        </member>
-        <member name="T:BlazingStory.Internals.Utils.JsonFallbackSerializer">
-            <summary>
-            Provides methods for serializing objects to JSON without any exceptions even when the object contains unsupported types or cyclic references.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.JsonFallbackSerializer.Serialize``1(``0,System.Action{System.Text.Json.JsonSerializerOptions})">
-            <summary>
-            Serializes the specified object to a JSON string.<br/>
-            If the property value is an unsupported type, the property value is serialized as a string that indicates the type is unsupported.<br/>
-            The cyclic references are detected and serialized as a string that indicates the cyclic references are not supported.
-            </summary>
-            <typeparam name="T">The type of the object to serialize.</typeparam>
-            <param name="value">The object to serialize.</param>
-            <param name="configure">An optional action to configure the <see cref="T:System.Text.Json.JsonSerializerOptions"/>.</param>
-            <returns>A JSON string representation of the object.</returns>
-        </member>
-        <member name="T:BlazingStory.Internals.Utils.RenderFragmentKit">
-            <summary>
-            The utility class for operations involved with <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/>.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.TryToString(System.Object,System.String@)">
-            <summary>
-            When the given object is <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> or <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>, returns true and the string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> renders.
-            </summary>
-            <param name="obj">The object to convert to string if it is <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> or <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>.</param>
-            <param name="result">The string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> or <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> renders.</param>
-            <returns>True if the given object is <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> or <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>. Otherwise, false.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.ToString``1(Microsoft.AspNetCore.Components.RenderFragment{``0})">
-            <summary>
-            Get the string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> renders.
-            </summary>
-            <param name="renderFragment">The <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> to get the string content.</param>
-            <returns>The string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> renders.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.ToString(Microsoft.AspNetCore.Components.RenderFragment)">
-            <summary>
-            Get the string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> renders.
-            </summary>
-            <param name="renderFragment">The <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> to get the string content.</param>
-            <returns>The string content what is the given <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> renders.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.FromString(System.String)">
-            <summary>
-            Convert the given string to <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/>.
-            </summary>
-            <param name="text">The string content what is the <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> will render.</param>
-            <returns>The <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> that will render the given string content.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.FromString``1(System.String)">
-            <summary>
-            Convert the given string to <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>.
-            </summary>
-            <typeparam name="T">The type argument of <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>.</typeparam>
-            <param name="text">The string content what is the <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> will render.</param>
-            <returns>The <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> that will render the given string content.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.RenderFragmentKit.FromString(System.Type,System.String)">
-            <summary>
-            Convert the given string to <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>.
-            </summary>
-            <param name="argumentType">The type argument of <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>.</param>
-            <param name="text">The string content what is the <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> will render.</param>
-            <returns>The <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/> that will render the given string content.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.GetTypeDisplayText(System.Type)">
-            <summary>
-            Returns the name of the given type as a C# language keyword.
-            </summary>
-            <param name="type"></param>
-            <returns></returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.ExtractTypeStructure(System.Type)">
-            <summary>
-            Extracts type structure of the given type.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.GetTypeNameAsLangKeyword(System.Type)">
-            <summary>
-            Get name of the type as a C# language keyword.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.TryConvertType(BlazingStory.Internals.Utils.TypeStructure,System.String,System.Object@)">
-            <summary>
-            Try to convert the given string to the given type.<br/>
-            (Most cases, this method uses for deserialize URL query parameters of iframe to component parameters.)
-            </summary>
-            <param name="targetTypeStructure">The structure of the type to convert to.</param>
-            <param name="sourceString">The string to convert from.</param>
-            <param name="convertedValue">The converted value if the conversion is successful.</param>
-            <returns>True if the conversion is successful, otherwise false.</returns>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.IsParsableType(System.Type)">
-            <summary>
-            Returns whether the given type implements <see cref="T:System.IParsable`1"/>.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.IsNumericType(System.Type)">
-            <summary>
-            Returns whether the given type is a numeric type.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.IsDecimalPointType(System.Type)">
-            <summary>
-            Returns whether the given type is a decimal point type.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.GetOpenType(System.Type)">
-            <summary>
-            Get open type of the given type.<br/>
-            When you pass the `List&lt;T&gt;` type, this method returns `List&lt;&gt;`.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.TypeUtility.IsPlainObjectType(System.Type)">
-            <summary>
-            Returns whether the given object is a plain object type that should be serialized as a JSON object, like '{"foo":123,"bar:456}}'.
-            </summary>
-        </member>
-        <member name="T:BlazingStory.Internals.Utils.UriParameterKit">
-            <summary>
-            Utility class for handling URL parameters.
-            </summary>
-        </member>
-        <member name="M:BlazingStory.Internals.Utils.UriParameterKit.GetUpdateToken(Microsoft.JSInterop.IJSRuntime)">
-            <summary>
-            Get the query string that ensures the loading of the latest static assets.<br/>
-            This method will return a string like "?v=1.0.0-preview.2.3" if the browser is online. Otherwise, "".<br/>
-            (This method depends on the "Toolbelt.Blazor.getProperty" JavaScript function, which is provided by Toolbelt.Blazor.GetProperty.Script NuGet package)
-            </summary>
-            <param name="jSRuntime">The <see cref="T:Microsoft.JSInterop.IJSRuntime"/> instance to retrieve browser's on-line status</param>
         </member>
         <member name="T:BlazingStory.Types.AvailableColorSchemes">
             <summary>
@@ -841,16 +876,6 @@
             <summary>
             This method is used to notify the story that it should re-render.
             </summary>
-        </member>
-        <member name="M:BlazingStory.Types.StoryContext.ConvertParameterValueToString(System.String,System.Object)">
-            <summary>
-            Convert the given parameter value to a string.<br/>
-            If the value is an instance of <see cref="T:Microsoft.AspNetCore.Components.RenderFragment"/> or <see cref="T:Microsoft.AspNetCore.Components.RenderFragment`1"/>, this method returns the string that will be rendered by that render fragment.<br/>
-            If the value is an instance of <see cref="T:System.Nullable`1"/>, this method returns "(null)" if the value is null.
-            </summary>
-            <param name="name">The name of the parameter.</param>
-            <param name="value">The value of the parameter.</param>
-            <returns>The string representation of the parameter value.</returns>
         </member>
     </members>
 </doc>

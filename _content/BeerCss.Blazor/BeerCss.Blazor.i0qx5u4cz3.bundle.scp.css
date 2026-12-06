@@ -1,0 +1,45 @@
+/* _content/BeerCss.Blazor/Components/AppBar.razor.rz.scp.css */
+/* Both app bars: the bottom one is the same bar on BeerCSS's `footer` page region. */
+.beer :is(header, footer) nav[b-ptgy5b1su8] {
+    position: relative;
+}
+
+.beer :is(header, footer) nav button[b-ptgy5b1su8] {
+    order: -1;
+}
+
+/*
+ * The logo is the bar's brand mark, so it belongs in the middle of the bar rather than in the row of
+ * controls: a back button at the left or a headline after it must not push it off centre. The icon is
+ * taken out of the flow for that — the nav is its containing block, the bar's midpoint is 50% on both
+ * axes, and the button and the headline then lay out as if the icon were not there. Being out of the
+ * flow also means the icon cannot make the bar taller than the 4rem BeerCSS gives a header.
+ */
+.beer div.icon[b-ptgy5b1su8] {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.beer div.icon[b-ptgy5b1su8]  a {
+    display: block;
+    border-radius: 100%;
+    padding: 0.5rem;
+    background: var(--surface);
+}
+
+/*
+ * 2.5rem is the back button's own size, and with the link's padding the logo's surface circle is
+ * 3.5rem — inside the bar's 4rem, so the mark is centred in the bar and stays within it.
+ */
+.beer div.icon img[b-ptgy5b1su8] {
+    height: 2.5rem;
+    background: var(--surface-container-low);
+    border-radius: 100%;
+    transition: box-shadow 0.5s;
+}
+
+.beer div.icon img:hover[b-ptgy5b1su8] {
+    box-shadow: var(--elevate2);
+}

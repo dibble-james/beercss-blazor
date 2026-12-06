@@ -4,6 +4,71 @@
         <name>BeerCss.Blazor</name>
     </assembly>
     <members>
+        <member name="T:BeerCss.Blazor.Common.AppBarPosition">
+            <summary>
+            Which end of the page an app bar occupies: BeerCSS's <c>header</c> region, or its <c>footer</c>
+            region below <c>main</c>, which is the bottom app bar.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Common.BeerMode">
+            <summary>
+            Which of a theme's two variants <c>Beer</c> renders.
+            </summary>
+            <remarks>
+            A <see cref="T:BeerCss.Blazor.Common.BeerTheme"/> is one palette, not a mode; say which variant of it you want here. There is
+            deliberately no automatic value: BeerCSS's dark mode is the <c>dark</c> class and it ships no
+            <c>prefers-color-scheme</c> rules, so following the operating system would mean this library
+            reimplementing those rules. Write that query yourself for now.
+            </remarks>
+        </member>
+        <member name="F:BeerCss.Blazor.Common.BeerMode.Light">
+            <summary>The default. Renders the <c>light</c> class and the <see cref="T:BeerCss.Blazor.Common.BeerTheme"/> passed as the theme.</summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Common.BeerMode.Dark">
+            <summary>Renders the <c>dark</c> class and the <c>DarkTheme</c>, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Common.CssClassInjector">
+            <summary>
+            Merges <see cref="P:BeerCss.Blazor.Common.CssClassInjector.CssClass"/> into the <c>class</c> of the single element in <see cref="P:BeerCss.Blazor.Common.CssClassInjector.ChildContent"/>,
+            which is rewritten in place so the class lands on the element instead of a wrapper.
+            </summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.CssClassInjector.ClassAttribute">
+            <remarks>
+            Pattern:<br/>
+            <code>(?&lt;![^\\s])class\\s*=\\s*["']</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Zero-width negative lookbehind.<br/>
+                ○ Match any character other than a whitespace character right-to-left.<br/>
+            ○ Match a character in the set [Cc].<br/>
+            ○ Match a character in the set [Ll].<br/>
+            ○ Match a character in the set [Aa].<br/>
+            ○ Match a character in the set [Ss] exactly 2 times.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ Match '='.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ Match a character in the set ["'].<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.CssClassInjector.TryAddClass(System.String,System.String@)">
+            <summary>
+            Adds the class to the start tag of the markup's first element.
+            </summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.CssClassInjector.EndOfStartTag(System.String,System.Int32)">
+            <summary>
+            Finds the <c>&gt;</c> that closes the start tag, skipping quoted attribute values.
+            </summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.CssClassInjector.AddClass(System.String)">
+            <summary>
+            Appends the class to an existing <c>class</c> attribute of the tag, or adds the attribute.
+            </summary>
+        </member>
         <member name="T:BeerCss.Blazor.Common.MarginSize">
             <summary>
             Spacing a <c>Margin</c> applies. BeerCSS 5.0.3 has no <c>medium-margin</c> and no
@@ -47,6 +112,207 @@
             <summary>Resolves the shared precedence between a component's <c>Rounding</c> parameter
             and its legacy <c>Round</c> bool: an explicit rounding wins, otherwise <c>true</c> means
             <see cref="F:BeerCss.Blazor.Common.Rounding.Round"/>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Modal.CssClass">
+            <summary>
+            No BeerCSS stylesheet defines <c>modal</c>, but its script reads the class on a
+            <c>dialog</c> and opens it with <c>showModal()</c> rather than <c>show()</c>, so the class
+            is the modal behaviour — Escape and the backdrop cannot close it — and the class stays.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Fieldset">
+            <summary>
+            Groups fields inside a native <c>fieldset</c>, with a <c>legend</c> when <see cref="P:BeerCss.Blazor.Components.Fieldset.Legend"/> is
+            supplied.
+            </summary>
+            <remarks>
+            <para>
+            BeerCSS styles the two elements and nothing else: its summary lists no helper for <c>fieldset</c>
+            or <c>legend</c>, and the 5.0.3 stylesheet only gives the fieldset its border, padding and
+            rounding, pulls the legend into that border and drops the top margin of the element after it. So
+            the component adds no class of its own, and a <c>class</c> in the markup reaches the element
+            untouched.
+            </para>
+            <para>
+            There is no <c>Disabled</c> or <c>HelpText</c> parameter, because BeerCSS has no rule for either
+            on a fieldset. A <c>disabled</c> attribute is still worth putting in the markup: disabling a
+            fieldset disables the controls inside it, which is the element's own behaviour rather than a
+            class.
+            </para>
+            <code>
+            &lt;Fieldset Legend="Contact details"&gt;
+                &lt;TextField @bind-Value="_first" Label="First name" /&gt;
+            &lt;/Fieldset&gt;
+            </code>
+            </remarks>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Fieldset.Legend">
+            <summary>
+            Rendered as the <c>legend</c>, and left out entirely when it is null: the browser draws the
+            legend in the fieldset's top border, so an empty one would still leave a gap in the line.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.ColorField">
+            <summary>
+            A hex colour bound to a <c>string</c>: the BeerCSS field around an <c>input type="color"</c>, with
+            the label, help text, prefix, suffix, size, rounding and validation output every other field gets.
+            </summary>
+            <remarks>
+            <para>
+            A BeerCSS colour field is two inputs, and this renders both. The stylesheet hides the colour input
+            — <c>opacity: 0</c>, stretched over the field — so the field itself is the click target and the
+            native swatch is never drawn, and <c>beer.js</c> mirrors the chosen value into the read-only text
+            input that follows it. Without that second input the field would show nothing at all.
+            </para>
+            <para>
+            The value is the hex string the input holds, <c>#rrggbb</c> in a browser. <c>Disabled</c> sets
+            <c>disabled</c> on the colour input, which is what dims the field.
+            </para>
+            <code>
+            &lt;ColorField @bind-Value="_brand" Label="Brand colour" HelpText="Any hex value." /&gt;
+            </code>
+            </remarks>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.ColorField.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.ColorField.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.ColorField.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.ColorField.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.DateField`1">
+            <summary>
+            A date, month, time or date-and-time input: the BeerCSS field around the <c>input</c> that
+            <see cref="T:Microsoft.AspNetCore.Components.Forms.InputDate`1"/> builds, with the label,
+            help text, prefix, suffix and validation output that every other field gets.
+            </summary>
+            <remarks>
+            <para>
+            The field renders all four <see cref="T:Microsoft.AspNetCore.Components.Forms.InputDateType"/>
+            values. The inherited <c>Type</c> parameter maps <c>Date</c> to <c>type="date"</c>, the default,
+            <c>DateTimeLocal</c> to <c>type="datetime-local"</c>, <c>Month</c> to <c>type="month"</c> and
+            <c>Time</c> to <c>type="time"</c>.
+            </para>
+            <para>
+            <c>TValue</c> is one of the types <c>InputDate&lt;TValue&gt;</c> accepts — <c>DateTime</c>,
+            <c>DateTimeOffset</c>, <c>DateOnly</c> and <c>TimeOnly</c> — or a nullable form of one of them.
+            <c>TimeSpan</c> is not one of them, and the field throws for it: a time input binds to a
+            <c>TimeOnly</c>.
+            </para>
+            <code>
+            &lt;DateField TValue="TimeOnly" Type="InputDateType.Time" @bind-Value="_start" Label="Start" /&gt;
+            </code>
+            </remarks>
+            <typeparam name="TValue">
+            <c>DateTime</c>, <c>DateTimeOffset</c>, <c>DateOnly</c> or <c>TimeOnly</c>, or a nullable form of
+            one of them.
+            </typeparam>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.DateField`1.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.DateField`1.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.DateField`1.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.DateField`1.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Checkbox.Label">
+            <summary>
+            Caption rendered in the <c>span</c> next to the box.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.FileField.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.FileField.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.FileField.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.FileField.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.FileField.FileName">
+            <summary>
+            The name of the chosen file, kept for <see cref="P:BeerCss.Blazor.Components.Inputs.FileField.OnFileChanged"/> handlers. The field shows
+            the names <c>beer.js</c> mirrors into the read-only text input beside the hidden file input,
+            not this value: the script owns that input and clears it when no file is selected.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Label">
+            <summary>
+            Caption rendered in the <c>span</c> next to the button.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.CssClass">
+            <summary>
+            Extra classes for the label. Unlike the other inputs, <see cref="T:Microsoft.AspNetCore.Components.Forms.InputRadio`1"/>
+            does not inherit from <c>InputBase</c>, so there is no <c>CssClass</c> to reuse.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.SearchField`1.Rounding">
+            <summary>
+            Corner rounding. Defaults to <see cref="F:BeerCss.Blazor.Common.Rounding.Round"/> because this field has always
+            been fully rounded; there is no legacy <c>Round</c> bool to defer to.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.TextArea.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.TextField.Rounding">
+            <summary>
+            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.TextField.Round"/> whenever it is not
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.TextField.Round">
+            <summary>
+            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
+            <see cref="P:BeerCss.Blazor.Components.Inputs.TextField.Rounding"/> is set.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Shape.Size">
             <summary>
@@ -161,11 +427,32 @@
         <member name="P:BeerCss.Blazor.Components.Badge.None">
             <summary>Renders in the flow of the parent instead of in one of its corners.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Beer.DarkTheme">
+            <summary>The dark counterpart of <see cref="P:BeerCss.Blazor.Components.Beer.Theme"/>. Left out, <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/> is used.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Beer.Palette">
+            <summary>
+            The palette in effect. One property decides it, so the tokens written to the page, the class on
+            the root and the cascaded value can never disagree about which mode is being rendered.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.Rounding">
             <summary>
             Corner rounding, covering every v5 combination. <see cref="F:BeerCss.Blazor.Common.Rounding.LeftRound"/> and
             <see cref="F:BeerCss.Blazor.Common.Rounding.RightRound"/> are for the edge buttons of a <c>Group</c>.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Wave">
+            <summary>Adds BeerCSS's <c>wave</c> animation to the button.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.WaveSpeed">
+            <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Wave"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Ripple">
+            <summary>Adds BeerCSS's <c>ripple</c> animation to the button.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.RippleSpeed">
+            <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Ripple"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Card.Rounding">
             <summary>
@@ -179,6 +466,18 @@
             <see cref="P:BeerCss.Blazor.Components.Card.Rounding"/> is set.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Wave">
+            <summary>Adds BeerCSS's <c>wave</c> animation to the chip.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.WaveSpeed">
+            <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Chip.Wave"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Ripple">
+            <summary>Adds BeerCSS's <c>ripple</c> animation to the chip.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.RippleSpeed">
+            <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Chip.Ripple"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Icon.Size">
             <summary>
             Icon size. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> is the 1.5rem default the <c>i</c> rule already applies,
@@ -191,104 +490,23 @@
         <member name="P:BeerCss.Blazor.Components.Icon.ChildContent">
             <summary>The icon's ligature name, or a <see cref="T:BeerCss.Blazor.Components.Badge"/> to sit on the icon.</summary>
         </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.Checkbox.Label">
-            <summary>
-            Caption rendered in the <c>span</c> next to the box.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.DateField`1.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.DateField`1.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.DateField`1.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.DateField`1.Rounding"/> is set.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.FileField.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.FileField.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.FileField.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.FileField.Rounding"/> is set.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Rounding"/> is set.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Label">
-            <summary>
-            Caption rendered in the <c>span</c> next to the button.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.CssClass">
-            <summary>
-            Extra classes for the label. Unlike the other inputs, <see cref="T:Microsoft.AspNetCore.Components.Forms.InputRadio`1"/>
-            does not inherit from <c>InputBase</c>, so there is no <c>CssClass</c> to reuse.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.SearchField`1.Rounding">
-            <summary>
-            Corner rounding. Defaults to <see cref="F:BeerCss.Blazor.Common.Rounding.Round"/> because this field has always
-            been fully rounded; there is no legacy <c>Round</c> bool to defer to.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Rounding"/> is set.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.TextArea.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding"/> is set.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.TextField.Rounding">
-            <summary>
-            Corner rounding. Takes precedence over <see cref="P:BeerCss.Blazor.Components.Inputs.TextField.Round"/> whenever it is not
-            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/>.
-            </summary>
-        </member>
-        <member name="P:BeerCss.Blazor.Components.Inputs.TextField.Round">
-            <summary>
-            Shorthand for <c>Rounding.Round</c>, kept for compatibility. Ignored when
-            <see cref="P:BeerCss.Blazor.Components.Inputs.TextField.Rounding"/> is set.
-            </summary>
-        </member>
         <member name="P:BeerCss.Blazor.Components.Margin.Size">
             <summary>
             Spacing around the element. <see cref="F:BeerCss.Blazor.Common.MarginSize.Default"/> is the 1rem a bare
             <c>.margin</c> already applies.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Docked">
+            <summary>
+            No BeerCSS stylesheet or script defines <c>docked</c>, so this renders nothing. It is kept
+            so markup that sets it still compiles; put <c>class="docked"</c> on the menu yourself if
+            you styled it.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Active">
+            <summary>
+            Renders BeerCSS's <c>active</c> class, which is what shows the menu. Beer's own JavaScript
+            toggles it on click; this parameter is for a menu that is open when it renders.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Overlay.Active">
@@ -296,6 +514,76 @@
             Shows the overlay. An inactive overlay is still in the document but has no opacity and no
             visibility, so it never catches a click.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Snackbar.CloseRequested">
+            <summary>
+            Signalled when the snackbar is dismissed, so a timeout waiting on it stops waiting for a
+            snackbar that is already on its way out.
+            </summary>
+            <remarks>
+            The source is cancelled but not disposed: the provider's timeout may still be registered on
+            the token when the close finishes, and a source without a wait handle holds no unmanaged
+            resource.
+            </remarks>
+        </member>
+        <member name="M:BeerCss.Blazor.Components.Snackbar.Close">
+            <summary>
+            Closes the snackbar: cancels the pending timeout, hides it, waits out its close animation and
+            removes it. Safe to call any number of times — the first call runs that sequence and every
+            later call returns the same task instead of running it again.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.AppBar.Position">
+            <summary>
+            Which end of the page the bar sits at. <see cref="F:BeerCss.Blazor.Common.AppBarPosition.Top"/> renders the
+            <c>header</c> this component has always rendered; <see cref="F:BeerCss.Blazor.Common.AppBarPosition.Bottom"/> renders
+            BeerCSS's bottom app bar — the same bar on the page's <c>footer</c> — with the same
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Headline"/>, <see cref="P:BeerCss.Blazor.Components.AppBar.BackUri"/> and <see cref="P:BeerCss.Blazor.Components.AppBar.IconUri"/>.
+            </summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.ClassAttribute_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the ClassAttribute method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.ClassAttribute_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.ClassAttribute_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.ClassAttribute_0.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfString_class_OrdinalIgnoreCase">
+            <summary>Supports searching for the string "class".</summary>
         </member>
     </members>
 </doc>
