@@ -5,11 +5,11 @@
 
 @*
     https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
-    is the site's `h2.h5`/`h2.h6` ladder under its logo, section titles are `h3.h6.middle-align`,
-    and sections are separated by `large-space` spacers rather than dividers. The raw BeerCSS
-    classes left in it are listed in the PR: the hero's `black-text middle-align center-align`
-    and heading size classes (`h5`, `h6`, `middle-align`), `nav.wrap` on the demo rows, and
-    `link` on the Github line.
+    is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
+    titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
+    `large-space` spacers rather than dividers. The raw BeerCSS classes left in it are listed in
+    the PR: the hero's `black-text middle-align center-align` block, `nav.wrap` on the demo rows,
+    and `link` on the Github line.
 
     The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
     the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
@@ -28,9 +28,9 @@
                         <img id="logo" class="active" src="logo.png" alt="BeerCSS"
                              style="inline-size: 100%; max-inline-size: 32rem; block-size: auto;" />
                     </div>
-                    <h2 class="h5 center-align">Build material design</h2>
-                    <h2 class="h6 center-align">in record time</h2>
-                    <h2 class="h5 center-align">without stress for devs</h2>
+                    <H2 Scale="5" Alignment="HeadingAlignment.Center">Build material design</H2>
+                    <H2 Scale="6" Alignment="HeadingAlignment.Center">in record time</H2>
+                    <H2 Scale="5" Alignment="HeadingAlignment.Center">without stress for devs</H2>
                 </div>
             </div>
 
@@ -38,16 +38,16 @@
                 <Spacer Spacing="Space.Small" />
                 <Spacer Spacing="Space.Small" />
 
-                <h2>We are translating a modern UI into HTML semantic standard</h2>
-                <h3>
+                <H2>We are translating a modern UI into HTML semantic standard</H2>
+                <H3>
                     <a class="link" href="https://github.com/beercss/beercss">Don't forget to star us on Github</a>
-                </h3>
+                </H3>
 
                 <Spacer Spacing="Space.Small" />
                 <Spacer Spacing="Space.Small" />
 
                 <section>
-                    <h3 class="h6 middle-align">Navigations</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Navigations</H3>
                     <Navigation Align="HorizontalPosition.Right">
                         <Button><Icon>home</Icon><span>Install</span></Button>
                         <Button><Icon>widgets</Icon><span>Explore</span></Button>
@@ -60,7 +60,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Buttons</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Buttons</H3>
                     <Navigation Align="HorizontalPosition.Left" class="wrap">
                         <Button>Button</Button>
                         <Button><Icon>home</Icon><span>Button</span></Button>
@@ -106,7 +106,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Cards</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Cards</H3>
                     <Grid>
                         <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive>
@@ -159,7 +159,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Chips</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Chips</H3>
                     <Navigation Align="HorizontalPosition.Left" class="wrap">
                         <Chip>Suggestion</Chip>
                         <Chip Suffix="close">Input</Chip>
@@ -174,7 +174,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Inputs and fieldsets</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Inputs and fieldsets</H3>
                     <EditForm Model="_booking">
                         <Grid>
                             <Column Small="12" Medium="6">
@@ -197,7 +197,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Menus</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Menus</H3>
                     @* The menu opens below its button, so the section keeps room for the popup. *@
                     <div style="padding-block-end: 12rem;">
                         <Menu Active MenuItems="_menuItems">
@@ -209,7 +209,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Dialogs and snackbars</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Dialogs and snackbars</H3>
                     <Navigation Align="HorizontalPosition.Left">
                         <Button Fill Color="Color.Primary" @onclick="() => _dialogOpen = true">Open dialog</Button>
                         <Button @onclick="ShowSnackbar">Show snackbar</Button>
@@ -234,7 +234,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Tables</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Tables</H3>
                     <Grid>
                         <Column Small="12" Medium="12" Large="6">
                             <Table Rows="_cells" KeyExpression="(row => row.Id)">
@@ -280,7 +280,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Typography</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Typography</H3>
                     <H4>Display and headline</H4>
                     <H5>Headline</H5>
                     <H6>Headline</H6>
@@ -291,7 +291,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
-                    <h3 class="h6 middle-align">Grids</h3>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Grids</H3>
                     <Grid Space="Space.Small">
                         <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>1</Content></Card></Column>
                         <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>2</Content></Card></Column>
