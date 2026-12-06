@@ -13,8 +13,8 @@ public class Heading : HeadingBase
 
     /// <summary>
     /// The heading scale, 1 to 6. It picks the element to render when <see cref="As"/> is unset,
-    /// and always picks the <c>h{level}</c> size class when the rendered element is not that
-    /// level's own heading tag.
+    /// and the <c>h{level}</c> size class when neither <see cref="HeadingBase.Scale"/> nor the
+    /// rendered element's own tag already sizes it.
     /// </summary>
     [Parameter, EditorRequired]
     public int Level { get; set; }
@@ -36,6 +36,8 @@ public class Heading : HeadingBase
 
     protected override void OnParametersSet()
     {
+        base.OnParametersSet();
+
         if (Level is < 1 or > 6)
         {
             throw new ArgumentOutOfRangeException(nameof(Level), Level, "Heading.Level must be between 1 and 6.");

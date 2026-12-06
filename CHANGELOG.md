@@ -85,6 +85,11 @@ minor versions, and existing shorthand parameters keep working.
   longer means a hand-written `<div class="s12 m6 l3">`. A breakpoint left unset renders no class for
   it, a caller's `class` is kept beside the spans, and a span outside 1 to 12 throws instead of
   emitting a class BeerCSS has no rule for.
+- **`Heading`** and **`H1`**–**`H6`** — `Scale` takes the type scale to render, 1 to 6, so a tag
+  can carry another level's size: `<H2 Scale="5">` renders `<h2 class="h5">`, and the class is
+  only added when the element is not the native tag for that scale, so the default markup is
+  unchanged. `Alignment` adds BeerCSS's `middle-align` or `center-align`. The home story's hero and
+  section titles are these components now instead of raw headings.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the

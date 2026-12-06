@@ -258,11 +258,10 @@ and footer — so anything the page needs that the wrappers cannot express shows
 BeerCSS markup in that story.
 
 The page follows the live markup, so some BeerCSS classes are still hand-written where no wrapper
-reaches them. The hero is the site's `black-text middle-align center-align` block. The headings carry
-the site's size and alignment classes (`h5`, `h6`, `middle-align` on `h2`/`h3`) because the heading
-components render the scale their tag implies and take no size parameter. The demo rows use `wrap` (`nav.wrap`), the Github
-line uses `link`, and the logo uses `active`, as they do on the site. Everything else is a
-component.
+reaches them. The hero is the site's `black-text middle-align center-align` block. The headings are
+`H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
+not raw elements. The demo rows use `wrap` (`nav.wrap`), the Github line uses `link`, and the logo
+uses `active`, as they do on the site. Everything else is a component.
 
 - [x] Align
 - [x] Appbar
