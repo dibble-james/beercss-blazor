@@ -94,6 +94,10 @@ minor versions, and existing shorthand parameters keep working.
   row of buttons or chips flows onto another line at narrow widths instead of overflowing. It is off
   by default, so the existing baselines stay as they are, and the home story's demo rows use it
   instead of a hand-written `class="wrap"`.
+- **`Link`** — an anchor carrying BeerCSS's `link` class, for the inline links in body copy:
+  `Href` sets the destination, the child content is the text, and every other anchor attribute —
+  `target`, `rel`, `aria-label` — passes through untouched. The home story's Github line uses it
+  instead of a hand-written `class="link"`.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the

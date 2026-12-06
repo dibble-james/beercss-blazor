@@ -260,8 +260,8 @@ BeerCSS markup in that story.
 The page follows the live markup, so some BeerCSS classes are still hand-written where no wrapper
 reaches them. The hero is the site's `black-text middle-align center-align` block. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
-not raw elements. The Github line uses `link`, and the logo uses `active`, as they do on the site.
-Everything else is a component.
+not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo
+uses `active`, as it does on the site. Everything else is a component.
 
 - [x] Align
 - [x] Appbar
@@ -287,6 +287,7 @@ Everything else is a component.
   - [x] ColorField
   - [x] DateField
   - [x] Radio
+- [x] Link
 - [x] List
 - [x] Margin
 - [x] Menu
