@@ -75,6 +75,16 @@ scrollable page) exists for layout-critical kinds and covers `Components/Inputs/
 stories have a `<story id>--narrow.png` baseline beside their canonical one. A kind that has not
 opted in adds no captures and no baselines.
 
+### Page stories are captured full-page
+
+The canonical 1280×800 capture only shows the fold, and `Pages/Home` is the home page rather than a
+component, so it is split by profile instead of by section: `full` and `full-dark` capture the whole
+scrollable page at 1280 wide, one per mode, and `Pages/Home` is the only kind they cover. That keeps
+one story for the page — the sections stay in the order the site has them, which is the point of the
+comparison — while every section below the fold is still captured. The page is given a scrollable
+canvas by the storybook layout's `<main>`; if it ever stops growing, the full-page captures come back
+800px tall and fail on size.
+
 Before the capture the test waits for the Blazor app to render, for `document.fonts.ready`, and for
 Blazing Story's `window.BlazingStory.readyView()`, which resolves once the canvas has rendered and its
 opening backdrop transition has finished — so nothing here reads the app's internal ready class or its

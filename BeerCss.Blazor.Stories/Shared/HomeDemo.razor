@@ -1,0 +1,292 @@
+@using BeerCss.Blazor.Components.Dialogs
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@inject NavigationManager Navigation
+
+@*
+    https://www.beercss.com rebuilt from wrappers only: every element below is a component this
+    library owns, so this page doubles as the coverage checklist in README.md. The two raw BeerCSS
+    classes left in it are the grid column spans (`s12`, `m6`, `l3`), because there is no column
+    wrapper, and `center-align` on the hero, because the alignment wrappers are flex rows rather
+    than text alignment.
+
+    The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
+    the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
+    hence the inset. Mode is read from the canvas URL like the layout does, otherwise the dark
+    capture would render a light page.
+*@
+
+<Beer Mode="@StoryQuery.ReadMode(Navigation)" NavBar="_drawer" AppBar="_appBar">
+    <DialogProvider>
+        <SnackbarProvider>
+            <div class="center-align">
+                <H1>Build material design</H1>
+                <H1>in record time</H1>
+                <H1>without stress for devs</H1>
+            </div>
+
+            <H2>We are translating a modern UI into HTML semantic standard</H2>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Navigations</H3>
+                <Navigation Align="HorizontalPosition.Right">
+                    <Button><Icon>home</Icon>Install</Button>
+                    <Button><Icon>widgets</Icon>Explore</Button>
+                    <Button><Icon>arrow_upward</Icon>Top</Button>
+                    <Button><Icon>arrow_downward</Icon>Bottom</Button>
+                    <Button><Icon>code</Icon>Code</Button>
+                </Navigation>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Buttons</H3>
+                <Row>
+                    <Button>Button</Button>
+                    <Button Fill>Button</Button>
+                    <Button Fill Color="Color.Primary">Primary</Button>
+                    <Button Border Color="Color.Secondary">Secondary</Button>
+                    <Button Circle><Icon>add</Icon></Button>
+                </Row>
+                <Spacer Spacing="Space.Small" />
+                <Row>
+                    <Group>
+                        <Button Rounding="Rounding.LeftRound">Left</Button>
+                        <Button>Middle</Button>
+                        <Button Rounding="Rounding.RightRound">Right</Button>
+                    </Group>
+                </Row>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Cards</H3>
+                <Grid>
+                    <div class="s12 m6 l4">
+                        <Card>
+                            <Title>Settings</Title>
+                            <Content>The settings affect the whole document: the palette, the mode and the font.</Content>
+                            <Nav>
+                                <Button>Read more</Button>
+                            </Nav>
+                        </Card>
+                    </div>
+                    <div class="s12 m6 l4">
+                        <Card>
+                            <Title>Elements</Title>
+                            <Content>The elements are the components, widgets and tags a page is made of.</Content>
+                            <Nav>
+                                <Button>Read more</Button>
+                            </Nav>
+                        </Card>
+                    </div>
+                    <div class="s12 m6 l4">
+                        <Card>
+                            <Title>Helpers</Title>
+                            <Content>The helpers make the elements more scalable and customizable.</Content>
+                            <Nav>
+                                <Button>Read more</Button>
+                            </Nav>
+                        </Card>
+                    </div>
+                </Grid>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Chips</H3>
+                <Row>
+                    <Chip>Suggestion</Chip>
+                    <Chip Fill>Suggestion</Chip>
+                    <Chip Prefix="done">Filter</Chip>
+                    <Chip Suffix="close">Input</Chip>
+                    <Chip Fill Color="Color.Primary">Assist</Chip>
+                </Row>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Inputs and fieldsets</H3>
+                <EditForm Model="_booking">
+                    <Grid>
+                        <div class="s12 m6">
+                            <Fieldset Legend="Contact details">
+                                <TextField @bind-Value="_booking.Name" Label="First name" HelpText="As it appears on your badge." />
+                                <TextField @bind-Value="_booking.Email" Label="Email" />
+                            </Fieldset>
+                        </div>
+                        <div class="s12 m6">
+                            <Fieldset Legend="Your order">
+                                <NumberField TValue="int" @bind-Value="_booking.Guests" Label="Guests" />
+                                <ColorField @bind-Value="_booking.Brand" Label="Brand colour" HelpText="Any hex value." />
+                                <DateField TValue="DateOnly" @bind-Value="_booking.Date" Label="Date" />
+                            </Fieldset>
+                        </div>
+                    </Grid>
+                </EditForm>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Menus</H3>
+                @* The menu opens below its button, so the section keeps room for the popup. *@
+                <div style="padding-block-end: 12rem;">
+                    <Menu Active MenuItems="_menuItems">
+                        <span>Menu</span>
+                    </Menu>
+                </div>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Dialogs and snackbars</H3>
+                <Row>
+                    <Button Fill Color="Color.Primary" @onclick="() => _dialogOpen = true">Open dialog</Button>
+                    <Button @onclick="ShowSnackbar">Show snackbar</Button>
+                </Row>
+
+                <Default Open="_dialogOpen">
+                    <Title>Cheers</Title>
+                    <Content>Your beer is ready. The dialog opened from the page's own state.</Content>
+                    <Nav>
+                        <Button @onclick="() => _dialogOpen = false">Close</Button>
+                    </Nav>
+                </Default>
+
+                @if (_snackbarOpen)
+                {
+                    <Snackbar Timeout="TimeSpan.FromSeconds(5)">
+                        Cheers! Your beer is ready.
+                    </Snackbar>
+                }
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Tables</H3>
+                <Table Rows="_steps" KeyExpression="(row => row.Step)">
+                    <Header>
+                        <th>Step</th>
+                        <th>What it is</th>
+                    </Header>
+                    <ItemTemplate Context="row">
+                        <td>@row.Step</td>
+                        <td>@row.Role</td>
+                    </ItemTemplate>
+                    <Footer>
+                        <th>BeerCSS</th>
+                        <th>Water, barley malt and hops</th>
+                    </Footer>
+                </Table>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Typography</H3>
+                <H4>Display and headline</H4>
+                <H5>Headline</H5>
+                <H6>Headline</H6>
+                <p>BeerCSS is guided by the Reinheitsgebot of 1516: three ingredients, nothing else. Here they are settings, elements and helpers.</p>
+                <blockquote>First line.<br />Second line.<br />Third line.</blockquote>
+            </section>
+
+            <Divider Spacing="Space.Large" />
+
+            <section>
+                <H3>Grids</H3>
+                <Grid Space="Space.Small">
+                    <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>1</Content></Card></div>
+                    <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>2</Content></Card></div>
+                    <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>3</Content></Card></div>
+                    <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>4</Content></Card></div>
+                </Grid>
+            </section>
+
+            <Spacer Spacing="Space.Large" />
+
+            <AppBar Position="AppBarPosition.Bottom" Headline="BeerCSS" IconUri="favicon.png" />
+        </SnackbarProvider>
+    </DialogProvider>
+</Beer>
+
+@code {
+    private readonly Booking _booking = new();
+
+    private readonly ICollection<(string Step, string Role)> _steps =
+    [
+        ("Settings", "Affects the whole document"),
+        ("Elements", "The components, widgets and tags"),
+        ("Helpers", "Makes the elements customisable"),
+    ];
+
+    private readonly List<MenuItem> _menuItems =
+    [
+        new LinkMenuItem("Default", "/"),
+        new LinkMenuItem("Links", "/"),
+        new LinkMenuItem("Divider", "/"),
+    ];
+
+    private bool _dialogOpen;
+    private bool _snackbarOpen;
+
+    // The bar is the page's header, so the drawer's own header is only the brand.
+    private RenderFragment _appBar => @<AppBar Headline="BeerCSS" IconUri="favicon.png" />;
+
+    private RenderFragment _drawer => @<NavBar>
+        <Header>
+            <H6>BeerCSS</H6>
+        </Header>
+        <ChildContent>
+        <a href="#">
+            <Icon>home</Icon>
+            <span>Home</span>
+        </a>
+        <a href="#">
+            <Icon>search</Icon>
+            <span>Search</span>
+        </a>
+        <a href="#">
+            <Icon>share</Icon>
+            <span>Share</span>
+        </a>
+        <a href="#">
+            <Icon>more_vert</Icon>
+            <span>More</span>
+        </a>
+        <Divider />
+        <a href="#">
+            <Icon>widgets</Icon>
+            <span>Widgets</span>
+        </a>
+        <a href="#">
+            <Icon>chat</Icon>
+            <span>Chat</span>
+        </a>
+        <a href="#">
+            <Icon>help</Icon>
+            <span>Help</span>
+        </a>
+        </ChildContent>
+    </NavBar>;
+
+    private void ShowSnackbar() => _snackbarOpen = true;
+
+    private sealed class Booking
+    {
+        public string? Name { get; set; } = "Ada";
+        public string? Email { get; set; } = "ada@example.com";
+        public int Guests { get; set; } = 2;
+        public string? Brand { get; set; } = "#6750a4";
+        public DateOnly Date { get; set; } = new(2026, 12, 6);
+    }
+}

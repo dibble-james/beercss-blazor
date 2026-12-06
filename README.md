@@ -249,6 +249,18 @@ input. Leave the second one out and the field shows nothing at all. The label, h
 suffix, size, rounding and validation output are the ones every other field gets, and `Disabled`
 sets `disabled`, which is what dims the field.
 
+### Coverage
+
+The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
+[beercss.com](https://www.beercss.com) from components only — app bar, drawer, hero, navigations,
+buttons, cards, chips, fieldsets and fields, menu, dialog and snackbar triggers, table, typography, grid
+and footer — so anything the page needs that the wrappers cannot express shows up as hand-written
+BeerCSS markup in that story.
+
+Two raw classes are left in it, and nothing else: the grid column spans (`s12`, `m6`, `l3`), because
+there is no column wrapper, and `center-align` on the hero, because the alignment wrappers are flex
+rows rather than text alignment.
+
 - [x] Align
 - [x] Appbar
   - [x] Top

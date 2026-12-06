@@ -40,12 +40,31 @@ export const captures: readonly Capture[] = [
     kinds: new Set<string>(['Components/Inputs/Text']),
   },
   {
+    // The whole scrollable page, for a story that is a page rather than a component. The canonical
+    // capture of such a story is its fold, which is what a reviewer compares with the site's; this
+    // one is everything below it, because a section that falls off the fold would otherwise be
+    // captured by nothing.
+    id: 'full',
+    viewport: defaultViewport,
+    fullPage: true,
+    kinds: new Set<string>(['Pages/Home']),
+  },
+  {
     // Every story, in the other mode. Unlike the viewport axis the palette reaches each component
     // through the same tokens, so a dark bug can be anywhere and nothing gets opted in.
     id: 'dark',
     viewport: defaultViewport,
     fullPage: false,
     mode: 'dark',
+  },
+  {
+    // The full page in dark too: on a page story the sections below the fold are half of what is
+    // being reviewed, and the `dark` profile above only reaches the first viewport.
+    id: 'full-dark',
+    viewport: defaultViewport,
+    fullPage: true,
+    mode: 'dark',
+    kinds: new Set<string>(['Pages/Home']),
   },
 ];
 
