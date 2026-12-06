@@ -1,0 +1,381 @@
+@using BeerCss.Blazor.Components.Dialogs
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@inject NavigationManager Navigation
+
+@*
+    https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
+    is the site's `h2.h5`/`h2.h6` ladder under its logo, section titles are `h3.h6.middle-align`,
+    and sections are separated by `large-space` spacers rather than dividers. The raw BeerCSS
+    classes left in it are listed in the PR: the grid column spans (`s12`, `m6`, `l3`, `l4`,
+    `m12`), the hero's `black-text middle-align center-align` and heading size classes (`h5`,
+    `h6`, `middle-align`), `nav.wrap` on the demo rows, and `link` on the Github line.
+
+    The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
+    the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
+    hence the inset. Mode is read from the canvas URL like the layout does, otherwise the dark
+    capture would render a light page.
+*@
+
+<Beer Mode="@StoryQuery.ReadMode(Navigation)" NavBar="_drawer" AppBar="_appBar">
+    <DialogProvider>
+        <SnackbarProvider>
+            <div class="black-text middle-align center-align">
+                <div>
+                    <div class="medium-height middle-align center-align">
+                        @* The site sizes #logo from its own app stylesheet (512px at a 1280px viewport);
+                           BeerCSS alone leaves it at the file's 986x484. *@
+                        <img id="logo" class="active" src="logo.png" alt="BeerCSS"
+                             style="inline-size: 100%; max-inline-size: 32rem; block-size: auto;" />
+                    </div>
+                    <h2 class="h5 center-align">Build material design</h2>
+                    <h2 class="h6 center-align">in record time</h2>
+                    <h2 class="h5 center-align">without stress for devs</h2>
+                </div>
+            </div>
+
+            <div id="begin">
+                <Spacer Spacing="Space.Small" />
+                <Spacer Spacing="Space.Small" />
+
+                <h2>We are translating a modern UI into HTML semantic standard</h2>
+                <h3>
+                    <a class="link" href="https://github.com/beercss/beercss">Don't forget to star us on Github</a>
+                </h3>
+
+                <Spacer Spacing="Space.Small" />
+                <Spacer Spacing="Space.Small" />
+
+                <section>
+                    <h3 class="h6 middle-align">Navigations</h3>
+                    <Navigation Align="HorizontalPosition.Right">
+                        <Button><Icon>home</Icon><span>Install</span></Button>
+                        <Button><Icon>widgets</Icon><span>Explore</span></Button>
+                        <Button><Icon>arrow_upward</Icon><span>Top</span></Button>
+                        <Button><Icon>arrow_downward</Icon><span>Bottom</span></Button>
+                        <Button><Icon>code</Icon><span>Code</span></Button>
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Buttons</h3>
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Button>Button</Button>
+                        <Button><Icon>home</Icon><span>Button</span></Button>
+                        <Button><img src="favicon.png" alt="" /><span>Button</span></Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Button Fill>Button</Button>
+                        <Button Fill><Icon>home</Icon><span>Button</span></Button>
+                        <Button Fill Color="Color.Primary">Primary</Button>
+                        <Button Border Color="Color.Secondary">Secondary</Button>
+                        <Button Border Color="Color.Tertiary">Tertiary</Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Button Size="Size.Small">Small</Button>
+                        <Button>Medium</Button>
+                        <Button Size="Size.Large">Large</Button>
+                        <Button Size="Size.Extra">Extra</Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Button Elevation="Elevation.SmallElevate">Small elevate</Button>
+                        <Button Elevation="Elevation.MediumElevate">Medium elevate</Button>
+                        <Button Elevation="Elevation.LargeElevate">Large elevate</Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Button Circle><Icon>home</Icon></Button>
+                        <Button Circle Fill Color="Color.Primary"><Icon>add</Icon></Button>
+                        <Button Circle Border Color="Color.Secondary"><Icon>edit</Icon></Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Group>
+                            <Button Rounding="Rounding.LeftRound">Left</Button>
+                            <Button>Middle</Button>
+                            <Button Rounding="Rounding.RightRound">Right</Button>
+                        </Group>
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Cards</h3>
+                    <Grid>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive>
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Rounding="Rounding.Round">
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Border>
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Border Rounding="Rounding.Round">
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                    </Grid>
+                    <Spacer Spacing="Space.Small" />
+                    <Grid>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Fill Color="Color.Primary">
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Fill Color="Color.Secondary">
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                        <div class="s12 m6 l3">
+                            <Card HeaderResponsive Fill Color="Color.Tertiary">
+                                <Title>Title</Title>
+                                <Content><p>Some text here</p></Content>
+                            </Card>
+                        </div>
+                    </Grid>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Chips</h3>
+                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                        <Chip>Suggestion</Chip>
+                        <Chip Suffix="close">Input</Chip>
+                        <Chip Prefix="done">Filter</Chip>
+                        <Chip Fill>Suggestion</Chip>
+                        <Chip Fill Color="Color.Primary">Assist</Chip>
+                        <Chip Size="Size.Small">Small</Chip>
+                        <Chip Size="Size.Large">Large</Chip>
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Inputs and fieldsets</h3>
+                    <EditForm Model="_booking">
+                        <Grid>
+                            <div class="s12 m6">
+                                <Fieldset Legend="Contact details">
+                                    <TextField @bind-Value="_booking.Name" Label="First name" HelpText="As it appears on your badge." />
+                                    <TextField @bind-Value="_booking.Email" Label="Email" />
+                                </Fieldset>
+                            </div>
+                            <div class="s12 m6">
+                                <Fieldset Legend="Your order">
+                                    <NumberField TValue="int" @bind-Value="_booking.Guests" Label="Guests" />
+                                    <ColorField @bind-Value="_booking.Brand" Label="Brand colour" HelpText="Any hex value." />
+                                    <DateField TValue="DateOnly" @bind-Value="_booking.Date" Label="Date" />
+                                </Fieldset>
+                            </div>
+                        </Grid>
+                    </EditForm>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Menus</h3>
+                    @* The menu opens below its button, so the section keeps room for the popup. *@
+                    <div style="padding-block-end: 12rem;">
+                        <Menu Active MenuItems="_menuItems">
+                            <span>Menu</span>
+                        </Menu>
+                    </div>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Dialogs and snackbars</h3>
+                    <Navigation Align="HorizontalPosition.Left">
+                        <Button Fill Color="Color.Primary" @onclick="() => _dialogOpen = true">Open dialog</Button>
+                        <Button @onclick="ShowSnackbar">Show snackbar</Button>
+                    </Navigation>
+
+                    <Default Open="_dialogOpen">
+                        <Title>Cheers</Title>
+                        <Content>Your beer is ready. The dialog opened from the page's own state.</Content>
+                        <Nav>
+                            <Button @onclick="() => _dialogOpen = false">Close</Button>
+                        </Nav>
+                    </Default>
+
+                    @if (_snackbarOpen)
+                    {
+                        <Snackbar Timeout="TimeSpan.FromSeconds(5)">
+                            Cheers! Your beer is ready.
+                        </Snackbar>
+                    }
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Tables</h3>
+                    <Grid>
+                        <div class="s12 m12 l6">
+                            <Table Rows="_cells" KeyExpression="(row => row.Id)">
+                                <Header>
+                                    <th>Header</th>
+                                    <th>Header</th>
+                                    <th>Header</th>
+                                </Header>
+                                <ItemTemplate Context="row">
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </ItemTemplate>
+                                <Footer>
+                                    <th>Footer</th>
+                                    <th>Footer</th>
+                                    <th>Footer</th>
+                                </Footer>
+                            </Table>
+                        </div>
+                        <div class="s12 m12 l6">
+                            <Table Rows="_cells" KeyExpression="(row => row.Id)" Stripes>
+                                <Header>
+                                    <th>Header</th>
+                                    <th>Header</th>
+                                    <th>Header</th>
+                                </Header>
+                                <ItemTemplate Context="row">
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                    <td>Cell</td>
+                                </ItemTemplate>
+                                <Footer>
+                                    <th>Footer</th>
+                                    <th>Footer</th>
+                                    <th>Footer</th>
+                                </Footer>
+                            </Table>
+                        </div>
+                    </Grid>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Typography</h3>
+                    <H4>Display and headline</H4>
+                    <H5>Headline</H5>
+                    <H6>Headline</H6>
+                    <p>BeerCSS is guided by the Reinheitsgebot of 1516: three ingredients, nothing else. Here they are settings, elements and helpers.</p>
+                    <blockquote>First line.<br />Second line.<br />Third line.</blockquote>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <h3 class="h6 middle-align">Grids</h3>
+                    <Grid Space="Space.Small">
+                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>1</Content></Card></div>
+                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>2</Content></Card></div>
+                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>3</Content></Card></div>
+                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>4</Content></Card></div>
+                    </Grid>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <AppBar Position="AppBarPosition.Bottom" Headline="BeerCSS" IconUri="favicon.png" />
+            </div>
+        </SnackbarProvider>
+    </DialogProvider>
+</Beer>
+
+@code {
+    private readonly Booking _booking = new();
+
+    private readonly ICollection<Cell> _cells =
+    [
+        new(1), new(2), new(3),
+    ];
+
+    private readonly List<MenuItem> _menuItems =
+    [
+        new LinkMenuItem("Default", "/"),
+        new LinkMenuItem("Links", "/"),
+        new LinkMenuItem("Divider", "/"),
+    ];
+
+    private bool _dialogOpen;
+    private bool _snackbarOpen;
+
+    // The bar is the page's header, so the drawer's own header is only the brand.
+    private RenderFragment _appBar => @<AppBar Headline="BeerCSS" IconUri="favicon.png" />;
+
+    private RenderFragment _drawer => @<NavBar>
+        <Header>
+            <H6>BeerCSS</H6>
+        </Header>
+        <ChildContent>
+        <a href="#">
+            <Icon>home</Icon>
+            <span>Home</span>
+        </a>
+        <a href="#">
+            <Icon>search</Icon>
+            <span>Search</span>
+        </a>
+        <a href="#">
+            <Icon>share</Icon>
+            <span>Share</span>
+        </a>
+        <a href="#">
+            <Icon>more_vert</Icon>
+            <span>More</span>
+        </a>
+        <Divider />
+        <a href="#">
+            <Icon>widgets</Icon>
+            <span>Widgets</span>
+        </a>
+        <a href="#">
+            <Icon>chat</Icon>
+            <span>Chat</span>
+        </a>
+        <a href="#">
+            <Icon>help</Icon>
+            <span>Help</span>
+        </a>
+        </ChildContent>
+    </NavBar>;
+
+    private void ShowSnackbar() => _snackbarOpen = true;
+
+    private sealed class Booking
+    {
+        public string? Name { get; set; } = "Ada";
+        public string? Email { get; set; } = "ada@example.com";
+        public int Guests { get; set; } = 2;
+        public string? Brand { get; set; } = "#6750a4";
+        public DateOnly Date { get; set; } = new(2026, 12, 6);
+    }
+
+    private sealed record Cell(int Id);
+}
