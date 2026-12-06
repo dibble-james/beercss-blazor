@@ -345,8 +345,8 @@
         <member name="P:BeerCss.Blazor.Components.Typography.Heading.Level">
             <summary>
             The heading scale, 1 to 6. It picks the element to render when <see cref="P:BeerCss.Blazor.Components.Typography.Heading.As"/> is unset,
-            and always picks the <c>h{level}</c> size class when the rendered element is not that
-            level's own heading tag.
+            and the <c>h{level}</c> size class when neither <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.Scale"/> nor the
+            rendered element's own tag already sizes it.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.Heading.As">
@@ -362,24 +362,44 @@
             The parameters, the class building and the element rendering shared by <see cref="T:BeerCss.Blazor.Components.Typography.Heading"/> and
             the <c>H1</c>–<c>H6</c> wrappers. A subclass only says which scale it renders and, if it can
             change element, which element is being rendered; this type owns the surface and the
-            <c>h{level}</c>/<c>small</c> classes, so no subclass reaches into another to get them.
+            <c>h{level}</c>/<c>small</c>/alignment classes, so no subclass reaches into another to get them.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.HeadingLevel">
             <summary>
-            The heading scale this component renders, 1 to 6.
+            The heading scale the rendered element's tag implies, 1 to 6: the default for
+            <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.Scale"/>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.Element">
             <summary>
             The element being rendered. The <c>h{level}</c> size class is only added when this is not the
-            native heading for <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.HeadingLevel"/>, because the native tag is already sized by the
-            tag itself. Defaults to that native tag.
+            native heading for <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.Scale"/>, because the native tag is already sized by the tag
+            itself. Defaults to the native heading for <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.HeadingLevel"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.Scale">
+            <summary>
+            The type scale to render, 1 to 6, when the tag's own scale is not the one wanted:
+            <c>&lt;H2 Scale="5"&gt;</c> renders <c>&lt;h2 class="h5"&gt;</c>. The class is only added
+            when the element is not the native tag for that scale, so setting the value the tag already
+            implies changes nothing.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.Alignment">
+            <summary>
+            BeerCSS's heading alignment, <c>middle-align</c> or <c>center-align</c>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.Small">
             <summary>
             Renders the <c>small</c> variant of the heading scale.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.EffectiveScale">
+            <summary>
+            The scale whose <c>h{level}</c> class the element needs: <see cref="P:BeerCss.Blazor.Components.Typography.HeadingBase.Scale"/> when set,
+            otherwise the scale its tag implies.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.HeadingBase.CssClass">
@@ -478,6 +498,15 @@
         <member name="P:BeerCss.Blazor.Components.Chip.RippleSpeed">
             <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Chip.Ripple"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Column.Small">
+            <summary>The number of columns the cell spans at the small breakpoint, from 1 to 12.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Column.Medium">
+            <summary>The number of columns the cell spans at the medium breakpoint, from 1 to 12.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Column.Large">
+            <summary>The number of columns the cell spans at the large breakpoint, from 1 to 12.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Icon.Size">
             <summary>
             Icon size. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> is the 1.5rem default the <c>i</c> rule already applies,
@@ -489,6 +518,9 @@
         </member>
         <member name="P:BeerCss.Blazor.Components.Icon.ChildContent">
             <summary>The icon's ligature name, or a <see cref="T:BeerCss.Blazor.Components.Badge"/> to sit on the icon.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Link.Href">
+            <summary>The anchor's destination.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Margin.Size">
             <summary>
