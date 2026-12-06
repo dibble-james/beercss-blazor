@@ -80,6 +80,11 @@ minor versions, and existing shorthand parameters keep working.
   input that follows, so the component renders both: the field is the picker's click target and the
   read-only text input shows the value. It takes the label, help text, prefix, suffix, size,
   rounding, `Disabled` and validation output the other fields have.
+- **`Column`** — the grid cell `Grid` had no wrapper for: `Small`, `Medium` and `Large` take the span
+  at each breakpoint (1 to 12) and render BeerCSS's `s12 m6 l3` classes, so a responsive column no
+  longer means a hand-written `<div class="s12 m6 l3">`. A breakpoint left unset renders no class for
+  it, a caller's `class` is kept beside the spans, and a span outside 1 to 12 throws instead of
+  emitting a class BeerCSS has no rule for.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the

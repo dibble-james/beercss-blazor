@@ -7,9 +7,9 @@
     https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
     is the site's `h2.h5`/`h2.h6` ladder under its logo, section titles are `h3.h6.middle-align`,
     and sections are separated by `large-space` spacers rather than dividers. The raw BeerCSS
-    classes left in it are listed in the PR: the grid column spans (`s12`, `m6`, `l3`, `l4`,
-    `m12`), the hero's `black-text middle-align center-align` and heading size classes (`h5`,
-    `h6`, `middle-align`), `nav.wrap` on the demo rows, and `link` on the Github line.
+    classes left in it are listed in the PR: the hero's `black-text middle-align center-align`
+    and heading size classes (`h5`, `h6`, `middle-align`), `nav.wrap` on the demo rows, and
+    `link` on the Github line.
 
     The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
     the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
@@ -108,51 +108,51 @@
                 <section>
                     <h3 class="h6 middle-align">Cards</h3>
                     <Grid>
-                        <div class="s12 m6 l3">
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive>
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
-                        <div class="s12 m6 l3">
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Rounding="Rounding.Round">
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
-                        <div class="s12 m6 l3">
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Border>
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
-                        <div class="s12 m6 l3">
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Border Rounding="Rounding.Round">
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
+                        </Column>
                     </Grid>
                     <Spacer Spacing="Space.Small" />
                     <Grid>
-                        <div class="s12 m6 l3">
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Fill Color="Color.Primary">
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
-                        <div class="s12 m6 l3">
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Fill Color="Color.Secondary">
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
-                        <div class="s12 m6 l3">
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
                             <Card HeaderResponsive Fill Color="Color.Tertiary">
                                 <Title>Title</Title>
                                 <Content><p>Some text here</p></Content>
                             </Card>
-                        </div>
+                        </Column>
                     </Grid>
                 </section>
 
@@ -177,19 +177,19 @@
                     <h3 class="h6 middle-align">Inputs and fieldsets</h3>
                     <EditForm Model="_booking">
                         <Grid>
-                            <div class="s12 m6">
+                            <Column Small="12" Medium="6">
                                 <Fieldset Legend="Contact details">
                                     <TextField @bind-Value="_booking.Name" Label="First name" HelpText="As it appears on your badge." />
                                     <TextField @bind-Value="_booking.Email" Label="Email" />
                                 </Fieldset>
-                            </div>
-                            <div class="s12 m6">
+                            </Column>
+                            <Column Small="12" Medium="6">
                                 <Fieldset Legend="Your order">
                                     <NumberField TValue="int" @bind-Value="_booking.Guests" Label="Guests" />
                                     <ColorField @bind-Value="_booking.Brand" Label="Brand colour" HelpText="Any hex value." />
                                     <DateField TValue="DateOnly" @bind-Value="_booking.Date" Label="Date" />
                                 </Fieldset>
-                            </div>
+                            </Column>
                         </Grid>
                     </EditForm>
                 </section>
@@ -236,7 +236,7 @@
                 <section>
                     <h3 class="h6 middle-align">Tables</h3>
                     <Grid>
-                        <div class="s12 m12 l6">
+                        <Column Small="12" Medium="12" Large="6">
                             <Table Rows="_cells" KeyExpression="(row => row.Id)">
                                 <Header>
                                     <th>Header</th>
@@ -254,8 +254,8 @@
                                     <th>Footer</th>
                                 </Footer>
                             </Table>
-                        </div>
-                        <div class="s12 m12 l6">
+                        </Column>
+                        <Column Small="12" Medium="12" Large="6">
                             <Table Rows="_cells" KeyExpression="(row => row.Id)" Stripes>
                                 <Header>
                                     <th>Header</th>
@@ -273,7 +273,7 @@
                                     <th>Footer</th>
                                 </Footer>
                             </Table>
-                        </div>
+                        </Column>
                     </Grid>
                 </section>
 
@@ -293,10 +293,10 @@
                 <section>
                     <h3 class="h6 middle-align">Grids</h3>
                     <Grid Space="Space.Small">
-                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>1</Content></Card></div>
-                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>2</Content></Card></div>
-                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>3</Content></Card></div>
-                        <div class="s12 m6 l3"><Card Fill Color="Color.Primary"><Content>4</Content></Card></div>
+                        <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>1</Content></Card></Column>
+                        <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>2</Content></Card></Column>
+                        <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>3</Content></Card></Column>
+                        <Column Small="12" Medium="6" Large="3"><Card Fill Color="Color.Primary"><Content>4</Content></Card></Column>
                     </Grid>
                 </section>
 

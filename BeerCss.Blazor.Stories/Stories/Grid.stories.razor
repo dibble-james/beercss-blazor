@@ -10,40 +10,56 @@
                 }
             </style>
             <Grid @attributes="context.Args">
-                <div class="fill s1">1</div>
-                <div class="fill s1">2</div>
-                <div class="fill s1">3</div>
-                <div class="fill s1">4</div>
-                <div class="fill s1">5</div>
-                <div class="fill s1">6</div>
-                <div class="fill s1">7</div>
-                <div class="fill s1">8</div>
-                <div class="fill s1">9</div>
-                <div class="fill s1">10</div>
-                <div class="fill s1">11</div>
-                <div class="fill s1">12</div>
+                <Column Small="1" class="fill">1</Column>
+                <Column Small="1" class="fill">2</Column>
+                <Column Small="1" class="fill">3</Column>
+                <Column Small="1" class="fill">4</Column>
+                <Column Small="1" class="fill">5</Column>
+                <Column Small="1" class="fill">6</Column>
+                <Column Small="1" class="fill">7</Column>
+                <Column Small="1" class="fill">8</Column>
+                <Column Small="1" class="fill">9</Column>
+                <Column Small="1" class="fill">10</Column>
+                <Column Small="1" class="fill">11</Column>
+                <Column Small="1" class="fill">12</Column>
 
-                <div class="fill s2">1</div>
-                <div class="fill s2">2</div>
-                <div class="fill s2">3</div>
-                <div class="fill s2">4</div>
-                <div class="fill s2">5</div>
-                <div class="fill s2">6</div>
+                <Column Small="2" class="fill">1</Column>
+                <Column Small="2" class="fill">2</Column>
+                <Column Small="2" class="fill">3</Column>
+                <Column Small="2" class="fill">4</Column>
+                <Column Small="2" class="fill">5</Column>
+                <Column Small="2" class="fill">6</Column>
 
-                <div class="fill s3">1</div>
-                <div class="fill s3">2</div>
-                <div class="fill s3">3</div>
-                <div class="fill s3">4</div>
+                <Column Small="3" class="fill">1</Column>
+                <Column Small="3" class="fill">2</Column>
+                <Column Small="3" class="fill">3</Column>
+                <Column Small="3" class="fill">4</Column>
 
-                <div class="fill s4">1</div>
-                <div class="fill s4">2</div>
-                <div class="fill s4">3</div>
+                <Column Small="4" class="fill">1</Column>
+                <Column Small="4" class="fill">2</Column>
+                <Column Small="4" class="fill">3</Column>
 
-                <div class="fill s6">1</div>
-                <div class="fill s6">2</div>
+                <Column Small="6" class="fill">1</Column>
+                <Column Small="6" class="fill">2</Column>
 
-                <div class="fill s12">1</div>
+                <Column Small="12" class="fill">1</Column>
 
+            </Grid>
+        </Template>
+    </Story>
+    <Story Name="Column">
+        <Template>
+            <style>
+                .fill {
+                    background: var(--primary);
+                    height: 3em;
+                }
+            </style>
+            <Grid>
+                <Column Small="12" Medium="6" Large="3" class="fill">s12 m6 l3</Column>
+                <Column Small="12" Medium="6" Large="3" class="fill">s12 m6 l3</Column>
+                <Column Small="12" Medium="6" Large="3" class="fill">s12 m6 l3</Column>
+                <Column Small="12" Medium="6" Large="3" class="fill">s12 m6 l3</Column>
             </Grid>
         </Template>
     </Story>

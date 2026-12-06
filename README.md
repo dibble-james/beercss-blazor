@@ -258,10 +258,9 @@ and footer — so anything the page needs that the wrappers cannot express shows
 BeerCSS markup in that story.
 
 The page follows the live markup, so some BeerCSS classes are still hand-written where no wrapper
-reaches them. The grid column spans (`s12`, `m6`, `l3`, `l4`, `m12`) have no column wrapper. The hero
-is the site's `black-text middle-align center-align` block. The headings carry the site's size and
-alignment classes (`h5`, `h6`, `middle-align` on `h2`/`h3`) because the heading components render the
-scale their tag implies and take no size parameter. The demo rows use `wrap` (`nav.wrap`), the Github
+reaches them. The hero is the site's `black-text middle-align center-align` block. The headings carry
+the site's size and alignment classes (`h5`, `h6`, `middle-align` on `h2`/`h3`) because the heading
+components render the scale their tag implies and take no size parameter. The demo rows use `wrap` (`nav.wrap`), the Github
 line uses `link`, and the logo uses `active`, as they do on the site. Everything else is a
 component.
 
@@ -282,6 +281,7 @@ component.
 - [x] Expansion
 - [x] Fieldset
 - [x] Grid
+  - [x] Column
 - [x] Icon
 - [x] Inputs
   - [x] Checkbox

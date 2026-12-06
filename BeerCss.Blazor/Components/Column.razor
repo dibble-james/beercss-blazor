@@ -1,0 +1,47 @@
+@code {
+    /// <summary>The number of columns the cell spans at the small breakpoint, from 1 to 12.</summary>
+    [Parameter]
+    public int? Small { get; set; }
+
+    /// <summary>The number of columns the cell spans at the medium breakpoint, from 1 to 12.</summary>
+    [Parameter]
+    public int? Medium { get; set; }
+
+    /// <summary>The number of columns the cell spans at the large breakpoint, from 1 to 12.</summary>
+    [Parameter]
+    public int? Large { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
+
+    protected override void OnParametersSet()
+    {
+        Validate(nameof(Small), Small);
+        Validate(nameof(Medium), Medium);
+        Validate(nameof(Large), Large);
+    }
+
+    private static void Validate(string parameter, int? span)
+    {
+        if (span is < 1 or > 12)
+        {
+            throw new ArgumentOutOfRangeException(
+                parameter, span, "Column spans are 1 to 12 columns; leave a breakpoint unset for no span.");
+        }
+    }
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass(Span("s", Small))
+        .AddClass(Span("m", Medium))
+        .AddClass(Span("l", Large))
+        .AddClassFromAttributes(AdditionalAttributes);
+
+    private static string Span(string prefix, int? span) => span is null ? string.Empty : $"{prefix}{span}";
+}
+
+<div class="@CssClass">
+    @ChildContent
+</div>
