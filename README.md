@@ -257,8 +257,9 @@ buttons, cards, chips, fieldsets and fields, menu, dialog and snackbar triggers,
 and footer — so anything the page needs that the wrappers cannot express shows up as hand-written
 BeerCSS markup in that story.
 
-The page follows the live markup, so some BeerCSS classes are still hand-written where no wrapper
-reaches them. The hero is the site's `black-text middle-align center-align` block. The headings are
+The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
+`medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
+text colour and alignment nor the logo's height is hand-written. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo
 uses `active`, as it does on the site. Everything else is a component.

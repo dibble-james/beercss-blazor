@@ -98,6 +98,12 @@ minor versions, and existing shorthand parameters keep working.
   `Href` sets the destination, the child content is the text, and every other anchor attribute —
   `target`, `rel`, `aria-label` — passes through untouched. The home story's Github line uses it
   instead of a hand-written `class="link"`.
+- **`Align`** — `TextColor` renders BeerCSS's text-colour helpers (`black-text`, `white-text` and
+  the four theme colours) and `Height` its three height helpers (`small-height` 12rem,
+  `medium-height` 24rem, `large-height` 36rem). Both default to no class, so an `Align` that asks
+  for neither renders what it did. The home story's hero is two of these now — the site's
+  `black-text middle-align center-align` block and the logo's `medium-height` wrapper — instead of
+  hand-written classes.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the
