@@ -8,8 +8,7 @@
     is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
     titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
     `large-space` spacers rather than dividers. The raw BeerCSS classes left in it are listed in
-    the PR: the hero's `black-text middle-align center-align` block, `nav.wrap` on the demo rows,
-    and `link` on the Github line.
+    the PR: the hero's `black-text middle-align center-align` block and `link` on the Github line.
 
     The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
     the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
@@ -61,13 +60,13 @@
 
                 <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Buttons</H3>
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button>Button</Button>
                         <Button><Icon>home</Icon><span>Button</span></Button>
                         <Button><img src="favicon.png" alt="" /><span>Button</span></Button>
                     </Navigation>
                     <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button Fill>Button</Button>
                         <Button Fill><Icon>home</Icon><span>Button</span></Button>
                         <Button Fill Color="Color.Primary">Primary</Button>
@@ -75,26 +74,26 @@
                         <Button Border Color="Color.Tertiary">Tertiary</Button>
                     </Navigation>
                     <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button Size="Size.Small">Small</Button>
                         <Button>Medium</Button>
                         <Button Size="Size.Large">Large</Button>
                         <Button Size="Size.Extra">Extra</Button>
                     </Navigation>
                     <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button Elevation="Elevation.SmallElevate">Small elevate</Button>
                         <Button Elevation="Elevation.MediumElevate">Medium elevate</Button>
                         <Button Elevation="Elevation.LargeElevate">Large elevate</Button>
                     </Navigation>
                     <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button Circle><Icon>home</Icon></Button>
                         <Button Circle Fill Color="Color.Primary"><Icon>add</Icon></Button>
                         <Button Circle Border Color="Color.Secondary"><Icon>edit</Icon></Button>
                     </Navigation>
                     <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Group>
                             <Button Rounding="Rounding.LeftRound">Left</Button>
                             <Button>Middle</Button>
@@ -160,7 +159,7 @@
 
                 <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Chips</H3>
-                    <Navigation Align="HorizontalPosition.Left" class="wrap">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Chip>Suggestion</Chip>
                         <Chip Suffix="close">Input</Chip>
                         <Chip Prefix="done">Filter</Chip>

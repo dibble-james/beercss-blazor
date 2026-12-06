@@ -2,6 +2,9 @@
     [Parameter]
     public HorizontalPosition Align { get; set; }
 
+    [Parameter]
+    public bool Wrap { get; set; }
+
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }    
     
@@ -10,6 +13,7 @@
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass(Align.ToCssClass())
+        .AddClass("wrap", Wrap)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

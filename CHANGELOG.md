@@ -90,6 +90,10 @@ minor versions, and existing shorthand parameters keep working.
   only added when the element is not the native tag for that scale, so the default markup is
   unchanged. `Alignment` adds BeerCSS's `middle-align` or `center-align`. The home story's hero and
   section titles are these components now instead of raw headings.
+- **`Navigation`** and **`Row`** — `Wrap` adds BeerCSS's `wrap` to the `nav` and the `div.row`, so a
+  row of buttons or chips flows onto another line at narrow widths instead of overflowing. It is off
+  by default, so the existing baselines stay as they are, and the home story's demo rows use it
+  instead of a hand-written `class="wrap"`.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the
