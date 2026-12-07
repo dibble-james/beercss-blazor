@@ -73,7 +73,7 @@ The demo's [`modules.html`](BeerCss.Blazor.Stories/wwwroot/modules.html) is a fo
 
 The last row is the caveat: loading everything is larger than the bundle, so modules only pay off for a page that needs a few elements. **The all-in-one bundle stays the default** — link `beer.scoped.min.css` and load `beer.min.js`, as the demo's `iframe.html` does. Reach for the loader when a page needs a small subset.
 
-Media is the one element with no wrapper type: `media.min.css` sizes plain `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The `Media` story renders those elements on their own canvas, so the visual suite covers them.
+`media.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The `Media` story renders those plain elements on their own canvas, so the visual suite covers them.
 
 `libman.json` vendors those nine files plus `helpers/margin.min.css`, which `<Margin>` needs, so a module added to the query string needs its files added there too. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404.
 
@@ -100,6 +100,20 @@ A `Badge` goes inside the icon and takes the corner, which needs `position: rela
     <Badge>3</Badge>
 </Icon>
 ```
+
+## Images
+
+`Image` renders the `img` element with BeerCSS's media classes:
+
+```razor
+<Image Src="logo.png" Alt="BeerCSS" MaxInlineSize="32rem" />
+<Image Src="avatar.png" Alt="Ada" Size="Size.Large" Circle />
+<Image Src="photo.jpg" Alt="A beer" Responsive Size="Size.Medium" Round />
+```
+
+`Size` is the box the image is cropped into — `tiny` 2rem, `small` 2.5rem, `medium` 3rem, `large` 3.5rem and `extra` 4rem — and left unset it adds no class, so the image keeps the size of its file. `Responsive` fills the container's width with the height `Size` names, `EmptyState` is BeerCSS's 24rem placeholder width, and `Round`, `Circle` and `Square` are the corner classes. `MaxInlineSize` fits the image to its container and caps the width while keeping the file's aspect ratio, which is the one sizing the media module has no class for.
+
+Everything else — `id`, `loading`, `class` — passes through to the `img`, which is how the home page's logo keeps the site's `active` state class.
 
 ## Modes and theming
 
@@ -261,8 +275,9 @@ The page follows the live markup. The hero is an `Align` with `TextColor.Black`,
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
 text colour and alignment nor the logo's height is hand-written. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
-not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo
-uses `active`, as it does on the site. Everything else is a component.
+not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
+`Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
+carries no inline size; it passes `active` through as the site does. Everything else is a component.
 
 - [x] Align
 - [x] Appbar
@@ -283,6 +298,7 @@ uses `active`, as it does on the site. Everything else is a component.
 - [x] Grid
   - [x] Column
 - [x] Icon
+- [x] Image
 - [x] Inputs
   - [x] Checkbox
   - [x] ColorField

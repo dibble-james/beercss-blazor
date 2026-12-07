@@ -1,0 +1,39 @@
+@attribute [Stories("Components/Image")]
+
+<Stories TComponent="Image">
+    <Story Name="Capped to its container">
+        <Template>
+            <div class="padding">
+                <Image Src="logo.png" Alt="BeerCSS" MaxInlineSize="32rem" />
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="Sizes and corners">
+        <Template>
+            <div class="padding">
+                <p class="row">
+                    <Image Src="favicon.png" Alt="Tiny" Size="Size.Tiny" />
+                    <Image Src="favicon.png" Alt="Small" Size="Size.Small" />
+                    <Image Src="favicon.png" Alt="Medium" Size="Size.Medium" />
+                    <Image Src="favicon.png" Alt="Large" Size="Size.Large" />
+                    <Image Src="favicon.png" Alt="Extra" Size="Size.Extra" />
+                </p>
+                <p class="row">
+                    <Image Src="favicon.png" Alt="Round" Size="Size.Medium" Round />
+                    <Image Src="favicon.png" Alt="Circle" Size="Size.Medium" Circle />
+                    <Image Src="favicon.png" Alt="Square" Size="Size.Medium" Square />
+                </p>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="Responsive and empty state">
+        <Template>
+            <div class="padding">
+                <Image Src="favicon.png" Alt="Responsive small" Responsive Size="Size.Small" />
+                <Image Src="empty-state.svg" Alt="Empty state" EmptyState />
+            </div>
+        </Template>
+    </Story>
+</Stories>

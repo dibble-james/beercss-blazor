@@ -104,6 +104,15 @@ minor versions, and existing shorthand parameters keep working.
   for neither renders what it did. The home story's hero is two of these now — the site's
   `black-text middle-align center-align` block and the logo's `medium-height` wrapper — instead of
   hand-written classes.
+- **`Image`** — the `img` element with BeerCSS's media classes, which the README called the one element
+  with no wrapper: `Size` is the `tiny`–`extra` box (`medium` is a size of its own here, not the
+  no-class default the other components make it), `Responsive`, `EmptyState`, `Round`, `Circle` and
+  `Square` are the module's other classes, and `MaxInlineSize` fits the image to its container and
+  caps its width while keeping the file's aspect ratio, which the module has no class for. `Src` and
+  `Alt` are the two attributes every `img` needs and everything else passes through, so the home
+  page's logo is `<Image id="logo" class="active" MaxInlineSize="32rem" />` instead of an `<img>`
+  with an inline size. `active` stays a caller attribute: it is BeerCSS's background-and-text state
+  class, not an image helper.
 - **`Fieldset`** — groups fields inside a native `fieldset`, with a `legend` when `Legend` is
   supplied and none when it is not; an empty legend would still be drawn in the fieldset's top
   border. BeerCSS has no helper for either element and no disabled or helper-text rule, so the
