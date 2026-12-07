@@ -1,0 +1,84 @@
+namespace BeerCss.Blazor.Tests;
+
+using Bunit;
+using BeerCss.Blazor.Common;
+using BeerCss.Blazor.Components;
+using Xunit;
+
+/// <summary>
+/// The room <see cref="Menu"/> leaves for a popup that is open when it renders: BeerCSS draws the
+/// <c>menu</c> outside the button's box, so the button has to carry the space in the flow.
+/// </summary>
+public sealed class MenuTests : BunitContext
+{
+    private IRenderedComponent<Menu> RenderMenu(
+        Action<ComponentParameterCollectionBuilder<Menu>>? extra = null) =>
+        Render<Menu>(menu =>
+        {
+            menu.Add(x => x.ChildContent, "<span>Menu</span>");
+            menu.Add(x => x.MenuItems, new List<MenuItem>());
+            extra?.Invoke(menu);
+        });
+
+    [Fact]
+    public void AnOpenMenuLeavesTheRoomBelowItsButton()
+    {
+        var button = RenderMenu(menu => menu
+                .Add(x => x.Active, true)
+                .Add(x => x.PopupRoom, "12rem"))
+            .Find("button");
+
+        Assert.Equal("margin-block-end: 12rem", button.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void AMenuThatOpensUpwardsLeavesTheRoomAboveItsButton()
+    {
+        var button = RenderMenu(menu => menu
+                .Add(x => x.Active, true)
+                .Add(x => x.Vertical, VerticalPosition.Top)
+                .Add(x => x.PopupRoom, "12rem"))
+            .Find("button");
+
+        Assert.Equal("margin-block-start: 12rem", button.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void AClosedMenuLeavesNoRoom()
+    {
+        var button = RenderMenu(menu => menu.Add(x => x.PopupRoom, "12rem")).Find("button");
+
+        Assert.False(button.HasAttribute("style"));
+    }
+
+    [Fact]
+    public void WithoutRoomThereIsNoStyleAttribute()
+    {
+        var button = RenderMenu(menu => menu.Add(x => x.Active, true)).Find("button");
+
+        Assert.False(button.HasAttribute("style"));
+    }
+
+    [Fact]
+    public void TheCallersStyleSurvivesTheRoom()
+    {
+        var button = RenderMenu(menu => menu
+                .Add(x => x.Active, true)
+                .Add(x => x.PopupRoom, "12rem")
+                .AddUnmatched("style", "margin-inline: 1rem;"))
+            .Find("button");
+
+        Assert.Equal("margin-inline: 1rem; margin-block-end: 12rem", button.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void TheRoomLeavesTheRestOfTheMarkupAlone()
+    {
+        var menu = RenderMenu(m => m
+            .Add(x => x.Active, true)
+            .Add(x => x.PopupRoom, "12rem"));
+
+        Assert.Contains("active", menu.Find("menu").ClassList);
+        Assert.Equal("Menu", menu.Find("button span").TextContent);
+    }
+}

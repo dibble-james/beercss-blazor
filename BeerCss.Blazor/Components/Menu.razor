@@ -41,6 +41,18 @@
     [Parameter]
     public bool Active { get; set; }
 
+    /// <summary>
+    /// The room an open popup needs, as a CSS length. BeerCSS positions the <c>menu</c> absolutely, so
+    /// an open one is drawn outside the button's box, over whatever follows it; this leaves that room
+    /// in the flow — <c>margin-block-end</c> below the button, <c>margin-block-start</c> when
+    /// <see cref="Vertical"/> is <see cref="VerticalPosition.Top"/>, since that is the side the popup
+    /// opens towards. It is only written while <see cref="Active"/>, because a closed popup takes no
+    /// space. The value is a length rather than a size: how tall the popup is depends on how many
+    /// items it holds.
+    /// </summary>
+    [Parameter]
+    public string? PopupRoom { get; set; }
+
     [Parameter]
     public VerticalPosition Vertical { get; set; } = VerticalPosition.Bottom;
 
@@ -87,9 +99,37 @@
 
         return attributes;
     }
+
+    /// <summary>
+    /// The room, and the caller's own <c>style</c> beside it: the attribute below overrides the one
+    /// the splatted attributes would have written, so the caller's declarations have to be merged in
+    /// rather than dropped.
+    /// </summary>
+    private string? Style
+    {
+        get
+        {
+            var declarations = new List<string>(2);
+
+            if (AdditionalAttributes.TryGetValue("style", out var style)
+                && style?.ToString()?.Trim().TrimEnd(';') is { Length: > 0 } callerStyle)
+            {
+                declarations.Add(callerStyle);
+            }
+
+            if (Active && PopupRoom is not null)
+            {
+                declarations.Add(Vertical == VerticalPosition.Top
+                    ? $"margin-block-start: {PopupRoom}"
+                    : $"margin-block-end: {PopupRoom}");
+            }
+
+            return declarations.Count == 0 ? null : string.Join("; ", declarations);
+        }
+    }
 }
 
-<button @attributes="Attributes()" class="@CssClass">
+<button @attributes="Attributes()" class="@CssClass" style="@Style">
     @ChildContent
     <menu class="@MenuCssClass">
         @foreach (var menuItem in MenuItems)

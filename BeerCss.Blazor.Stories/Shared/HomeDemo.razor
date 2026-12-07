@@ -196,12 +196,10 @@
 
                 <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Menus</H3>
-                    @* The menu opens below its button, so the section keeps room for the popup. *@
-                    <div style="padding-block-end: 12rem;">
-                        <Menu Active MenuItems="_menuItems">
-                            <span>Menu</span>
-                        </Menu>
-                    </div>
+                    @* The popup is drawn outside the button's box, so the menu leaves the room it needs. *@
+                    <Menu Active PopupRoom="12rem" MenuItems="_menuItems">
+                        <span>Menu</span>
+                    </Menu>
                 </section>
 
                 <Spacer Spacing="Space.Large" />
