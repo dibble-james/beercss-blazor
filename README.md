@@ -263,6 +263,25 @@ input. Leave the second one out and the field shows nothing at all. The label, h
 suffix, size, rounding and validation output are the ones every other field gets, and `Disabled`
 sets `disabled`, which is what dims the field.
 
+### Menus
+
+`Menu` is the button with its `menu` popup, the items given as `MenuItems` — a `LinkMenuItem` navigates,
+an `ActionMenuItem` runs its delegate:
+
+```razor
+<Menu Active PopupRoom="12rem" MenuItems="_items">
+    <span>Menu</span>
+</Menu>
+```
+
+BeerCSS positions the popup absolutely, so an open one is drawn outside the button's box, over whatever
+follows it. `PopupRoom` leaves that room in the flow — a `margin-block-end` below the button, or a
+`margin-block-start` when `Vertical` is `Top`, the side the popup opens towards — and is only written
+while the menu is `Active`, because a closed popup takes no space. It takes any CSS length, since how
+tall the popup is depends on how many items it holds. `Active` itself is BeerCSS's `active` class, the
+state `beer.js` toggles on click, so a menu can be open before anyone has clicked it; a menu with
+neither renders closed and reserves nothing.
+
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
@@ -277,7 +296,8 @@ text colour and alignment nor the logo's height is hand-written. The headings ar
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
 `Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
-carries no inline size; it passes `active` through as the site does. Everything else is a component.
+carries no inline size; it passes `active` through as the site does. The open menu's popup room is
+`PopupRoom`, so the section needs no padded wrapper. Everything else is a component.
 
 - [x] Align
 - [x] Appbar

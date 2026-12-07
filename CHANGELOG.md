@@ -121,7 +121,13 @@ minor versions, and existing shorthand parameters keep working.
   `class` reaches the element untouched.
 - **`Menu`** — `Active` renders BeerCSS's `active` class, the state Beer's JavaScript toggles on click,
   so a menu can be open when it renders. The two new menu stories use it to show the bottom and top
-  placements side by side.
+  placements side by side. `PopupRoom` is the room an open popup needs: BeerCSS positions the `menu`
+  absolutely, so it is drawn outside the button's box and over whatever follows, and the component
+  leaves that room in the flow as a `margin-block-end` below the button — `margin-block-start` when
+  `Vertical` is `Top`, the side the popup opens towards — written only while the menu is `Active`. It
+  takes any CSS length rather than a size, because the popup's height is the item count's worth, and
+  a caller's own `style` is merged beside it. The home page's menu is one of these instead of a
+  wrapped 12rem `padding-block-end`, and a third menu story shows the room it leaves.
 - **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
   `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
 
