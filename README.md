@@ -286,9 +286,10 @@ neither renders closed and reserves nothing.
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
 [beercss.com](https://www.beercss.com) from components only — app bar, drawer, hero, navigations,
-buttons, cards, chips, fieldsets and fields, menu, dialog and snackbar triggers, table, typography, grid
-and footer — so anything the page needs that the wrappers cannot express shows up as hand-written
-BeerCSS markup in that story.
+buttons, FABs and split buttons, badges, cards, chips, lists and expansions, progress, steppers, tabs,
+tooltips, fieldsets and fields, menu, the three dialogs and the snackbar trigger, table, typography,
+colours, containers, utilities, grid and footer — so anything the page needs that the wrappers cannot
+express shows up as hand-written BeerCSS markup in that story.
 
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
@@ -297,7 +298,14 @@ text colour and alignment nor the logo's height is hand-written. The headings ar
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
 `Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
 carries no inline size; it passes `active` through as the site does. The open menu's popup room is
-`PopupRoom`, so the section needs no padded wrapper. Everything else is a component.
+`PopupRoom`, so the section needs no padded wrapper. The rest of the page is components too, including
+the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `Slider`, `Switch` and
+`TextArea` — the `Modal` and `Sheet` beside the default dialog, and the colour, container and utility
+sections.
+
+The only hand-written BeerCSS left is the `active` state class on the logo and the colour swatches
+below `primary`: there is no wrapper for `primary-container`, `primary-border` or `primary-text`, so
+those three sit in the markup as classes, and the `Card` beside them takes the `primary` fill.
 
 - [x] Align
 - [x] Appbar
