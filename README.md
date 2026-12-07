@@ -338,7 +338,9 @@ sit in: `active` on the logo; the `yellow4` band and the swatches below `primary
 (`primary-container`, `primary-border` and `primary-text`, with the `Card` beside them taking the
 `primary` fill); the rail's `extend square round` Get started button, which `Button` cannot carry
 because it adds its own `button` class; and the `header` and `margin` div the toolbar pill sits in.
-The pill's GitHub mark is an inline `svg` because no ligature draws it, and its mode button shows the
+The pill's GitHub mark is an inline `svg` because no ligature draws it, and it is the one thing on the
+page that does not draw: BeerCSS fills an `i > svg` from the `i`'s box, which the site sizes from a
+ligature, and the mark has none, so the pill carries the link's empty slot. Its mode button shows the
 icon without switching anything: the canvas takes its mode from the URL.
 
 - [x] Align
