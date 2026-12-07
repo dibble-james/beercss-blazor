@@ -1,3 +1,4 @@
+@using BeerCss.Blazor.Components.Buttons
 @using BeerCss.Blazor.Components.Dialogs
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
@@ -8,7 +9,8 @@
     is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
     titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
     `large-space` spacers rather than dividers. What is still raw BeerCSS is listed in the PR:
-    `active` on the logo, the site's state class.
+    `active` on the logo, the site's state class, and the colour helpers below `primary` — no wrapper
+    renders `primary-container`, `primary-border` or `primary-text`.
 
     The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
     the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
@@ -99,6 +101,18 @@
                             <Button Rounding="Rounding.RightRound">Right</Button>
                         </Group>
                     </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    @* The site's FABs are `extra circle` buttons in a grid; FAB itself is the
+                       viewport-fixed wrapper, not this row. *@
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <Button Size="Size.Extra" Circle><Icon>add</Icon></Button>
+                        <Button Size="Size.Extra" Circle Fill Color="Color.Primary"><Icon>edit</Icon></Button>
+                        <Button Size="Size.Extra" Circle Border Color="Color.Secondary"><Icon>share</Icon></Button>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <Split Button="_splitButton" Menu="_splitMenu" />
+                    </Navigation>
                 </section>
 
                 <Spacer Spacing="Space.Large" />
@@ -172,6 +186,25 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Badges</H3>
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <a href="#begin"><Icon>home</Icon><Badge Min /></a>
+                        <a href="#begin"><Icon>home</Icon><Badge>1</Badge></a>
+                        <a href="#begin"><Icon>home</Icon><Badge>10</Badge></a>
+                        <a href="#begin"><Icon>home</Icon><Badge>New</Badge></a>
+                        <a href="#begin"><Icon>home</Icon><Badge Square>New</Badge></a>
+                        <a href="#begin"><Icon>home</Icon><Badge Border Circle>99+</Badge></a>
+                    </Navigation>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <Button><Icon>home</Icon><Badge None>1</Badge></Button>
+                        <Chip><Icon>mail</Icon><span>Inbox</span><Badge None>3</Badge></Chip>
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Inputs and fieldsets</H3>
                     <EditForm Model="_booking">
                         <Grid>
@@ -187,6 +220,43 @@
                                     <ColorField @bind-Value="_booking.Brand" Label="Brand colour" HelpText="Any hex value." />
                                     <DateField TValue="DateOnly" @bind-Value="_booking.Date" Label="Date" />
                                 </Fieldset>
+                            </Column>
+                        </Grid>
+
+                        <Spacer Spacing="Space.Small" />
+
+                        <Grid>
+                            <Column Small="12" Medium="6">
+                                <Checkbox @bind-Value="_booking.Remember">
+                                    <Label>Remember me</Label>
+                                </Checkbox>
+                                <Switch @bind-Value="_booking.Wifi">
+                                    <ToggleIcon><Icon>wifi</Icon></ToggleIcon>
+                                    <Label>
+                                        <h6>Wi-Fi</h6>
+                                        <div>Join the network</div>
+                                    </Label>
+                                </Switch>
+                                <InputRadioGroup TValue="string" @bind-Value="_booking.Drink">
+                                    <Radio TValue="string" Value="@("beer")">
+                                        <Label>Beer</Label>
+                                    </Radio>
+                                    <Radio TValue="string" Value="@("wine")">
+                                        <Label>Wine</Label>
+                                    </Radio>
+                                    <Radio TValue="string" Value="@("water")" Disabled="true">
+                                        <Label>Water</Label>
+                                    </Radio>
+                                </InputRadioGroup>
+                            </Column>
+                            <Column Small="12" Medium="6">
+                                <SelectField TValue="string" @bind-Value="_booking.Size" Label="Size" HelpText="How much room the beer gets.">
+                                    <option value="small">Small</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="large">Large</option>
+                                </SelectField>
+                                <Slider T="int" @bind-Value="_booking.Volume" Min="0" Max="10" Step="1" ShowIndicator HelpText="Half litres." />
+                                <TextArea @bind-Value="_booking.Notes" Label="Notes" HelpText="Markdown is fine." />
                             </Column>
                         </Grid>
                     </EditForm>
@@ -206,8 +276,10 @@
 
                 <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Dialogs and snackbars</H3>
-                    <Navigation Align="HorizontalPosition.Left">
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
                         <Button Fill Color="Color.Primary" @onclick="() => _dialogOpen = true">Open dialog</Button>
+                        <Button @onclick="() => _modalOpen = true">Open modal</Button>
+                        <Button @onclick="() => _sheetOpen = true">Open sheet</Button>
                         <Button @onclick="ShowSnackbar">Show snackbar</Button>
                     </Navigation>
 
@@ -218,6 +290,24 @@
                             <Button @onclick="() => _dialogOpen = false">Close</Button>
                         </Nav>
                     </Default>
+
+                    <Modal Open="_modalOpen">
+                        <Title>One more round</Title>
+                        <Content>A modal is opened with <code>showModal()</code>, so neither Escape nor the
+                            backdrop closes it.</Content>
+                        <Nav>
+                            <Button @onclick="() => _modalOpen = false">Close</Button>
+                        </Nav>
+                    </Modal>
+
+                    <Sheet Open="_sheetOpen">
+                        <Content>
+                            <p>A sheet is the same dialog from the bottom edge of the screen.</p>
+                            <nav class="right-align">
+                                <Button @onclick="() => _sheetOpen = false">Close</Button>
+                            </nav>
+                        </Content>
+                    </Sheet>
 
                     @if (_snackbarOpen)
                     {
@@ -276,6 +366,198 @@
                 <Spacer Spacing="Space.Large" />
 
                 <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Lists</H3>
+                    <List Border>
+                        <li><a href="#begin"><Icon>home</Icon><span>Item</span></a></li>
+                        <li><a href="#begin"><Icon>search</Icon><span>Item</span></a></li>
+                        <li>
+                            <Expansion>
+                                <Title>Header item</Title>
+                                <Content>
+                                    <List>
+                                        <li><a href="#begin"><span>Nested item</span></a></li>
+                                        <li><a href="#begin"><span>Nested item</span></a></li>
+                                    </List>
+                                </Content>
+                            </Expansion>
+                        </li>
+                    </List>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Expansions</H3>
+                    <Expansion class="border">
+                        <Title>Click me</Title>
+                        <Content>I was hidden, now you see me.</Content>
+                    </Expansion>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Progress</H3>
+                    <Grid Space="Space.Small">
+                        <Column Small="6" Medium="3"><Progress /></Column>
+                        <Column Small="6" Medium="3"><Progress ProgressPercentage="30" /></Column>
+                        <Column Small="6" Medium="3"><Progress Wavy /></Column>
+                        <Column Small="6" Medium="3"><Progress Wavy ProgressPercentage="30" /></Column>
+                    </Grid>
+                    <Spacer Spacing="Space.Small" />
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <Progress Circle />
+                        <Progress Circle ProgressPercentage="30" />
+                        <Progress Circle Wavy />
+                        <Progress Circle Wavy ProgressPercentage="30" />
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Steppers</H3>
+                    <Stepper Steps="_steps" OnStepSelected="StepSelected" />
+                    <Spacer Spacing="Space.Medium" />
+                    <Stepper Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" />
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Tabs</H3>
+                    <Tabs>
+                        <Tab>
+                            <Title>Overview</Title>
+                            <Content>Tab 1</Content>
+                        </Tab>
+                        <Tab Active>
+                            <Title>Specs</Title>
+                            <Content>Tab 2 content</Content>
+                        </Tab>
+                        <Tab>
+                            <Title>Guidelines</Title>
+                            <Content>Tab 3 content</Content>
+                        </Tab>
+                    </Tabs>
+                    <Spacer Spacing="Space.Small" />
+                    <Tabs Pills>
+                        <Tab>
+                            <Title>Overview</Title>
+                            <Content>Tab 1</Content>
+                        </Tab>
+                        <Tab Active>
+                            <Title>Specs</Title>
+                            <Content>Tab 2 content</Content>
+                        </Tab>
+                        <Tab>
+                            <Title>Guidelines</Title>
+                            <Content>Tab 3 content</Content>
+                        </Tab>
+                    </Tabs>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Tooltips</H3>
+                    <Navigation Align="HorizontalPosition.Left" Wrap>
+                        <Tooltip Direction="Direction.Left">
+                            <ChildContent><Icon>arrow_back</Icon></ChildContent>
+                            <Text>Left</Text>
+                        </Tooltip>
+                        <Tooltip Direction="Direction.Top">
+                            <ChildContent><Icon>arrow_upward</Icon></ChildContent>
+                            <Text>Top</Text>
+                        </Tooltip>
+                        <Tooltip Direction="Direction.Bottom">
+                            <ChildContent><Icon>arrow_downward</Icon></ChildContent>
+                            <Text>Bottom</Text>
+                        </Tooltip>
+                        <Tooltip Direction="Direction.Right">
+                            <ChildContent><Icon>arrow_forward</Icon></ChildContent>
+                            <Text>Right</Text>
+                        </Tooltip>
+                    </Navigation>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Colours</H3>
+                    <Grid Space="Space.Small">
+                        <Column Small="12" Medium="6" Large="3">
+                            <Card Fill Color="Color.Primary"><Content>primary</Content></Card>
+                            <Spacer Spacing="Space.Small" />
+                            @* No wrapper renders BeerCSS's -container or -text variant. *@
+                            <div class="padding primary-container round">primary-container</div>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding primary-text round">primary-text</div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
+                            <Card Fill Color="Color.Secondary"><Content>secondary</Content></Card>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding secondary-container round">secondary-container</div>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding secondary-text round">secondary-text</div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
+                            <Card Fill Color="Color.Tertiary"><Content>tertiary</Content></Card>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding tertiary-container round">tertiary-container</div>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding tertiary-text round">tertiary-text</div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3">
+                            <Card Fill Color="Color.Error"><Content>error</Content></Card>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding error-container round">error-container</div>
+                            <Spacer Spacing="Space.Small" />
+                            <div class="padding error-text round">error-text</div>
+                        </Column>
+                    </Grid>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Containers and layouts</H3>
+                    <Grid Space="Space.Small">
+                        <Column Small="12" Medium="8">
+                            <Card Fill Color="Color.Primary"><Content>s12 m8</Content></Card>
+                        </Column>
+                        <Column Small="12" Medium="4">
+                            <SideContent Padding>
+                                <Card Border><Content>aside</Content></Card>
+                            </SideContent>
+                        </Column>
+                    </Grid>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
+                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Utilities</H3>
+                    <Row Wrap>
+                        <Margin Size="MarginSize.None"><Card Fill Color="Color.Secondary"><Content>no margin</Content></Card></Margin>
+                        <Margin><Card Fill Color="Color.Secondary"><Content>margin</Content></Card></Margin>
+                        <Margin Size="MarginSize.Tiny"><Card Fill Color="Color.Secondary"><Content>tiny margin</Content></Card></Margin>
+                        <Margin Size="MarginSize.Large"><Card Fill Color="Color.Secondary"><Content>large margin</Content></Card></Margin>
+                    </Row>
+                    <Spacer Spacing="Space.Small" />
+                    <Row Wrap>
+                        <Padding><Card Border><Content>padding</Content></Card></Padding>
+                        <Padding><Card Border><Content>padding</Content></Card></Padding>
+                    </Row>
+                    <Spacer Spacing="Space.Small" />
+                    <Align Height="HeightSize.Small" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
+                        <Card Border><Content>small-height, middle and center aligned</Content></Card>
+                    </Align>
+                </section>
+
+                <Spacer Spacing="Space.Large" />
+
+                <section>
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Typography</H3>
                     <H4>Display and headline</H4>
                     <H5>Headline</H5>
@@ -319,8 +601,28 @@
         new LinkMenuItem("Divider", "/"),
     ];
 
+    private readonly List<MenuItem> _splitItems =
+    [
+        new LinkMenuItem("Link", "/"),
+        new LinkMenuItem("Another link", "/"),
+    ];
+
+    private readonly Stepper.Step[] _steps =
+    [
+        new(1, "Previous", false, true),
+        new(2, "Current", false, false),
+        new(3, "Next", true, false),
+    ];
+
     private bool _dialogOpen;
+    private bool _modalOpen;
+    private bool _sheetOpen;
     private bool _snackbarOpen;
+
+    // A split button is the group of two: the action, and the menu beside it.
+    private RenderFragment _splitButton => @<Button Rounding="Rounding.LeftRound"><Icon>add_circle</Icon><span>Split</span></Button>;
+
+    private RenderFragment _splitMenu => @<Menu class="right-round" MenuItems="_splitItems"><Icon>keyboard_arrow_down</Icon></Menu>;
 
     // The bar is the page's header, so the drawer's own header is only the brand.
     private RenderFragment _appBar => @<AppBar Headline="BeerCSS" IconUri="favicon.png" />;
@@ -364,6 +666,8 @@
 
     private void ShowSnackbar() => _snackbarOpen = true;
 
+    private void StepSelected(Stepper.Step step) { }
+
     private sealed class Booking
     {
         public string? Name { get; set; } = "Ada";
@@ -371,6 +675,12 @@
         public int Guests { get; set; } = 2;
         public string? Brand { get; set; } = "#6750a4";
         public DateOnly Date { get; set; } = new(2026, 12, 6);
+        public bool Remember { get; set; } = true;
+        public bool Wifi { get; set; } = true;
+        public string? Drink { get; set; } = "beer";
+        public string? Size { get; set; } = "medium";
+        public int Volume { get; set; } = 5;
+        public string? Notes { get; set; } = "Some text here";
     }
 
     private sealed record Cell(int Id);
