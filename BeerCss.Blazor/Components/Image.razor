@@ -1,0 +1,115 @@
+@*
+    The img element with BeerCSS's media classes. `active` is not one of them — it is the site's
+    background-and-text state class — so it stays a caller attribute rather than a parameter.
+*@
+
+@code {
+    /// <summary>The image's source URL. Left out of the markup when unset.</summary>
+    [Parameter]
+    public string? Src { get; set; }
+
+    /// <summary>The image's alternative text. Left out of the markup when unset.</summary>
+    [Parameter]
+    public string? Alt { get; set; }
+
+    /// <summary>
+    /// The box BeerCSS sizes the image into, cropping it to fill: <c>tiny</c> 2rem, <c>small</c>
+    /// 2.5rem, <c>medium</c> 3rem, <c>large</c> 3.5rem and <c>extra</c> 4rem. Null — the default —
+    /// adds no class, so the image keeps the size of its file. <c>medium</c> is a size of its own
+    /// here, which is why this takes a nullable <see cref="Size"/> instead of the
+    /// <see cref="Size.Medium"/>-means-no-class default the other components use.
+    /// </summary>
+    [Parameter]
+    public Size? Size { get; set; }
+
+    /// <summary>
+    /// Fills its container's width. The height comes from <see cref="Size"/> — 100% when unset, and
+    /// 4rem through 20rem for <see cref="Common.Size.Tiny"/> to <see cref="Common.Size.Extra"/> — so a
+    /// responsive image is cropped to that box instead of keeping its aspect ratio.
+    /// </summary>
+    [Parameter]
+    public bool Responsive { get; set; }
+
+    /// <summary>
+    /// BeerCSS's placeholder size: 24rem wide, never wider than its container. The rule only sets
+    /// the width, so the image keeps its own aspect ratio.
+    /// </summary>
+    [Parameter]
+    public bool EmptyState { get; set; }
+
+    /// <summary>Rounds the corners to 0.5rem, or 2rem on a <see cref="Responsive"/> image.</summary>
+    [Parameter]
+    public bool Round { get; set; }
+
+    /// <summary>Crops the image to a circle.</summary>
+    [Parameter]
+    public bool Circle { get; set; }
+
+    /// <summary>Squares the corners, undoing a radius a parent or the form helper would give it.</summary>
+    [Parameter]
+    public bool Square { get; set; }
+
+    /// <summary>
+    /// Fits the image to its container and caps its width, keeping the file's aspect ratio — the one
+    /// sizing the media module has no class for. Renders <c>inline-size: 100%; max-inline-size: …;
+    /// block-size: auto</c>, which is how the home page's logo is capped at the 512px beercss.com's
+    /// own stylesheet gives it.
+    /// </summary>
+    [Parameter]
+    public string? MaxInlineSize { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
+
+    /// <summary>
+    /// The size class. <see cref="Common.SizeExtensions.ToCssClass"/> leaves
+    /// <see cref="Common.Size.Medium"/> out because it is the base size of the components that use
+    /// it; for an image the bare element is the base, so every size names a class.
+    /// </summary>
+    private string SizeClass => Size switch
+    {
+        Common.Size.Tiny => "tiny",
+        Common.Size.Small => "small",
+        Common.Size.Medium => "medium",
+        Common.Size.Large => "large",
+        Common.Size.Extra => "extra",
+        _ => string.Empty,
+    };
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass(SizeClass)
+        .AddClass("responsive", Responsive)
+        .AddClass("empty-state", EmptyState)
+        .AddClass("round", Round)
+        .AddClass("circle", Circle)
+        .AddClass("square", Square)
+        .AddClassFromAttributes(AdditionalAttributes);
+
+    /// <summary>
+    /// The cap, and the caller's own <c>style</c> beside it: the attribute below overrides the one
+    /// the splatted attributes would have written, so the caller's declarations have to be merged in
+    /// rather than dropped.
+    /// </summary>
+    private string? Style
+    {
+        get
+        {
+            var declarations = new List<string>(2);
+
+            if (AdditionalAttributes.TryGetValue("style", out var style)
+                && style?.ToString()?.Trim().TrimEnd(';') is { Length: > 0 } callerStyle)
+            {
+                declarations.Add(callerStyle);
+            }
+
+            if (MaxInlineSize is not null)
+            {
+                declarations.Add($"inline-size: 100%; max-inline-size: {MaxInlineSize}; block-size: auto");
+            }
+
+            return declarations.Count == 0 ? null : string.Join("; ", declarations);
+        }
+    }
+}
+
+<img @attributes="AdditionalAttributes" src="@Src" alt="@Alt" class="@CssClass" style="@Style" />
