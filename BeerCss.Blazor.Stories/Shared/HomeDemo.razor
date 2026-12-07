@@ -7,8 +7,8 @@
     https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
     is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
     titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
-    `large-space` spacers rather than dividers. The raw BeerCSS classes left in it are listed in
-    the PR: the hero's `black-text middle-align center-align` block and `active` on the logo.
+    `large-space` spacers rather than dividers. What is still raw BeerCSS is listed in the PR:
+    `active` on the logo, and the inline size beercss.com takes from its own app stylesheet.
 
     The page renders its own <Beer> so the app bar and the drawer's left rail land in the page grid
     the way they do on the site; the storybook layout already supplies a <Beer> around the canvas,
@@ -19,19 +19,19 @@
 <Beer Mode="@StoryQuery.ReadMode(Navigation)" NavBar="_drawer" AppBar="_appBar">
     <DialogProvider>
         <SnackbarProvider>
-            <div class="black-text middle-align center-align">
+            <Align TextColor="TextColor.Black" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
                 <div>
-                    <div class="medium-height middle-align center-align">
+                    <Align Height="HeightSize.Medium" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
                         @* The site sizes #logo from its own app stylesheet (512px at a 1280px viewport);
                            BeerCSS alone leaves it at the file's 986x484. *@
                         <img id="logo" class="active" src="logo.png" alt="BeerCSS"
                              style="inline-size: 100%; max-inline-size: 32rem; block-size: auto;" />
-                    </div>
+                    </Align>
                     <H2 Scale="5" Alignment="HeadingAlignment.Center">Build material design</H2>
                     <H2 Scale="6" Alignment="HeadingAlignment.Center">in record time</H2>
                     <H2 Scale="5" Alignment="HeadingAlignment.Center">without stress for devs</H2>
                 </div>
-            </div>
+            </Align>
 
             <div id="begin">
                 <Spacer Spacing="Space.Small" />

@@ -1,4 +1,4 @@
-﻿@code {
+@code {
     [Parameter]
     public VerticalPosition Vertical { get; set; }
 
@@ -7,6 +7,20 @@
 
     [Parameter]
     public bool Padding { get; set; }
+
+    /// <summary>
+    /// BeerCSS's text-colour helper. <see cref="Common.TextColor.Default"/> leaves the text the colour
+    /// it inherits.
+    /// </summary>
+    [Parameter]
+    public TextColor TextColor { get; set; }
+
+    /// <summary>
+    /// BeerCSS's height helper: <c>small-height</c> is 12rem, <c>medium-height</c> 24rem and
+    /// <c>large-height</c> 36rem. <see cref="Common.HeightSize.Default"/> leaves the height alone.
+    /// </summary>
+    [Parameter]
+    public HeightSize Height { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
@@ -17,6 +31,8 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass($"{Vertical.ToString().ToLower()}-align")
         .AddClass($"{Horizontal.ToString().ToLower()}-align")
+        .AddClass(TextColor.ToCssClass())
+        .AddClass(Height.ToCssClass())
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
