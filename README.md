@@ -321,9 +321,9 @@ The page follows the live markup. The hero is an `Align` with `TextColor.Black`,
 text colour and alignment nor the logo's height is hand-written. The site's yellow band is the hero
 itself: the same `yellow4` class and the same `100vh` size and `-6rem` top margin as the empty
 `absolute` band the site paints behind it, kept on the hero so the section stays in the flow. The rail
-and the mobile bar are one `NavBar`, with the site's index of sections on the rail and its five
-destinations in the bar, and the page's top bar is the site's fixed header holding a `Toolbar` pill
-rather than an `AppBar`. The headings are
+and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
+the site's five destinations (Install, Explore, Top, Bottom and Code). The page's top bar is the site's
+fixed header holding a `Toolbar` pill rather than an `AppBar`. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
 `Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
@@ -338,10 +338,10 @@ sit in: `active` on the logo; the `yellow4` band and the swatches below `primary
 (`primary-container`, `primary-border` and `primary-text`, with the `Card` beside them taking the
 `primary` fill); the rail's `extend square round` Get started button, which `Button` cannot carry
 because it adds its own `button` class; and the `header` and `margin` div the toolbar pill sits in.
-The pill's GitHub mark is an inline `svg` because no ligature draws it, and it is the one thing on the
-page that does not draw: BeerCSS fills an `i > svg` from the `i`'s box, which the site sizes from a
-ligature, and the mark has none, so the pill carries the link's empty slot. Its mode button shows the
-icon without switching anything: the canvas takes its mode from the URL.
+The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
+the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
+property that the attribute maps to, so the path also carries `style="d: path(…)"`. Its mode button shows
+the icon without switching anything: the canvas takes its mode from the URL.
 
 - [x] Align
 - [x] Appbar

@@ -640,14 +640,16 @@
         <div class="margin">
             <Toolbar class="primary elevate min">
                 <Image Src="favicon.png" Alt="" Circle />
-                @* The site's own mark: a brand path, because no ligature draws it. It is a direct child of
-                   the button, where the stylesheet sizes an `svg` to 1.5rem, rather than in the site's `i`,
-                   whose absolutely positioned `svg` is filled from a ligature this one does not have. The
-                   slot is drawn empty either way; the README's Coverage section says so. *@
-                <a class="button transparent circle" href="https://github.com/beercss/beercss" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path>
-                    </svg>
+                @* The site's own mark in the site's own shape: a brand path inside an `i`, because no ligature
+                   draws it. The path also carries its geometry as the CSS `d` property: the scoped BeerCSS
+                   build opens with `:is(.beer, beer-css) * { all: revert }`, and `all` resets `d`, so the
+                   attribute alone leaves the mark, and every other inline shape in the canvas, empty. *@
+                <a class="button transparent circle" href="https://github.com/beercss/beercss" target="_self" aria-label="GitHub">
+                    <i>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="@GitHubMark" style="d: path('@GitHubMark')"></path>
+                        </svg>
+                    </i>
                 </a>
                 <Button Transparent Circle><Icon>palette</Icon></Button>
                 <Button Transparent Circle><Icon>collections</Icon></Button>
@@ -658,8 +660,8 @@
         </div>
     </header>;
 
-    // The rail is the page's index, so it lists this page's sections; the mobile bar is the site's own
-    // five destinations rather than the index, which is why it is passed separately.
+    // The rail indexes this page's own sections — the story's list, not the site's; the mobile bar carries
+    // the site's five destinations instead, which is why it is passed separately.
     private readonly (string Label, string Target)[] _sections =
     [
         ("Navigations", "navigations"),
@@ -687,6 +689,7 @@
 
     // The site's rail header adds one destination beside the toggle; `extend square round` is the shape
     // no wrapper draws, since `Button` would add its own `button` class to it.
+    private const string GitHubMark = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z";
     private RenderFragment _railHeader => @<button class="extend square round" type="button"><Icon>code</Icon><span>Get started</span></button>;
 
     private RenderFragment _drawer => @<NavBar Scroll Expanded id="navigation-rail1" Header="_railHeader">
