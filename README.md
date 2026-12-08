@@ -192,6 +192,30 @@ Only the element changes. BeerCSS gives `header` and `footer` their own rows in 
 the component could add. The bottom navigation is a different thing: it is `<NavBar>`'s `nav.bottom`,
 the row below the footer.
 
+### Nav bars
+
+`NavBar` is both navigations BeerCSS builds from one component: the rail the page grid sets beside
+`main` — `nav.m.l.left`, with a header whose button expands it — and the mobile bar below it,
+`nav.s.bottom`. `ChildContent` is the rail's items, and the bar shows them too unless `BottomContent`
+gives it a list of its own, which is how beercss.com's home page has an index of sections above and
+five destinations below:
+
+```razor
+<NavBar Scroll Expanded Header="_railHeader">
+    <ChildContent>
+        <a href="#buttons"><i>widgets</i><span>Buttons</span></a>
+    </ChildContent>
+    <BottomContent>
+        <a href="#begin"><i>home</i><span>Install</span></a>
+    </BottomContent>
+</NavBar>
+```
+
+`Expanded` starts the rail at BeerCSS's `max` — the wide rail with its labels — instead of the `min`
+the header's button expands it from, and `Scroll` keeps an index taller than the viewport inside it.
+Both are the rail's alone: the bar has one shape. Unmatched attributes land on the rail, which is
+where a page's `id` belongs.
+
 ### Shape
 
 `Shape` adds its class by rewriting the one literal element you put inside it:
@@ -285,15 +309,21 @@ neither renders closed and reserves nothing.
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
-[beercss.com](https://www.beercss.com) from components only — app bar, drawer, hero, navigations,
-buttons, FABs and split buttons, badges, cards, chips, lists and expansions, progress, steppers, tabs,
-tooltips, fieldsets and fields, menu, the three dialogs and the snackbar trigger, table, typography,
-colours, containers, utilities, grid and footer — so anything the page needs that the wrappers cannot
-express shows up as hand-written BeerCSS markup in that story.
+[beercss.com](https://www.beercss.com) from components only — the site's chrome (navigation rail,
+mobile bar and floating toolbar pill), hero, navigations, buttons, FABs and split buttons, badges,
+cards, chips, lists and expansions, progress, steppers, tabs, tooltips, fieldsets and fields, menu, the
+three dialogs and the snackbar trigger, table, typography, colours, containers, utilities, grid and the
+two app bars — so anything the page needs that the wrappers cannot express shows up as hand-written
+BeerCSS markup in that story.
 
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
-text colour and alignment nor the logo's height is hand-written. The headings are
+text colour and alignment nor the logo's height is hand-written. The site's yellow band is the hero
+itself: the same `yellow4` class and the same `100vh` size and `-6rem` top margin as the empty
+`absolute` band the site paints behind it, kept on the hero so the section stays in the flow. The rail
+and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
+the site's five destinations (Install, Explore, Top, Bottom and Code). The page's top bar is the site's
+fixed header holding a `Toolbar` pill rather than an `AppBar`. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
 `Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
@@ -303,9 +333,15 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 `TextArea` — the `Modal` and `Sheet` beside the default dialog, and the colour, container and utility
 sections.
 
-The only hand-written BeerCSS left is the `active` state class on the logo and the colour swatches
-below `primary`: there is no wrapper for `primary-container`, `primary-border` or `primary-text`, so
-those three sit in the markup as classes, and the `Card` beside them takes the `primary` fill.
+The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
+sit in: `active` on the logo; the `yellow4` band and the swatches below `primary`
+(`primary-container`, `primary-border` and `primary-text`, with the `Card` beside them taking the
+`primary` fill); the rail's `extend square round` Get started button, which `Button` cannot carry
+because it adds its own `button` class; and the `header` and `margin` div the toolbar pill sits in.
+The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
+the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
+property that the attribute maps to, so the path also carries `style="d: path(…)"`. Its mode button shows
+the icon without switching anything: the canvas takes its mode from the URL.
 
 - [x] Align
 - [x] Appbar

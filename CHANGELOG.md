@@ -130,6 +130,14 @@ minor versions, and existing shorthand parameters keep working.
   wrapped 12rem `padding-block-end`, and a third menu story shows the room it leaves.
 - **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
   `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
+- **`NavBar`** — `BottomContent` gives the mobile bar its own items instead of the rail's, which is
+  what beercss.com's home page needs: its rail is the index of sections and its bar is five
+  destinations. `Expanded` starts the rail at BeerCSS's `max` — the wide rail with its labels —
+  instead of the `min` the header's button expands it from, `Scroll` keeps an index taller than the
+  viewport inside the rail, and unmatched attributes land on the rail, so a page can give it the `id`
+  its script looks for. The home page's chrome is one of these instead of a drawer of eight unrelated
+  links, and the page's own floating header is a `Toolbar` pill inside that header rather than an
+  `AppBar`.
 
 ### Rendering change
 

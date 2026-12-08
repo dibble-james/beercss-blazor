@@ -1,17 +1,65 @@
 @code {
+    /// <summary>
+    /// The rail's items. The mobile bar shows them too, unless <see cref="BottomContent"/> gives the
+    /// bar a list of its own.
+    /// </summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// The mobile bar's items, when they are not the rail's. BeerCSS renders both navigations from the
+    /// one component — a <c>nav.left</c> the page grid puts beside <c>main</c>, and a <c>nav.bottom</c>
+    /// below it — but a page gives them different lists: beercss.com puts an index of sections on its
+    /// rail and five destinations in its bar. Left out, the bar keeps the rail's items.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? BottomContent { get; set; }
+
+    /// <summary>Goes into the rail's <c>header</c>, after the button that expands and collapses it.</summary>
     [Parameter]
     public RenderFragment? Header { get; set; }
 
-    private bool Open { get; set; } = false;
+    /// <summary>
+    /// Starts the rail expanded — BeerCSS's <c>max</c>, the wide rail with its labels — rather than at
+    /// the <c>min</c> the header's button expands it from.
+    /// </summary>
+    [Parameter]
+    public bool Expanded { get; set; }
+
+    /// <summary>
+    /// Lets the rail scroll, so an index longer than the viewport stays inside it instead of running
+    /// past the edge.
+    /// </summary>
+    [Parameter]
+    public bool Scroll { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
+    private bool Open { get; set; }
 
     private CssBuilder CssClass => new CssBuilder()
-        .AddClass("max", Open);
+        .AddClass("m l left")
+        .AddClass("scroll", Scroll)
+        .AddClass("max", Open)
+        .AddClassFromAttributes(AdditionalAttributes);
+
+    /// <summary>
+    /// The caller's attributes without their <c>class</c>, which <see cref="CssClass"/> has already
+    /// merged. An attribute splat holding <c>class</c> beside the explicit one would otherwise leave
+    /// only one of the two on the rail.
+    /// </summary>
+    private Dictionary<string, object> Attributes()
+    {
+        Dictionary<string, object> attributes = new(AdditionalAttributes);
+        attributes.Remove("class");
+        return attributes;
+    }
+
+    protected override void OnInitialized() => Open = Expanded;
 }
 
-<nav class="m l left @CssClass">
+<nav @attributes="Attributes()" class="@CssClass">
   <header>
     <button class="extra circle transparent" @onclick="() => Open = !Open">
       <i>
@@ -23,5 +71,5 @@
   @ChildContent
 </nav>
 <nav class="s bottom">
-  @ChildContent
+  @(BottomContent ?? ChildContent)
 </nav>
