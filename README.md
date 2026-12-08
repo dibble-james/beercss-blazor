@@ -340,8 +340,9 @@ sit in: `active` on the logo; the `yellow4` band and the swatches below `primary
 because it adds its own `button` class; and the `header` and `margin` div the toolbar pill sits in.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
-property that the attribute maps to, so the path also carries `style="d: path(…)"`. Its mode button shows
-the icon without switching anything: the canvas takes its mode from the URL.
+property that the attribute maps to, so the path also carries `style="d: path(…)"`. The Media story's
+triangle is an inline `svg` for the same reason and carries its outline the same way. The pill's mode
+button shows the icon without switching anything: the canvas takes its mode from the URL.
 
 - [x] Align
 - [x] Appbar

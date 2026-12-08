@@ -16,8 +16,11 @@
         <img class="medium round" src="favicon.png" alt="Round" />
         <img class="medium circle" src="favicon.png" alt="Circle" />
         <img class="medium square" src="favicon.png" alt="Square" />
+        @* The shape needs its geometry as the CSS `d` property as well: the scoped BeerCSS build opens
+           with `:is(.beer, beer-css) * { all: revert }`, and `all` resets `d`, so the attribute alone
+           leaves the triangle empty. *@
         <svg class="medium" viewBox="0 0 24 24" role="img" aria-label="Triangle">
-            <path d="M12 2 2 22h20z" />
+            <path d="M12 2 2 22h20z" style="d: path('M12 2 2 22h20z')" />
         </svg>
         <video class="medium" poster="favicon.png"></video>
     </p>
