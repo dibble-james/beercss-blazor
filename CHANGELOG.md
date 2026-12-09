@@ -128,6 +128,11 @@ minor versions, and existing shorthand parameters keep working.
   takes any CSS length rather than a size, because the popup's height is the item count's worth, and
   a caller's own `style` is merged beside it. The home page's menu is one of these instead of a
   wrapped 12rem `padding-block-end`, and a third menu story shows the room it leaves.
+- **`Button`** — `Unstyled` drops BeerCSS's `button` class, so the element keeps only the classes the
+  other parameters ask for, and `Square` adds the module's `square`. A rail's header control is the
+  site's chip — the shape helpers with no button rules — so the home story's Get started button is one
+  of these instead of a hand-written `<button>`. Both are off by default, so an ordinary `Button`
+  renders the markup it did.
 - **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
   `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
 - **`NavBar`** — `BottomContent` gives the mobile bar its own items instead of the rail's, which is

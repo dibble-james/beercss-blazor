@@ -322,7 +322,9 @@ text colour and alignment nor the logo's height is hand-written. The site's yell
 itself: the same `yellow4` class and the same `100vh` size and `-6rem` top margin as the empty
 `absolute` band the site paints behind it, kept on the hero so the section stays in the flow. The rail
 and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
-the site's five destinations (Install, Explore, Top, Bottom and Code). The page's top bar is the site's
+the site's five destinations (Install, Explore, Top, Bottom and Code). Its header's Get started control
+is a `Button` with `Unstyled`, `Square` and `Rounding="Round"`, which is the site's chip: the shape
+helpers without the `button` class. The page's top bar is the site's
 fixed header holding a `Toolbar` pill rather than an `AppBar`. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
@@ -336,8 +338,7 @@ sections.
 The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
 sit in: `active` on the logo; the `yellow4` band and the swatches below `primary`
 (`primary-container`, `primary-border` and `primary-text`, with the `Card` beside them taking the
-`primary` fill); the rail's `extend square round` Get started button, which `Button` cannot carry
-because it adds its own `button` class; and the `header` and `margin` div the toolbar pill sits in.
+`primary` fill); and the `header` and `margin` div the toolbar pill sits in.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
 property that the attribute maps to, so the path also carries `style="d: path(…)"`. The Media story's

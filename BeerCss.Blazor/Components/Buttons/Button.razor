@@ -18,6 +18,18 @@
     [Parameter]
     public bool Circle { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>square</c>, which sizes the button to its slot and squares its corners.</summary>
+    [Parameter]
+    public bool Square { get; set; }
+
+    /// <summary>
+    /// Drops BeerCSS's <c>button</c> class, so the element keeps only the classes the other parameters
+    /// ask for. A rail's header control is a chip built from the shape helpers, and the button's own
+    /// rules would draw it as a button.
+    /// </summary>
+    [Parameter]
+    public bool Unstyled { get; set; }
+
     /// <summary>
     /// Corner rounding, covering every v5 combination. <see cref="Rounding.LeftRound"/> and
     /// <see cref="Rounding.RightRound"/> are for the edge buttons of a <c>Group</c>.
@@ -69,12 +81,13 @@
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
     private CssBuilder CssClass => new CssBuilder()
-        .AddClass("button")
+        .AddClass("button", () => !Unstyled)
         .AddClass("fill", Fill)
         .AddClass("responsive", Responsive)
         .AddClass("border", Border)
         .AddClass("transparent", Transparent)
         .AddClass("circle", Circle)
+        .AddClass("square", Square)
         .AddClass(Rounding.ToCssClass())
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)
