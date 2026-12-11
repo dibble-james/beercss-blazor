@@ -27,19 +27,19 @@
 
         if (step.Title is not null && Orientation == Orientation.Horizontal)
         {
-            <StepperButton Color="Color" Step="step" OnStepSelect="OnStepSelected" />
+            <StepperButton Color="@Color" Step="step" OnStepSelect="OnStepSelected" />
             <div>@step.Title</div>
         }
         else if (step.Title is not null && Orientation == Orientation.Vertical)
         {
             <div class="center-align">
-                <StepperButton Color="Color" Step="step" OnStepSelect="OnStepSelected" />
+                <StepperButton Color="@Color" Step="step" OnStepSelect="OnStepSelected" />
                 <div class="small-margin">@step.Title</div>
             </div>
         }
         else
         {
-            <StepperButton Color="Color" Step="step" OnStepSelect="OnStepSelected" />
+            <StepperButton Color="@Color" Step="step" OnStepSelect="OnStepSelected" />
         }
 
         if (index < orderedSteps.Length - 1)

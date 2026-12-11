@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Chip
+using BeerCss.Blazor.Common;
+
+public partial class Chip : IHaveColor
 {
 }

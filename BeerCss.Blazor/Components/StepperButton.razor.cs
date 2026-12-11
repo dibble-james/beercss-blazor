@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class StepperButton
+using BeerCss.Blazor.Common;
+
+public partial class StepperButton : IHaveColor
 {
 }

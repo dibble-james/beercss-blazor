@@ -81,6 +81,69 @@ public sealed class ButtonTests : BunitContext
         Assert.DoesNotContain("white-text", cut.Find("button").ClassList);
     }
 
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.Secondary, "secondary")]
+    [InlineData(Color.Tertiary, "tertiary")]
+    [InlineData(Color.Error, "error")]
+    public void ColorAddsItsClass(Color color, string expected)
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Color, color))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void ColorKeepsTheCallersClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Color, Color.Primary)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains("primary", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+    }
+
+    [Fact]
+    public void BothFamiliesJoinInOneClassList()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Color, Color.Primary)
+                .Add(x => x.TextColor, TextColor.White))
+            .Find("button");
+
+        Assert.Contains("primary", button.ClassList);
+        Assert.Contains("white-text", button.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheColourClass()
+    {
+        var cut = Render<Button>(b => b
+            .Add(x => x.ChildContent, Label)
+            .Add(x => x.Color, Color.Primary));
+
+        cut.Render();
+
+        Assert.Single(cut.Find("button").ClassList, className => className == "primary");
+    }
+
+    [Fact]
+    public void ADefaultColorAddsNoClass()
+    {
+        var button = Render<Button>(b => b.Add(x => x.ChildContent, Label)).Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
     [Fact]
     public void UnstyledDropsTheButtonClassAndKeepsTheShapeHelpers()
     {
