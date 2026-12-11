@@ -56,7 +56,7 @@
 @if (Scroll)
 {
     <div class="scroll @ScrollCssClass">
-        <table class="@CssClass" @attributes="@AdditionalAttributes">
+        <table @attributes="@AdditionalAttributes" class="@CssClass">
             @if (Header is not null)
             {
                 <thead class="fixed">
@@ -81,7 +81,7 @@
 }
 else
 {
-    <table class="@CssClass" @attributes="@AdditionalAttributes">
+    <table @attributes="@AdditionalAttributes" class="@CssClass">
         @if (Header is not null)
         {
             <thead>
