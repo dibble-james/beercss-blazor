@@ -44,7 +44,8 @@ internal static class ComponentWriter
         }
     }
 
-    private static string Render(ComponentModel model)
+    // Internal so the tests can assert the text without a compilation.
+    internal static string Render(ComponentModel model)
     {
         MemberDeclarationSyntax declaration = Class(model);
 
