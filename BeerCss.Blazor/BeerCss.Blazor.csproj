@@ -36,4 +36,17 @@
     <InternalsVisibleTo Include="BeerCss.Blazor.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BeerCss.Blazor.Generators\BeerCss.Blazor.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\BeerCss.Blazor.Generators\bin\$(Configuration)\netstandard2.0\BeerCss.Blazor.Generators.dll"
+          Pack="true"
+          PackagePath="analyzers/dotnet/cs"
+          Visible="false" />
+  </ItemGroup>
+
 </Project>

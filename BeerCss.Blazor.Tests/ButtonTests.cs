@@ -23,6 +23,50 @@ public sealed class ButtonTests : BunitContext
         Assert.Equal("button", button.GetAttribute("type"));
     }
 
+    [Theory]
+    [InlineData(TextColor.Black, "black-text")]
+    [InlineData(TextColor.White, "white-text")]
+    [InlineData(TextColor.Primary, "primary-text")]
+    [InlineData(TextColor.Secondary, "secondary-text")]
+    [InlineData(TextColor.Tertiary, "tertiary-text")]
+    [InlineData(TextColor.Error, "error-text")]
+    public void TextColorAddsItsClass(TextColor textColor, string expected)
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.TextColor, textColor))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void TextColorKeepsTheCallersClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.TextColor, TextColor.White)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+        Assert.Contains("white-text", button.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheClass()
+    {
+        var cut = Render<Button>(b => b
+            .Add(x => x.ChildContent, Label)
+            .Add(x => x.TextColor, TextColor.White));
+
+        cut.Render();
+
+        Assert.Single(cut.Find("button").ClassList, className => className == "white-text");
+    }
+
     [Fact]
     public void UnstyledDropsTheButtonClassAndKeepsTheShapeHelpers()
     {

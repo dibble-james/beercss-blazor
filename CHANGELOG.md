@@ -5,6 +5,12 @@ minor versions, and existing shorthand parameters keep working.
 
 ## 0.4.0 — unreleased
 
+### Added
+
+- **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
+  `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
+  default. Both now get it from `IHaveTextColor`, and the default adds no class.
+
 ### Removed
 
 - **`Wave`** and **`Ripple`** — the two wrapper components are gone. They added their class by rewriting
