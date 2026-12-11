@@ -68,6 +68,20 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void GoingBackToDefaultDropsTheTextColourClass()
+    {
+        var cut = Render<Button>(b => b
+            .Add(x => x.ChildContent, Label)
+            .Add(x => x.TextColor, TextColor.White));
+
+        cut.Render(b => b
+            .Add(x => x.ChildContent, Label)
+            .Add(x => x.TextColor, TextColor.Default));
+
+        Assert.DoesNotContain("white-text", cut.Find("button").ClassList);
+    }
+
+    [Fact]
     public void UnstyledDropsTheButtonClassAndKeepsTheShapeHelpers()
     {
         var button = Render<Button>(b => b

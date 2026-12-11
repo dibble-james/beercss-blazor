@@ -6,8 +6,10 @@ using System.Text;
 using System.Threading;
 using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace BeerCss.Blazor.Generators;
 
@@ -19,6 +21,13 @@ namespace BeerCss.Blazor.Generators;
 public sealed class HelperParameterGenerator : IIncrementalGenerator
 {
     private const string TextColorInterface = "BeerCss.Blazor.Common.IHaveTextColor";
+    private const string TextColorType = "global::BeerCss.Blazor.Common.TextColor";
+    private const string TextColorExtensionsType = "global::BeerCss.Blazor.Common.TextColorExtensions";
+    private const string ParameterAttribute = "global::Microsoft.AspNetCore.Components.Parameter";
+    private const string ParameterViewType = "global::Microsoft.AspNetCore.Components.ParameterView";
+    private const string TaskType = "global::System.Threading.Tasks.Task";
+    private const string StringListType = "global::System.Collections.Generic.List<string>";
+    private const string ClassDictionaryType = "global::System.Collections.Generic.Dictionary<string, object>";
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -58,79 +67,19 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
             return null;
         }
 
-        var typeParameters = type.TypeParameters.Length == 0
-            ? string.Empty
-            : "<" + string.Join(", ", type.TypeParameters.Select(parameter => parameter.Name)) + ">";
-
         var contract = type.AllInterfaces.First(IsTextColorInterface);
         var declared = contract.GetMembers("TextColor").OfType<IPropertySymbol>().FirstOrDefault();
 
         return new ComponentModel(
-            type.ContainingNamespace.IsGlobalNamespace
-                ? "BeerCss.Blazor.Components"
-                : type.ContainingNamespace.ToDisplayString(),
+            type.ContainingNamespace.IsGlobalNamespace ? null : type.ContainingNamespace.ToDisplayString(),
             type.Name,
-            typeParameters,
-            BuildConstraints(type),
+            type.TypeParameters.Select(TypeParameterModel.From).ToImmutableArray(),
             type.GetMembers("TextColor").OfType<IPropertySymbol>().Any(property => !property.IsStatic),
             declared is null ? string.Empty : Documentation(declared));
     }
 
     private static bool IsTextColorInterface(INamedTypeSymbol type) =>
         type.ToDisplayString() == TextColorInterface;
-
-    private static string BuildConstraints(INamedTypeSymbol type)
-    {
-        if (type.TypeParameters.Length == 0)
-        {
-            return string.Empty;
-        }
-
-        var builder = new StringBuilder();
-
-        foreach (var parameter in type.TypeParameters)
-        {
-            var clauses = new List<string>();
-
-            if (parameter.HasUnmanagedTypeConstraint)
-            {
-                clauses.Add("unmanaged");
-            }
-            else if (parameter.HasValueTypeConstraint)
-            {
-                clauses.Add("struct");
-            }
-
-            if (parameter.HasReferenceTypeConstraint)
-            {
-                clauses.Add("class");
-            }
-
-            if (parameter.HasNotNullConstraint)
-            {
-                clauses.Add("notnull");
-            }
-
-            foreach (var constraint in parameter.ConstraintTypes)
-            {
-                clauses.Add(constraint.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
-            }
-
-            if (parameter.HasConstructorConstraint
-                && !parameter.HasValueTypeConstraint
-                && !parameter.HasUnmanagedTypeConstraint)
-            {
-                clauses.Add("new()");
-            }
-
-            if (clauses.Count > 0)
-            {
-                builder.Append(" where ").Append(parameter.Name).Append(" : ").Append(string.Join(", ", clauses));
-            }
-        }
-
-        return builder.ToString();
-    }
 
     private static string Documentation(IPropertySymbol property)
     {
@@ -141,39 +90,22 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
             return string.Empty;
         }
 
-        try
-        {
-            var root = XDocument.Parse(xml).Root;
+        var root = XDocument.Parse(xml).Root;
 
-            if (root is null)
-            {
-                return string.Empty;
-            }
-
-            var builder = new StringBuilder();
-
-            foreach (var node in root.Nodes())
-            {
-                foreach (var line in node.ToString().Replace("\r\n", "\n").Split('\n'))
-                {
-                    builder.Append("        ///");
-                    var trimmed = line.Trim();
-
-                    if (trimmed.Length > 0)
-                    {
-                        builder.Append(' ').Append(trimmed);
-                    }
-
-                    builder.Append('\n');
-                }
-            }
-
-            return builder.ToString();
-        }
-        catch (Exception)
+        if (root is null)
         {
             return string.Empty;
         }
+
+        // `GetDocumentationCommentXml` resolves every `cref` to a doc-comment ID, so the copy
+        // still binds in the component's namespace, where the interface's usings are absent.
+        var lines = root.Nodes()
+            .SelectMany(node => node.ToString().Replace("\r\n", "\n").Split('\n'))
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .Select(line => "/// " + line);
+
+        return string.Join("\r\n", lines) + "\r\n";
     }
 
     private static void Emit(SourceProductionContext context, ImmutableArray<ComponentModel> models)
@@ -182,7 +114,7 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
 
         foreach (var model in models)
         {
-            var hint = model.Namespace + "." + model.ClassName + ".g.cs";
+            var hint = (model.Namespace is null ? string.Empty : model.Namespace + ".") + model.ClassName + ".g.cs";
 
             if (!written.Add(hint))
             {
@@ -195,96 +127,341 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
 
     private static string Render(ComponentModel model)
     {
-        var builder = new StringBuilder();
-        builder.AppendLine("// <auto-generated/>");
-        builder.AppendLine("#nullable enable");
-        builder.AppendLine();
-        builder.Append("namespace ").Append(model.Namespace).AppendLine();
-        builder.AppendLine("{");
-        builder.Append("    public partial class ").Append(model.ClassName).Append(model.TypeParameters)
-            .Append(model.Constraints).AppendLine();
-        builder.AppendLine("    {");
+        MemberDeclarationSyntax declaration = Class(model);
 
-        if (!model.DeclaresTextColor)
+        if (model.Namespace is not null)
         {
-            builder.Append(model.Documentation);
-            builder.AppendLine("        [global::Microsoft.AspNetCore.Components.Parameter]");
-            builder.AppendLine("        public global::BeerCss.Blazor.Common.TextColor TextColor { get; set; }");
-            builder.AppendLine();
+            declaration = NamespaceDeclaration(ParseName(model.Namespace))
+                .WithMembers(SingletonList(declaration));
         }
 
-        builder.AppendLine("        private string VariantClasses()");
-        builder.AppendLine("        {");
-        builder.AppendLine("            var classes = new global::System.Collections.Generic.List<string>();");
-        builder.AppendLine("            var textColor = global::BeerCss.Blazor.Common.TextColorExtensions.ToCssClass(TextColor);");
-        builder.AppendLine("            if (!string.IsNullOrEmpty(textColor))");
-        builder.AppendLine("            {");
-        builder.AppendLine("                classes.Add(textColor);");
-        builder.AppendLine("            }");
-        builder.AppendLine();
-        builder.AppendLine("            return string.Join(\" \", classes);");
-        builder.AppendLine("        }");
-        builder.AppendLine();
-        builder.AppendLine("        public override async global::System.Threading.Tasks.Task SetParametersAsync(global::Microsoft.AspNetCore.Components.ParameterView parameters)");
-        builder.AppendLine("        {");
-        builder.AppendLine("            parameters.TryGetValue<string>(\"class\", out var callerClass);");
-        builder.AppendLine("            await base.SetParametersAsync(parameters);");
-        builder.AppendLine();
-        builder.AppendLine("            var classes = new global::System.Collections.Generic.List<string>();");
-        builder.AppendLine("            if (!string.IsNullOrWhiteSpace(callerClass))");
-        builder.AppendLine("            {");
-        builder.AppendLine("                classes.Add(callerClass);");
-        builder.AppendLine("            }");
-        builder.AppendLine();
-        builder.AppendLine("            var variants = VariantClasses();");
-        builder.AppendLine("            if (!string.IsNullOrWhiteSpace(variants))");
-        builder.AppendLine("            {");
-        builder.AppendLine("                classes.Add(variants);");
-        builder.AppendLine("            }");
-        builder.AppendLine();
-        builder.AppendLine("            if (classes.Count == 0)");
-        builder.AppendLine("            {");
-        builder.AppendLine("                return;");
-        builder.AppendLine("            }");
-        builder.AppendLine();
-        builder.AppendLine("            var attributes = new global::System.Collections.Generic.Dictionary<string, object>(AdditionalAttributes);");
-        builder.AppendLine("            attributes[\"class\"] = string.Join(\" \", classes);");
-        builder.AppendLine("            AdditionalAttributes = attributes;");
-        builder.AppendLine("        }");
-        builder.AppendLine("    }");
-        builder.AppendLine("}");
-
-        return builder.ToString();
+        return CompilationUnit()
+            .WithMembers(SingletonList(declaration))
+            .NormalizeWhitespace()
+            .WithLeadingTrivia(
+                TriviaList(Comment("// <auto-generated/>"), EndOfLine("\r\n"))
+                    .AddRange(ParseLeadingTrivia("#nullable enable\r\n")))
+            .ToFullString();
     }
+
+    private static ClassDeclarationSyntax Class(ComponentModel model)
+    {
+        var declaration = ClassDeclaration(model.ClassName)
+            .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword), Token(SyntaxKind.PartialKeyword)));
+
+        if (model.TypeParameters.Length > 0)
+        {
+            declaration = declaration.WithTypeParameterList(
+                TypeParameterList(SeparatedList(model.TypeParameters.Select(parameter => TypeParameter(parameter.Name)))));
+        }
+
+        var clauses = model.TypeParameters
+            .Where(parameter => parameter.Constraints.Length > 0)
+            .Select(parameter => TypeParameterConstraintClause(
+                IdentifierName(parameter.Name),
+                SeparatedList(parameter.Constraints.Select(Constraint))))
+            .ToArray();
+
+        if (clauses.Length > 0)
+        {
+            declaration = declaration.WithConstraintClauses(List(clauses));
+        }
+
+        return declaration.WithMembers(List(Members(model)));
+    }
+
+    private static IEnumerable<MemberDeclarationSyntax> Members(ComponentModel model)
+    {
+        if (!model.DeclaresTextColor)
+        {
+            yield return TextColorProperty(model);
+        }
+
+        yield return VariantClassesMethod();
+        yield return SetParametersMethod();
+    }
+
+    private static PropertyDeclarationSyntax TextColorProperty(ComponentModel model) =>
+        PropertyDeclaration(ParseTypeName(TextColorType), Identifier("TextColor"))
+            .WithAttributeLists(SingletonList(
+                AttributeList(SingletonSeparatedList(Attribute(ParseName(ParameterAttribute))))))
+            .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword)))
+            .WithAccessorList(AccessorList(List(new[]
+            {
+                AccessorDeclaration(SyntaxKind.GetAccessorDeclaration)
+                    .WithSemicolonToken(Token(SyntaxKind.SemicolonToken)),
+                AccessorDeclaration(SyntaxKind.SetAccessorDeclaration)
+                    .WithSemicolonToken(Token(SyntaxKind.SemicolonToken)),
+            })))
+            .WithLeadingTrivia(ParseLeadingTrivia(model.Documentation));
+
+    private static MethodDeclarationSyntax VariantClassesMethod()
+    {
+        var classes = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("classes")).WithInitializer(
+                    EqualsValueClause(
+                        ObjectCreationExpression(ParseTypeName(StringListType))
+                            .WithArgumentList(ArgumentList())))));
+
+        var textColor = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("textColor")).WithInitializer(
+                    EqualsValueClause(
+                        StaticCall(TextColorExtensionsType, "ToCssClass", IdentifierName("TextColor"))))));
+
+        var addClass = IfNotWhiteSpace(
+            "textColor",
+            ExpressionStatement(Call(IdentifierName("classes"), "Add", IdentifierName("textColor"))));
+
+        var @return = ReturnStatement(Call(StringType, "Join", Text(" "), IdentifierName("classes")));
+
+        return MethodDeclaration(PredefinedType(Token(SyntaxKind.StringKeyword)), Identifier("VariantClasses"))
+            .WithModifiers(TokenList(Token(SyntaxKind.PrivateKeyword)))
+            .WithBody(Block(classes, textColor, addClass, @return));
+    }
+
+    private static MethodDeclarationSyntax SetParametersMethod()
+    {
+        var readClass = ExpressionStatement(Call(
+            IdentifierName("parameters"),
+            GenericName("TryGetValue").WithTypeArgumentList(TypeArgumentList(
+                SingletonSeparatedList<TypeSyntax>(StringType))),
+            Argument(Text("class")),
+            Argument(DeclarationExpression(
+                    IdentifierName("var"),
+                    SingleVariableDesignation(Identifier("callerClass"))))
+                .WithRefKindKeyword(Token(SyntaxKind.OutKeyword))));
+
+        // Whether the view carries the attributes tells a class the caller passed from one this method
+        // wrote on an earlier render: `base` only assigns what the view carries, so a missing dictionary
+        // leaves the old one, with the old class, in place.
+        var readAttributes = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("hasCallerAttributes")).WithInitializer(
+                    EqualsValueClause(Call(
+                        IdentifierName("parameters"),
+                        GenericName("TryGetValue").WithTypeArgumentList(TypeArgumentList(
+                            SingletonSeparatedList<TypeSyntax>(PredefinedType(Token(SyntaxKind.ObjectKeyword))))),
+                        Argument(Text("AdditionalAttributes")),
+                        Argument(DeclarationExpression(IdentifierName("var"), DiscardDesignation()))
+                            .WithRefKindKeyword(Token(SyntaxKind.OutKeyword)))))));
+
+        var callBase = ExpressionStatement(AwaitExpression(
+            Call(BaseExpression(), "SetParametersAsync", IdentifierName("parameters"))));
+
+        var classes = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("classes")).WithInitializer(
+                    EqualsValueClause(
+                        ObjectCreationExpression(ParseTypeName(StringListType))
+                            .WithArgumentList(ArgumentList())))));
+
+        var addCallerClass = IfNotWhiteSpace(
+            "callerClass",
+            ExpressionStatement(Call(IdentifierName("classes"), "Add", IdentifierName("callerClass"))));
+
+        var variants = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("variants")).WithInitializer(
+                    EqualsValueClause(InvocationExpression(IdentifierName("VariantClasses"))))));
+
+        var addVariants = IfNotWhiteSpace(
+            "variants",
+            ExpressionStatement(Call(IdentifierName("classes"), "Add", IdentifierName("variants"))));
+
+        var keepCallerClass = BinaryExpression(
+            SyntaxKind.LogicalOrExpression,
+            IdentifierName("hasCallerAttributes"),
+            PrefixUnaryExpression(
+                SyntaxKind.LogicalNotExpression,
+                Call(IdentifierName("AdditionalAttributes"), "ContainsKey", Text("class"))));
+
+        var dropClass = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("withoutClass")).WithInitializer(
+                    EqualsValueClause(
+                        ObjectCreationExpression(ParseTypeName(ClassDictionaryType)).WithArgumentList(
+                            ArgumentList(SingletonSeparatedList(
+                                Argument(IdentifierName("AdditionalAttributes")))))))));
+
+        var removeClass = ExpressionStatement(Call(IdentifierName("withoutClass"), "Remove", Text("class")));
+
+        var writeWithoutClass = ExpressionStatement(AssignmentExpression(
+            SyntaxKind.SimpleAssignmentExpression,
+            IdentifierName("AdditionalAttributes"),
+            IdentifierName("withoutClass")));
+
+        var empty = IfStatement(
+            BinaryExpression(
+                SyntaxKind.EqualsExpression,
+                MemberAccessExpression(
+                    SyntaxKind.SimpleMemberAccessExpression,
+                    IdentifierName("classes"),
+                    IdentifierName("Count")),
+                LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal(0))),
+            Block(
+                IfStatement(keepCallerClass, Block(ReturnStatement())),
+                dropClass,
+                removeClass,
+                writeWithoutClass,
+                ReturnStatement()));
+
+        var attributes = LocalDeclarationStatement(
+            VariableDeclaration(IdentifierName("var")).AddVariables(
+                VariableDeclarator(Identifier("attributes")).WithInitializer(
+                    EqualsValueClause(
+                        ObjectCreationExpression(ParseTypeName(ClassDictionaryType)).WithArgumentList(
+                            ArgumentList(SingletonSeparatedList(
+                                Argument(IdentifierName("AdditionalAttributes")))))))));
+
+        var setClass = ExpressionStatement(AssignmentExpression(
+            SyntaxKind.SimpleAssignmentExpression,
+            ElementAccessExpression(IdentifierName("attributes")).WithArgumentList(
+                BracketedArgumentList(SingletonSeparatedList(Argument(Text("class"))))),
+            Call(StringType, "Join", Text(" "), IdentifierName("classes"))));
+
+        var writeAttributes = ExpressionStatement(AssignmentExpression(
+            SyntaxKind.SimpleAssignmentExpression,
+            IdentifierName("AdditionalAttributes"),
+            IdentifierName("attributes")));
+
+        return MethodDeclaration(ParseTypeName(TaskType), Identifier("SetParametersAsync"))
+            .WithModifiers(TokenList(
+                Token(SyntaxKind.PublicKeyword),
+                Token(SyntaxKind.OverrideKeyword),
+                Token(SyntaxKind.AsyncKeyword)))
+            .WithParameterList(ParameterList(SingletonSeparatedList(
+                Parameter(Identifier("parameters")).WithType(ParseTypeName(ParameterViewType)))))
+            .WithBody(Block(
+                readClass,
+                readAttributes,
+                callBase,
+                classes,
+                addCallerClass,
+                variants,
+                addVariants,
+                empty,
+                attributes,
+                setClass,
+                writeAttributes));
+    }
+
+    private static IfStatementSyntax IfNotWhiteSpace(string name, StatementSyntax body) =>
+        IfStatement(
+            PrefixUnaryExpression(
+                SyntaxKind.LogicalNotExpression,
+                Call(StringType, "IsNullOrWhiteSpace", IdentifierName(name))),
+            Block(body));
+
+    private static TypeParameterConstraintSyntax Constraint(string constraint) => constraint switch
+    {
+        "class" => ClassOrStructConstraint(SyntaxKind.ClassConstraint),
+        "struct" => ClassOrStructConstraint(SyntaxKind.StructConstraint),
+        "unmanaged" => ClassOrStructConstraint(SyntaxKind.StructConstraint)
+            .WithClassOrStructKeyword(Token(SyntaxKind.UnmanagedKeyword)),
+        "notnull" => TypeConstraint(IdentifierName("notnull")),
+        "new()" => ConstructorConstraint(),
+        _ => TypeConstraint(ParseTypeName(constraint)),
+    };
+
+    private static PredefinedTypeSyntax StringType => PredefinedType(Token(SyntaxKind.StringKeyword));
+
+    private static InvocationExpressionSyntax StaticCall(string type, string method, params ExpressionSyntax[] arguments) =>
+        Call(ParseName(type), method, arguments);
+
+    private static InvocationExpressionSyntax Call(
+        ExpressionSyntax target,
+        string method,
+        params ExpressionSyntax[] arguments) =>
+        Call(target, IdentifierName(method), arguments.Select(argument => Argument(argument)).ToArray());
+
+    private static InvocationExpressionSyntax Call(
+        ExpressionSyntax target,
+        SimpleNameSyntax method,
+        params ArgumentSyntax[] arguments) =>
+        InvocationExpression(MemberAccessExpression(
+                SyntaxKind.SimpleMemberAccessExpression,
+                target,
+                method))
+            .WithArgumentList(ArgumentList(SeparatedList(arguments)));
+
+    private static LiteralExpressionSyntax Text(string value) =>
+        LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(value));
 
     private sealed class ComponentModel
     {
         public ComponentModel(
-            string @namespace,
+            string? @namespace,
             string className,
-            string typeParameters,
-            string constraints,
+            ImmutableArray<TypeParameterModel> typeParameters,
             bool declaresTextColor,
             string documentation)
         {
             Namespace = @namespace;
             ClassName = className;
             TypeParameters = typeParameters;
-            Constraints = constraints;
             DeclaresTextColor = declaresTextColor;
             Documentation = documentation;
         }
 
-        public string Namespace { get; }
+        public string? Namespace { get; }
 
         public string ClassName { get; }
 
-        public string TypeParameters { get; }
-
-        public string Constraints { get; }
+        public ImmutableArray<TypeParameterModel> TypeParameters { get; }
 
         public bool DeclaresTextColor { get; }
 
         public string Documentation { get; }
+    }
+
+    private sealed class TypeParameterModel
+    {
+        private TypeParameterModel(string name, ImmutableArray<string> constraints)
+        {
+            Name = name;
+            Constraints = constraints;
+        }
+
+        public string Name { get; }
+
+        public ImmutableArray<string> Constraints { get; }
+
+        public static TypeParameterModel From(ITypeParameterSymbol parameter)
+        {
+            var constraints = ImmutableArray.CreateBuilder<string>();
+
+            if (parameter.HasUnmanagedTypeConstraint)
+            {
+                constraints.Add("unmanaged");
+            }
+            else if (parameter.HasValueTypeConstraint)
+            {
+                constraints.Add("struct");
+            }
+
+            if (parameter.HasReferenceTypeConstraint)
+            {
+                constraints.Add("class");
+            }
+
+            if (parameter.HasNotNullConstraint)
+            {
+                constraints.Add("notnull");
+            }
+
+            constraints.AddRange(parameter.ConstraintTypes.Select(
+                constraint => constraint.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)));
+
+            if (parameter.HasConstructorConstraint
+                && !parameter.HasValueTypeConstraint
+                && !parameter.HasUnmanagedTypeConstraint)
+            {
+                constraints.Add("new()");
+            }
+
+            return new TypeParameterModel(parameter.Name, constraints.ToImmutable());
+        }
     }
 }
