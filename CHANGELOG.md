@@ -42,6 +42,13 @@ minor versions, and existing shorthand parameters keep working.
   `onchange` handler, which is what the script already expected to find there. The field is still
   empty until a file is chosen, because the script clears the twin when the file input holds no
   files, so the `FileField` markup is the only thing that changes and its baselines stay as they are.
+- **`Group`**, **`Split`**, **`Tooltip`** and **`AppBar`** — a caller's `class` replaced the component's
+  own classes. Each wrote `class="@CssClass"` before `@attributes`, and the `class` inside that
+  dictionary is the caller's raw string, so the later attribute won: `<Group class="border">` rendered
+  `border` alone, with no `group`; `Split` lost `group split`, `Tooltip` lost `chip circle`, and
+  `AppBar` lost `primary-container`. The four now write `@attributes` first and `class` last, like the
+  other components, so the caller's classes sit beside the component's. A caller who passes no `class`
+  sees no difference.
 - **`Menu`** — `bottom` is keyed on `VerticalPosition.Bottom` rather than `Top`, so the default
   `Vertical` emits the class it has always meant to and `Top` emits only `top`. `docked` is gone, in
   `### Removed` above.

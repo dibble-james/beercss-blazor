@@ -87,4 +87,29 @@ public sealed class AppBarTests : BunitContext
         Assert.Contains("no-margin", footer.ClassList);
         Assert.Equal("bar", footer.GetAttribute("data-test"));
     }
+
+    [Fact]
+    public void TheCallersClassStaysBesideTheHeadersOwn()
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Headline, "MyApp")
+                .AddUnmatched("class", "border"))
+            .Find("header");
+
+        Assert.Contains("primary-container", header.ClassList);
+        Assert.Contains("border", header.ClassList);
+    }
+
+    [Fact]
+    public void TheCallersClassStaysBesideTheFootersOwn()
+    {
+        var footer = Render<AppBar>(appBar => appBar
+                .Add(x => x.Position, AppBarPosition.Bottom)
+                .Add(x => x.Headline, "MyApp")
+                .AddUnmatched("class", "border"))
+            .Find("footer");
+
+        Assert.Contains("primary-container", footer.ClassList);
+        Assert.Contains("border", footer.ClassList);
+    }
 }

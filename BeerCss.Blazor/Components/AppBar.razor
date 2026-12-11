@@ -56,13 +56,13 @@
 
 @if (Position == AppBarPosition.Bottom)
 {
-  <footer class="@CssClass" @attributes="AdditionalAttributes">
+  <footer @attributes="AdditionalAttributes" class="@CssClass">
     @Bar
   </footer>
 }
 else
 {
-  <header class="@CssClass" @attributes="AdditionalAttributes">
+  <header @attributes="AdditionalAttributes" class="@CssClass">
     @Bar
   </header>
 }
