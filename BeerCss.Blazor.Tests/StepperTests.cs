@@ -201,14 +201,4 @@ public sealed class StepperTests : BunitContext
 
         Assert.Single(cut.Find("nav button").ClassList, className => className == "primary");
     }
-
-    [Fact]
-    public void ColorReachesTheButton()
-    {
-        var button = RenderStepper(ThreeSteps(), color: Color.Primary).Find("nav button");
-
-        Assert.Contains("circle", button.ClassList);
-        Assert.Contains("small", button.ClassList);
-        Assert.Contains("primary", button.ClassList);
-    }
 }

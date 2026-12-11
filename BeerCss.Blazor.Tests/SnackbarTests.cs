@@ -18,11 +18,6 @@ public sealed class SnackbarTests : BunitContext
     /// <summary>Long enough for the close window plus scheduling slack, short enough to fail fast.</summary>
     private static readonly TimeSpan WaitLimit = CloseWindow + TimeSpan.FromSeconds(9);
 
-    private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout) =>
-        Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
-            .AddChildContent("Mmmm... Snacks...")
-            .Add(x => x.Timeout, timeout)));
-
     private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout, Color color = Color.Default) =>
         Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
             .AddChildContent("Mmmm... Snacks...")

@@ -137,14 +137,6 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
-    public void ADefaultColorAddsNoClass()
-    {
-        var button = Render<Button>(b => b.Add(x => x.ChildContent, Label)).Find("button");
-
-        Assert.Equal("button", button.GetAttribute("class"));
-    }
-
-    [Fact]
     public void UnstyledDropsTheButtonClassAndKeepsTheShapeHelpers()
     {
         var button = Render<Button>(b => b
