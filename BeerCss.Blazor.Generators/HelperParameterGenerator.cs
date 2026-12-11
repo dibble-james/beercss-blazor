@@ -17,17 +17,32 @@ namespace BeerCss.Blazor.Generators;
 /// Writes the members a helper interface declares but Blazor cannot inherit: the <c>[Parameter]</c>
 /// property, the class list and the merge into <c>AdditionalAttributes</c>.
 /// </summary>
+/// <remarks>
+/// A family is an interface marked <c>[Variant]</c>. The marker names the interface's property, so
+/// the generator takes the parameter's type, name and doc comment from that property, and orders
+/// the families by <c>Precedence</c>.
+/// </remarks>
 [Generator]
 public sealed class HelperParameterGenerator : IIncrementalGenerator
 {
-    private const string TextColorInterface = "BeerCss.Blazor.Common.IHaveTextColor";
-    private const string TextColorType = "global::BeerCss.Blazor.Common.TextColor";
-    private const string TextColorExtensionsType = "global::BeerCss.Blazor.Common.TextColorExtensions";
     private const string ParameterAttribute = "global::Microsoft.AspNetCore.Components.Parameter";
     private const string ParameterViewType = "global::Microsoft.AspNetCore.Components.ParameterView";
     private const string TaskType = "global::System.Threading.Tasks.Task";
     private const string StringListType = "global::System.Collections.Generic.List<string>";
     private const string ClassDictionaryType = "global::System.Collections.Generic.Dictionary<string, object>";
+
+    // The marker an interface carries to become a family. The generator never references the
+    // library, so it matches the attribute by name.
+    private const string VariantAttributeName = "BeerCss.Blazor.Common.VariantAttribute";
+
+    private static readonly DiagnosticDescriptor MissingVariantProperty = new(
+        id: "BSC001",
+        title: "[Variant] names a property the interface does not have",
+        messageFormat: "'{1}' is not a property of '{0}', so the [Variant] attribute finds no family. Name the property with nameof.",
+        category: "BeerCss.Blazor",
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true,
+        description: "A renamed property must be renamed in the [Variant] attribute too, or the generator writes no parameter for the family.");
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -38,12 +53,26 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
             .Collect();
 
         context.RegisterSourceOutput(components, Emit);
+
+        // A marked interface whose property is missing would be dropped without a word by `Read`,
+        // which runs on classes and cannot report on an interface. This pass visits each attribute
+        // application instead, so a rename is an error and not a missing parameter.
+        var missing = context.SyntaxProvider
+            .ForAttributeWithMetadataName(
+                VariantAttributeName,
+                static (node, _) => node is InterfaceDeclarationSyntax,
+                static (attribute, _) => MissingProperty(attribute))
+            .Where(static diagnostic => diagnostic is not null)
+            .Select(static (diagnostic, _) => diagnostic!);
+
+        context.RegisterSourceOutput(missing, static (context, diagnostic) =>
+            context.ReportDiagnostic(diagnostic));
     }
 
+    // A syntax-only filter cannot see an attribute on an interface, so any class with a base list
+    // is a candidate and `Read` resolves the interfaces it lists.
     private static bool IsCandidate(SyntaxNode node, CancellationToken token) =>
-        node is ClassDeclarationSyntax { BaseList: not null } declaration
-        && declaration.BaseList.Types.Any(type => type.Type is IdentifierNameSyntax name
-                                                  && name.Identifier.ValueText == "IHaveTextColor");
+        node is ClassDeclarationSyntax { BaseList: not null };
 
     private static ComponentModel? Read(GeneratorSyntaxContext context, CancellationToken token)
     {
@@ -62,24 +91,138 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
             return null;
         }
 
-        if (!type.AllInterfaces.Any(IsTextColorInterface))
+        var families = ImmutableArray.CreateBuilder<FamilyModel>();
+
+        foreach (var contract in type.AllInterfaces)
+        {
+            var variant = Variant(contract);
+
+            if (variant is null)
+            {
+                continue;
+            }
+
+            var declared = VariantProperty(contract, variant.Property);
+
+            // Without the property there is no type to write and no doc comment to copy, so a marked
+            // interface whose property is missing or renamed contributes no family.
+            if (declared is null)
+            {
+                continue;
+            }
+
+            var exists = type.GetMembers(variant.Property)
+                .OfType<IPropertySymbol>()
+                .Any(property => !property.IsStatic);
+
+            families.Add(new FamilyModel(
+                variant.Precedence,
+                variant.Property,
+                declared.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
+                ExtensionsType(declared.Type),
+                exists,
+                Documentation(declared)));
+        }
+
+        if (families.Count == 0)
         {
             return null;
         }
 
-        var contract = type.AllInterfaces.First(IsTextColorInterface);
-        var declared = contract.GetMembers("TextColor").OfType<IPropertySymbol>().FirstOrDefault();
-
+        // `OrderBy` is stable, so families with the same `Precedence` keep the order the component
+        // lists their interfaces.
         return new ComponentModel(
             type.ContainingNamespace.IsGlobalNamespace ? null : type.ContainingNamespace.ToDisplayString(),
             type.Name,
             type.TypeParameters.Select(TypeParameterModel.From).ToImmutableArray(),
-            type.GetMembers("TextColor").OfType<IPropertySymbol>().Any(property => !property.IsStatic),
-            declared is null ? string.Empty : Documentation(declared));
+            families.OrderBy(family => family.Precedence).ToImmutableArray());
     }
 
-    private static bool IsTextColorInterface(INamedTypeSymbol type) =>
-        type.ToDisplayString() == TextColorInterface;
+    /// <summary>
+    /// Finds the property a marker names, on the interface or on one it inherits. A marked family may
+    /// take its property from a base interface, so declared members alone are not enough.
+    /// </summary>
+    private static IPropertySymbol? VariantProperty(INamedTypeSymbol contract, string name) =>
+        contract.GetMembers(name)
+            .Concat(contract.AllInterfaces.SelectMany(parent => parent.GetMembers(name)))
+            .OfType<IPropertySymbol>()
+            .FirstOrDefault(property => !property.IsStatic);
+
+    /// <summary>
+    /// Reports the marker when the property it names is not on the interface. The lookup is the same
+    /// one <see cref="Read"/> uses, so the error and the dropped family agree.
+    /// </summary>
+    private static Diagnostic? MissingProperty(GeneratorAttributeSyntaxContext context)
+    {
+        if (context.TargetSymbol is not INamedTypeSymbol contract)
+        {
+            return null;
+        }
+
+        var attribute = contract.GetAttributes().FirstOrDefault(candidate =>
+            candidate.AttributeClass?.ToDisplayString() == VariantAttributeName);
+
+        if (attribute is null)
+        {
+            return null;
+        }
+
+        var property = attribute.ConstructorArguments.Length == 1
+            ? attribute.ConstructorArguments[0].Value as string
+            : null;
+
+        if (!string.IsNullOrWhiteSpace(property) && VariantProperty(contract, property!) is not null)
+        {
+            return null;
+        }
+
+        var location = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation()
+            ?? context.TargetNode.GetLocation();
+
+        return Diagnostic.Create(MissingVariantProperty, location, contract.Name, property ?? string.Empty);
+    }
+
+    /// <summary>
+    /// Reads the marker from a contract, or returns <see langword="null"/> when the interface does
+    /// not carry it. Only an interface in this compilation or a reference can be marked, and the
+    /// attribute's property name is a constant, so no symbol lookup on the attribute is needed.
+    /// </summary>
+    private static VariantModel? Variant(INamedTypeSymbol contract)
+    {
+        var attribute = contract.GetAttributes().FirstOrDefault(candidate =>
+            candidate.AttributeClass?.ToDisplayString() == VariantAttributeName);
+
+        if (attribute is null || attribute.ConstructorArguments.Length != 1)
+        {
+            return null;
+        }
+
+        if (attribute.ConstructorArguments[0].Value is not string property)
+        {
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(property))
+        {
+            return null;
+        }
+
+        var precedence = attribute.NamedArguments
+            .Where(argument => argument.Key == "Precedence")
+            .Select(argument => argument.Value.Value)
+            .OfType<int>()
+            .DefaultIfEmpty(0)
+            .First();
+
+        return new VariantModel(property, precedence);
+    }
+
+    // Every family's enum sits beside its extensions class: `TextColor` and `TextColorExtensions` in
+    // the same namespace. The name is built from the property's type instead of written down twice.
+    private static string ExtensionsType(ITypeSymbol type) =>
+        type.ContainingNamespace is null || type.ContainingNamespace.IsGlobalNamespace
+            ? "global::" + type.Name + "Extensions"
+            : "global::" + type.ContainingNamespace.ToDisplayString() + "." + type.Name + "Extensions";
 
     private static string Documentation(IPropertySymbol property)
     {
@@ -172,17 +315,20 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
 
     private static IEnumerable<MemberDeclarationSyntax> Members(ComponentModel model)
     {
-        if (!model.DeclaresTextColor)
+        foreach (var family in model.Families)
         {
-            yield return TextColorProperty(model);
+            if (!family.Declared)
+            {
+                yield return FamilyProperty(family);
+            }
         }
 
-        yield return VariantClassesMethod();
+        yield return VariantClassesMethod(model);
         yield return SetParametersMethod();
     }
 
-    private static PropertyDeclarationSyntax TextColorProperty(ComponentModel model) =>
-        PropertyDeclaration(ParseTypeName(TextColorType), Identifier("TextColor"))
+    private static PropertyDeclarationSyntax FamilyProperty(FamilyModel model) =>
+        PropertyDeclaration(ParseTypeName(model.ValueType), Identifier(model.Property))
             .WithAttributeLists(SingletonList(
                 AttributeList(SingletonSeparatedList(Attribute(ParseName(ParameterAttribute))))))
             .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword)))
@@ -195,30 +341,41 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
             })))
             .WithLeadingTrivia(ParseLeadingTrivia(model.Documentation));
 
-    private static MethodDeclarationSyntax VariantClassesMethod()
+    private static MethodDeclarationSyntax VariantClassesMethod(ComponentModel model)
     {
-        var classes = LocalDeclarationStatement(
-            VariableDeclaration(IdentifierName("var")).AddVariables(
-                VariableDeclarator(Identifier("classes")).WithInitializer(
-                    EqualsValueClause(
-                        ObjectCreationExpression(ParseTypeName(StringListType))
-                            .WithArgumentList(ArgumentList())))));
+        var statements = new List<StatementSyntax>
+        {
+            LocalDeclarationStatement(
+                VariableDeclaration(IdentifierName("var")).AddVariables(
+                    VariableDeclarator(Identifier("classes")).WithInitializer(
+                        EqualsValueClause(
+                            ObjectCreationExpression(ParseTypeName(StringListType))
+                                .WithArgumentList(ArgumentList()))))),
+        };
 
-        var textColor = LocalDeclarationStatement(
-            VariableDeclaration(IdentifierName("var")).AddVariables(
-                VariableDeclarator(Identifier("textColor")).WithInitializer(
-                    EqualsValueClause(
-                        StaticCall(TextColorExtensionsType, "ToCssClass", IdentifierName("TextColor"))))));
+        foreach (var family in model.Families)
+        {
+            var argument = family.Argument;
 
-        var addClass = IfNotWhiteSpace(
-            "textColor",
-            ExpressionStatement(Call(IdentifierName("classes"), "Add", IdentifierName("textColor"))));
+            statements.Add(LocalDeclarationStatement(
+                VariableDeclaration(IdentifierName("var")).AddVariables(
+                    VariableDeclarator(Identifier(argument)).WithInitializer(
+                        EqualsValueClause(
+                            StaticCall(
+                                family.ExtensionsType,
+                                "ToCssClass",
+                                IdentifierName(family.Property)))))));
 
-        var @return = ReturnStatement(Call(StringType, "Join", Text(" "), IdentifierName("classes")));
+            statements.Add(IfNotWhiteSpace(
+                argument,
+                ExpressionStatement(Call(IdentifierName("classes"), "Add", IdentifierName(argument)))));
+        }
+
+        statements.Add(ReturnStatement(Call(StringType, "Join", Text(" "), IdentifierName("classes"))));
 
         return MethodDeclaration(PredefinedType(Token(SyntaxKind.StringKeyword)), Identifier("VariantClasses"))
             .WithModifiers(TokenList(Token(SyntaxKind.PrivateKeyword)))
-            .WithBody(Block(classes, textColor, addClass, @return));
+            .WithBody(Block(statements));
     }
 
     private static MethodDeclarationSyntax SetParametersMethod()
@@ -389,20 +546,67 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
     private static LiteralExpressionSyntax Text(string value) =>
         LiteralExpression(SyntaxKind.StringLiteralExpression, Literal(value));
 
+    /// <summary>The marker's data, read from an interface's <c>[Variant]</c> attribute.</summary>
+    private sealed class VariantModel
+    {
+        public VariantModel(string property, int precedence)
+        {
+            Property = property;
+            Precedence = precedence;
+        }
+
+        public string Property { get; }
+
+        public int Precedence { get; }
+    }
+
+    private sealed class FamilyModel
+    {
+        public FamilyModel(
+            int precedence,
+            string property,
+            string valueType,
+            string extensionsType,
+            bool declared,
+            string documentation)
+        {
+            Precedence = precedence;
+            Property = property;
+            ValueType = valueType;
+            ExtensionsType = extensionsType;
+            Declared = declared;
+            Documentation = documentation;
+            Argument = char.ToLowerInvariant(property[0]) + property.Substring(1);
+        }
+
+        public int Precedence { get; }
+
+        public string Property { get; }
+
+        public string ValueType { get; }
+
+        public string ExtensionsType { get; }
+
+        public bool Declared { get; }
+
+        public string Documentation { get; }
+
+        /// <summary>The local variable the class list is built in: <c>TextColor</c> to <c>textColor</c>.</summary>
+        public string Argument { get; }
+    }
+
     private sealed class ComponentModel
     {
         public ComponentModel(
             string? @namespace,
             string className,
             ImmutableArray<TypeParameterModel> typeParameters,
-            bool declaresTextColor,
-            string documentation)
+            ImmutableArray<FamilyModel> families)
         {
             Namespace = @namespace;
             ClassName = className;
             TypeParameters = typeParameters;
-            DeclaresTextColor = declaresTextColor;
-            Documentation = documentation;
+            Families = families;
         }
 
         public string? Namespace { get; }
@@ -411,9 +615,7 @@ public sealed class HelperParameterGenerator : IIncrementalGenerator
 
         public ImmutableArray<TypeParameterModel> TypeParameters { get; }
 
-        public bool DeclaresTextColor { get; }
-
-        public string Documentation { get; }
+        public ImmutableArray<FamilyModel> Families { get; }
     }
 
     private sealed class TypeParameterModel

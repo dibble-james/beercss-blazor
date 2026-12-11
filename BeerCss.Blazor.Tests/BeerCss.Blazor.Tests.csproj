@@ -10,10 +10,17 @@
 
   <ItemGroup>
     <ProjectReference Include="../BeerCss.Blazor/BeerCss.Blazor.csproj" />
+    <!-- The generated-members tests need the generator to run over this project too. -->
+    <ProjectReference Include="../BeerCss.Blazor.Generators/BeerCss.Blazor.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+    <!-- And as an assembly, so the diagnostic tests can run the generator themselves. -->
+    <ProjectReference Include="../BeerCss.Blazor.Generators/BeerCss.Blazor.Generators.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="bunit" Version="2.15.2" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">

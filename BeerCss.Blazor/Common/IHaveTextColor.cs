@@ -8,6 +8,7 @@ namespace BeerCss.Blazor.Common;
 /// the <c>[Parameter]</c>, the CSS class and the merge into <c>AdditionalAttributes</c>, so the
 /// component never declares the parameter by hand.
 /// </remarks>
+[Variant(nameof(TextColor), Precedence = 10)]
 public interface IHaveTextColor
 {
     /// <summary>
