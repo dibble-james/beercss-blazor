@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Table<TRow>
+using BeerCss.Blazor.Common;
+
+public partial class Table<TRow> : IHaveSpacing
 {
 }

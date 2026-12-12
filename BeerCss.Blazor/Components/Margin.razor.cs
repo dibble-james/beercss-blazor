@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Margin
+using BeerCss.Blazor.Common;
+
+public partial class Margin : IHaveMarginSize
 {
 }
