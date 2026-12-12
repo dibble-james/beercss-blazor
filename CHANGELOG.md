@@ -22,9 +22,10 @@ parameter changed its name, values or default, and no component loses a helper i
   `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`, `HeightSize`. The set of classes is
   unchanged; the order inside `class` can move.
 - **Inner `input`.** A field renders Blazor's `InputBase`, which writes the component's attributes on
-  the inner `input` as well as on the field's `div`, so a field's helper class appears on both.
-  BeerCSS's field rules read the `div`, so the field renders as it did; do not rely on the `input`
-  being unstyled.
+  the inner `input` as well as on the field's `div`, so a field's merged class — the caller's `class`
+  plus the family variants — appears on both. Before, a field's `Size` and `Rounding` class was on the
+  `div` only. The contract targets the root element and does not remove the class from the `input`;
+  do not rely on an unstyled `input`.
 
 ### Added
 

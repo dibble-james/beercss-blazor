@@ -185,8 +185,9 @@ Three rules hold for every family:
 - **The root element.** The class joins the component's own classes on its root element, beside a
   caller's `class`. `Snackbar`, `Padding`, `Spacer` and `Divider` gained that merge in 0.4.0; before,
   a `class` on any of them compiled but did not render. A field is different: Blazor's `InputBase`
-  writes the component's attributes on the inner `input` too, so a field's helper class is on the
-  `div` and on the `input`; BeerCSS's field rules read the `div`.
+  writes the component's attributes on the inner `input` too, so a field's merged class is on the
+  `div` and on the `input`. The contract covers the root element only and does not filter the
+  `input`.
 - **A default adds no class.** `Color.Default`, `Size.Medium`, `Elevation.NoElevate`,
   `Rounding.Default`, `MarginSize.Default` and `HeightSize.Default` draw nothing.
 - **The order is fixed, the string is not.** Families join in this order after the component's own
