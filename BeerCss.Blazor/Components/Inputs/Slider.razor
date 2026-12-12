@@ -3,9 +3,6 @@
 
 @code {
     [Parameter]
-    public Size Size { get; set; } = Size.Tiny;
-
-    [Parameter]
     public Orientation Orientation { get; set; } = Orientation.Horizontal;
 
     [Parameter]
@@ -29,7 +26,6 @@
     private CssBuilder RealCssClass => new CssBuilder()
     .AddClass("slider")
     .AddClass(CssClass)
-    .AddClass(Size.ToCssClass())
     .AddClass(Orientation.ToCssClass())
     .AddClassFromAttributes(AdditionalAttributes);
 

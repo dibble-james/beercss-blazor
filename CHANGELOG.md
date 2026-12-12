@@ -7,6 +7,15 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Added
 
+- **`Size`** — `Button`, `Chip`, `Icon`, `Menu` and the nine inputs (`ColorField`, `DateField`,
+  `FileField`, `NumberField`, `SearchField`, `SelectField`, `Slider`, `TextArea`, `TextField`) take
+  the size helper from `IHaveSize`. The parameter keeps its name, values and `Size.Medium` default,
+  and the default adds no class. `Slider` keeps its hand-written `Size = Size.Tiny` default, so it
+  stays the thin track. The generated class joins at the end of the component's own classes, so the
+  rendered `class` order moves on a component that also takes `Color`, `Rounding` or `Elevation`; the
+  set of classes is the same. `Image` and `Progress` keep their own `Size`: an image's `medium` is a
+  class of its own, and a progress bar has rules for `small`, `medium` and `large` only, with no class
+  drawing the `small` height.
 - **`Elevation`** — `Button`, `Chip` and `Menu` take the elevation helper from `IHaveElevation`. The
   parameter keeps its name, values and `Elevation.NoElevate` default, and the default adds no class.
   The generated class joins at the end of the component's own classes, so the rendered `class` order

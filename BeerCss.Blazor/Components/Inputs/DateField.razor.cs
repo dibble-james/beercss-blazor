@@ -28,6 +28,6 @@ using BeerCss.Blazor.Common;
 /// <c>DateTime</c>, <c>DateTimeOffset</c>, <c>DateOnly</c> or <c>TimeOnly</c>, or a nullable form of
 /// one of them.
 /// </typeparam>
-public partial class DateField<TValue> : IHaveRounding
+public partial class DateField<TValue> : IHaveRounding, IHaveSize
 {
 }

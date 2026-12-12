@@ -18,9 +18,6 @@
     public EventCallback<TSearchResult> SelectedItemChanged { get; set; }
 
     [Parameter]
-    public Size Size { get; set; } = Size.Medium;
-
-    [Parameter]
     public bool Disabled { get; set; }
 
     [Parameter]
@@ -36,7 +33,6 @@
 
     private CssBuilder RealCssClass => new CssBuilder()
     .AddClass("field prefix fill")
-    .AddClass(Size.ToCssClass())
     .AddClassFromAttributes(AdditionalAttributes);
 
     private CssBuilder MenuCss => new CssBuilder()

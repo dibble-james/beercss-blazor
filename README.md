@@ -175,6 +175,8 @@ Corner rounding on buttons, cards and the eight fields is a `Rounding` value —
 
 Elevation on buttons, chips and menus is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
 
+Size on buttons, chips, icons, menus and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class.
+
 ### App bars
 
 `AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app

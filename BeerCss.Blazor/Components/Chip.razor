@@ -18,9 +18,6 @@
     [Parameter]
     public bool Transparent { get; set; }
 
-    [Parameter]
-    public Size Size { get; set; } = Size.Medium;
-
     /// <summary>Adds BeerCSS's <c>wave</c> animation to the chip.</summary>
     [Parameter]
     public bool Wave { get; set; }
@@ -48,7 +45,6 @@
         .AddClass("fill", Fill)
         .AddClass("border", Border)
         .AddClass("transparent", Transparent)
-        .AddClass(Size.ToCssClass())
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
         .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);

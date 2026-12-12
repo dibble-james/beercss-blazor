@@ -15,9 +15,6 @@
     public bool Border { get; set; }
 
     [Parameter]
-    public Size Size { get; set; } = Size.Medium;
-
-    [Parameter]
     public string? Label { get; set; }
 
     [Parameter]
@@ -60,7 +57,6 @@
         .AddClass("prefix", Prefix is not null || InProgress)
         .AddClass("suffix", Suffix is not null)
         .AddClass("label", Label is not null)
-        .AddClass(Size.ToCssClass())
         .AddClassFromAttributes(AdditionalAttributes?.AsReadOnly());
 
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);

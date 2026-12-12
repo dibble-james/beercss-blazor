@@ -21,6 +21,6 @@ using BeerCss.Blazor.Common;
 /// &lt;ColorField @bind-Value="_brand" Label="Brand colour" HelpText="Any hex value." /&gt;
 /// </code>
 /// </remarks>
-public partial class ColorField : IHaveRounding
+public partial class ColorField : IHaveRounding, IHaveSize
 {
 }
