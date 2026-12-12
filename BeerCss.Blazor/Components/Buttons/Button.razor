@@ -31,9 +31,6 @@
     public bool Unstyled { get; set; }
 
     [Parameter]
-    public Size Size { get; set; } = Size.Medium;
-
-    [Parameter]
     public bool Disabled { get; set; }
 
     [Parameter]
@@ -77,7 +74,6 @@
         .AddClass("square", Square)
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)
-        .AddClass(Size.ToCssClass())
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
         .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);

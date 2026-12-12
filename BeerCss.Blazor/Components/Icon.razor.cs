@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Icon
+using BeerCss.Blazor.Common;
+
+public partial class Icon : IHaveSize
 {
 }
