@@ -7,6 +7,10 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Added
 
+- **`Elevation`** — `Button`, `Chip` and `Menu` take the elevation helper from `IHaveElevation`. The
+  parameter keeps its name, values and `Elevation.NoElevate` default, and the default adds no class.
+  The generated class joins at the end of the component's own classes, so the rendered `class` order
+  moves on a component that also takes `Size`; the set of classes is the same.
 - **`Rounding`** — `Button`, `Card` and the eight fields (`ColorField`, `DateField`, `FileField`,
   `NumberField`, `SearchField`, `SelectField`, `TextArea`, `TextField`) take the corner-rounding
   helper from `IHaveRounding`. The parameter keeps its name, values and `Rounding.Default` default,
