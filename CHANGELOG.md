@@ -10,6 +10,11 @@ minor versions, and existing shorthand parameters keep working.
 - **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
   `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
   default. Both now get it from `IHaveTextColor`, and the default adds no class.
+- **`[Variant]`** — a helper interface now says what the generator should write:
+  `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
+  type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer
+  keeps a table of families, so a new family is an interface and nothing else. `BSC001` is a build
+  error when the attribute names a property the interface does not have.
 
 ### Removed
 

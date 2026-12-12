@@ -12,4 +12,15 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" PrivateAssets="all" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The stage classes are internal; their tests build models and read symbols directly. -->
+    <InternalsVisibleTo Include="BeerCss.Blazor.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- RS2008: a project with EnforceExtendedAnalyzerRules must track every rule it reports. -->
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
 </Project>
