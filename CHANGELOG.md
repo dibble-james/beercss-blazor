@@ -7,6 +7,22 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Added
 
+- **`Spacing`** — `Grid`, `List`, `Spacer` and `Table` take the spacing helper from `IHaveSpacing`,
+  and `Spacing` has `Precedence = 60`, so it joins after `Size`. The parameter keeps its values and
+  its default: `List` and `Spacer` keep their hand-written `Spacing = Space.None` and `Table` and
+  `Grid` keep the `Space.Small` default, so every component renders the class it did before. `List`
+  and `Spacer` now capture a caller's attributes, so a `class` renders on their root element.
+  `Tooltip` and `Divider` keep their own: a tooltip's spacing class belongs on its popup `div`, not
+  on the button, and a divider's `small`, `medium` and `large` are `hr` rules, not `space` classes.
+- **`MarginSize`** — `Margin` takes the margin helper from `IHaveMarginSize`, and `MarginSize` has
+  `Precedence = 70`. The parameter keeps its name `Size`, its values and the `MarginSize.Default`
+  default, and the default adds no class.
+- **`HeightSize`** — `Align` takes the height helper from `IHaveHeightSize`, and `HeightSize` has
+  `Precedence = 80`, so it joins after the `TextColor` that `Align` already takes. The parameter keeps
+  its name `Height`, its values and the `HeightSize.Default` default, and the default adds no class.
+- **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
+  them, so a `class` renders on the root element. Before, an extra attribute could not render.
+  `Padding` and `Divider` keep their own class beside it.
 - **`Size`** — `Button`, `Chip`, `Icon`, `Menu` and the nine inputs (`ColorField`, `DateField`,
   `FileField`, `NumberField`, `SearchField`, `SelectField`, `Slider`, `TextArea`, `TextField`) take
   the size helper from `IHaveSize`. The parameter keeps its name, values and `Size.Medium` default,
@@ -43,6 +59,10 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Removed
 
+- **`Grid.Space`** — renamed to `Spacing`, so a grid spells the spacing family the same way as `List`,
+  `Table` and `Spacer`. The class it renders is the same, but the attribute name is not: a `Space`
+  attribute on a grid is now an unmatched attribute that renders as an attribute named `space` and
+  does nothing, so delete it when you upgrade.
 - **`Round`** — the bool shorthand on `Card` and the seven fields is gone, and so is
   `RoundingExtensions.Resolve`. `Rounding="Round"` was already the full spelling, and the bool could
   only say round or nothing, so the value covers it. A `Round` attribute on those eight components is

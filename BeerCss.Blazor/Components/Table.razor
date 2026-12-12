@@ -19,9 +19,6 @@
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
     [Parameter]
-    public Space Spacing { get; set; }
-
-    [Parameter]
     public bool Stripes { get; set; }
 
     [Parameter]
@@ -42,7 +39,6 @@
     private Lazy<Func<TRow, object>>? keyExpression;
 
     private CssBuilder CssClass => new CssBuilder()
-    .AddClass(Spacing.ToCssClass())
     .AddClass("stripes", Stripes)
     .AddClass("border", Border)
     .AddClassFromAttributes(AdditionalAttributes);

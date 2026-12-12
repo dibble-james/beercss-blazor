@@ -177,6 +177,10 @@ Elevation on buttons, chips and menus is an `Elevation` value — `SmallElevate`
 
 Size on buttons, chips, icons, menus and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class.
 
+Spacing on grids, lists, spacers and tables is a `Space` value — `Small`, `None`, `Medium`, `Large` — from `IHaveSpacing`. `Grid` calls its parameter `Spacing`; `Tooltip` and `Divider` keep their own, because a tooltip's spacing class belongs to its popup and a divider's sizes are `hr` rules.
+
+`Margin` takes a `MarginSize` value — `Default`, `None`, `Tiny`, `Small`, `Large` — from `IHaveMarginSize`, and `Align` takes a `HeightSize` value — `Default`, `Small`, `Medium`, `Large` — from `IHaveHeightSize`. Both defaults add no class.
+
 ### App bars
 
 `AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app

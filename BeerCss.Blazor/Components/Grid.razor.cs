@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Grid
+using BeerCss.Blazor.Common;
+
+public partial class Grid : IHaveSpacing
 {
 }

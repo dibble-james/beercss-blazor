@@ -1,7 +1,4 @@
 @code {
-    [Parameter]
-    public Space Space { get; set; }
-
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
@@ -10,7 +7,6 @@
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("grid")
-        .AddClass(this.Space.ToCssClass())
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
