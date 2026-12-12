@@ -173,6 +173,8 @@ changing.
 
 Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
+Elevation on buttons, chips and menus is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
+
 ### App bars
 
 `AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app

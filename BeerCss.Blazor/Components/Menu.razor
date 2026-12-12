@@ -15,9 +15,6 @@
     public Size Size { get; set; } = Size.Medium;
 
     [Parameter]
-    public Elevation Elevation { get; set; } = Elevation.NoElevate;
-
-    [Parameter]
     public bool Disabled { get; set; }
 
     /// <summary>
@@ -70,7 +67,6 @@
     .AddClass("fill", Fill)
     .AddClass("border", Border)
     .AddClass(Size.ToCssClass())
-    .AddClass(Elevation.ToCssClass())
     .AddClassFromAttributes(AdditionalAttributes);
 
     private CssBuilder MenuCssClass => new CssBuilder()
