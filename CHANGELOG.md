@@ -5,6 +5,27 @@ minor versions, and existing shorthand parameters keep working.
 
 ## 0.4.0 — unreleased
 
+### The helper contract
+
+`Color`, `TextColor`, `Elevation`, `Rounding`, `Size`, `Spacing`, `MarginSize` and `HeightSize` are
+each declared once, on an interface in `BeerCss.Blazor.Common` (`IHaveColor`, `IHaveTextColor`,
+`IHaveElevation`, `IHaveRounding`, `IHaveSize`, `IHaveSpacing`, `IHaveMarginSize`,
+`IHaveHeightSize`). A component lists the interfaces it takes on its `.razor.cs` partial, and a
+source generator supplies the named `[Parameter]`, its doc and its class. Apart from `Grid.Space`, no
+parameter changed its name, values or default, and no component loses a helper it had. A caller's
+`class` still merges.
+
+- **Root element.** The class joins the component's own classes on its root element. `Snackbar`,
+  `Padding`, `Spacer` and `Divider` gained the merge in this release, so a `class` on any of them now
+  renders; before, it compiled and was dropped.
+- **Order.** Families join in this order after the component's own classes: `TextColor`, `Color`,
+  `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`, `HeightSize`. The set of classes is
+  unchanged; the order inside `class` can move.
+- **Inner `input`.** A field renders Blazor's `InputBase`, which writes the component's attributes on
+  the inner `input` as well as on the field's `div`, so a field's helper class appears on both.
+  BeerCSS's field rules read the `div`, so the field renders as it did; do not rely on the `input`
+  being unstyled.
+
 ### Added
 
 - **`Spacing`** — `Grid`, `List`, `Spacer` and `Table` take the spacing helper from `IHaveSpacing`,

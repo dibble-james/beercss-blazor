@@ -171,6 +171,29 @@ changing.
 
 ## Components
 
+### Helper classes
+
+The helper parameters share one contract. Each family is an interface in `BeerCss.Blazor.Common` —
+`IHaveColor`, `IHaveTextColor`, `IHaveElevation`, `IHaveRounding`, `IHaveSize`, `IHaveSpacing`,
+`IHaveMarginSize`, `IHaveHeightSize` — and a component lists the ones it takes on its `.razor.cs`
+partial. A source generator supplies the named `[Parameter]`, its doc and its class, so the helper is
+typed, checked at compile time and visible to IntelliSense. A component that does not list the
+interface does not take the helper.
+
+Three rules hold for every family:
+
+- **The root element.** The class joins the component's own classes on its root element, beside a
+  caller's `class`. `Snackbar`, `Padding`, `Spacer` and `Divider` gained that merge in 0.4.0; before,
+  a `class` on any of them compiled but did not render. A field is different: Blazor's `InputBase`
+  writes the component's attributes on the inner `input` too, so a field's helper class is on the
+  `div` and on the `input`; BeerCSS's field rules read the `div`.
+- **A default adds no class.** `Color.Default`, `Size.Medium`, `Elevation.NoElevate`,
+  `Rounding.Default`, `MarginSize.Default` and `HeightSize.Default` draw nothing.
+- **The order is fixed, the string is not.** Families join in this order after the component's own
+  classes: `TextColor`, `Color`, `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`,
+  `HeightSize`. The set of classes is stable; the string in `class` can change between releases, so
+  do not match on it.
+
 Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
 Elevation on buttons, chips and menus is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
