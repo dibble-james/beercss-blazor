@@ -30,13 +30,6 @@
     [Parameter]
     public bool Unstyled { get; set; }
 
-    /// <summary>
-    /// Corner rounding, covering every v5 combination. <see cref="Rounding.LeftRound"/> and
-    /// <see cref="Rounding.RightRound"/> are for the edge buttons of a <c>Group</c>.
-    /// </summary>
-    [Parameter]
-    public Rounding Rounding { get; set; } = Rounding.Default;
-
     [Parameter]
     public Size Size { get; set; } = Size.Medium;
 
@@ -85,7 +78,6 @@
         .AddClass("transparent", Transparent)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
-        .AddClass(Rounding.ToCssClass())
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)
         .AddClass(Size.ToCssClass())

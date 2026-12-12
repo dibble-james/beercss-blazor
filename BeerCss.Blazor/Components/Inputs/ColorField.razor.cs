@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
+using BeerCss.Blazor.Common;
+
 /// <summary>
 /// A hex colour bound to a <c>string</c>: the BeerCSS field around an <c>input type="color"</c>, with
 /// the label, help text, prefix, suffix, size, rounding and validation output every other field gets.
@@ -19,6 +21,6 @@ namespace BeerCss.Blazor.Components.Inputs;
 /// &lt;ColorField @bind-Value="_brand" Label="Brand colour" HelpText="Any hex value." /&gt;
 /// </code>
 /// </remarks>
-public partial class ColorField
+public partial class ColorField : IHaveRounding
 {
 }

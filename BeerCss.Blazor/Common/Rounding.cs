@@ -27,10 +27,4 @@ public static class RoundingExtensions
         Rounding.NoRoundRight => "no-round left-round",
         _ => string.Empty,
     };
-
-    /// <summary>Resolves the shared precedence between a component's <c>Rounding</c> parameter
-    /// and its legacy <c>Round</c> bool: an explicit rounding wins, otherwise <c>true</c> means
-    /// <see cref="Rounding.Round"/>.</summary>
-    public static Rounding Resolve(Rounding rounding, bool round) =>
-        rounding != Rounding.Default ? rounding : round ? Rounding.Round : Rounding.Default;
 }

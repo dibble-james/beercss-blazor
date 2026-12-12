@@ -181,8 +181,17 @@ internal static class ComponentWriter
                         Argument(DeclarationExpression(IdentifierName("var"), DiscardDesignation()))
                             .WithRefKindKeyword(Token(SyntaxKind.OutKeyword)))))));
 
-        var callBase = ExpressionStatement(AwaitExpression(
-            Call(BaseExpression(), "SetParametersAsync", IdentifierName("parameters"))));
+                var callBase = ExpressionStatement(
+            AwaitExpression(
+                Call(BaseExpression(), "SetParametersAsync", IdentifierName("parameters"))));
+
+        // A component may inherit the capture property rather than declare it, and `InputBase` leaves
+        // it null until a caller passes an attribute. The merge below writes into it, so start from
+        // an empty dictionary instead of dereferencing null.
+        var ensureAttributes = ExpressionStatement(AssignmentExpression(
+            SyntaxKind.CoalesceAssignmentExpression,
+            IdentifierName("AdditionalAttributes"),
+            ObjectCreationExpression(ParseTypeName(ClassDictionaryType)).WithArgumentList(ArgumentList())));
 
         var classes = LocalDeclarationStatement(
             VariableDeclaration(IdentifierName("var")).AddVariables(
@@ -271,6 +280,7 @@ internal static class ComponentWriter
                 readClass,
                 readAttributes,
                 callBase,
+                ensureAttributes,
                 classes,
                 addCallerClass,
                 variants,

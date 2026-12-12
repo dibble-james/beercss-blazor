@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
-public partial class TextArea
+using BeerCss.Blazor.Common;
+
+public partial class TextArea : IHaveRounding
 {
 }

@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
-public partial class FileField
+using BeerCss.Blazor.Common;
+
+public partial class FileField : IHaveRounding
 {
 }

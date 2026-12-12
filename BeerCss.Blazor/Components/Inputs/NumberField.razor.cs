@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
-public partial class NumberField<TValue>
+using BeerCss.Blazor.Common;
+
+public partial class NumberField<TValue> : IHaveRounding
 {
 }

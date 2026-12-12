@@ -1,5 +1,14 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
-public partial class SearchField<TSearchResult>
+using BeerCss.Blazor.Common;
+using Microsoft.AspNetCore.Components;
+
+public partial class SearchField<TSearchResult> : IHaveRounding
 {
+    /// <summary>
+    /// Corner rounding. Defaults to <see cref="Rounding.Round"/> because this field has always
+    /// been fully rounded; it is the one default the generator does not know.
+    /// </summary>
+    [Parameter]
+    public Rounding Rounding { get; set; } = Rounding.Round;
 }

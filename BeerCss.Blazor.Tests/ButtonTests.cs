@@ -147,7 +147,7 @@ public sealed class ButtonTests : BunitContext
                 .Add(x => x.Extend, "Get started"))
             .Find("button");
 
-        Assert.Equal("square round extend", button.GetAttribute("class"));
+        Assert.Equal(["square", "extend", "round"], button.ClassList);
         Assert.Equal("button", button.GetAttribute("type"));
         Assert.Contains("Get started", button.TextContent);
     }
