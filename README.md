@@ -171,7 +171,7 @@ changing.
 
 ## Components
 
-Corner rounding on buttons, cards and the fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — with the older `Round` bool kept as a shorthand for `Rounding.Round`.
+Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
 ### App bars
 

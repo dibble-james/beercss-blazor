@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
-public partial class SelectField<TValue>
+using BeerCss.Blazor.Common;
+
+public partial class SelectField<TValue> : IHaveRounding
 {
 }

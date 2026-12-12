@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Inputs;
 
+using BeerCss.Blazor.Common;
+
 /// <summary>
 /// A date, month, time or date-and-time input: the BeerCSS field around the <c>input</c> that
 /// <see cref="Microsoft.AspNetCore.Components.Forms.InputDate{TValue}"/> builds, with the label,
@@ -26,6 +28,6 @@ namespace BeerCss.Blazor.Components.Inputs;
 /// <c>DateTime</c>, <c>DateTimeOffset</c>, <c>DateOnly</c> or <c>TimeOnly</c>, or a nullable form of
 /// one of them.
 /// </typeparam>
-public partial class DateField<TValue>
+public partial class DateField<TValue> : IHaveRounding
 {
 }

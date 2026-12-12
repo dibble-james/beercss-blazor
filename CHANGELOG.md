@@ -7,6 +7,13 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Added
 
+- **`Rounding`** — `Button`, `Card` and the eight fields (`ColorField`, `DateField`, `FileField`,
+  `NumberField`, `SearchField`, `SelectField`, `TextArea`, `TextField`) take the corner-rounding
+  helper from `IHaveRounding`. The parameter keeps its name, values and `Rounding.Default` default,
+  and the default adds no class. `SearchField` keeps its hand-written `Rounding = Rounding.Round`
+  default, so it stays fully rounded. The generated class joins at the end of the component's own
+  classes, so the rendered `class` order moves on a component that also takes `Size` or `Elevation`;
+  the set of classes is the same.
 - **`Color`** — `Button`, `Chip`, `Card`, `Menu`, `Snackbar`, `Split` and `StepperButton` take the
   colour helper from `IHaveColor`. The parameter keeps its name, values and `Color.Default` default,
   and the default adds no class. `Snackbar` and `StepperButton` now capture a caller's unmatched
@@ -23,6 +30,10 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Removed
 
+- **`Round`** — the bool shorthand on `Card` and the seven fields is gone, and so is
+  `RoundingExtensions.Resolve`. `Rounding="Round"` was already the full spelling, and the bool could
+  only say round or nothing, so the value covers it. A `Round` attribute on those eight components is
+  now a build error.
 - **`Wave`** and **`Ripple`** — the two wrapper components are gone. They added their class by rewriting
   the one literal element inside them, so they could never wrap `Button`, `Chip` or any other component;
   the class was the whole feature. Use the new parameters below, or put `class="wave"` / `class="ripple"`
