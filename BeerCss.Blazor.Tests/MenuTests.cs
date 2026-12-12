@@ -20,6 +20,48 @@ public sealed class MenuTests : BunitContext
             extra?.Invoke(menu);
         });
 
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.Secondary, "secondary")]
+    [InlineData(Color.Tertiary, "tertiary")]
+    [InlineData(Color.Error, "error")]
+    public void ColorAddsItsClass(Color color, string expected)
+    {
+        var button = RenderMenu(menu => menu.Add(x => x.Color, color)).Find("button");
+
+        Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void ADefaultColorAddsNoClass()
+    {
+        var button = RenderMenu().Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void ColourKeepsTheCallersClass()
+    {
+        var button = RenderMenu(menu => menu
+                .Add(x => x.Color, Color.Primary)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("primary", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheColourClass()
+    {
+        var cut = RenderMenu(menu => menu.Add(x => x.Color, Color.Primary));
+
+        cut.Render();
+
+        Assert.Single(cut.Find("button").ClassList, className => className == "primary");
+    }
+
     [Fact]
     public void AnOpenMenuLeavesTheRoomBelowItsButton()
     {

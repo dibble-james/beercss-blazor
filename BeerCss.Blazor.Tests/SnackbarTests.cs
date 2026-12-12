@@ -1,6 +1,7 @@
 namespace BeerCss.Blazor.Tests;
 
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Xunit;
 
@@ -17,10 +18,50 @@ public sealed class SnackbarTests : BunitContext
     /// <summary>Long enough for the close window plus scheduling slack, short enough to fail fast.</summary>
     private static readonly TimeSpan WaitLimit = CloseWindow + TimeSpan.FromSeconds(9);
 
-    private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout) =>
+    private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout, Color color = Color.Default) =>
         Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
             .AddChildContent("Mmmm... Snacks...")
-            .Add(x => x.Timeout, timeout)));
+            .Add(x => x.Timeout, timeout)
+            .Add(x => x.Color, color)));
+
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.Secondary, "secondary")]
+    [InlineData(Color.Tertiary, "tertiary")]
+    [InlineData(Color.Error, "error")]
+    public void ColorAddsItsClassToTheProvidersDiv(Color color, string expected)
+    {
+        var cut = RenderSnackbar(TimeSpan.FromMinutes(5), color);
+
+        var snackbar = cut.WaitForElement(".snackbar", WaitLimit);
+
+        Assert.Contains(expected, snackbar.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheColourClass()
+    {
+        var cut = RenderSnackbar(TimeSpan.FromMinutes(5), Color.Primary);
+        cut.WaitForElement(".snackbar", WaitLimit);
+
+        cut.Render();
+
+        Assert.Single(cut.Find(".snackbar").ClassList, className => className == "primary");
+    }
+
+    [Fact]
+    public void TheCallersClassReachesTheProvidersDiv()
+    {
+        var cut = Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
+            .AddChildContent("Mmmm... Snacks...")
+            .Add(x => x.Timeout, TimeSpan.FromMinutes(5))
+            .AddUnmatched("class", "border")));
+
+        var snackbar = cut.WaitForElement(".snackbar", WaitLimit);
+
+        Assert.Contains("border", snackbar.ClassList);
+        Assert.Contains("snackbar", snackbar.ClassList);
+    }
 
     [Fact]
     public void RendersTheSnackbarOpen()

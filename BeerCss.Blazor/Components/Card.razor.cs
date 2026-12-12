@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Card
+using BeerCss.Blazor.Common;
+
+public partial class Card : IHaveColor
 {
 }

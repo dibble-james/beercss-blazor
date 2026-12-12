@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components.Buttons;
 
-public partial class Split
+using BeerCss.Blazor.Common;
+
+public partial class Split : IHaveColor
 {
 }

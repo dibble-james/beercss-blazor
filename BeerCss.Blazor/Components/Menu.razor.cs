@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Menu
+using BeerCss.Blazor.Common;
+
+public partial class Menu : IHaveColor
 {
 }

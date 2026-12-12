@@ -7,6 +7,11 @@ minor versions, and existing shorthand parameters keep working.
 
 ### Added
 
+- **`Color`** — `Button`, `Chip`, `Card`, `Menu`, `Snackbar`, `Split` and `StepperButton` take the
+  colour helper from `IHaveColor`. The parameter keeps its name, values and `Color.Default` default,
+  and the default adds no class. `Snackbar` and `StepperButton` now capture a caller's unmatched
+  attributes, so a `class` on either renders: `Snackbar` puts it on the provider's `div`, and
+  `StepperButton` on its `button`. Before, an extra attribute on either was an error.
 - **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
   `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
   default. Both now get it from `IHaveTextColor`, and the default adds no class.

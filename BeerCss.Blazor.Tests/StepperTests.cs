@@ -157,13 +157,48 @@ public sealed class StepperTests : BunitContext
         Assert.Empty(cut.FindAll("nav div"));
     }
 
-    [Fact]
-    public void ColorReachesTheButton()
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.Secondary, "secondary")]
+    [InlineData(Color.Tertiary, "tertiary")]
+    [InlineData(Color.Error, "error")]
+    public void ColorReachesTheButtonForEveryValue(Color color, string expected)
     {
-        var button = RenderStepper(ThreeSteps(), color: Color.Primary).Find("nav button");
+        var button = RenderStepper(ThreeSteps(), color: color).Find("nav button");
+
+        Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void ADefaultColorAddsNoClassToTheButton()
+    {
+        var button = RenderStepper(ThreeSteps()).Find("nav button");
+
+        Assert.Equal("circle small", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void TheCallersClassReachesTheButton()
+    {
+        var button = Render<StepperButton>(stepperButton => stepperButton
+                .Add(x => x.Step, new Stepper.Step(1, null, false, false))
+                .Add(x => x.Color, Color.Primary)
+                .AddUnmatched("class", "border"))
+            .Find("button");
 
         Assert.Contains("circle", button.ClassList);
         Assert.Contains("small", button.ClassList);
         Assert.Contains("primary", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheColourClass()
+    {
+        var cut = RenderStepper(ThreeSteps(), color: Color.Primary);
+
+        cut.Render();
+
+        Assert.Single(cut.Find("nav button").ClassList, className => className == "primary");
     }
 }

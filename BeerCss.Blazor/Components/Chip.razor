@@ -24,9 +24,6 @@
     [Parameter]
     public Elevation Elevation { get; set; } = Elevation.NoElevate;
 
-    [Parameter]
-    public Color Color { get; set; } = Color.Default;
-
     /// <summary>Adds BeerCSS's <c>wave</c> animation to the chip.</summary>
     [Parameter]
     public bool Wave { get; set; }
@@ -56,7 +53,6 @@
         .AddClass("transparent", Transparent)
         .AddClass(Size.ToCssClass())
         .AddClass(Elevation.ToCssClass())
-        .AddClass(Color.ToCssClass())
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
         .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);

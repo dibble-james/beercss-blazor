@@ -44,9 +44,6 @@
     public Elevation Elevation { get; set; } = Elevation.NoElevate;
 
     [Parameter]
-    public Color Color { get; set; } = Color.Default;
-
-    [Parameter]
     public bool Disabled { get; set; }
 
     [Parameter]
@@ -93,7 +90,6 @@
         .AddClass("inverse-link", InverseLink)
         .AddClass(Size.ToCssClass())
         .AddClass(Elevation.ToCssClass())
-        .AddClass(Color.ToCssClass())
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
         .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);

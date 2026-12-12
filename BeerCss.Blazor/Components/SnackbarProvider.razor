@@ -31,7 +31,7 @@
 
 @foreach (var snackbar in Snackbars)
 {
-    <div class="@snackbar.CssClass" @onclick="() => snackbar.Close()">
+    <div @attributes="snackbar.AdditionalAttributes" class="@snackbar.CssClass" @onclick="() => snackbar.Close()">
         @if (snackbar.Actions is null)
         {
             @snackbar.ChildContent
