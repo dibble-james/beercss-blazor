@@ -2,6 +2,6 @@ namespace BeerCss.Blazor.Components;
 
 using BeerCss.Blazor.Common;
 
-public partial class Snackbar : IHaveColor
+public partial class Snackbar : IHaveColor, IHavePaletteColor
 {
 }

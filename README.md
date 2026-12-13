@@ -175,7 +175,8 @@ changing.
 
 The helper parameters share one contract. Each family is an interface in `BeerCss.Blazor.Common` —
 `IHaveColor`, `IHaveTextColor`, `IHaveElevation`, `IHaveRounding`, `IHaveSize`, `IHaveSpacing`,
-`IHaveMarginSize`, `IHaveHeightSize` — and a component lists the ones it takes on its `.razor.cs`
+`IHaveMarginSize`, `IHaveHeightSize`, `IHavePaletteColor` — and a component lists the ones it takes on
+its `.razor.cs`
 partial. A source generator supplies the named `[Parameter]`, its doc and its class, so the helper is
 typed, checked at compile time and visible to IntelliSense. A component that does not list the
 interface does not take the helper.
@@ -190,10 +191,12 @@ Three rules hold for every family:
   still reaches the `input`. `Slider` puts the class on its `label`, where `slider` sits; every other
   field puts it on its `div`.
 - **A default adds no class.** `Color.Default`, `Size.Medium`, `Elevation.NoElevate`,
-  `Rounding.Default`, `MarginSize.Default` and `HeightSize.Default` draw nothing.
+  `Rounding.Default`, `MarginSize.Default`, `HeightSize.Default` and `PaletteColor.Default` draw
+  nothing.
 - **The order is fixed, the string is not.** Families join in this order after the component's own
   classes: `TextColor`, `Color`, `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`,
-  `HeightSize`. The set of classes is stable; the string in `class` can change between releases, so
+  `HeightSize`, `PaletteColor`. The set of classes is stable; the string in `class` can change between
+  releases, so
   do not match on it.
 
 Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
@@ -205,6 +208,8 @@ Size on buttons, chips, icons, menus and the nine inputs is a `Size` value — `
 Spacing on grids, lists, spacers and tables is a `Space` value — `Small`, `None`, `Medium`, `Large` — from `IHaveSpacing`. `Grid` calls its parameter `Spacing`; `Tooltip` and `Divider` keep their own, because a tooltip's spacing class belongs to its popup and a divider's sizes are `hr` rules.
 
 `Margin` takes a `MarginSize` value — `Default`, `None`, `Tiny`, `Small`, `Large` — from `IHaveMarginSize`, and `Align` takes a `HeightSize` value — `Default`, `Small`, `Medium`, `Large` — from `IHaveHeightSize`. Both defaults add no class.
+
+`Palette` takes a `PaletteColor` value — one of BeerCSS's nineteen palette hues in ten shades each, `Amber1` through `Yellow10` — from `IHavePaletteColor`, and `PaletteColor.Default` adds no class. The value is the stylesheet's own class name: `Palette="PaletteColor.Yellow4"` renders `yellow4` and `Palette="PaletteColor.BlueGrey10"` renders `blue-grey10`. Every value has a rule, and the enum is the whole list, so the parameter cannot name a class BeerCSS does not define. `Button`, `Card`, `Chip`, `Menu`, `Padding`, `Snackbar`, `Split`, `StepperButton` and `Align` take it. Palette colours are the tonal shades beside the theme colours, not a replacement for them: `Color` paints the theme's own `primary` and its containers, `Palette` paints a shade the theme does not name.
 
 `Color` also names BeerCSS's four tonal container colours — `PrimaryContainer`, `SecondaryContainer`, `TertiaryContainer` and `ErrorContainer` — beside the four fills, so a container colour is a value and not a raw class. `Padding` takes `Color`, `TextColor` and `Rounding` from their families, so a panel that is padding, a colour and a corner radius is one component instead of a hand-written `div`.
 
@@ -356,7 +361,7 @@ BeerCSS markup in that story.
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
 text colour and alignment nor the logo's height is hand-written. The site's yellow band is the hero
-itself: the same `yellow4` class, with `BlockSize="100vh"` and `Margin="-6rem 0 0 0"` for the size
+itself: `Palette="PaletteColor.Yellow4"`, with `BlockSize="100vh"` and `Margin="-6rem 0 0 0"` for the size
 and offset of the empty `absolute` band the site paints behind it, kept on the hero so the section
 stays in the flow. The rail
 and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
@@ -374,8 +379,8 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 sections.
 
 The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
-sit in: `active` on the logo, the `yellow4` band — whose size and offset are `Align.BlockSize` and
-`Align.Margin` — and the `header` and `margin` div the toolbar pill sits in. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
+sit in: `active` on the logo and the `header` and `margin` div the toolbar pill sits in. The hero's
+yellow band is `Align.Palette`, and its size and offset are `Align.BlockSize` and `Align.Margin`. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
 `primary-container` and `primary-text` are values there, not classes.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
