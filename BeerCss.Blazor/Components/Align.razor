@@ -8,6 +8,20 @@
     [Parameter]
     public bool Padding { get; set; }
 
+    /// <summary>
+    /// A CSS length for the element's <c>block-size</c> — the one size the height helper has no class
+    /// for, such as the home page's one-viewport band. Renders <c>block-size: …</c>; null adds nothing.
+    /// </summary>
+    [Parameter]
+    public string? BlockSize { get; set; }
+
+    /// <summary>
+    /// A CSS margin for the element's <c>margin</c> — the offset the margin helper cannot name, because
+    /// BeerCSS's margin classes have no negative form. Renders <c>margin: …</c>; null adds nothing.
+    /// </summary>
+    [Parameter]
+    public string? Margin { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
@@ -18,8 +32,39 @@
         .AddClass($"{Vertical.ToString().ToLower()}-align")
         .AddClass($"{Horizontal.ToString().ToLower()}-align")
         .AddClassFromAttributes(AdditionalAttributes);
+
+    /// <summary>
+    /// The two lengths, and the caller's own <c>style</c> beside them: the attribute below overrides
+    /// the one the splatted attributes would have written, so the caller's declarations have to be
+    /// merged in rather than dropped.
+    /// </summary>
+    private string? Style
+    {
+        get
+        {
+            var declarations = new List<string>(3);
+
+            if (AdditionalAttributes.TryGetValue("style", out var style)
+                && style?.ToString()?.Trim().TrimEnd(';') is { Length: > 0 } callerStyle)
+            {
+                declarations.Add(callerStyle);
+            }
+
+            if (BlockSize is not null)
+            {
+                declarations.Add($"block-size: {BlockSize}");
+            }
+
+            if (Margin is not null)
+            {
+                declarations.Add($"margin: {Margin}");
+            }
+
+            return declarations.Count == 0 ? null : string.Join("; ", declarations);
+        }
+    }
 }
 
-<div @attributes="AdditionalAttributes" class="@CssClass">
+<div @attributes="AdditionalAttributes" class="@CssClass" style="@Style">
     @ChildContent
 </div>

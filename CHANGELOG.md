@@ -44,6 +44,11 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`HeightSize`** — `Align` takes the height helper from `IHaveHeightSize`, and `HeightSize` has
   `Precedence = 80`, so it joins after the `TextColor` that `Align` already takes. The parameter keeps
   its name `Height`, its values and the `HeightSize.Default` default, and the default adds no class.
+- **`Align.BlockSize` and `Align.Margin`** — two CSS lengths for the one size and the one offset the
+  helper classes cannot name: `block-size` and the `margin` shorthand. The height helpers stop at
+  36rem and the margin classes have no negative form, so the home page's one-viewport band and its
+  6rem upward pull were inline styles in the story. Both are left out when unset, and a caller's
+  `style` merges beside them rather than being dropped, the way `Image.MaxInlineSize` already does.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.

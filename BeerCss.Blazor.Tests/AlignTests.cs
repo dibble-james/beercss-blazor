@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// The two utility classes <c>Align</c> can add on top of its alignment: BeerCSS's text-colour helpers
-/// and its three height helpers. Both are off by default, so an <c>Align</c> that asks for neither
-/// renders the markup it always has.
+/// The two utility classes <c>Align</c> can add on top of its alignment — BeerCSS's text-colour helpers
+/// and its three height helpers — and the two CSS lengths it writes where no class exists. All four are
+/// off by default, so an <c>Align</c> that asks for none of them renders the markup it always has.
 /// </summary>
 public sealed class AlignTests : BunitContext
 {
@@ -45,6 +45,36 @@ public sealed class AlignTests : BunitContext
         var align = RenderAlign(a => a.Add(x => x.Height, height)).Find("div");
 
         Assert.Contains(expected, align.ClassList);
+    }
+
+    [Fact]
+    public void BlockSizeAndMarginWriteTheirDeclarations()
+    {
+        var align = RenderAlign(a => a
+                .Add(x => x.BlockSize, "100vh")
+                .Add(x => x.Margin, "-6rem 0 0 0"))
+            .Find("div");
+
+        Assert.Equal("block-size: 100vh; margin: -6rem 0 0 0", align.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void WithoutEitherLengthThereIsNoStyleAttribute()
+    {
+        var align = RenderAlign().Find("div");
+
+        Assert.False(align.HasAttribute("style"));
+    }
+
+    [Fact]
+    public void TheCallersStyleSurvivesTheLengths()
+    {
+        var align = RenderAlign(a => a
+                .Add(x => x.BlockSize, "100vh")
+                .AddUnmatched("style", "color: black;"))
+            .Find("div");
+
+        Assert.Equal("color: black; block-size: 100vh", align.GetAttribute("style"));
     }
 
     [Fact]

@@ -23,10 +23,11 @@
     <DialogProvider>
         <SnackbarProvider>
             @* The site paints the hero with an empty `absolute` band behind it; the same classes on the
-               hero itself draw the same band and keep the section in the flow. `yellow4` is one of the
-               colour helpers with no wrapper, and the margin is the site's own: it leaves the height of
-               the pill floating above. *@
-            <Align TextColor="TextColor.Black" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center" class="yellow4" style="block-size: 100vh; margin: -6rem 0 0 0">
+               hero itself draw the same band and keep the section in the flow. `yellow4` is a colour
+               helper with no wrapper yet, and the band's one-viewport size and -6rem offset come from
+               `BlockSize` and `Margin`: the height helpers stop at 36rem and the margin ones have no
+               negative form, so neither can name them. *@
+            <Align TextColor="TextColor.Black" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center" class="yellow4" BlockSize="100vh" Margin="-6rem 0 0 0">
                 <div>
                     <Align Height="HeightSize.Medium" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
                         @* The site sizes #logo to 512px from its own app stylesheet; BeerCSS alone leaves

@@ -208,6 +208,8 @@ Spacing on grids, lists, spacers and tables is a `Space` value — `Small`, `Non
 
 `Color` also names BeerCSS's four tonal container colours — `PrimaryContainer`, `SecondaryContainer`, `TertiaryContainer` and `ErrorContainer` — beside the four fills, so a container colour is a value and not a raw class. `Padding` takes `Color`, `TextColor` and `Rounding` from their families, so a panel that is padding, a colour and a corner radius is one component instead of a hand-written `div`.
 
+`Align` also takes `BlockSize` and `Margin`, which write a CSS length where no class exists. `BlockSize` sets `block-size` and `Margin` sets the `margin` shorthand, so `BlockSize="100vh"` with `Margin="-6rem 0 0 0"` is a one-viewport band pulled up by 6rem — a size the three height helpers stop short of, and an offset the margin classes have no negative form for. Both are left out when unset, and a caller's own `style` merges beside them rather than being dropped.
+
 ### App bars
 
 `AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app
@@ -354,8 +356,9 @@ BeerCSS markup in that story.
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
 text colour and alignment nor the logo's height is hand-written. The site's yellow band is the hero
-itself: the same `yellow4` class and the same `100vh` size and `-6rem` top margin as the empty
-`absolute` band the site paints behind it, kept on the hero so the section stays in the flow. The rail
+itself: the same `yellow4` class, with `BlockSize="100vh"` and `Margin="-6rem 0 0 0"` for the size
+and offset of the empty `absolute` band the site paints behind it, kept on the hero so the section
+stays in the flow. The rail
 and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
 the site's five destinations (Install, Explore, Top, Bottom and Code). Its header's Get started control
 is a `Button` with `Unstyled`, `Square` and `Rounding="Round"`, which is the site's chip: the shape
@@ -371,8 +374,8 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 sections.
 
 The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
-sit in: `active` on the logo, the `yellow4` band, and the `header` and `margin` div the toolbar pill
-sits in. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
+sit in: `active` on the logo, the `yellow4` band — whose size and offset are `Align.BlockSize` and
+`Align.Margin` — and the `header` and `margin` div the toolbar pill sits in. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
 `primary-container` and `primary-text` are values there, not classes.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
