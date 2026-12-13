@@ -100,9 +100,27 @@ internal static class ComponentWriter
             }
         }
 
+        if (model.RootClassOnly)
+        {
+            yield return RootClassProperty();
+        }
+
         yield return VariantClassesMethod(model);
-        yield return SetParametersMethod();
+        yield return SetParametersMethod(model);
     }
+
+    // The merged class is kept beside the markup instead of in `AdditionalAttributes`, so an inner
+    // element — a field's `input` — does not receive it. The component's markup reads this property.
+    private static PropertyDeclarationSyntax RootClassProperty() =>
+        PropertyDeclaration(ParseTypeName("string?"), Identifier("RootClass"))
+            .WithModifiers(TokenList(Token(SyntaxKind.PrivateKeyword)))
+            .WithAccessorList(AccessorList(List(new[]
+            {
+                AccessorDeclaration(SyntaxKind.GetAccessorDeclaration)
+                    .WithSemicolonToken(Token(SyntaxKind.SemicolonToken)),
+                AccessorDeclaration(SyntaxKind.SetAccessorDeclaration)
+                    .WithSemicolonToken(Token(SyntaxKind.SemicolonToken)),
+            })));
 
     private static PropertyDeclarationSyntax FamilyProperty(FamilyModel model) =>
         PropertyDeclaration(ParseTypeName(model.ValueType), Identifier(model.Property))
@@ -155,7 +173,7 @@ internal static class ComponentWriter
             .WithBody(Block(statements));
     }
 
-    private static MethodDeclarationSyntax SetParametersMethod()
+    private static MethodDeclarationSyntax SetParametersMethod(ComponentModel model)
     {
         var readClass = ExpressionStatement(Call(
             IdentifierName("parameters"),
@@ -169,7 +187,8 @@ internal static class ComponentWriter
 
         // Whether the view carries the attributes tells a class the caller passed from one this method
         // wrote on an earlier render: `base` only assigns what the view carries, so a missing dictionary
-        // leaves the old one, with the old class, in place.
+        // leaves the old one, with the old class, in place. The root-class-only path strips `class`
+        // from the attributes on every render, so it does not need the distinction.
         var readAttributes = LocalDeclarationStatement(
             VariableDeclaration(IdentifierName("var")).AddVariables(
                 VariableDeclarator(Identifier("hasCallerAttributes")).WithInitializer(
@@ -269,14 +288,30 @@ internal static class ComponentWriter
             IdentifierName("AdditionalAttributes"),
             IdentifierName("attributes")));
 
-        return MethodDeclaration(ParseTypeName(TaskType), Identifier("SetParametersAsync"))
-            .WithModifiers(TokenList(
-                Token(SyntaxKind.PublicKeyword),
-                Token(SyntaxKind.OverrideKeyword),
-                Token(SyntaxKind.AsyncKeyword)))
-            .WithParameterList(ParameterList(SingletonSeparatedList(
-                Parameter(Identifier("parameters")).WithType(ParseTypeName(ParameterViewType)))))
-            .WithBody(Block(
+        var setRootClass = ExpressionStatement(AssignmentExpression(
+            SyntaxKind.SimpleAssignmentExpression,
+            IdentifierName("RootClass"),
+            Call(StringType, "Join", Text(" "), IdentifierName("classes"))));
+
+        var stripClass = IfStatement(
+            Call(IdentifierName("AdditionalAttributes"), "ContainsKey", Text("class")),
+            Block(dropClass, removeClass, writeWithoutClass));
+
+        IEnumerable<StatementSyntax> statements = model.RootClassOnly
+            ? new StatementSyntax[]
+            {
+                readClass,
+                callBase,
+                ensureAttributes,
+                classes,
+                addCallerClass,
+                variants,
+                addVariants,
+                setRootClass,
+                stripClass,
+            }
+            : new StatementSyntax[]
+            {
                 readClass,
                 readAttributes,
                 callBase,
@@ -288,7 +323,17 @@ internal static class ComponentWriter
                 empty,
                 attributes,
                 setClass,
-                writeAttributes));
+                writeAttributes,
+            };
+
+        return MethodDeclaration(ParseTypeName(TaskType), Identifier("SetParametersAsync"))
+            .WithModifiers(TokenList(
+                Token(SyntaxKind.PublicKeyword),
+                Token(SyntaxKind.OverrideKeyword),
+                Token(SyntaxKind.AsyncKeyword)))
+            .WithParameterList(ParameterList(SingletonSeparatedList(
+                Parameter(Identifier("parameters")).WithType(ParseTypeName(ParameterViewType)))))
+            .WithBody(Block(statements));
     }
 
     private static IfStatementSyntax IfNotWhiteSpace(string name, StatementSyntax body) =>

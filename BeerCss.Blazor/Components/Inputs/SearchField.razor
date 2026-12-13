@@ -33,7 +33,7 @@
 
     private CssBuilder RealCssClass => new CssBuilder()
     .AddClass("field prefix fill")
-    .AddClassFromAttributes(AdditionalAttributes);
+    .AddClass(RootClass);
 
     private CssBuilder MenuCss => new CssBuilder()
     .AddClass("max", FullScreen)

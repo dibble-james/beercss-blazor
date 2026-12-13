@@ -47,8 +47,24 @@ public sealed class ComponentWriterTests
         Assert.Contains("TextColorExtensions.ToCssClass(TextColor)", source);
     }
 
+    [Fact]
+    public void RootClassOnlyWritesTheMergedClassToARootPropertyInsteadOfTheAttributes()
+    {
+        var source = ComponentWriter.Render(Model(
+            true,
+            new FamilyModel(20, "Color", "global::Example.Color", "global::Example.ColorExtensions", false, string.Empty)));
+
+        Assert.Contains("private string? RootClass { get; set; }", source);
+        Assert.Contains("RootClass = string.Join(\" \", classes)", source);
+        Assert.Contains("AdditionalAttributes.ContainsKey(\"class\")", source);
+        Assert.DoesNotContain("attributes[\"class\"]", source);
+    }
+
     private static ComponentModel Model(params FamilyModel[] families) =>
         new(null, "Widget", ImmutableArray<TypeParameterModel>.Empty, families.ToImmutableArray());
+
+    private static ComponentModel Model(bool rootClassOnly, params FamilyModel[] families) =>
+        new(null, "Widget", ImmutableArray<TypeParameterModel>.Empty, families.ToImmutableArray(), rootClassOnly);
 
     private static int Occurrences(string source, string value)
     {

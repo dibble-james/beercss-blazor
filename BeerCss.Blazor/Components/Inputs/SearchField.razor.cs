@@ -3,6 +3,7 @@ namespace BeerCss.Blazor.Components.Inputs;
 using BeerCss.Blazor.Common;
 using Microsoft.AspNetCore.Components;
 
+[RootClassOnly]
 public partial class SearchField<TSearchResult> : IHaveRounding, IHaveSize
 {
     /// <summary>

@@ -37,7 +37,7 @@
         .AddClass("prefix", Prefix is not null || InProgress)
         .AddClass("suffix", Suffix is not null)
         .AddClass("label", Label is not null)
-        .AddClassFromAttributes(AdditionalAttributes);
+        .AddClass(RootClass);
 
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
 
