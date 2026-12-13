@@ -2,6 +2,7 @@
 @using BeerCss.Blazor.Components.Dialogs
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
 @inject NavigationManager Navigation
 
 @*
@@ -536,6 +537,9 @@
                         </Column>
                     </Grid>
                 </section>
+
+                @* Dividers keeps its site slot: after Containers and Directions, before Dialogs. *@
+                <DividersGallery />
 
                 <Spacer Spacing="Space.Large" />
 

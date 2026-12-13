@@ -483,3 +483,10 @@ button shows the icon without switching anything: the canvas takes its mode from
   - [x] H1–H6
 - [x] Waves
   - [x] Wave components
+
+### Home gallery stories
+
+The showcase sections of beercss.com's home page are built once, inside the story that shows them,
+and the home page renders a copy of that story's template. The convention, its `BCG` build checks
+and its limits are in
+[Stories/HomeGalleries/README.md](BeerCss.Blazor.Stories/Stories/HomeGalleries/README.md).

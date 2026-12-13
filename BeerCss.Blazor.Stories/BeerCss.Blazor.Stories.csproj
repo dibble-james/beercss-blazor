@@ -64,16 +64,64 @@
             // before anything is searched for.
             text = Regex.Replace(text, "@\\*.*?\\*@", string.Empty, RegexOptions.Singleline);
 
-            var open = text.IndexOf("<Template>", StringComparison.Ordinal);
-            var close = text.LastIndexOf("</Template>", StringComparison.Ordinal);
+            var opens = Regex.Matches(text, "<Template>").Count;
+            var closes = Regex.Matches(text, "</Template>").Count;
 
-            if (open < 0 || close < open)
+            if (opens != 1 || closes != 1)
             {
-                Log.LogError("Gallery story {0} has no <Template> block.", story.Name);
+                Log.LogError(
+                    null,
+                    "BCG001",
+                    null,
+                    story.FullName,
+                    0, 0, 0, 0,
+                    "Gallery story {0} needs exactly one <Template>; it has {1} opening and {2} closing tags. The page renders only that one template, so the markup must sit in a single <Template>. See Stories/HomeGalleries/README.md.",
+                    story.Name, opens, closes);
                 continue;
             }
 
+            var open = text.IndexOf("<Template>", StringComparison.Ordinal);
+            var close = text.LastIndexOf("</Template>", StringComparison.Ordinal);
             var markup = text.Substring(open + "<Template>".Length, close - open - "<Template>".Length);
+
+            if (markup.Trim().Length == 0)
+            {
+                Log.LogError(
+                    null,
+                    "BCG002",
+                    null,
+                    story.FullName,
+                    0, 0, 0, 0,
+                    "Gallery story {0} has an empty <Template>. The page renders that template, so it needs the section markup.",
+                    story.Name);
+                continue;
+            }
+
+            if (Regex.IsMatch(markup, @"\bcontext\."))
+            {
+                Log.LogError(
+                    null,
+                    "BCG003",
+                    null,
+                    story.FullName,
+                    0, 0, 0, 0,
+                    "Gallery story {0} reads 'context.' inside its <Template>. The page renders a copy with no story arguments, so the template must use only its own @code state and constants.",
+                    story.Name);
+                continue;
+            }
+
+            if (!Regex.IsMatch(text, @"<Stories\b") || !Regex.IsMatch(text, @"\[Stories\("))
+            {
+                Log.LogError(
+                    null,
+                    "BCG005",
+                    null,
+                    story.FullName,
+                    0, 0, 0, 0,
+                    "Gallery story {0} has no [Stories] attribute and <Stories> element, so the storybook cannot show it.",
+                    story.Name);
+                continue;
+            }
 
             var source = new StringBuilder();
             source.AppendLine("@namespace BeerCss.Blazor.Stories.Generated");
@@ -89,6 +137,7 @@
             source.AppendLine(markup);
 
             var index = 0;
+            var invalid = false;
 
             while ((index = text.IndexOf("@code", index, StringComparison.Ordinal)) >= 0)
             {
@@ -99,16 +148,122 @@
                     break;
                 }
 
+                // Count braces, but skip what is not code: a brace in a string, a character literal or
+                // a comment must not end the block. ${...} holes are skipped with their string, which
+                // is safe because a hole's own braces are balanced.
                 var depth = 0;
                 var end = brace;
+                var inString = false;
+                var verbatim = false;
+                var inChar = false;
+                var inLineComment = false;
+                var inBlockComment = false;
 
                 for (; end < text.Length; end++)
                 {
-                    if (text[end] == '{')
+                    var c = text[end];
+                    var next = end + 1 < text.Length ? text[end + 1] : '\0';
+
+                    if (inLineComment)
+                    {
+                        if (c == '\n')
+                        {
+                            inLineComment = false;
+                        }
+
+                        continue;
+                    }
+
+                    if (inBlockComment)
+                    {
+                        if (c == '*' && next == '/')
+                        {
+                            inBlockComment = false;
+                            end++;
+                        }
+
+                        continue;
+                    }
+
+                    if (inString)
+                    {
+                        if (verbatim)
+                        {
+                            if (c == '"' && next == '"')
+                            {
+                                end++;
+                            }
+                            else if (c == '"')
+                            {
+                                inString = false;
+                            }
+                        }
+                        else if (c == '\\')
+                        {
+                            end++;
+                        }
+                        else if (c == '"')
+                        {
+                            inString = false;
+                        }
+
+                        continue;
+                    }
+
+                    if (inChar)
+                    {
+                        if (c == '\\')
+                        {
+                            end++;
+                        }
+                        else if (c == '\'')
+                        {
+                            inChar = false;
+                        }
+
+                        continue;
+                    }
+
+                    if (c == '/' && next == '/')
+                    {
+                        inLineComment = true;
+                        end++;
+                        continue;
+                    }
+
+                    if (c == '/' && next == '*')
+                    {
+                        inBlockComment = true;
+                        end++;
+                        continue;
+                    }
+
+                    if (c == '@' && next == '"')
+                    {
+                        inString = true;
+                        verbatim = true;
+                        end++;
+                        continue;
+                    }
+
+                    if (c == '"')
+                    {
+                        inString = true;
+                        verbatim = false;
+                        continue;
+                    }
+
+                    if (c == '\'')
+                    {
+                        inChar = true;
+                        continue;
+                    }
+
+                    if (c == '{')
                     {
                         depth++;
                     }
-                    else if (text[end] == '}')
+                    else if (c == '}')
                     {
                         depth--;
 
@@ -119,8 +274,27 @@
                     }
                 }
 
+                if (depth != 0)
+                {
+                    Log.LogError(
+                        null,
+                        "BCG004",
+                        null,
+                        story.FullName,
+                        0, 0, 0, 0,
+                        "Gallery story {0} has an unclosed @code block: the block has no matching closing brace. See Stories/HomeGalleries/README.md.",
+                        story.Name);
+                    invalid = true;
+                    break;
+                }
+
                 source.AppendLine(text.Substring(index, end - index + 1));
                 index = end + 1;
+            }
+
+            if (invalid)
+            {
+                continue;
             }
 
             var name = story.Name.Substring(0, story.Name.Length - ".stories.razor".Length);
