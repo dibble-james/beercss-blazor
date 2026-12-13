@@ -13,6 +13,32 @@
   [Parameter]
   public AppBarPosition Position { get; set; }
 
+  /// <summary>
+  /// Renders BeerCSS's floating bar instead of the page's own app bar: a fixed <c>header</c> that
+  /// lies over the page, holding <see cref="ChildContent"/> in the <c>margin</c> wrapper. The app
+  /// bar's own nav is built from <see cref="Headline"/>, <see cref="BackUri"/> and
+  /// <see cref="IconUri"/>, and its region from <see cref="Position"/>, so neither applies in this
+  /// mode: the bar here is the caller's own.
+  /// </summary>
+  [Parameter]
+  public bool Floating { get; set; }
+
+  /// <summary>The floating bar's contents — the toolbar it holds. Unused without <see cref="Floating"/>.</summary>
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
+  /// <summary>BeerCSS's <c>transparent</c> modifier on the floating bar. Unused without <see cref="Floating"/>.</summary>
+  [Parameter]
+  public bool Transparent { get; set; }
+
+  /// <summary>BeerCSS's <c>center-align</c> modifier on the floating bar. Unused without <see cref="Floating"/>.</summary>
+  [Parameter]
+  public bool CenterAlign { get; set; }
+
+  /// <summary>BeerCSS's <c>min</c> modifier on the floating bar. Unused without <see cref="Floating"/>.</summary>
+  [Parameter]
+  public bool Min { get; set; }
+
   [Parameter]
   public string? Headline { get; set; }
 
@@ -22,8 +48,14 @@
   [Parameter]
   public string? IconUri { get; set; }
 
+  // The fill belongs to the page's own app bar. The floating header is transparent by default and
+  // takes the site's three modifiers instead, so it never carries `primary-container`.
   private CssBuilder CssClass => new CssBuilder()
-  .AddClass("primary-container")
+  .AddClass("primary-container", !Floating)
+  .AddClass("fixed", Floating)
+  .AddClass("transparent", Floating && Transparent)
+  .AddClass("center-align", Floating && CenterAlign)
+  .AddClass("min", Floating && Min)
   .AddClassFromAttributes(AdditionalAttributes);
 
   // The bar is the same either way: BeerCSS decides which page region it occupies by the element
@@ -54,7 +86,15 @@
   </nav>;
 }
 
-@if (Position == AppBarPosition.Bottom)
+@if (Floating)
+{
+  <header @attributes="AdditionalAttributes" class="@CssClass">
+    <div class="margin">
+      @ChildContent
+    </div>
+  </header>
+}
+else if (Position == AppBarPosition.Bottom)
 {
   <footer @attributes="AdditionalAttributes" class="@CssClass">
     @Bar
