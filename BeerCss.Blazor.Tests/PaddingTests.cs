@@ -1,14 +1,15 @@
 namespace BeerCss.Blazor.Tests;
 
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// <c>Padding</c> has no helper family: BeerCSS's <c>.padding</c> is one class with a fixed 1rem, and
-/// the stylesheet's size classes belong to the margin family. It now captures a caller's attributes,
-/// so a <c>class</c> renders beside <c>padding</c> instead of being rejected.
+/// <c>Padding</c> is the plain <c>padding</c> div, and it takes the colour, text-colour and rounding
+/// helpers from their families. A caller's attributes still merge beside all of it, and the fill
+/// values keep the class they always had.
 /// </summary>
 public sealed class PaddingTests : BunitContext
 {
@@ -33,5 +34,63 @@ public sealed class PaddingTests : BunitContext
 
         Assert.Contains("padding", padding.ClassList);
         Assert.Single(padding.ClassList);
+    }
+
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.Secondary, "secondary")]
+    [InlineData(Color.Tertiary, "tertiary")]
+    [InlineData(Color.Error, "error")]
+    [InlineData(Color.PrimaryContainer, "primary-container")]
+    [InlineData(Color.SecondaryContainer, "secondary-container")]
+    [InlineData(Color.TertiaryContainer, "tertiary-container")]
+    [InlineData(Color.ErrorContainer, "error-container")]
+    public void ColorAddsItsClass(Color color, string expected)
+    {
+        var padding = Render<Padding>(builder => builder
+                .Add(x => x.ChildContent, Text)
+                .Add(x => x.Color, color))
+            .Find("div");
+
+        Assert.Contains("padding", padding.ClassList);
+        Assert.Contains(expected, padding.ClassList);
+    }
+
+    [Fact]
+    public void TextColorAndRoundingJoinTheColour()
+    {
+        var padding = Render<Padding>(builder => builder
+                .Add(x => x.ChildContent, Text)
+                .Add(x => x.TextColor, TextColor.Primary)
+                .Add(x => x.Color, Color.PrimaryContainer)
+                .Add(x => x.Rounding, Rounding.Round))
+            .Find("div");
+
+        Assert.Contains("padding", padding.ClassList);
+        Assert.Contains("primary-text", padding.ClassList);
+        Assert.Contains("primary-container", padding.ClassList);
+        Assert.Contains("round", padding.ClassList);
+    }
+
+    [Fact]
+    public void ADefaultAddsNoHelperClass()
+    {
+        var padding = Render<Padding>(builder => builder.Add(x => x.ChildContent, Text)).Find("div");
+
+        Assert.DoesNotContain("round", padding.ClassList);
+        Assert.DoesNotContain("primary-container", padding.ClassList);
+        Assert.DoesNotContain("primary-text", padding.ClassList);
+    }
+
+    [Fact]
+    public void ASecondRenderLeavesOneCopyOfTheColour()
+    {
+        var cut = Render<Padding>(builder => builder
+            .Add(x => x.ChildContent, Text)
+            .Add(x => x.Color, Color.PrimaryContainer));
+
+        cut.Render();
+
+        Assert.Single(cut.Find("div").ClassList, className => className == "primary-container");
     }
 }

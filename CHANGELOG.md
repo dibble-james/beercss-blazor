@@ -72,6 +72,11 @@ parameter changed its name, values or default, and no component loses a helper i
   and the default adds no class. `Snackbar` and `StepperButton` now capture a caller's unmatched
   attributes, so a `class` on either renders: `Snackbar` puts it on the provider's `div`, and
   `StepperButton` on its `button`. Before, an extra attribute on either was an error.
+- **`Color`** — four tonal values, `PrimaryContainer`, `SecondaryContainer`, `TertiaryContainer`
+  and `ErrorContainer`, each emitting BeerCSS's `-container` class. The four fills are unchanged:
+  `Color.Primary` still renders `primary`. `Padding` takes `Color`, `TextColor` and `Rounding`
+  from their families, so the home story's colour swatches are components — a `padding` div with a
+  container or text colour and `round` — instead of hand-written `div`s.
 - **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
   `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
   default. Both now get it from `IHaveTextColor`, and the default adds no class.

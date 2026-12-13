@@ -206,6 +206,8 @@ Spacing on grids, lists, spacers and tables is a `Space` value — `Small`, `Non
 
 `Margin` takes a `MarginSize` value — `Default`, `None`, `Tiny`, `Small`, `Large` — from `IHaveMarginSize`, and `Align` takes a `HeightSize` value — `Default`, `Small`, `Medium`, `Large` — from `IHaveHeightSize`. Both defaults add no class.
 
+`Color` also names BeerCSS's four tonal container colours — `PrimaryContainer`, `SecondaryContainer`, `TertiaryContainer` and `ErrorContainer` — beside the four fills, so a container colour is a value and not a raw class. `Padding` takes `Color`, `TextColor` and `Rounding` from their families, so a panel that is padding, a colour and a corner radius is one component instead of a hand-written `div`.
+
 ### App bars
 
 `AppBar` is the top app bar by default — `<header class="primary-container"><nav>` — and the bottom app
@@ -369,9 +371,9 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 sections.
 
 The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
-sit in: `active` on the logo; the `yellow4` band and the swatches below `primary`
-(`primary-container`, `primary-border` and `primary-text`, with the `Card` beside them taking the
-`primary` fill); and the `header` and `margin` div the toolbar pill sits in.
+sit in: `active` on the logo, the `yellow4` band, and the `header` and `margin` div the toolbar pill
+sits in. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
+`primary-container` and `primary-text` are values there, not classes.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
 property that the attribute maps to, so the path also carries `style="d: path(…)"`. The Media story's
