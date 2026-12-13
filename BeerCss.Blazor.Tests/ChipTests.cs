@@ -36,6 +36,30 @@ public sealed class ChipTests : BunitContext
     }
 
     [Fact]
+    public void CircleAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Circle, true)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("circle", button.ClassList);
+    }
+
+    [Fact]
+    public void HrefRendersTheChipAsALink()
+    {
+        var cut = RenderChip(chip => chip
+            .Add(x => x.Href, "/?path=/docs/home-galleries-dividers--docs")
+            .AddUnmatched("target", "_top"));
+
+        var anchor = cut.Find("a");
+
+        Assert.Equal("/?path=/docs/home-galleries-dividers--docs", anchor.GetAttribute("href"));
+        Assert.Equal("_top", anchor.GetAttribute("target"));
+        Assert.Contains("chip", anchor.ClassList);
+        Assert.Empty(cut.FindAll("button"));
+    }
+
+    [Fact]
     public void DefaultAddsNoColourClass()
     {
         var chip = RenderChip().Find("button");

@@ -9,6 +9,14 @@
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>
+    /// Renders the chip as an <c>a</c> with this <c>href</c> instead of a <c>button</c>, so a chip
+    /// can be a link — the gallery headings' code chip goes to its docs page. The anchor keeps the
+    /// caller's attributes, so <c>target</c> and <c>rel</c> reach it too.
+    /// </summary>
+    [Parameter]
+    public string? Href { get; set; }
+
     [Parameter]
     public string? Prefix { get; set; }
 
@@ -17,6 +25,13 @@
 
     [Parameter]
     public bool Transparent { get; set; }
+
+    /// <summary>
+    /// Rounds the chip into a pill. The site's gallery headings carry a `chip circle` with one icon
+    /// in it, which is the smallest chip the class draws.
+    /// </summary>
+    [Parameter]
+    public bool Circle { get; set; }
 
     /// <summary>Adds BeerCSS's <c>wave</c> animation to the chip.</summary>
     [Parameter]
@@ -45,6 +60,7 @@
         .AddClass("fill", Fill)
         .AddClass("border", Border)
         .AddClass("transparent", Transparent)
+        .AddClass("circle", Circle)
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)
         .AddClass($"{RippleSpeed.ToCssClass()}ripple", Ripple)
         .AddClassFromAttributes(AdditionalAttributes);
@@ -60,16 +76,46 @@
 
         return attributes;
     }
+
+    /// <summary>
+    /// The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is
+    /// written after them — and without the <c>disabled</c> a chip that asks for it carries, which
+    /// an <c>a</c> has no use for.
+    /// </summary>
+    private Dictionary<string, object> AnchorAttributes()
+    {
+        var attributes = new Dictionary<string, object>(AdditionalAttributes);
+        attributes.Remove("class");
+        attributes.Remove("disabled");
+        return attributes;
+    }
 }
 
-<button @attributes="Attributes()" class="@CssClass">
-    @if (!string.IsNullOrEmpty(Prefix))
-    {
-        <i>@Prefix</i>
-    }
-    <span>@ChildContent</span>
-    @if (!string.IsNullOrEmpty(Suffix))
-    {
-        <i>@Suffix</i>
-    }
-</button>
+@if (Href is null)
+{
+    <button @attributes="Attributes()" class="@CssClass">
+        @if (!string.IsNullOrEmpty(Prefix))
+        {
+            <i>@Prefix</i>
+        }
+        <span>@ChildContent</span>
+        @if (!string.IsNullOrEmpty(Suffix))
+        {
+            <i>@Suffix</i>
+        }
+    </button>
+}
+else
+{
+    <a href="@Href" @attributes="AnchorAttributes()" class="@CssClass">
+        @if (!string.IsNullOrEmpty(Prefix))
+        {
+            <i>@Prefix</i>
+        }
+        <span>@ChildContent</span>
+        @if (!string.IsNullOrEmpty(Suffix))
+        {
+            <i>@Suffix</i>
+        }
+    </a>
+}

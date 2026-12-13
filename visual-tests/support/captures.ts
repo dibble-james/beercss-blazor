@@ -47,7 +47,7 @@ export const captures: readonly Capture[] = [
     id: 'full',
     viewport: defaultViewport,
     fullPage: true,
-    kinds: new Set<string>(['Pages/Home']),
+    kinds: new Set<string>(['Pages/Home', 'Home Galleries/Dividers']),
   },
   {
     // Every story, in the other mode. Unlike the viewport axis the palette reaches each component
@@ -64,7 +64,7 @@ export const captures: readonly Capture[] = [
     viewport: defaultViewport,
     fullPage: true,
     mode: 'dark',
-    kinds: new Set<string>(['Pages/Home']),
+    kinds: new Set<string>(['Pages/Home', 'Home Galleries/Dividers']),
   },
 ];
 
