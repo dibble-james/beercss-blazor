@@ -7,10 +7,11 @@ minor versions, and existing shorthand parameters keep working.
 
 ### The helper contract
 
-`Color`, `TextColor`, `Elevation`, `Rounding`, `Size`, `Spacing`, `MarginSize` and `HeightSize` are
-each declared once, on an interface in `BeerCss.Blazor.Common` (`IHaveColor`, `IHaveTextColor`,
+`Color`, `TextColor`, `PaletteColor`, `Elevation`, `Rounding`, `Size`, `Spacing`, `MarginSize` and
+`HeightSize` are each declared once, on an interface in `BeerCss.Blazor.Common` (`IHaveColor`, `IHaveTextColor`,
 `IHaveElevation`, `IHaveRounding`, `IHaveSize`, `IHaveSpacing`, `IHaveMarginSize`,
-`IHaveHeightSize`). A component lists the interfaces it takes on its `.razor.cs` partial, and a
+`IHaveHeightSize`, `IHavePaletteColor`). A component lists the interfaces it takes on its `.razor.cs`
+partial, and a
 source generator supplies the named `[Parameter]`, its doc and its class. Apart from `Grid.Space`, no
 parameter changed its name, values or default, and no component loses a helper it had. A caller's
 `class` still merges.
@@ -19,7 +20,8 @@ parameter changed its name, values or default, and no component loses a helper i
   `Padding`, `Spacer` and `Divider` gained the merge in this release, so a `class` on any of them now
   renders; before, it compiled and was dropped.
 - **Order.** Families join in this order after the component's own classes: `TextColor`, `Color`,
-  `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`, `HeightSize`. The set of classes is
+  `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`, `HeightSize`, `PaletteColor`. The set of
+  classes is
   unchanged; the order inside `class` can move.
 - **Inner `input`.** A field renders Blazor's `InputBase`, which writes the component's attributes on
   the inner `input` as well as on the field. The merged class — the caller's `class` plus the family
@@ -49,6 +51,15 @@ parameter changed its name, values or default, and no component loses a helper i
   36rem and the margin classes have no negative form, so the home page's one-viewport band and its
   6rem upward pull were inline styles in the story. Both are left out when unset, and a caller's
   `style` merges beside them rather than being dropped, the way `Image.MaxInlineSize` already does.
+- **`PaletteColor`** — the palette beside the theme colours: nineteen hues in ten shades each,
+  `Amber1` through `Yellow10`, one value per class. `Button`, `Card`, `Chip`, `Menu`, `Padding`,
+  `Snackbar`, `Split`, `StepperButton` and `Align` take it from `IHavePaletteColor` as `Palette`, and
+  `PaletteColor.Default` adds no class. The value is the stylesheet's class name, so
+  `Palette="PaletteColor.Yellow4"` renders `yellow4` and `Palette="PaletteColor.BlueGrey10"` renders
+  `blue-grey10`. The enum is the whole list, so no value names a class BeerCSS has no rule for; a
+  number cast in from outside it renders nothing. It has `Precedence = 90`, so it joins after
+  `HeightSize`. The home page's hero band now takes its colour from `Align.Palette` instead of a raw
+  `class`, so the story's last raw colour class is gone.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.

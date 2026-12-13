@@ -9,9 +9,8 @@
     is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
     titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
     `large-space` spacers rather than dividers. What is still raw BeerCSS is listed in the PR:
-    `active` on the logo, the site's state class; the `yellow4` hero band and the colour helpers below
-    `primary`, which no wrapper renders; and the `header` and `margin` div the page's floating toolbar
-    pill sits in.
+    `active` on the logo, the site's state class, and the `header` and `margin` div the page's
+    floating toolbar pill sits in.
 
     The page renders its own <Beer> so the rail and the fixed header land where the site's page grid
     puts them; the storybook layout already supplies a <Beer> around the canvas, hence the inset.
@@ -23,11 +22,11 @@
     <DialogProvider>
         <SnackbarProvider>
             @* The site paints the hero with an empty `absolute` band behind it; the same classes on the
-               hero itself draw the same band and keep the section in the flow. `yellow4` is a colour
-               helper with no wrapper yet, and the band's one-viewport size and -6rem offset come from
-               `BlockSize` and `Margin`: the height helpers stop at 36rem and the margin ones have no
-               negative form, so neither can name them. *@
-            <Align TextColor="TextColor.Black" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center" class="yellow4" BlockSize="100vh" Margin="-6rem 0 0 0">
+               hero itself draw the same band and keep the section in the flow. `Palette` paints it, and
+               the band's one-viewport size and -6rem offset come from `BlockSize` and `Margin`: the
+               height helpers stop at 36rem and the margin ones have no negative form, so neither can
+               name them. *@
+            <Align TextColor="TextColor.Black" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center" Palette="PaletteColor.Yellow4" BlockSize="100vh" Margin="-6rem 0 0 0">
                 <div>
                     <Align Height="HeightSize.Medium" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
                         @* The site sizes #logo to 512px from its own app stylesheet; BeerCSS alone leaves
