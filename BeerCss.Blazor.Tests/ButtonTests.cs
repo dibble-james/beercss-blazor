@@ -153,6 +153,25 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void HrefRendersAnAnchorWithTheButtonClasses()
+    {
+        var link = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Href, "https://github.com/beercss/beercss")
+                .Add(x => x.Transparent, true)
+                .Add(x => x.Circle, true)
+                .AddUnmatched("aria-label", "GitHub")
+                .AddUnmatched("target", "_self"))
+            .Find("a");
+
+        Assert.Equal("button transparent circle", link.GetAttribute("class"));
+        Assert.Equal("https://github.com/beercss/beercss", link.GetAttribute("href"));
+        Assert.Equal("GitHub", link.GetAttribute("aria-label"));
+        Assert.Equal("_self", link.GetAttribute("target"));
+        Assert.Null(link.GetAttribute("type"));
+    }
+
+    [Fact]
     public void SquareIsOffUnlessAskedFor()
     {
         var button = Render<Button>(b => b

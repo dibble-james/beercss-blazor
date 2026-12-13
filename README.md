@@ -101,6 +101,34 @@ A `Badge` goes inside the icon and takes the corner, which needs `position: rela
 </Icon>
 ```
 
+A mark no ligature draws — a brand mark — is given as its SVG outline in `Path`, and the icon draws it in
+an `svg` beside the content the icon holds. That content is where a `Badge` sits, so an outlined mark can
+carry a badge as a ligature icon can. The component writes the outline twice: as the path's `d` attribute
+and as the CSS `d` property in its `style`. The scoped BeerCSS build opens with
+`:is(.beer, beer-css) * { all: revert }`, and `all` resets the property the attribute maps to, so the
+attribute alone leaves the shape empty. Write the outline once and it draws:
+
+```razor
+<Icon Path="GitHubMark" />
+
+@code {
+    private const string GitHubMark = "M12,2A10,10 0 0,0 2,12…";
+}
+```
+
+`ViewBox` is the coordinate system the outline is drawn in. It defaults to the 24 × 24 square BeerCSS's own
+icons use.
+
+A mark in a link styled as a button — beercss.com's own shape for its GitHub mark — is a `Button` with
+`Href`. That renders an `a` carrying the button classes instead of a `button`, and every other anchor
+attribute passes through:
+
+```razor
+<Button Transparent Circle Href="https://github.com/beercss/beercss" aria-label="GitHub">
+    <Icon Path="GitHubMark" />
+</Button>
+```
+
 ## Images
 
 `Image` renders the `img` element with BeerCSS's media classes:
@@ -396,10 +424,10 @@ The only hand-written BeerCSS left is `active` on the logo, the site's state cla
 band is `Align.Palette`, its size and offset are `Align.BlockSize` and `Align.Margin`, and the top
 bar's shell is `AppBar.Floating`. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
 `primary-container` and `primary-text` are values there, not classes.
-The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
-the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`
-property that the attribute maps to, so the path also carries `style="d: path(…)"`. The Media story's
-triangle is an inline `svg` for the same reason and carries its outline the same way. The pill's mode
+The pill's GitHub mark is an `Icon` with a `Path` inside a `Button` with `Href`, so the shape is written
+once and the story holds no hand-written `svg`, `path` or `style`. The Media story's
+triangle is still an inline `svg`, because that story renders the media module's own elements rather
+than icons, and it carries its outline the same way. The pill's mode
 button shows the icon without switching anything: the canvas takes its mode from the URL.
 
 - [x] Align

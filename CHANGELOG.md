@@ -60,6 +60,14 @@ parameter changed its name, values or default, and no component loses a helper i
   number cast in from outside it renders nothing. It has `Precedence = 90`, so it joins after
   `HeightSize`. The home page's hero band now takes its colour from `Align.Palette` instead of a raw
   `class`, so the story's last raw colour class is gone.
+- **`Icon.Path` and `Icon.ViewBox`** — an icon can draw a mark no ligature has: `Path` is the SVG
+  outline of one shape, `ViewBox` its coordinate system and 24 × 24 by default. The icon renders the
+  `svg` beside the content it holds, which is where a `Badge` sits, so an outlined mark can carry a
+  badge too. It writes the outline twice, as the path's `d` attribute and as the CSS `d` property in its
+  `style`, because the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }` and
+  `all` resets the property the attribute maps to; the caller writes the outline once. Both are left
+  out when unset, so a ligature icon renders what it did. The home page's GitHub mark is an `Icon`
+  with a `Path` now, inside a `Button` with `Href`, so the story's last inline shape is gone.
 - **`AppBar.Floating`** — the fixed header a page floats its toolbar in: a `header.fixed` with the
   caller's `ChildContent` inside the `margin` wrapper, and `Transparent`, `CenterAlign` and `Min` for
   beercss.com's three modifiers. The page's own bar — `Headline`, `BackUri`, `IconUri`, and the
@@ -134,6 +142,11 @@ parameter changed its name, values or default, and no component loses a helper i
 
 ### Fixes
 
+- **`Button`** — a `Button` with `Href` rendered its classes on the `a` but dropped every other
+  attribute, so a link styled as a button lost `aria-label`, `target` and `rel`. The unmatched
+  attributes now reach the `a`, without the `type` and `disabled` the `button` carries, and `class`
+  stays the merged one. A `Button` without `Href` renders the markup it did. This is what lets the
+  home page's GitHub mark be a `Button` with `Href` holding an `Icon`, instead of a hand-written `a`.
 - **Fields** — a helper class on a field no longer reaches the inner `input`. The generator writes the
   caller's `class` and the variants to a `RootClass` property for a field, and leaves `class` out of
   the `AdditionalAttributes` that `InputBase` writes on the `input`, so a `Rounding="Round"` field no
@@ -258,7 +271,9 @@ parameter changed its name, values or default, and no component loses a helper i
   other parameters ask for, and `Square` adds the module's `square`. A rail's header control is the
   site's chip — the shape helpers with no button rules — so the home story's Get started button is one
   of these instead of a hand-written `<button>`. Both are off by default, so an ordinary `Button`
-  renders the markup it did.
+  renders the markup it did. `Href` puts the same classes on an `a` instead of a `button`, which is
+  the anchor-as-button shape beercss.com uses for its GitHub mark, so a link that looks like a button
+  no longer needs a hand-written `class="button …"`.
 - **`Button`** and **`Chip`** — `Wave` and `Ripple`, each with a speed: `WaveSpeed` and `RippleSpeed` take
   `Speed.Default` (no prefix), `Speed.Slow` (`slow-`) or `Speed.Fast` (`fast-`), the three BeerCSS ships.
 - **`NavBar`** — `BottomContent` gives the mobile bar its own items instead of the rail's, which is
