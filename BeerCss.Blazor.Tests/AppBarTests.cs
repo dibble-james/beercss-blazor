@@ -10,10 +10,12 @@ using Xunit;
 /// <summary>
 /// Which element the app bar renders on. BeerCSS places the bottom app bar by putting the same bar in
 /// the page's <c>footer</c> region, so <c>Position</c> decides the element and nothing else about the
-/// bar changes with it.
+/// bar changes with it. <c>Floating</c> is the other shell: a fixed header holding the caller's own
+/// bar in a <c>margin</c> wrapper.
 /// </summary>
 public sealed class AppBarTests : BunitContext
 {
+    private static readonly RenderFragment Pill = builder => builder.AddMarkupContent(0, "<span>pill</span>");
     [Fact]
     public void DefaultRendersTheHeaderAndNoFooter()
     {
@@ -98,6 +100,64 @@ public sealed class AppBarTests : BunitContext
 
         Assert.Contains("primary-container", header.ClassList);
         Assert.Contains("border", header.ClassList);
+    }
+
+    [Fact]
+    public void FloatingRendersTheFixedHeaderWithTheMarginWrapper()
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Floating, true)
+                .Add(x => x.Transparent, true)
+                .Add(x => x.CenterAlign, true)
+                .Add(x => x.Min, true)
+                .Add(x => x.ChildContent, Pill))
+            .Find("header");
+
+        Assert.Equal("fixed transparent center-align min", header.GetAttribute("class"));
+        Assert.Equal("pill", header.QuerySelector("div.margin")!.TextContent.Trim());
+        Assert.Empty(header.QuerySelectorAll("nav"));
+    }
+
+    [Fact]
+    public void FloatingWithoutModifiersIsTheFixedHeaderAlone()
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Floating, true)
+                .Add(x => x.ChildContent, Pill))
+            .Find("header");
+
+        Assert.Equal("fixed", header.GetAttribute("class"));
+        Assert.NotNull(header.QuerySelector("div.margin"));
+    }
+
+    [Fact]
+    public void FloatingLeavesOutThePagesOwnBarAndRegion()
+    {
+        var component = Render<AppBar>(appBar => appBar
+            .Add(x => x.Floating, true)
+            .Add(x => x.Position, AppBarPosition.Bottom)
+            .Add(x => x.Headline, "MyApp")
+            .Add(x => x.BackUri, "/")
+            .Add(x => x.IconUri, "/icon.png")
+            .Add(x => x.ChildContent, Pill));
+
+        var header = component.Find("header");
+
+        Assert.Empty(component.FindAll("footer"));
+        Assert.Empty(header.QuerySelectorAll("nav"));
+        Assert.Null(header.QuerySelector("h6"));
+        Assert.DoesNotContain("primary-container", header.ClassList);
+    }
+
+    [Fact]
+    public void TheCallersClassStaysBesideTheFloatingHeader()
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Floating, true)
+                .AddUnmatched("class", "border"))
+            .Find("header");
+
+        Assert.Equal("fixed border", header.GetAttribute("class"));
     }
 
     [Fact]

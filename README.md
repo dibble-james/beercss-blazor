@@ -234,6 +234,20 @@ Only the element changes. BeerCSS gives `header` and `footer` their own rows in 
 the component could add. The bottom navigation is a different thing: it is `<NavBar>`'s `nav.bottom`,
 the row below the footer.
 
+`Floating` renders the other shell BeerCSS gives a page: a fixed `header` that lies over the content,
+with the caller's own bar inside its `margin` wrapper. `Transparent`, `CenterAlign` and `Min` add the
+three modifiers beercss.com's header carries:
+
+```razor
+<AppBar Floating Transparent CenterAlign Min>
+    <Toolbar class="primary elevate min">…</Toolbar>
+</AppBar>
+```
+
+This bar is the caller's, so the app bar's own parameters do not apply in this mode: `Headline`,
+`BackUri` and `IconUri` build the page's nav, and `Position` chooses its `header` or `footer` region.
+A floating bar always renders the `header`, with no `primary-container` fill.
+
 ### Nav bars
 
 `NavBar` is both navigations BeerCSS builds from one component: the rail the page grid sets beside
@@ -367,8 +381,8 @@ stays in the flow. The rail
 and the mobile bar are one `NavBar`: the rail carries this page's own index of its sections, and the bar
 the site's five destinations (Install, Explore, Top, Bottom and Code). Its header's Get started control
 is a `Button` with `Unstyled`, `Square` and `Rounding="Round"`, which is the site's chip: the shape
-helpers without the `button` class. The page's top bar is the site's
-fixed header holding a `Toolbar` pill rather than an `AppBar`. The headings are
+helpers without the `button` class. The page's top bar is an `AppBar` with `Floating`, `Transparent`,
+`CenterAlign` and `Min` — the site's fixed header — holding the `Toolbar` pill as its child. The headings are
 `H2` and `H3` with the site's `Scale` and `Alignment` (`h5`/`h6` and `middle-align`/`center-align`),
 not raw elements, and the Github line is a `Link`, not a hand-written `class="link"`. The logo is an
 `Image` whose `MaxInlineSize="32rem"` is the width beercss.com's own stylesheet gives it, so the story
@@ -378,9 +392,9 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 `TextArea` — the `Modal` and `Sheet` beside the default dialog, and the colour, container and utility
 sections.
 
-The only hand-written BeerCSS left is state and helper classes with no wrapper, plus the shells they
-sit in: `active` on the logo and the `header` and `margin` div the toolbar pill sits in. The hero's
-yellow band is `Align.Palette`, and its size and offset are `Align.BlockSize` and `Align.Margin`. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
+The only hand-written BeerCSS left is `active` on the logo, the site's state class. The hero's yellow
+band is `Align.Palette`, its size and offset are `Align.BlockSize` and `Align.Margin`, and the top
+bar's shell is `AppBar.Floating`. The colour swatches are `Padding` components with `Color`, `TextColor` and `Rounding`, so
 `primary-container` and `primary-text` are values there, not classes.
 The pill's GitHub mark is an inline `svg` because no ligature draws it, and it needs its geometry twice:
 the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, which resets the SVG `d`

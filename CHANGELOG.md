@@ -60,6 +60,12 @@ parameter changed its name, values or default, and no component loses a helper i
   number cast in from outside it renders nothing. It has `Precedence = 90`, so it joins after
   `HeightSize`. The home page's hero band now takes its colour from `Align.Palette` instead of a raw
   `class`, so the story's last raw colour class is gone.
+- **`AppBar.Floating`** — the fixed header a page floats its toolbar in: a `header.fixed` with the
+  caller's `ChildContent` inside the `margin` wrapper, and `Transparent`, `CenterAlign` and `Min` for
+  beercss.com's three modifiers. The page's own bar — `Headline`, `BackUri`, `IconUri`, and the
+  `header` or `footer` region `Position` chooses — is built from those parameters, so none of them
+  applies in this mode. The home page's top bar is an `AppBar` now, so the story no longer
+  hand-writes a `header` or a `margin` div.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.
