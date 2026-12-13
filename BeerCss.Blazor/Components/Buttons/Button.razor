@@ -92,6 +92,18 @@
 
         return attributes;
     }
+
+    /// <summary>
+    /// The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is written
+    /// after them — and without the <c>type</c> and <c>disabled</c> the <c>button</c> carries, which an
+    /// <c>a</c> has no use for.
+    /// </summary>
+    private Dictionary<string, object> AnchorAttributes()
+    {
+        Dictionary<string, object> attributes = new(AdditionalAttributes);
+        attributes.Remove("class");
+        return attributes;
+    }
 }
 
 @if (Href is null)
@@ -106,7 +118,10 @@
 }
 else
 {
-    <NavLink href="@Href" class="@CssClass">
+    @* The link the button classes sit on: the caller's own attributes reach the anchor too, so
+       `aria-label`, `target` and `rel` are not dropped on the way.
+    *@
+    <NavLink href="@Href" @attributes="AnchorAttributes()" class="@CssClass">
         @ChildContent
         @if (Extend is not null)
         {

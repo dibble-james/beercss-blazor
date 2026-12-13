@@ -3,6 +3,24 @@
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>
+    /// An SVG outline for a mark no ligature draws, such as a brand mark: the path data of one shape
+    /// inside the icon. When set, the icon renders an <c>svg</c> holding that path instead of the
+    /// ligature text. The outline is written twice — as the path's <c>d</c> attribute and as the CSS
+    /// <c>d</c> property in its <c>style</c> — because the scoped BeerCSS build opens with
+    /// <c>:is(.beer, beer-css) * { all: revert }</c>, and <c>all</c> resets the property the attribute
+    /// maps to, so the shape would be empty without the second copy. A caller writes the outline once.
+    /// </summary>
+    [Parameter]
+    public string? Path { get; set; }
+
+    /// <summary>
+    /// The coordinate system <see cref="Path"/> is drawn in. The default is the 24 × 24 square
+    /// BeerCSS's own icons use.
+    /// </summary>
+    [Parameter]
+    public string ViewBox { get; set; } = "0 0 24 24";
+
     /// <summary>The icon's ligature name, or a <see cref="Badge"/> to sit on the icon.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -13,6 +31,20 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("fill", Fill)
         .AddClassFromAttributes(AdditionalAttributes);
+
+    /// <summary>
+    /// The outline as the CSS <c>d</c> property: the copy that survives the scoped build's
+    /// <c>all: revert</c>, built from <see cref="Path"/> so the caller never writes it.
+    /// </summary>
+    private string? PathStyle => Path is null ? null : $"d: path('{Path}')";
 }
 
-<i @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</i>
+<i @attributes="AdditionalAttributes" class="@CssClass">
+    @if (Path is not null)
+    {
+        <svg viewBox="@ViewBox" aria-hidden="true">
+            <path d="@Path" style="@PathStyle"></path>
+        </svg>
+    }
+    @ChildContent
+</i>
