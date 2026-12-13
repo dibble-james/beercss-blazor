@@ -27,7 +27,7 @@
     .AddClass("slider")
     .AddClass(CssClass)
     .AddClass(Orientation.ToCssClass())
-    .AddClassFromAttributes(AdditionalAttributes);
+    .AddClass(RootClass);
 
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
 

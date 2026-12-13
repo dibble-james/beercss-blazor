@@ -22,10 +22,12 @@ parameter changed its name, values or default, and no component loses a helper i
   `Rounding`, `Elevation`, `Size`, `Spacing`, `MarginSize`, `HeightSize`. The set of classes is
   unchanged; the order inside `class` can move.
 - **Inner `input`.** A field renders Blazor's `InputBase`, which writes the component's attributes on
-  the inner `input` as well as on the field's `div`, so a field's merged class — the caller's `class`
-  plus the family variants — appears on both. Before, a field's `Size` and `Rounding` class was on the
-  `div` only. The contract targets the root element and does not remove the class from the `input`;
-  do not rely on an unstyled `input`.
+  the inner `input` as well as on the field. The merged class — the caller's `class` plus the family
+  variants — is now kept out of those attributes: `[RootClassOnly]` on the nine fields makes the
+  generator write it to a `RootClass` property, and the field's markup puts that on the element that
+  carries its own class. Every other attribute still reaches the `input`. `Slider` puts the class on
+  its `label`, beside `slider`. The class used to reach the `input` too: before the `Size` and
+  `Rounding` helpers the merge was on the field only, and then it was on both.
 
 ### Added
 
@@ -105,6 +107,13 @@ parameter changed its name, values or default, and no component loses a helper i
 
 ### Fixes
 
+- **Fields** — a helper class on a field no longer reaches the inner `input`. The generator writes the
+  caller's `class` and the variants to a `RootClass` property for a field, and leaves `class` out of
+  the `AdditionalAttributes` that `InputBase` writes on the `input`, so a `Rounding="Round"` field no
+  longer rounds its own input. All nine inputs keep every helper class on their field element, the
+  caller's `class` and the other unmatched attributes still behave as before, and a second render
+  does not stack a class. `Slider` carries its merged class on the `label`, where `slider` already
+  sits.
 - **`AppBar`** — the bar's icon was an overlay: an absolutely positioned link, shifted 2.5rem left of a
   zero-width `div.icon`, so the logo was drawn against the bar's left edge; its 4rem image with a 5px
   top margin made the bar taller and hung out of it; and in a bar with a `BackUri` that surface-coloured

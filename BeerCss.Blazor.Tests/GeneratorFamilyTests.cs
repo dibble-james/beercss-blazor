@@ -107,6 +107,17 @@ public sealed class GeneratorFamilyTests : BunitContext
     }
 
     [Fact]
+    public void ARootClassOnlyTypePutsTheMergedClassOnItsRootAndDropsItFromTheAttributes()
+    {
+        var cut = Render<RootClassOnlyComponent>(b => b
+            .Add(x => x.Color, Color.Primary)
+            .AddUnmatched("class", "border"));
+
+        Assert.Equal("border primary", cut.Find("div").GetAttribute("class"));
+        Assert.False(cut.Instance.AdditionalAttributes.ContainsKey("class"));
+    }
+
+    [Fact]
     public void ADeclaredFamilyIsSkippedAndStillJoinsTheClassList()
     {
         var cut = Render<TwoFamilyWithOwnTextColor>(b => b

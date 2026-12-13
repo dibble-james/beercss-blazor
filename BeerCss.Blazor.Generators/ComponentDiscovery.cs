@@ -16,6 +16,9 @@ namespace BeerCss.Blazor.Generators;
 /// </remarks>
 internal static class ComponentDiscovery
 {
+    // The generator never references the library, so it matches the attribute by name.
+    private const string RootClassOnlyAttributeName = "BeerCss.Blazor.Common.RootClassOnlyAttribute";
+
     // A syntax-only filter cannot see an attribute on an interface, so any class with a base list
     // is a candidate and `Read` resolves the interfaces it lists.
     public static bool IsCandidate(SyntaxNode node, CancellationToken token) =>
@@ -76,13 +79,17 @@ internal static class ComponentDiscovery
             return null;
         }
 
+        var rootClassOnly = type.GetAttributes().Any(attribute =>
+            attribute.AttributeClass?.ToDisplayString() == RootClassOnlyAttributeName);
+
         // `OrderBy` is stable, so families with the same `Precedence` keep the order the component
         // lists their interfaces.
         return new ComponentModel(
             type.ContainingNamespace.IsGlobalNamespace ? null : type.ContainingNamespace.ToDisplayString(),
             type.Name,
             type.TypeParameters.Select(TypeParameterModel.From).ToImmutableArray(),
-            families.OrderBy(family => family.Precedence).ToImmutableArray());
+            families.OrderBy(family => family.Precedence).ToImmutableArray(),
+            rootClassOnly);
     }
 }
 
@@ -93,12 +100,14 @@ internal sealed class ComponentModel
         string? @namespace,
         string className,
         ImmutableArray<TypeParameterModel> typeParameters,
-        ImmutableArray<FamilyModel> families)
+        ImmutableArray<FamilyModel> families,
+        bool rootClassOnly = false)
     {
         Namespace = @namespace;
         ClassName = className;
         TypeParameters = typeParameters;
         Families = families;
+        RootClassOnly = rootClassOnly;
     }
 
     public string? Namespace { get; }
@@ -108,6 +117,12 @@ internal sealed class ComponentModel
     public ImmutableArray<TypeParameterModel> TypeParameters { get; }
 
     public ImmutableArray<FamilyModel> Families { get; }
+
+    /// <summary>
+    /// Whether the merged class goes to a <c>RootClass</c> property instead of
+    /// <c>AdditionalAttributes</c>, so an inner element does not receive it.
+    /// </summary>
+    public bool RootClassOnly { get; }
 }
 
 internal sealed class TypeParameterModel
