@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Padding
+using BeerCss.Blazor.Common;
+
+public partial class Padding : IHaveColor, IHaveTextColor, IHaveRounding
 {
 }
