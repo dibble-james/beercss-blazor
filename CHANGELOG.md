@@ -62,7 +62,8 @@ parameter changed its name, values or default, and no component loses a helper i
   `class`, so the story's last raw colour class is gone.
 - **`Icon.Path` and `Icon.ViewBox`** — an icon can draw a mark no ligature has: `Path` is the SVG
   outline of one shape, `ViewBox` its coordinate system and 24 × 24 by default. The icon renders the
-  `svg` and writes the outline twice, as the path's `d` attribute and as the CSS `d` property in its
+  `svg` beside the content it holds, which is where a `Badge` sits, so an outlined mark can carry a
+  badge too. It writes the outline twice, as the path's `d` attribute and as the CSS `d` property in its
   `style`, because the scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }` and
   `all` resets the property the attribute maps to; the caller writes the outline once. Both are left
   out when unset, so a ligature icon renders what it did. The home page's GitHub mark is an `Icon`

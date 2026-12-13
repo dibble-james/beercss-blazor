@@ -5,8 +5,9 @@
 
     /// <summary>
     /// An SVG outline for a mark no ligature draws, such as a brand mark: the path data of one shape
-    /// inside the icon. When set, the icon renders an <c>svg</c> holding that path instead of the
-    /// ligature text. The outline is written twice — as the path's <c>d</c> attribute and as the CSS
+    /// inside the icon. When set, the icon renders an <c>svg</c> holding that path beside
+    /// <see cref="ChildContent"/>, which is where a <see cref="Badge"/> sits. The outline is written
+    /// twice — as the path's <c>d</c> attribute and as the CSS
     /// <c>d</c> property in its <c>style</c> — because the scoped BeerCSS build opens with
     /// <c>:is(.beer, beer-css) * { all: revert }</c>, and <c>all</c> resets the property the attribute
     /// maps to, so the shape would be empty without the second copy. A caller writes the outline once.
@@ -21,7 +22,10 @@
     [Parameter]
     public string ViewBox { get; set; } = "0 0 24 24";
 
-    /// <summary>The icon's ligature name, or a <see cref="Badge"/> to sit on the icon.</summary>
+    /// <summary>
+    /// The icon's ligature name, or a <see cref="Badge"/> to sit on the icon. It renders after the
+    /// <c>svg</c> that <see cref="Path"/> adds, so content and an outline both draw.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

@@ -101,11 +101,12 @@ A `Badge` goes inside the icon and takes the corner, which needs `position: rela
 </Icon>
 ```
 
-A mark no ligature draws — a brand mark — is given as its SVG outline in `Path`, and the icon renders it
-inside an `svg`. The component writes that outline twice: as the path's `d` attribute and as the CSS `d`
-property in its `style`. The scoped BeerCSS build opens with `:is(.beer, beer-css) * { all: revert }`, and
-`all` resets the property the attribute maps to, so the attribute alone leaves the shape empty. Write the
-outline once and it draws:
+A mark no ligature draws — a brand mark — is given as its SVG outline in `Path`, and the icon draws it in
+an `svg` beside the content the icon holds. That content is where a `Badge` sits, so an outlined mark can
+carry a badge as a ligature icon can. The component writes the outline twice: as the path's `d` attribute
+and as the CSS `d` property in its `style`. The scoped BeerCSS build opens with
+`:is(.beer, beer-css) * { all: revert }`, and `all` resets the property the attribute maps to, so the
+attribute alone leaves the shape empty. Write the outline once and it draws:
 
 ```razor
 <Icon Path="GitHubMark" />
