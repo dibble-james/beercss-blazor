@@ -259,8 +259,9 @@ public static class PaletteColorExtensions
             : KebabCase(paletteColor.ToString());
 
     // The enum names are the class names in PascalCase, so the class is the name with a hyphen
-    // before each capital after the first: `BlueGrey10` is `blue-grey10`.
-    private static string KebabCase(string name)
+    // before each capital after the first: `BlueGrey10` is `blue-grey10`. TextColor reuses this for
+    // the palette hues' text class, which is the same name with a suffix.
+    internal static string KebabCase(string name)
     {
         var css = new StringBuilder(name.Length + 4);
 

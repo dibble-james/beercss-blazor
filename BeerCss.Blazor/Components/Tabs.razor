@@ -17,6 +17,14 @@
     [Parameter]
     public Direction Direction { get; set; }
 
+    /// <summary>Shrinks the strip to the width of its links instead of the container.</summary>
+    [Parameter]
+    public bool Min { get; set; }
+
+    /// <summary>Stretches the strip across its container.</summary>
+    [Parameter]
+    public bool Max { get; set; }
+
     public async Task AddTab(Tab tab)
     {
         TabCollection.Add(tab);
@@ -37,7 +45,11 @@
         await OnTabChanged.InvokeAsync(tab);
     }
 
-    private CssBuilder TabsCssClass => new CssBuilder().AddClass(Pills ? "tabbed" : "tabs").AddClass(Size?.ToCssClass());
+    private CssBuilder TabsCssClass => new CssBuilder()
+        .AddClass(Pills ? "tabbed" : "tabs")
+        .AddClass(Size?.ToCssClass())
+        .AddClass("min", Min)
+        .AddClass("max", Max);
 
     private List<Tab> TabCollection { get; } = new();
 }

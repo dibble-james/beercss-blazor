@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Badge
+using BeerCss.Blazor.Common;
+
+public partial class Badge : IHaveColor, IHaveTextColor
 {
 }

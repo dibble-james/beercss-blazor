@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Toolbar
+using BeerCss.Blazor.Common;
+
+public partial class Toolbar : IHaveColor, IHaveElevation
 {
 }

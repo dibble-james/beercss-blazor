@@ -12,6 +12,10 @@
     [Parameter]
     public Size Size { get; set; }
 
+    /// <summary>Stretches the bar across its container, BeerCSS's <c>max</c>.</summary>
+    [Parameter]
+    public bool Max { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
@@ -24,6 +28,7 @@
         .AddClass("circle", Circle)
         .AddClass("wavy", Wavy)
         .AddClass(Size.ToCssClass())
+        .AddClass("max", Max)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

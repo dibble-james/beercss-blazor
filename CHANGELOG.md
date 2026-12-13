@@ -110,6 +110,29 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
   `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
   default. Both now get it from `IHaveTextColor`, and the default adds no class.
+- **`TextColor` palette hues** — the nineteen palette hues, `Amber` through `Yellow`, now have a text
+  value too: `TextColor.LightGreen` renders `light-green-text` and `TextColor.Orange` renders
+  `orange-text`. BeerCSS styles `.orange` and `.orange10` alike, so the plain hue is the class the
+  stylesheet has and the shade list stays on `PaletteColor`. `Badge`, `Icon` and `Progress` take
+  `TextColor` from `IHaveTextColor`, which is how the home galleries tint them; `TextColor.Default`
+  adds no class.
+- **`Badge.Color`** — the badges gallery offers `primary`, `secondary` and `tertiary`, and `Badge`
+  emitted none of them. It takes the colour helper from `IHaveColor`, so `Color.Primary` is
+  `primary` and `Color.PrimaryContainer` is `primary-container`. The default adds no class.
+- **`Progress.Max`** — BeerCSS's `max` stretches a bar across its container. A bool, like `Circle` and
+  `Wavy`, so the default markup is unchanged.
+- **`Tabs.Min` and `Tabs.Max`** — the strip that shrinks to its links, or spans its container. Both
+  join the strip's own class list, and both are left out by default.
+- **`Table.Min` and `Table.Fixed`** — `min` shrinks a table to its content, and `fixed` holds the first
+  row's column widths so a longer later row does not move them. Both are left out by default.
+- **`Toolbar.Fill`, `Toolbar.Color` and `Toolbar.Elevation`** — the toolbars gallery offers `fill`,
+  the container colours, the four elevations and a vertical direction. `Fill` is a bool, and the other
+  two come from `IHaveColor` and `IHaveElevation`, so `Color="Color.PrimaryContainer"` renders
+  `primary-container` and `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default
+  toolbar is still `nav.toolbar` alone.
+- **`Navigation.Color` and `Navigation.Size`** — navigations take the colour helper and the size
+  helper, so a tabbed bar is `nav.tabbed primary-container small` from parameters. `Navigation` keeps
+  its `Align` and `Wrap` parameters, and both defaults add no class.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

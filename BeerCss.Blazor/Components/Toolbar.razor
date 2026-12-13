@@ -5,6 +5,10 @@
   [Parameter]
   public bool Floating { get; set; }
 
+  /// <summary>Paints the toolbar with its container colour instead of leaving it transparent.</summary>
+  [Parameter]
+  public bool Fill { get; set; }
+
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
 
@@ -14,6 +18,7 @@
   private CssBuilder CssClass => new CssBuilder()
   .AddClass("toolbar")
   .AddClass("max", Docked)
+  .AddClass("fill", Fill)
   .AddClassFromAttributes(AdditionalAttributes);
 }
 
