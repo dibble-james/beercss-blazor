@@ -2,6 +2,7 @@ namespace BeerCss.Blazor.Tests;
 
 using System.Linq.Expressions;
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
@@ -43,11 +44,32 @@ public sealed class TableTests : BunitContext
     }
 
     [Fact]
-    public void MinShrinksTheTable()
+    public void MinMarksTheTable()
     {
+        // The cells belong to the caller's fragments, so the class stays on the table and the
+        // component's stylesheet gives the first column the rule BeerCSS puts on the cells.
         var table = RenderTable(scroll: false, min: true).Find("table");
 
         Assert.Contains("min", table.ClassList);
+    }
+
+    [Theory]
+    [InlineData(HorizontalPosition.Left, null)]
+    [InlineData(HorizontalPosition.Center, "center-align")]
+    [InlineData(HorizontalPosition.Right, "right-align")]
+    public void AlignAddsTheTextsPosition(HorizontalPosition align, string? expected)
+    {
+        var table = RenderTable(scroll: false, align: align).Find("table");
+
+        if (expected is null)
+        {
+            Assert.DoesNotContain("center-align", table.ClassList);
+            Assert.DoesNotContain("right-align", table.ClassList);
+        }
+        else
+        {
+            Assert.Contains(expected, table.ClassList);
+        }
     }
 
     [Fact]
@@ -58,7 +80,11 @@ public sealed class TableTests : BunitContext
         Assert.Contains("fixed", table.ClassList);
     }
 
-    private IRenderedComponent<Table<Row>> RenderTable(bool scroll, bool min = false, bool fixedColumns = false)
+    private IRenderedComponent<Table<Row>> RenderTable(
+        bool scroll,
+        bool min = false,
+        bool fixedColumns = false,
+        HorizontalPosition align = HorizontalPosition.Left)
     {
         return Render<Table<Row>>(table => table
             .Add(x => x.Rows, new List<Row> { new(1, "Cell") })
@@ -67,6 +93,7 @@ public sealed class TableTests : BunitContext
             .Add(x => x.Stripes, true)
             .Add(x => x.Min, min)
             .Add(x => x.Fixed, fixedColumns)
+            .Add(x => x.Align, align)
             .Add(x => x.Scroll, scroll)
             .Add(x => x.VisibleItems, 10)
             .AddUnmatched("class", "card"));

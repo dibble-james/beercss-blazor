@@ -26,7 +26,6 @@
 
     public CssBuilder CssClass => new CssBuilder()
         .AddClass("page")
-        .AddClass(Parent.Direction.ToCssClass())
         .AddClass("padding")
         .AddClass("active", IsActive)
         .AddClassFromAttributes(AdditionalAttributes);

@@ -14,11 +14,13 @@ public sealed class ToolbarTests : BunitContext
     private IRenderedComponent<Toolbar> RenderToolbar(
         bool fill = false,
         Color color = Color.Default,
-        Elevation elevation = Elevation.NoElevate) =>
+        Elevation elevation = Elevation.NoElevate,
+        Orientation direction = Orientation.Horizontal) =>
         Render<Toolbar>(toolbar => toolbar
             .Add(p => p.Fill, fill)
             .Add(p => p.Color, color)
             .Add(p => p.Elevation, elevation)
+            .Add(p => p.Direction, direction)
             .AddChildContent("Toolbar"));
 
     [Fact]
@@ -43,6 +45,22 @@ public sealed class ToolbarTests : BunitContext
         var bar = RenderToolbar(elevation: Elevation.LargeElevate).Find("nav.toolbar");
 
         Assert.Contains("large-elevate", bar.ClassList);
+    }
+
+    [Fact]
+    public void AVerticalToolbarStacksItsControls()
+    {
+        var bar = RenderToolbar(direction: Orientation.Vertical).Find("nav.toolbar");
+
+        Assert.Contains("vertical", bar.ClassList);
+    }
+
+    [Fact]
+    public void AHorizontalToolbarAddsNothing()
+    {
+        var bar = RenderToolbar(direction: Orientation.Horizontal).Find("nav.toolbar");
+
+        Assert.DoesNotContain("vertical", bar.ClassList);
     }
 
     [Fact]

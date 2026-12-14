@@ -123,13 +123,21 @@ parameter changed its name, values or default, and no component loses a helper i
   `Wavy`, so the default markup is unchanged.
 - **`Tabs.Min` and `Tabs.Max`** — the strip that shrinks to its links, or spans its container. Both
   join the strip's own class list, and both are left out by default.
-- **`Table.Min` and `Table.Fixed`** — `min` shrinks a table to its content, and `fixed` holds the first
-  row's column widths so a longer later row does not move them. Both are left out by default.
+- **`Table.Min` and `Table.Fixed`** — `min` shrinks a table's first column to its content, and
+  `fixed` holds the first row's column widths so a longer later row does not move them. Both are left
+  out by default.
 - **`Toolbar.Fill`, `Toolbar.Color` and `Toolbar.Elevation`** — the toolbars gallery offers `fill`,
-  the container colours, the four elevations and a vertical direction. `Fill` is a bool, and the other
-  two come from `IHaveColor` and `IHaveElevation`, so `Color="Color.PrimaryContainer"` renders
-  `primary-container` and `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default
-  toolbar is still `nav.toolbar` alone.
+  the container colours and the four elevations. `Fill` is a bool, and the other two come from
+  `IHaveColor` and `IHaveElevation`, so `Color="Color.PrimaryContainer"` renders `primary-container`
+  and `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default toolbar is still
+  `nav.toolbar` alone.
+- **`Table.Align`, `Tabs.Align` and `Toolbar.Direction`** — the three controls a gallery could not
+  reach. `Table.Align` and `Tabs.Align` take a `HorizontalPosition` and paint `center-align` or
+  `right-align` on the one place the site writes it: the `table`, and the strip. `Table.Align` leaves
+  `HorizontalPosition.Left` alone, because a table is left-aligned to begin with; `Tabs.Align` is
+  nullable, because an unset strip spreads its links across its width, so every value paints a class,
+  `Left` included. `Toolbar.Direction` takes an `Orientation`: `Vertical` paints `vertical`, the bar
+  that stacks its controls and hides their labels, and `Horizontal` adds nothing.
 - **`Navigation.Color` and `Navigation.Size`** — navigations take the colour helper and the size
   helper, so a tabbed bar is `nav.tabbed primary-container small` from parameters. `Navigation` keeps
   its `Align` and `Wrap` parameters, and both defaults add no class.
@@ -145,6 +153,10 @@ parameter changed its name, values or default, and no component loses a helper i
   `Table` and `Spacer`. The class it renders is the same, but the attribute name is not: a `Space`
   attribute on a grid is now an unmatched attribute that renders as an attribute named `space` and
   does nothing, so delete it when you upgrade.
+- **`Tabs.Direction`'s type** — it took a `Direction` (`Left`, `Right`, `Top` or `Bottom`) and wrote
+  the class on each tab's page, where BeerCSS has no rule, so no value did anything. It takes an
+  `Orientation` now and writes `vertical` on each link, which is where the stylesheet stacks an icon
+  over its label; `Horizontal` adds nothing. A `Direction` value on `Tabs` is a build error.
 - **`Round`** — the bool shorthand on `Card` and the seven fields is gone, and so is
   `RoundingExtensions.Resolve`. `Rounding="Round"` was already the full spelling, and the bool could
   only say round or nothing, so the value covers it. A `Round` attribute on those eight components is
@@ -165,6 +177,16 @@ parameter changed its name, values or default, and no component loses a helper i
 
 ### Fixes
 
+- **`Table.Min`** — it wrote `min` on the `table`, and BeerCSS's rule is `:is(td,th).min`: the class
+  belongs on the cells of the first column. Those cells come from the caller's `Header`,
+  `ItemTemplate` and `Footer` fragments, which a wrapping component cannot reach into. The class
+  stays on the table and a stylesheet of the component's own gives the first cell of every row the
+  rule, so `Min` shrinks the first column instead of doing nothing.
+- **`Chip`** — its children were wrapped in a `span`. A `Badge` positions itself against its nearest
+  positioned ancestor, so it placed itself on that `span` instead of the chip: the badge of a
+  `chip circle` was drawn outside the chip and lost. The children are written straight into the chip,
+  the way beercss.com writes them, and the badge sits on the chip. The markup of every chip changes
+  with it.
 - **`Button`** — a `Button` with `Href` rendered its classes on the `a` but dropped every other
   attribute, so a link styled as a button lost `aria-label`, `target` and `rel`. The unmatched
   attributes now reach the `a`, without the `type` and `disabled` the `button` carries, and `class`

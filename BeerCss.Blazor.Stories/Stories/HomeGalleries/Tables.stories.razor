@@ -1,0 +1,200 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Tables")]
+
+@*
+    beercss.com's Tables gallery: the section heading with its code chip, the control row that picks
+    the first column, the text alignment and the cell padding, and the four cells in a two-column
+    grid — default, stripes, border, and the scroll box with a sticky header and footer.
+
+    `Min` puts its class on the table, and the table's own stylesheet gives the first column the rule
+    BeerCSS writes for the site's cells. The text alignment is `Table.Align`; the padding is
+    `Table.Spacing`. `small-space` is the site's default, which paints no class, and `Space.Small`
+    writes `space`, a class with no table rule.
+*@
+
+<Stories TComponent="TablesGallery">
+    <Story Name="Tables">
+        <Template>
+            <div id="tables">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Tables</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_min" Context="form">
+                    <Navigation Wrap>
+                        <Checkbox @bind-Value="_min"><Label>min</Label></Checkbox>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_align">
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_spacing">
+                            <Radio TValue="string" Value="@("no-space")"><Label>no-space</Label></Radio>
+                            <Radio TValue="string" Value="@("small-space")"><Label>small-space</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-space")"><Label>medium-space</Label></Radio>
+                            <Radio TValue="string" Value="@("large-space")"><Label>large-space</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Grid Spacing="Space.Large">
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Default</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign">
+                            <Header>
+                                <th>Header</th>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Stripes</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign" Stripes>
+                            <Header>
+                                <th>Header</th>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Border</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign" Border>
+                            <Header>
+                                <th>Header</th>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Scroll</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_scrollCells"
+                               KeyExpression="(row => row.Id)"
+                               Spacing="@CellSpacing"
+                               Min="@_min"
+                               Align="@CellAlign"
+                               Scroll
+                               Border
+                               ScrollCssClass="small-height surface"
+                               VisibleItems="3">
+                            <Header>
+                                <th>Header</th>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <td>Cell</td>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+                </Grid>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private bool _min;
+    private string _align = "left-align";
+    private string _spacing = "small-space";
+
+    private sealed record Row(int Id);
+
+    private ICollection<Row> _cells = Enumerable.Range(1, 3).Select(id => new Row(id)).ToList();
+
+    private ICollection<Row> _scrollCells = Enumerable.Range(1, 6).Select(id => new Row(id)).ToList();
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-tables--docs";
+
+    private Space CellSpacing => _spacing switch
+    {
+        "no-space" => Space.None,
+        "medium-space" => Space.Medium,
+        "large-space" => Space.Large,
+        _ => Space.Small,
+    };
+
+    private HorizontalPosition CellAlign => _align switch
+    {
+        "center-align" => HorizontalPosition.Center,
+        "right-align" => HorizontalPosition.Right,
+        _ => HorizontalPosition.Left,
+    };
+}

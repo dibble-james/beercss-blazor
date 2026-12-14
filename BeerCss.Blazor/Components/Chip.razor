@@ -30,6 +30,11 @@
     /// Rounds the chip into a pill. The site's gallery headings carry a `chip circle` with one icon
     /// in it, which is the smallest chip the class draws.
     /// </summary>
+    /// <remarks>
+    /// The children are written straight into the chip. A wrapper around them would hold the `span`
+    /// the site puts a badge in, and a badge positions itself against its nearest positioned ancestor,
+    /// so the wrapper would place it against a box of its own instead of the chip.
+    /// </remarks>
     [Parameter]
     public bool Circle { get; set; }
 
@@ -98,7 +103,7 @@
         {
             <i>@Prefix</i>
         }
-        <span>@ChildContent</span>
+        @ChildContent
         @if (!string.IsNullOrEmpty(Suffix))
         {
             <i>@Suffix</i>
@@ -112,7 +117,7 @@ else
         {
             <i>@Prefix</i>
         }
-        <span>@ChildContent</span>
+        @ChildContent
         @if (!string.IsNullOrEmpty(Suffix))
         {
             <i>@Suffix</i>

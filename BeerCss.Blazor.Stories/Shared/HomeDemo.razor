@@ -190,22 +190,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="badges">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Badges</H3>
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <a href="#begin"><Icon>home</Icon><Badge Min /></a>
-                        <a href="#begin"><Icon>home</Icon><Badge>1</Badge></a>
-                        <a href="#begin"><Icon>home</Icon><Badge>10</Badge></a>
-                        <a href="#begin"><Icon>home</Icon><Badge>New</Badge></a>
-                        <a href="#begin"><Icon>home</Icon><Badge Square>New</Badge></a>
-                        <a href="#begin"><Icon>home</Icon><Badge Border Circle>99+</Badge></a>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button><Icon>home</Icon><Badge None>1</Badge></Button>
-                        <Chip><Icon>mail</Icon><span>Inbox</span><Badge None>3</Badge></Chip>
-                    </Navigation>
-                </section>
+                <BadgesGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -324,49 +309,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="tables">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Tables</H3>
-                    <Grid>
-                        <Column Small="12" Medium="12" Large="6">
-                            <Table Rows="_cells" KeyExpression="(row => row.Id)">
-                                <Header>
-                                    <th>Header</th>
-                                    <th>Header</th>
-                                    <th>Header</th>
-                                </Header>
-                                <ItemTemplate Context="row">
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                </ItemTemplate>
-                                <Footer>
-                                    <th>Footer</th>
-                                    <th>Footer</th>
-                                    <th>Footer</th>
-                                </Footer>
-                            </Table>
-                        </Column>
-                        <Column Small="12" Medium="12" Large="6">
-                            <Table Rows="_cells" KeyExpression="(row => row.Id)" Stripes>
-                                <Header>
-                                    <th>Header</th>
-                                    <th>Header</th>
-                                    <th>Header</th>
-                                </Header>
-                                <ItemTemplate Context="row">
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                </ItemTemplate>
-                                <Footer>
-                                    <th>Footer</th>
-                                    <th>Footer</th>
-                                    <th>Footer</th>
-                                </Footer>
-                            </Table>
-                        </Column>
-                    </Grid>
-                </section>
+                <TablesGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -401,22 +344,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="progress">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Progress</H3>
-                    <Grid Spacing="Space.Small">
-                        <Column Small="6" Medium="3"><Progress /></Column>
-                        <Column Small="6" Medium="3"><Progress ProgressPercentage="30" /></Column>
-                        <Column Small="6" Medium="3"><Progress Wavy /></Column>
-                        <Column Small="6" Medium="3"><Progress Wavy ProgressPercentage="30" /></Column>
-                    </Grid>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Progress Circle />
-                        <Progress Circle ProgressPercentage="30" />
-                        <Progress Circle Wavy />
-                        <Progress Circle Wavy ProgressPercentage="30" />
-                    </Navigation>
-                </section>
+                <ProgressGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -429,38 +357,11 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="tabs">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Tabs</H3>
-                    <Tabs>
-                        <Tab>
-                            <Title>Overview</Title>
-                            <Content>Tab 1</Content>
-                        </Tab>
-                        <Tab Active>
-                            <Title>Specs</Title>
-                            <Content>Tab 2 content</Content>
-                        </Tab>
-                        <Tab>
-                            <Title>Guidelines</Title>
-                            <Content>Tab 3 content</Content>
-                        </Tab>
-                    </Tabs>
-                    <Spacer Spacing="Space.Small" />
-                    <Tabs Pills>
-                        <Tab>
-                            <Title>Overview</Title>
-                            <Content>Tab 1</Content>
-                        </Tab>
-                        <Tab Active>
-                            <Title>Specs</Title>
-                            <Content>Tab 2 content</Content>
-                        </Tab>
-                        <Tab>
-                            <Title>Guidelines</Title>
-                            <Content>Tab 3 content</Content>
-                        </Tab>
-                    </Tabs>
-                </section>
+                <TabsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ToolbarsGallery />
 
                 <Spacer Spacing="Space.Large" />
 

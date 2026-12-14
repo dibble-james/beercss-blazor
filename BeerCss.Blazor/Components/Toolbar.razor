@@ -9,6 +9,13 @@
   [Parameter]
   public bool Fill { get; set; }
 
+  /// <summary>
+  /// Stacks the bar's controls when <see cref="Orientation.Vertical"/>, which adds BeerCSS's
+  /// <c>vertical</c> class to the bar. <see cref="Orientation.Horizontal"/> adds nothing.
+  /// </summary>
+  [Parameter]
+  public Orientation Direction { get; set; }
+
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
 
@@ -19,6 +26,7 @@
   .AddClass("toolbar")
   .AddClass("max", Docked)
   .AddClass("fill", Fill)
+  .AddClass("vertical", Direction == Orientation.Vertical)
   .AddClassFromAttributes(AdditionalAttributes);
 }
 

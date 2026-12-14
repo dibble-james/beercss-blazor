@@ -1,0 +1,91 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Badges")]
+
+@*
+    beercss.com's Badges gallery: the section title, two subheadings with a code chip, the colour
+    radios that repaint every badge, and the badge on an icon, on a button and on a chip in both
+    corners and in the inline form. The colour is `Badge.Color`, so the radios need no raw class.
+
+    The site also offers a position radio (top left, bottom left, bottom right) and two badges with
+    `no-round`; `Badge` has a `Position` but no corner values and no rounding parameter, so those are
+    left to the gap issue. `Button Unstyled` keeps the bare `circle` and `chip` shapes the site draws
+    without BeerCSS's own `button` class.
+*@
+
+<Stories TComponent="BadgesGallery">
+    <Story Name="Badges">
+        <Template>
+            <div id="badges">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Badges</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Common badges</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Navigation Wrap>
+                    <a href="#begin"><Icon>home</Icon><Badge Min Color="@BadgeColor" /></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Color="@BadgeColor">1</Badge></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Color="@BadgeColor">10</Badge></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Color="@BadgeColor">New</Badge></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Border Color="@BadgeColor">New</Badge></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Border Color="@BadgeColor">10</Badge></a>
+                    <a href="#begin"><Icon>home</Icon><Badge Border Color="@BadgeColor">1</Badge></a>
+                    <Button Unstyled Circle><Icon>home</Icon><Badge Color="@BadgeColor">1</Badge></Button>
+                    <Button Unstyled><Icon>home</Icon><Badge Color="@BadgeColor">1</Badge></Button>
+                    <Chip Circle Prefix="home"><Badge Color="@BadgeColor">1</Badge></Chip>
+                    <Chip><Icon>home</Icon><Badge Color="@BadgeColor">1</Badge></Chip>
+                </Navigation>
+
+                <Spacer Spacing="Space.Large" />
+
+                <H3 Scale="6">
+                    <span>Inline badge</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <Navigation>
+                    <Button Unstyled><Icon>home</Icon><Badge None Color="@BadgeColor">1</Badge></Button>
+                    <Button Unstyled><span>Button</span><Badge None Color="@BadgeColor">1</Badge></Button>
+                    <Chip><Icon>home</Icon><Badge None Color="@BadgeColor">1</Badge></Chip>
+                    <Chip><span>Button</span><Badge None Color="@BadgeColor">1</Badge></Chip>
+                </Navigation>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private string _color = "default";
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-badges--docs";
+
+    private Color BadgeColor => _color switch
+    {
+        "primary" => Color.Primary,
+        "secondary" => Color.Secondary,
+        "tertiary" => Color.Tertiary,
+        _ => Color.Default,
+    };
+}

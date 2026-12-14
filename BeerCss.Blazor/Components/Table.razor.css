@@ -1,0 +1,14 @@
+/*
+ * The site puts BeerCSS's `min` on the cells of the first column, and those cells belong to the
+ * caller's fragments, so `Table.Min` puts the class on the table and this rule gives the first cell
+ * of every row the class's own behaviour: the column shrinks to its content and stays on one line.
+ *
+ * Two shapes are covered: a row that carries its cells inside a `tr`, and a header or footer whose
+ * cells are the fragment's own top level, which is what `Table` renders when the caller passes a
+ * row of `th`s.
+ */
+table.min ::deep :is(thead, tbody, tfoot) > tr > :first-child,
+table.min ::deep :is(thead, tbody, tfoot) > :first-child {
+    inline-size: 0.1%;
+    white-space: nowrap;
+}
