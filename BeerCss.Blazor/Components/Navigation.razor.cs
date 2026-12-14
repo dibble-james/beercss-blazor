@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Navigation
+using BeerCss.Blazor.Common;
+
+public partial class Navigation : IHaveColor, IHaveSize
 {
 }

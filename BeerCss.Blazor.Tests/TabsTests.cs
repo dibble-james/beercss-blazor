@@ -99,6 +99,18 @@ public sealed class TabsTests : BunitContext
     }
 
     [Fact]
+    public void TheStripTakesMinAndMax()
+    {
+        var cut = Render<Tabs>(tabs => tabs
+            .Add(p => p.Min, true)
+            .Add(p => p.Max, true));
+
+        var strip = cut.Find(".tabs");
+        Assert.Contains("min", strip.ClassList);
+        Assert.Contains("max", strip.ClassList);
+    }
+
+    [Fact]
     public void PillsRendersTheTabbedNav()
     {
         var cut = RenderTabs(pills: true);

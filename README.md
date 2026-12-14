@@ -229,9 +229,13 @@ Three rules hold for every family:
 
 Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
-Elevation on buttons, chips and menus is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
+Elevation on buttons, chips, menus and toolbars is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
 
-Size on buttons, chips, icons, menus and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class.
+Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class.
+
+`TextColor` on badges, icons and progress bars is a `TextColor` value — `Black`, `White`, `Primary`, `Secondary`, `Tertiary`, `Error` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
+
+`Badge` also takes `Color`, so a badge is `primary` or `primary-container` without a raw class. `Toolbar` takes `Color` and `Elevation`, and `Fill` for the filled bar: `Color="Color.PrimaryContainer"` with `Fill` is BeerCSS's coloured toolbar. `Navigation` takes `Color` and `Size`. `Progress` takes `TextColor` and `Max`, and `Tabs` takes `Min` and `Max` for the strip that shrinks to its links or spans its container. `Table` takes `Min` and `Fixed`: the first shrinks the table to its content, the second holds the first row's column widths.
 
 Spacing on grids, lists, spacers and tables is a `Space` value — `Small`, `None`, `Medium`, `Large` — from `IHaveSpacing`. `Grid` calls its parameter `Spacing`; `Tooltip` and `Divider` keep their own, because a tooltip's spacing class belongs to its popup and a divider's sizes are `hr` rules.
 

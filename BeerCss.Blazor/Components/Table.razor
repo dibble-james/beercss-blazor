@@ -24,6 +24,17 @@
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>Shrinks the table to the width of its content instead of its container.</summary>
+    [Parameter]
+    public bool Min { get; set; }
+
+    /// <summary>
+    /// Takes the column widths from the first row and keeps them, so a later row with longer cells
+    /// does not move the columns.
+    /// </summary>
+    [Parameter]
+    public bool Fixed { get; set; }
+
     [Parameter]
     public bool Scroll { get; set; }
 
@@ -41,6 +52,8 @@
     private CssBuilder CssClass => new CssBuilder()
     .AddClass("stripes", Stripes)
     .AddClass("border", Border)
+    .AddClass("min", Min)
+    .AddClass("fixed", Fixed)
     .AddClassFromAttributes(AdditionalAttributes);
 
     protected override void OnParametersSet()

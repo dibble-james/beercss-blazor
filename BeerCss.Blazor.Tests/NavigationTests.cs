@@ -41,6 +41,22 @@ public sealed class NavigationTests : BunitContext
     }
 
     [Fact]
+    public void ANavigationTakesAContainerColour()
+    {
+        var nav = RenderNavigation(n => n.Add(x => x.Color, Color.PrimaryContainer)).Find("nav");
+
+        Assert.Contains("primary-container", nav.ClassList);
+    }
+
+    [Fact]
+    public void ANavigationTakesASize()
+    {
+        var nav = RenderNavigation(n => n.Add(x => x.Size, Size.Small)).Find("nav");
+
+        Assert.Contains("small", nav.ClassList);
+    }
+
+    [Fact]
     public void WrapSitsBesideTheAlignmentAndTheCallersClass()
     {
         var nav = RenderNavigation(n => n
