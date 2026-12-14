@@ -42,13 +42,31 @@ public sealed class TableTests : BunitContext
         Assert.Contains("card", table.ClassList);
     }
 
-    private IRenderedComponent<Table<Row>> RenderTable(bool scroll)
+    [Fact]
+    public void MinShrinksTheTable()
+    {
+        var table = RenderTable(scroll: false, min: true).Find("table");
+
+        Assert.Contains("min", table.ClassList);
+    }
+
+    [Fact]
+    public void FixedHoldsTheColumns()
+    {
+        var table = RenderTable(scroll: false, fixedColumns: true).Find("table");
+
+        Assert.Contains("fixed", table.ClassList);
+    }
+
+    private IRenderedComponent<Table<Row>> RenderTable(bool scroll, bool min = false, bool fixedColumns = false)
     {
         return Render<Table<Row>>(table => table
             .Add(x => x.Rows, new List<Row> { new(1, "Cell") })
             .Add(x => x.ItemTemplate, Template)
             .Add(x => x.KeyExpression, (Expression<Func<Row, object>>)(row => row.Index))
             .Add(x => x.Stripes, true)
+            .Add(x => x.Min, min)
+            .Add(x => x.Fixed, fixedColumns)
             .Add(x => x.Scroll, scroll)
             .Add(x => x.VisibleItems, 10)
             .AddUnmatched("class", "card"));

@@ -1,6 +1,7 @@
 namespace BeerCss.Blazor.Tests;
 
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
@@ -73,6 +74,31 @@ public sealed class IconTests : BunitContext
 
         Assert.Equal("position: relative", icon.GetAttribute("style"));
         Assert.Equal($"d: path('{Mark}')", icon.QuerySelector("svg path")!.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void IconPaintsItsGlyphWithATextColour()
+    {
+        var icon = Render<Icon>(x => x.Add(p => p.TextColor, TextColor.Primary)).Find("i");
+
+        Assert.Contains("primary-text", icon.ClassList);
+    }
+
+    [Fact]
+    public void IconTakesAPaletteHueAsATextColour()
+    {
+        // The progress gallery's light-green, painted as text the way BeerCSS's own galleries do.
+        var icon = Render<Icon>(x => x.Add(p => p.TextColor, TextColor.LightGreen)).Find("i");
+
+        Assert.Contains("light-green-text", icon.ClassList);
+    }
+
+    [Fact]
+    public void AnIconWithoutAColourHasNoClass()
+    {
+        var icon = Render<Icon>(x => x.AddChildContent("home")).Find("i");
+
+        Assert.Equal(string.Empty, icon.GetAttribute("class"));
     }
 
     [Fact]
