@@ -9,6 +9,13 @@
     [Parameter]
     public bool Responsive { get; set; }
 
+    /// <summary>
+    /// Stacks the button's icon over its label when <see cref="Orientation.Vertical"/>, which adds
+    /// BeerCSS's <c>vertical</c> class. <see cref="Orientation.Horizontal"/> adds nothing.
+    /// </summary>
+    [Parameter]
+    public Orientation Direction { get; set; }
+
     [Parameter]
     public bool Border { get; set; }
 
@@ -72,6 +79,7 @@
         .AddClass("transparent", Transparent)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
+        .AddClass("vertical", Direction == Orientation.Vertical)
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)

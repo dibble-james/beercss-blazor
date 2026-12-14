@@ -136,6 +136,14 @@ parameter changed its name, values or default, and no component loses a helper i
   `IHaveColor` and `IHaveElevation`, so `Color="Color.PrimaryContainer"` renders `primary-container`
   and `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default toolbar is still
   `nav.toolbar` alone.
+- **`Menu.Group`, `Menu.SmallSpace` and `Menu.Circle`** — the three classes a FAB's menu draws.
+  `Group` drops the popup's own surface, shadow and minimum width so it can hold connected buttons,
+  `SmallSpace` sets the 0.25rem gap between its items, and `Circle` rounds the button that opens it.
+  With `Size="Size.Extra"` that button is the site's `extra circle`. The popup already carries
+  `no-wrap`; all three are off by default, so a menu that asks for none renders what it did.
+- **`Button.Direction`** — an `Orientation`: `Vertical` paints `vertical`, the class that stacks a
+  button's icon over its label, and `Horizontal` adds nothing. It reaches the `a` a button with
+  `Href` renders too. Off by default, so a button that asks for neither renders what it did.
 - **`Table.Align`, `Tabs.Align` and `Toolbar.Direction`** — the three controls a gallery could not
   reach. `Table.Align` and `Tabs.Align` take a `HorizontalPosition` and paint `center-align` or
   `right-align` on the one place the site writes it: the `table`, and the strip. `Table.Align` leaves

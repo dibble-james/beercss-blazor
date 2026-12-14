@@ -63,6 +63,43 @@ public sealed class MenuTests : BunitContext
     }
 
     [Fact]
+    public void GroupAddsTheGroupClassToThePopup()
+    {
+        var menu = RenderMenu(menu => menu.Add(x => x.Group, true)).Find("menu");
+
+        Assert.Contains("group", menu.ClassList);
+        Assert.Contains("no-wrap", menu.ClassList);
+    }
+
+    [Fact]
+    public void SmallSpaceAddsItsClassToThePopup()
+    {
+        var menu = RenderMenu(menu => menu.Add(x => x.SmallSpace, true)).Find("menu");
+
+        Assert.Contains("small-space", menu.ClassList);
+    }
+
+    [Fact]
+    public void APopupThatAsksForNeitherKeepsItsOwnClasses()
+    {
+        var menu = RenderMenu().Find("menu");
+
+        Assert.Equal("no-wrap bottom", menu.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void ACircleButtonCarriesTheCircleAndExtraClasses()
+    {
+        var button = RenderMenu(menu => menu
+                .Add(x => x.Circle, true)
+                .Add(x => x.Size, Size.Extra))
+            .Find("button");
+
+        Assert.Contains("circle", button.ClassList);
+        Assert.Contains("extra", button.ClassList);
+    }
+
+    [Fact]
     public void AnOpenMenuLeavesTheRoomBelowItsButton()
     {
         var button = RenderMenu(menu => menu

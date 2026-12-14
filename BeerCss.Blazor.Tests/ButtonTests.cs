@@ -172,6 +172,62 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void VerticalAddsTheVerticalClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains("vertical", button.ClassList);
+    }
+
+    [Fact]
+    public void HorizontalAddsNothing()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Horizontal))
+            .Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void TheDirectionIsOffUnlessAskedFor()
+    {
+        var button = Render<Button>(b => b.Add(x => x.ChildContent, Label)).Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void VerticalKeepsTheCallersClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("vertical", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+    }
+
+    [Fact]
+    public void VerticalReachesTheAnchorToo()
+    {
+        var link = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical)
+                .Add(x => x.Href, "https://github.com/beercss/beercss"))
+            .Find("a");
+
+        Assert.Equal("button vertical", link.GetAttribute("class"));
+    }
+
+    [Fact]
     public void SquareIsOffUnlessAskedFor()
     {
         var button = Render<Button>(b => b

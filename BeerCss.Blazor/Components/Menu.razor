@@ -26,6 +26,21 @@
     public bool FullScreen { get; set; }
 
     /// <summary>
+    /// Adds BeerCSS's <c>group</c> to the popup, which drops its own surface, shadow and minimum
+    /// width so it can hold connected buttons such as a FAB's menu.
+    /// </summary>
+    [Parameter]
+    public bool Group { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>small-space</c> to the popup, the 0.25rem gap between its items.</summary>
+    [Parameter]
+    public bool SmallSpace { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>circle</c> to the button that opens the menu, which a FAB is.</summary>
+    [Parameter]
+    public bool Circle { get; set; }
+
+    /// <summary>
     /// Renders BeerCSS's <c>active</c> class, which is what shows the menu. Beer's own JavaScript
     /// toggles it on click; this parameter is for a menu that is open when it renders.
     /// </summary>
@@ -63,10 +78,13 @@
     .AddClass("button")
     .AddClass("fill", Fill)
     .AddClass("border", Border)
+    .AddClass("circle", Circle)
     .AddClassFromAttributes(AdditionalAttributes);
 
     private CssBuilder MenuCssClass => new CssBuilder()
     .AddClass("no-wrap")
+    .AddClass("group", Group)
+    .AddClass("small-space", SmallSpace)
     .AddClass("transparent", Transparent)
     .AddClass("max", FullScreen)
     .AddClass("active", Active)
