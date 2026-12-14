@@ -90,6 +90,11 @@ parameter changed its name, values or default, and no component loses a helper i
   parameter keeps its name, values and `Elevation.NoElevate` default, and the default adds no class.
   The generated class joins at the end of the component's own classes, so the rendered `class` order
   moves on a component that also takes `Size`; the set of classes is the same.
+- **`Rounding.SmallRound` and the four corner pairs** — `small-round` is BeerCSS's 0.5rem corner,
+  and `LeftTopRound`, `LeftBottomRound`, `RightTopRound` and `RightBottomRound` emit the two-class
+  pairs the site draws — `left-round top-round` and its three mirrors. The pairs round the two
+  adjacent corners they name and leave the opposite corner at the shared 0.5rem, which is what the
+  classes do on beercss.com's FABs and icon buttons. `Rounding.Default` still adds no class.
 - **`Rounding`** — `Button`, `Card` and the eight fields (`ColorField`, `DateField`, `FileField`,
   `NumberField`, `SearchField`, `SelectField`, `TextArea`, `TextField`) take the corner-rounding
   helper from `IHaveRounding`. The parameter keeps its name, values and `Rounding.Default` default,

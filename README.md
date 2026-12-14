@@ -227,7 +227,7 @@ Three rules hold for every family:
   releases, so
   do not match on it.
 
-Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `LeftRound`, `RightRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
+Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `SmallRound`, `LeftRound`, `RightRound`, the four corner pairs (`LeftTopRound`, `LeftBottomRound`, `RightTopRound`, `RightBottomRound`), `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
 Elevation on buttons, chips, menus and toolbars is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
 

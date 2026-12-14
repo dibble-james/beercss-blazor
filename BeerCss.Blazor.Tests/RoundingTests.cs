@@ -32,7 +32,23 @@ public sealed class RoundingTests : BunitContext
         (Rounding.RightRound, ["right-round"]),
         (Rounding.NoRoundLeft, ["no-round", "right-round"]),
         (Rounding.NoRoundRight, ["no-round", "left-round"]),
+        (Rounding.SmallRound, ["small-round"]),
+        (Rounding.LeftTopRound, ["left-round", "top-round"]),
+        (Rounding.LeftBottomRound, ["left-round", "bottom-round"]),
+        (Rounding.RightTopRound, ["right-round", "top-round"]),
+        (Rounding.RightBottomRound, ["right-round", "bottom-round"]),
     ];
+
+    /// <summary>
+    /// The whole enum, once each: the ten components take every value through one loop, so a value
+    /// missing from <see cref="Values"/> would go untested on all of them. A new value fails here
+    /// until it is in both lists.
+    /// </summary>
+    [Fact]
+    public void EveryRoundingValueIsCovered() =>
+        Assert.Equal(
+            Enum.GetValues<Rounding>().Where(value => value != Rounding.Default),
+            Values.Select(entry => entry.Value));
 
     [Fact]
     public void ButtonTakesTheRoundingHelper() =>

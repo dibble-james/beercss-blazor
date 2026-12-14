@@ -64,61 +64,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="buttons">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Buttons</H3>
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button>Button</Button>
-                        <Button><Icon>home</Icon><span>Button</span></Button>
-                        <Button><img src="favicon.png" alt="" /><span>Button</span></Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Fill>Button</Button>
-                        <Button Fill><Icon>home</Icon><span>Button</span></Button>
-                        <Button Fill Color="Color.Primary">Primary</Button>
-                        <Button Border Color="Color.Secondary">Secondary</Button>
-                        <Button Border Color="Color.Tertiary">Tertiary</Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Size="Size.Small">Small</Button>
-                        <Button>Medium</Button>
-                        <Button Size="Size.Large">Large</Button>
-                        <Button Size="Size.Extra">Extra</Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Elevation="Elevation.SmallElevate">Small elevate</Button>
-                        <Button Elevation="Elevation.MediumElevate">Medium elevate</Button>
-                        <Button Elevation="Elevation.LargeElevate">Large elevate</Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Circle><Icon>home</Icon></Button>
-                        <Button Circle Fill Color="Color.Primary"><Icon>add</Icon></Button>
-                        <Button Circle Border Color="Color.Secondary"><Icon>edit</Icon></Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Group>
-                            <Button Rounding="Rounding.LeftRound">Left</Button>
-                            <Button>Middle</Button>
-                            <Button Rounding="Rounding.RightRound">Right</Button>
-                        </Group>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    @* The site's FABs are `extra circle` buttons in a grid; FAB itself is the
-                       viewport-fixed wrapper, not this row. *@
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Size="Size.Extra" Circle><Icon>add</Icon></Button>
-                        <Button Size="Size.Extra" Circle Fill Color="Color.Primary"><Icon>edit</Icon></Button>
-                        <Button Size="Size.Extra" Circle Border Color="Color.Secondary"><Icon>share</Icon></Button>
-                    </Navigation>
-                    <Spacer Spacing="Space.Small" />
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Split Button="_splitButton" Menu="_splitMenu" />
-                    </Navigation>
-                </section>
+                <ButtonsGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -191,6 +137,10 @@
                 <Spacer Spacing="Space.Large" />
 
                 <BadgesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <IconsGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -389,6 +339,10 @@
 
                 <Spacer Spacing="Space.Large" />
 
+                <WavesAndRipplesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
                 <section id="colours">
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Colours</H3>
                     <Grid Spacing="Space.Small">
@@ -514,12 +468,6 @@
         new LinkMenuItem("Divider", "/"),
     ];
 
-    private readonly List<MenuItem> _splitItems =
-    [
-        new LinkMenuItem("Link", "/"),
-        new LinkMenuItem("Another link", "/"),
-    ];
-
     private readonly Stepper.Step[] _steps =
     [
         new(1, "Previous", false, true),
@@ -531,11 +479,6 @@
     private bool _modalOpen;
     private bool _sheetOpen;
     private bool _snackbarOpen;
-
-    // A split button is the group of two: the action, and the menu beside it.
-    private RenderFragment _splitButton => @<Button Rounding="Rounding.LeftRound"><Icon>add_circle</Icon><span>Split</span></Button>;
-
-    private RenderFragment _splitMenu => @<Menu class="right-round" MenuItems="_splitItems"><Icon>keyboard_arrow_down</Icon></Menu>;
 
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
     // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper.
@@ -564,6 +507,7 @@
         ("Cards", "cards"),
         ("Chips", "chips"),
         ("Badges", "badges"),
+        ("Icons", "icons"),
         ("Inputs", "inputs"),
         ("Menus", "menus"),
         ("Dialogs", "dialogs"),
@@ -574,6 +518,7 @@
         ("Steppers", "steppers"),
         ("Tabs", "tabs"),
         ("Tooltips", "tooltips"),
+        ("Waves and ripples", "waves-and-ripples"),
         ("Colours", "colours"),
         ("Containers", "containers"),
         ("Utilities", "utilities"),

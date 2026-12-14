@@ -1,0 +1,141 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Icons")]
+
+@*
+    beercss.com's Icons gallery: the section title, then the default icons with their fill and colour
+    radios, the SVG icons with their colour radios, and the image icons. The fill radios are
+    `Icon.Fill`, the colour radios are `Icon.TextColor`, and the five sizes are `Icon.Size` —
+    `Size.Medium` adds no class, which is the bare icon the site draws in the middle.
+
+    The site draws the SVG row twice: once with the outline written into the `svg`, which is
+    `Icon.Path`, and once through `<use href="#account_circle">` from a hidden sprite at the top of
+    the section. A sprite is raw `svg` markup with no wrapper, so only the first row is here.
+
+    The site's "Other libs" sub-section shows Font Awesome and Pictogrammers icons. Those fonts are
+    loaded by the site's own page and not by this storybook, so the icons would draw as empty boxes;
+    that sub-section waits for a decision on loading the fonts.
+*@
+
+<Stories TComponent="IconsGallery">
+    <Story Name="Icons">
+        <Template>
+            <div id="icons">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Icons</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Default icons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Model="_fill" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_fill">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="icons-default">
+                    <Navigation Wrap>
+                        <Icon Size="Size.Tiny" Fill="@IsFill" TextColor="@IconColor">account_circle</Icon>
+                        <Icon Size="Size.Small" Fill="@IsFill" TextColor="@IconColor">account_circle</Icon>
+                        <Icon Fill="@IsFill" TextColor="@IconColor">account_circle</Icon>
+                        <Icon Size="Size.Large" Fill="@IsFill" TextColor="@IconColor">account_circle</Icon>
+                        <Icon Size="Size.Extra" Fill="@IsFill" TextColor="@IconColor">account_circle</Icon>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>SVG icons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="icons-svg">
+                    <Navigation Wrap>
+                        <Icon Size="Size.Tiny" Path="@AccountCircle" TextColor="@IconColor" />
+                        <Icon Size="Size.Small" Path="@AccountCircle" TextColor="@IconColor" />
+                        <Icon Path="@AccountCircle" TextColor="@IconColor" />
+                        <Icon Size="Size.Large" Path="@AccountCircle" TextColor="@IconColor" />
+                        <Icon Size="Size.Extra" Path="@AccountCircle" TextColor="@IconColor" />
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Image icons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="icons-image">
+                    <Navigation Wrap>
+                        <Icon Size="Size.Tiny"><Image Src="favicon.png" Alt="" /></Icon>
+                        <Icon Size="Size.Small"><Image Src="favicon.png" Alt="" /></Icon>
+                        <Icon><Image Src="favicon.png" Alt="" /></Icon>
+                        <Icon Size="Size.Large"><Image Src="favicon.png" Alt="" /></Icon>
+                        <Icon Size="Size.Extra"><Image Src="favicon.png" Alt="" /></Icon>
+                    </Navigation>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private string _fill = "default";
+    private string _color = "default";
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-icons--docs";
+
+    /// <summary>The site's account_circle outline, the one its SVG row draws.</summary>
+    private const string AccountCircle = "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z";
+
+    private bool IsFill => _fill == "fill";
+
+    private TextColor IconColor => _color switch
+    {
+        "primary" => TextColor.Primary,
+        "secondary" => TextColor.Secondary,
+        "tertiary" => TextColor.Tertiary,
+        _ => TextColor.Default,
+    };
+}
