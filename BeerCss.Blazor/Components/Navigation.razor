@@ -17,6 +17,6 @@
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
-<nav class="@CssClass">
+<nav @attributes="AdditionalAttributes" class="@CssClass">
     @ChildContent
 </nav>

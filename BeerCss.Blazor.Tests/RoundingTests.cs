@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// The corner-rounding helper the twelve components take from <c>IHaveRounding</c>: the parameter
+/// The corner-rounding helper the thirteen components take from <c>IHaveRounding</c>: the parameter
 /// the generator writes, every class it adds, the caller's <c>class</c> beside it, and one copy after
 /// a second render. <c>Rounding.Default</c> adds nothing, so a component that asks for no rounding
 /// renders the markup it always has.
@@ -42,7 +42,7 @@ public sealed class RoundingTests : BunitContext
     ];
 
     /// <summary>
-    /// The whole enum, once each: the twelve components take every value through one loop, so a
+    /// The whole enum, once each: the thirteen components take every value through one loop, so a
     /// value missing from <see cref="Values"/> would go untested on all of them. A new value fails
     /// here until it is in both lists.
     /// </summary>
@@ -51,6 +51,13 @@ public sealed class RoundingTests : BunitContext
         Assert.Equal(
             Enum.GetValues<Rounding>().Where(value => value != Rounding.Default),
             Values.Select(entry => entry.Value));
+
+    [Fact]
+    public void BadgeTakesTheRoundingHelper() =>
+        AssertRounding<Badge>(
+            ".badge",
+            builder => builder.Add(x => x.ChildContent, Text),
+            (builder, rounding) => builder.Add(x => x.Rounding, rounding));
 
     [Fact]
     public void ButtonTakesTheRoundingHelper() =>

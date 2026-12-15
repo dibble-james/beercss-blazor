@@ -57,6 +57,14 @@ public sealed class NavigationTests : BunitContext
     }
 
     [Fact]
+    public void UnmatchedAttributesReachTheNav()
+    {
+        var nav = RenderNavigation(n => n.AddUnmatched("id", "default-badges")).Find("nav");
+
+        Assert.Equal("default-badges", nav.GetAttribute("id"));
+    }
+
+    [Fact]
     public void WrapSitsBesideTheAlignmentAndTheCallersClass()
     {
         var nav = RenderNavigation(n => n

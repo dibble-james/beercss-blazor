@@ -1,10 +1,11 @@
 @code {
     /// <summary>
-    /// Which corner of the parent the badge sits in. <see cref="Direction.Top"/> is the default;
-    /// BeerCSS styles <c>.badge.top</c> exactly like a bare <c>.badge</c>.
+    /// Which corner of the parent the badge sits in. <see cref="BadgePosition.Top"/> is the default;
+    /// BeerCSS styles <c>.badge.top</c> exactly like a bare <c>.badge</c>. A corner value writes both
+    /// side classes, such as <c>bottom left</c>.
     /// </summary>
     [Parameter]
-    public Direction Position { get; set; } = Direction.Top;
+    public BadgePosition Position { get; set; } = BadgePosition.Top;
 
     /// <summary>Outlines the badge instead of filling it.</summary>
     [Parameter]
@@ -34,7 +35,7 @@
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("badge")
-        .AddClass(Position.ToCssClass())
+        .AddClass(Position.ToCssClass(), Position != BadgePosition.Default)
         .AddClass("border", Border)
         .AddClass("circle", Circle)
         .AddClass("square", Square)

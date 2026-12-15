@@ -124,6 +124,17 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`Badge.Color`** — the badges gallery offers `primary`, `secondary` and `tertiary`, and `Badge`
   emitted none of them. It takes the colour helper from `IHaveColor`, so `Color.Primary` is
   `primary` and `Color.PrimaryContainer` is `primary-container`. The default adds no class.
+- **`Badge.Rounding`** — badges take the corner-rounding helper from `IHaveRounding`, so
+  `Rounding="NoRound"` paints the square badge the badges gallery shows beside the default one.
+  `Rounding.Default` adds no class.
+- **`BadgePosition`** — the placement `Badge.Position` takes now: `Default` adds no class, `Top`
+  (the default), `Bottom`, `Left` and `Right` write the single side class, and `TopLeft`,
+  `TopRight`, `BottomLeft` and `BottomRight` write the two side classes the site's
+  `updatePosition` writes, such as `bottom left`. See `### Removed` for the type change.
+- **`Color` border colours** — `PrimaryBorder`, `SecondaryBorder`, `TertiaryBorder` and
+  `ErrorBorder` emit BeerCSS's `-border` classes beside the fills and containers. The badges
+  gallery uses them with `TextColor` on its border badges, the way the site's
+  `updateElementColor` paints a border badge `primary-border` and `primary-text`.
 - **`Progress.Max`** — BeerCSS's `max` stretches a bar across its container. A bool, like `Circle` and
   `Wavy`, so the default markup is unchanged.
 - **`Tabs.Min` and `Tabs.Max`** — the strip that shrinks to its links, or spans its container. Both
@@ -168,9 +179,13 @@ parameter changed its name, values or default, and no component loses a helper i
   nullable, because an unset strip spreads its links across its width, so every value paints a class,
   `Left` included. `Toolbar.Direction` takes an `Orientation`: `Vertical` paints `vertical`, the bar
   that stacks its controls and hides their labels, and `Horizontal` adds nothing.
-- **`Navigation.Color` and `Navigation.Size`** — navigations take the colour helper and the size
-  helper, so a tabbed bar is `nav.tabbed primary-container small` from parameters. `Navigation` keeps
-  its `Align` and `Wrap` parameters, and both defaults add no class.
+- **`Navigation.Color`, `Navigation.Size` and `Navigation.Spacing`** — navigations take the colour,
+  size and spacing helpers from `IHaveColor`, `IHaveSize` and `IHaveSpacing`, so a tabbed bar is
+  `nav.tabbed primary-container small` from parameters and the badges gallery's row is
+  `nav.wrap.large-space` from `Spacing="Space.Large"`. `Navigation` keeps its `Align` and `Wrap`
+  parameters, its colour and size defaults add no class, and its spacing defaults to the new
+  `Space.Default`, which adds no class and keeps the nav's own gap. `Grid` and `Table` keep their
+  `Space.Small` default, and `List` and `Spacer` their `Space.None`.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer
@@ -187,6 +202,11 @@ parameter changed its name, values or default, and no component loses a helper i
   the class on each tab's page, where BeerCSS has no rule, so no value did anything. It takes an
   `Orientation` now and writes `vertical` on each link, which is where the stylesheet stacks an icon
   over its label; `Horizontal` adds nothing. A `Direction` value on `Tabs` is a build error.
+- **`Badge.Position`'s type** — it took a `Direction` (`Default`, `Top`, `Bottom`, `Left` or
+  `Right`), which has no way to name a corner. It takes a `BadgePosition` now, whose `Top`, `Bottom`,
+  `Left` and `Right` values render the same classes as before, plus the four corners and `Default`.
+  `Top` is still the default and still emits `top`, so the default markup is unchanged. A
+  `Direction` value on `Badge` is a build error.
 - **`Round`** — the bool shorthand on `Card` and the seven fields is gone, and so is
   `RoundingExtensions.Resolve`. `Rounding="Round"` was already the full spelling, and the bool could
   only say round or nothing, so the value covers it. A `Round` attribute on those eight components is
@@ -217,6 +237,9 @@ parameter changed its name, values or default, and no component loses a helper i
   `chip circle` was drawn outside the chip and lost. The children are written straight into the chip,
   the way beercss.com writes them, and the badge sits on the chip. The markup of every chip changes
   with it.
+- **`Navigation`** — unmatched attributes such as `id` were captured into `AdditionalAttributes`
+  and then dropped because the `nav` rendered only its class; they reach the `nav` now. The badges
+  gallery uses it for the site's `default-badges` and `inline-badges` ids.
 - **`Button`** — a `Button` with `Href` rendered its classes on the `a` but dropped every other
   attribute, so a link styled as a button lost `aria-label`, `target` and `rel`. The unmatched
   attributes now reach the `a`, without the `type` and `disabled` the `button` carries, and `class`
