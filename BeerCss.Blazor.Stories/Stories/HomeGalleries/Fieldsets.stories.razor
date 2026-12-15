@@ -1,0 +1,142 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Fieldsets")]
+
+@*
+    beercss.com's Fieldsets gallery: the section heading with its code chip, then four columns in
+    the site's `grid`: checkboxes in a row and in a column, radios in a row and in a column, a
+    fieldset with an input, a select and a textarea, and a fieldset with an input and a select in a
+    `row` of two `max` cells.
+
+    The columns are `Column` at `s12 m6 l6`; `Grid` takes `Spacing="Space.Default"` so it keeps
+    the bare `grid` the site uses instead of adding its default `space`. The fieldsets are
+    `Fieldset` with their `Legend`, the checkbox rows are `Navigation`, and the stacked rows are
+    `Navigation` with `Vertical`. The radios are `InputRadioGroup` and `Radio`. The fields are
+    `TextField`, `SelectField` and `TextArea` with `Border` and `Label`, and their `aria-hidden`
+    attribute reaches the native control. The form's `EditContext` gives every input its cascading
+    EditContext.
+
+    The site wraps each field of the last fieldset in a bare `div.max`, because no wrapper writes
+    the `max` class; the first field also carries a second `max` on the field itself, which has no
+    effect inside that wrapper and is left out. The site's select has no arrow icon; `SelectField`
+    adds one.
+*@
+
+<Stories TComponent="FieldsetsGallery">
+    <Story Name="Fieldsets">
+        <Template>
+            <div id="fieldsets">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Fieldsets</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Spacer Spacing="Space.Small" />
+
+                <EditForm Context="form" EditContext="_editContext">
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12" Medium="6" Large="6">
+                            <Fieldset Legend="Select one or more">
+                                <Navigation>
+                                    <Checkbox @bind-Value="_check1"><Label>Item 1</Label></Checkbox>
+                                    <Checkbox @bind-Value="_check2"><Label>Item 2</Label></Checkbox>
+                                    <Checkbox @bind-Value="_check3"><Label>Item 3</Label></Checkbox>
+                                </Navigation>
+                            </Fieldset>
+
+                            <Fieldset Legend="Select one or more">
+                                <Navigation Vertical>
+                                    <Checkbox @bind-Value="_verticalCheck1"><Label>Item 1</Label></Checkbox>
+                                    <Checkbox @bind-Value="_verticalCheck2"><Label>Item 2</Label></Checkbox>
+                                    <Checkbox @bind-Value="_verticalCheck3"><Label>Item 3</Label></Checkbox>
+                                </Navigation>
+                            </Fieldset>
+                        </Column>
+
+                        <Column Small="12" Medium="6" Large="6">
+                            <Fieldset Legend="Select one or more">
+                                <InputRadioGroup TValue="string" @bind-Value="_radio">
+                                    <Navigation>
+                                        <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                            </Fieldset>
+
+                            <Fieldset Legend="Select one or more">
+                                <InputRadioGroup TValue="string" @bind-Value="_verticalRadio">
+                                    <Navigation Vertical>
+                                        <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                            </Fieldset>
+                        </Column>
+
+                        <Column Small="12" Medium="6" Large="6">
+                            <Fieldset Legend="Fill all fields">
+                                <TextField Border Label="Input" aria-hidden="true" @bind-Value="_input" />
+                                <SelectField TValue="string" Border Label="Select" aria-hidden="true" @bind-Value="_select">
+                                    <option>Item 1</option>
+                                    <option>Item 2</option>
+                                    <option>Item 3</option>
+                                </SelectField>
+                                <TextArea Border Label="Textarea" HelpText="Helper text" aria-hidden="true" @bind-Value="_textarea" />
+                            </Fieldset>
+                        </Column>
+
+                        <Column Small="12" Medium="6" Large="6">
+                            <Fieldset Legend="Fill all fields">
+                                <Row>
+                                    <div class="max">
+                                        <TextField Border Label="Input" aria-hidden="true" @bind-Value="_rowInput" />
+                                    </div>
+                                    <div class="max">
+                                        <SelectField TValue="string" Border Label="Select" aria-hidden="true" @bind-Value="_rowSelect">
+                                            <option>Item 1</option>
+                                            <option>Item 2</option>
+                                            <option>Item 3</option>
+                                        </SelectField>
+                                    </div>
+                                </Row>
+                            </Fieldset>
+                        </Column>
+                    </Grid>
+                </EditForm>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private bool _check1;
+    private bool _check2;
+    private bool _check3;
+    private bool _verticalCheck1;
+    private bool _verticalCheck2;
+    private bool _verticalCheck3;
+    private string _radio = "";
+    private string _verticalRadio = "";
+    private string? _input;
+    private string _select = "Item 1";
+    private string? _textarea;
+    private string? _rowInput;
+    private string _rowSelect = "Item 1";
+    private EditContext? _editContext;
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-fieldsets--docs";
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(this);
+    }
+}

@@ -84,63 +84,11 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="inputs">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Inputs and fieldsets</H3>
-                    <EditForm Model="_booking">
-                        <Grid>
-                            <Column Small="12" Medium="6">
-                                <Fieldset Legend="Contact details">
-                                    <TextField @bind-Value="_booking.Name" Label="First name" HelpText="As it appears on your badge." />
-                                    <TextField @bind-Value="_booking.Email" Label="Email" />
-                                </Fieldset>
-                            </Column>
-                            <Column Small="12" Medium="6">
-                                <Fieldset Legend="Your order">
-                                    <NumberField TValue="int" @bind-Value="_booking.Guests" Label="Guests" />
-                                    <ColorField @bind-Value="_booking.Brand" Label="Brand colour" HelpText="Any hex value." />
-                                    <DateField TValue="DateOnly" @bind-Value="_booking.Date" Label="Date" />
-                                </Fieldset>
-                            </Column>
-                        </Grid>
+                <FieldsetsGallery />
 
-                        <Spacer Spacing="Space.Small" />
+                <Spacer Spacing="Space.Large" />
 
-                        <Grid>
-                            <Column Small="12" Medium="6">
-                                <Checkbox @bind-Value="_booking.Remember">
-                                    <Label>Remember me</Label>
-                                </Checkbox>
-                                <Switch @bind-Value="_booking.Wifi">
-                                    <ToggleIcon><Icon>wifi</Icon></ToggleIcon>
-                                    <Label>
-                                        <h6>Wi-Fi</h6>
-                                        <div>Join the network</div>
-                                    </Label>
-                                </Switch>
-                                <InputRadioGroup TValue="string" @bind-Value="_booking.Drink">
-                                    <Radio TValue="string" Value="@("beer")">
-                                        <Label>Beer</Label>
-                                    </Radio>
-                                    <Radio TValue="string" Value="@("wine")">
-                                        <Label>Wine</Label>
-                                    </Radio>
-                                    <Radio TValue="string" Value="@("water")" Disabled="true">
-                                        <Label>Water</Label>
-                                    </Radio>
-                                </InputRadioGroup>
-                            </Column>
-                            <Column Small="12" Medium="6">
-                                <SelectField TValue="string" @bind-Value="_booking.Size" Label="Size" HelpText="How much room the beer gets.">
-                                    <option value="small">Small</option>
-                                    <option value="medium">Medium</option>
-                                    <option value="large">Large</option>
-                                </SelectField>
-                                <Slider T="int" @bind-Value="_booking.Volume" Min="0" Max="10" Step="1" ShowIndicator HelpText="Half litres." />
-                                <TextArea @bind-Value="_booking.Notes" Label="Notes" HelpText="Markdown is fine." />
-                            </Column>
-                        </Grid>
-                    </EditForm>
-                </section>
+                <InputsGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -375,8 +323,6 @@
 </Beer>
 
 @code {
-    private readonly Booking _booking = new();
-
     private readonly ICollection<Cell> _cells =
     [
         new(1), new(2), new(3),
@@ -466,21 +412,6 @@
     private void ShowSnackbar() => _snackbarOpen = true;
 
     private void StepSelected(Stepper.Step step) { }
-
-    private sealed class Booking
-    {
-        public string? Name { get; set; } = "Ada";
-        public string? Email { get; set; } = "ada@example.com";
-        public int Guests { get; set; } = 2;
-        public string? Brand { get; set; } = "#6750a4";
-        public DateOnly Date { get; set; } = new(2026, 12, 6);
-        public bool Remember { get; set; } = true;
-        public bool Wifi { get; set; } = true;
-        public string? Drink { get; set; } = "beer";
-        public string? Size { get; set; } = "medium";
-        public int Volume { get; set; } = 5;
-        public string? Notes { get; set; } = "Some text here";
-    }
 
     private sealed record Cell(int Id);
 }

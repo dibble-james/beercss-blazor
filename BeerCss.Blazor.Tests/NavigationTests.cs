@@ -8,8 +8,8 @@ using Xunit;
 
 /// <summary>
 /// The classes on the <c>nav</c>, which a screenshot only shows in the arrangements the stories use:
-/// <c>Wrap</c> lets the items flow onto another line instead of overflowing, and the default adds
-/// nothing beside the alignment.
+/// <c>Wrap</c> lets the items flow onto another line instead of overflowing, <c>Vertical</c> stacks
+/// them in a column, and the default adds nothing beside the alignment.
 /// </summary>
 public sealed class NavigationTests : BunitContext
 {
@@ -32,11 +32,20 @@ public sealed class NavigationTests : BunitContext
     }
 
     [Fact]
+    public void VerticalAddsTheClassToTheNav()
+    {
+        var nav = RenderNavigation(n => n.Add(x => x.Vertical, true)).Find("nav");
+
+        Assert.Contains("vertical", nav.ClassList);
+    }
+
+    [Fact]
     public void TheNavCarriesNoClassByDefault()
     {
         var nav = RenderNavigation().Find("nav");
 
         Assert.DoesNotContain("wrap", nav.ClassList);
+        Assert.DoesNotContain("vertical", nav.ClassList);
         Assert.Empty(nav.ClassList);
     }
 

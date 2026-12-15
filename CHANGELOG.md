@@ -202,6 +202,9 @@ parameter changed its name, values or default, and no component loses a helper i
   parameters, its colour and size defaults add no class, and its spacing defaults to the new
   `Space.Default`, which adds no class and keeps the nav's own gap. `Grid` and `Table` keep their
   `Space.Small` default, and `List` and `Spacer` their `Space.None`.
+- **`Navigation.Vertical`** — navigations take BeerCSS's `vertical`, which stacks their items in a
+  column the way the Fieldsets gallery's vertical checkbox and radio rows do. It is off by default,
+  so a navigation that asks for none renders what it did.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

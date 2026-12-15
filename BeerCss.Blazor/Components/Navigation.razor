@@ -5,6 +5,12 @@
     [Parameter]
     public bool Wrap { get; set; }
 
+    /// <summary>
+    /// BeerCSS's <c>vertical</c>, which stacks the items in a column. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Vertical { get; set; }
+
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }    
     
@@ -14,6 +20,7 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass(Align.ToCssClass())
         .AddClass("wrap", Wrap)
+        .AddClass("vertical", Vertical)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
