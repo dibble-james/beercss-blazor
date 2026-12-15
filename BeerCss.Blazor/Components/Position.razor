@@ -11,6 +11,25 @@
     [Parameter]
     public bool Padding { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>row</c>, so the positioned box lays its children out in a row.</summary>
+    [Parameter]
+    public bool Row { get; set; }
+
+    /// <summary>
+    /// Pins the box to the inline-end edge as well, adding <c>right</c>. Beside the default
+    /// <see cref="HorizontalPosition.Left"/> it makes an overlay span the full width of its container.
+    /// </summary>
+    [Parameter]
+    public bool Right { get; set; }
+
+    /// <summary>
+    /// BeerCSS's gradient shadow helper: one of <see cref="ShadowSide"/>'s four sides paints a fade
+    /// from the edge so text over an image stays readable. <see cref="ShadowSide.Default"/> adds no
+    /// class.
+    /// </summary>
+    [Parameter]
+    public ShadowSide Shadow { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
@@ -20,9 +39,12 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("fixed", Fixed)
         .AddClass("absolute", !Fixed)
+        .AddClass("row", Row)
         .AddClass("padding", Padding)
         .AddClass(Vertical.ToString().ToLower())
         .AddClass(Horizontal.ToString().ToLower())
+        .AddClass("right", Right)
+        .AddClass(Shadow.ToCssClass())
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

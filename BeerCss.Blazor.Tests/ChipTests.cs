@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// The colour helper <see cref="Chip"/> takes from <c>IHaveColor</c>: the parameter the generator
-/// writes, the class it adds and the caller's <c>class</c> beside it. <c>Color.Default</c> adds
-/// nothing, so a chip that asks for no colour renders the markup it always has.
+/// The classes on <see cref="Chip"/>: the colour helper it takes from <c>IHaveColor</c>, its
+/// <c>Medium</c> size and its <c>Direction</c>, and the caller's <c>class</c> beside them. Defaults
+/// add nothing, so a chip that asks for none renders the markup it always has.
 /// </summary>
 public sealed class ChipTests : BunitContext
 {
@@ -42,6 +42,32 @@ public sealed class ChipTests : BunitContext
 
         Assert.Contains("chip", button.ClassList);
         Assert.Contains("circle", button.ClassList);
+    }
+
+    [Fact]
+    public void MediumAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Medium, true)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("medium", button.ClassList);
+    }
+
+    [Fact]
+    public void VerticalDirectionAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Direction, Orientation.Vertical)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("vertical", button.ClassList);
+    }
+
+    [Fact]
+    public void HorizontalDirectionAddsNoClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Direction, Orientation.Horizontal)).Find("button");
+
+        Assert.Equal("chip", button.GetAttribute("class"));
     }
 
     [Fact]

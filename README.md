@@ -139,7 +139,7 @@ attribute passes through:
 <Image Src="photo.jpg" Alt="A beer" Responsive Size="Size.Medium" Round />
 ```
 
-`Size` is the box the image is cropped into — `tiny` 2rem, `small` 2.5rem, `medium` 3rem, `large` 3.5rem and `extra` 4rem — and left unset it adds no class, so the image keeps the size of its file. `Responsive` fills the container's width with the height `Size` names, `EmptyState` is BeerCSS's 24rem placeholder width, and `Round`, `Circle` and `Square` are the corner classes. `MaxInlineSize` fits the image to its container and caps the width while keeping the file's aspect ratio, which is the one sizing the media module has no class for.
+`Size` is the box the image is cropped into — `tiny` 2rem, `small` 2.5rem, `medium` 3rem, `large` 3.5rem and `extra` 4rem — and left unset it adds no class, so the image keeps the size of its file. `Responsive` fills the container's width with the height `Size` names, `EmptyState` is BeerCSS's 24rem placeholder width, and `Round`, `Circle`, `Square` and `TopRound` are the corner classes. `MaxInlineSize` fits the image to its container and caps the width while keeping the file's aspect ratio, which is the one sizing the media module has no class for.
 
 Everything else — `id`, `loading`, `class` — passes through to the `img`, which is how the home page's logo keeps the site's `active` state class.
 
@@ -227,13 +227,13 @@ Three rules hold for every family:
   releases, so
   do not match on it.
 
-Corner rounding on buttons, cards and the eight fields is a `Rounding` value — `Round`, `NoRound`, `SmallRound`, `LeftRound`, `RightRound`, the four corner pairs (`LeftTopRound`, `LeftBottomRound`, `RightTopRound`, `RightBottomRound`), `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
+Corner rounding on buttons, cards, chips, positions and the eight fields is a `Rounding` value — `Round`, `NoRound`, `SmallRound`, `LeftRound`, `RightRound`, the four corner pairs (`LeftTopRound`, `LeftBottomRound`, `RightTopRound`, `RightBottomRound`), `TopRound`, `BottomRound`, `NoRoundLeft`, `NoRoundRight` — from `IHaveRounding`, and `Rounding.Default` adds no class. The older `Round` bool is gone: `Rounding="Round"` is the only spelling.
 
 Elevation on buttons, chips, menus and toolbars is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
 
-Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class.
+Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class. A chip's base size is the 2rem small one, so `Chip.Medium` adds the `medium` class the size helper cannot name, and `Chip.Direction` adds `vertical` for an icon over the label.
 
-`TextColor` on badges, icons and progress bars is a `TextColor` value — `Black`, `White`, `Primary`, `Secondary`, `Tertiary`, `Error` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
+`TextColor` on badges, icons, positions and progress bars is a `TextColor` value — `Black`, `White`, `Primary`, `Secondary`, `Tertiary`, `Error` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
 
 `Badge` also takes `Color`, so a badge is `primary` or `primary-container` without a raw class. `Toolbar` takes `Color` and `Elevation`, and `Fill` for the filled bar: `Color="Color.PrimaryContainer"` with `Fill` is BeerCSS's coloured toolbar. `Navigation` takes `Color` and `Size`. `Progress` takes `TextColor` and `Max`, and `Tabs` takes `Min` and `Max` for the strip that shrinks to its links or spans its container. `Table` takes `Min` and `Fixed`: the first shrinks the table to its content, the second holds the first row's column widths.
 

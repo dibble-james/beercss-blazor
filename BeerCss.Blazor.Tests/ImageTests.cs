@@ -75,6 +75,7 @@ public sealed class ImageTests : BunitContext
             ("round", image => image.Add(x => x.Round, true)),
             ("circle", image => image.Add(x => x.Circle, true)),
             ("square", image => image.Add(x => x.Square, true)),
+            ("top-round", image => image.Add(x => x.TopRound, true)),
         ];
 
         foreach (var (cssClass, set) in modifiers)
@@ -90,7 +91,7 @@ public sealed class ImageTests : BunitContext
     {
         var img = RenderImage().Find("img");
 
-        foreach (var cssClass in new[] { "responsive", "empty-state", "round", "circle", "square" })
+        foreach (var cssClass in new[] { "responsive", "empty-state", "round", "circle", "square", "top-round" })
         {
             Assert.DoesNotContain(cssClass, img.ClassList);
         }

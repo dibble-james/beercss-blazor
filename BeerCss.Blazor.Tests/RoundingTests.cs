@@ -10,9 +10,9 @@ using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// The corner-rounding helper the ten components take from <c>IHaveRounding</c>: the parameter the
-/// generator writes, every class it adds, the caller's <c>class</c> beside it, and one copy after a
-/// second render. <c>Rounding.Default</c> adds nothing, so a component that asks for no rounding
+/// The corner-rounding helper the twelve components take from <c>IHaveRounding</c>: the parameter
+/// the generator writes, every class it adds, the caller's <c>class</c> beside it, and one copy after
+/// a second render. <c>Rounding.Default</c> adds nothing, so a component that asks for no rounding
 /// renders the markup it always has.
 /// </summary>
 public sealed class RoundingTests : BunitContext
@@ -37,12 +37,14 @@ public sealed class RoundingTests : BunitContext
         (Rounding.LeftBottomRound, ["left-round", "bottom-round"]),
         (Rounding.RightTopRound, ["right-round", "top-round"]),
         (Rounding.RightBottomRound, ["right-round", "bottom-round"]),
+        (Rounding.TopRound, ["top-round"]),
+        (Rounding.BottomRound, ["bottom-round"]),
     ];
 
     /// <summary>
-    /// The whole enum, once each: the ten components take every value through one loop, so a value
-    /// missing from <see cref="Values"/> would go untested on all of them. A new value fails here
-    /// until it is in both lists.
+    /// The whole enum, once each: the twelve components take every value through one loop, so a
+    /// value missing from <see cref="Values"/> would go untested on all of them. A new value fails
+    /// here until it is in both lists.
     /// </summary>
     [Fact]
     public void EveryRoundingValueIsCovered() =>
@@ -62,6 +64,20 @@ public sealed class RoundingTests : BunitContext
         AssertRounding<Card>(
             "article",
             builder => builder.Add(x => x.Content, Text),
+            (builder, rounding) => builder.Add(x => x.Rounding, rounding));
+
+    [Fact]
+    public void ChipTakesTheRoundingHelper() =>
+        AssertRounding<Chip>(
+            "button",
+            builder => builder.Add(x => x.ChildContent, Text),
+            (builder, rounding) => builder.Add(x => x.Rounding, rounding));
+
+    [Fact]
+    public void PositionTakesTheRoundingHelper() =>
+        AssertRounding<Position>(
+            "div",
+            builder => builder.Add(x => x.ChildContent, Text),
             (builder, rounding) => builder.Add(x => x.Rounding, rounding));
 
     [Fact]

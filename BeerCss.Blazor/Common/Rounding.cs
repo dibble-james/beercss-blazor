@@ -21,6 +21,10 @@ public enum Rounding
     RightTopRound,
     /// <summary>The right and bottom corners, BeerCSS's <c>right-round bottom-round</c>.</summary>
     RightBottomRound,
+    /// <summary>The two top corners, BeerCSS's <c>top-round</c>.</summary>
+    TopRound,
+    /// <summary>The two bottom corners, BeerCSS's <c>bottom-round</c>.</summary>
+    BottomRound,
 }
 
 public static class RoundingExtensions
@@ -44,6 +48,8 @@ public static class RoundingExtensions
         Rounding.LeftBottomRound => "left-round bottom-round",
         Rounding.RightTopRound => "right-round top-round",
         Rounding.RightBottomRound => "right-round bottom-round",
+        Rounding.TopRound => "top-round",
+        Rounding.BottomRound => "bottom-round",
         _ => string.Empty,
     };
 }

@@ -49,6 +49,10 @@
     [Parameter]
     public bool Square { get; set; }
 
+    /// <summary>Rounds the two top corners, BeerCSS's <c>top-round</c>.</summary>
+    [Parameter]
+    public bool TopRound { get; set; }
+
     /// <summary>
     /// Fits the image to its container and caps its width, keeping the file's aspect ratio — the one
     /// sizing the media module has no class for. Renders <c>inline-size: 100%; max-inline-size: …;
@@ -83,6 +87,7 @@
         .AddClass("round", Round)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
+        .AddClass("top-round", TopRound)
         .AddClassFromAttributes(AdditionalAttributes);
 
     /// <summary>

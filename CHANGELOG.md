@@ -141,6 +141,23 @@ parameter changed its name, values or default, and no component loses a helper i
   `SmallSpace` sets the 0.25rem gap between its items, and `Circle` rounds the button that opens it.
   With `Size="Size.Extra"` that button is the site's `extra circle`. The popup already carries
   `no-wrap`; all three are off by default, so a menu that asks for none renders what it did.
+- **`Rounding.TopRound` and `Rounding.BottomRound`** — the two-sided corner helpers: `top-round`
+  rounds both top corners and `bottom-round` both bottom corners. They join `Rounding` beside the four
+  corner pairs the Buttons gallery needed.
+- **`Chip.Rounding`, `Chip.Direction` and `Chip.Medium`** — the chip's round, vertical and medium
+  classes. `Chip` takes the corner-rounding helper from `IHaveRounding`, so `Rounding="Round"` paints
+  `round`; `Direction` is an `Orientation`, and `Vertical` paints `vertical` while `Horizontal` adds
+  nothing; `Medium` paints `medium`, because the size helper's `Size.Medium` is its no-class default
+  and the chip's base size is the 2rem small one. All three are off by default.
+- **`Image.TopRound`** — rounds an image's top corners with BeerCSS's `top-round`, which a responsive
+  image inside a round card uses so its top follows the card's corners. Off by default.
+- **`Position.Row`, `Position.Right`, `Position.Shadow`, `Position.TextColor` and
+  `Position.Rounding`** — `Position` now draws the site's overlays: `Row` adds `row`, `Right` pins
+  the box to the inline-end edge beside the usual `Left`, and `Shadow` takes a `ShadowSide` (`Top`,
+  `Bottom`, `Left` or `Right`) for BeerCSS's gradient shadow helpers `top-shadow` and so on. The
+  component also takes the text colour and rounding helpers from `IHaveTextColor` and
+  `IHaveRounding`, so an overlay can be `white-text` and `bottom-round` from parameters. Every new
+  parameter defaults to no class.
 - **`Button.Direction`** — an `Orientation`: `Vertical` paints `vertical`, the class that stacks a
   button's icon over its label, and `Horizontal` adds nothing. It reaches the `a` a button with
   `Href` renders too. Off by default, so a button that asks for neither renders what it did.
