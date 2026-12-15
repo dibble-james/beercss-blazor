@@ -1,0 +1,144 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Snackbars")]
+
+@*
+    beercss.com's Snackbars gallery: the section title with its code chip, the bottom/top radios, the
+    six triggers and the snackbars they show.
+
+    The radios set `Snackbar.Top` on the open snackbar, the way the site's `updatePosition` moves it.
+    Error, Primary, Secondary and Tertiary paint the trigger and the snackbar with the same `Color`;
+    Default uses `Color.InverseSurface` for its trigger and With action adds an `Unstyled` Button
+    link with `TextColor.InversePrimary` for the site's `a.inverse-primary-text`.
+
+    Only one snackbar is mounted at a time. Each trigger closes the open one before it mounts the
+    next one, as the site's `ui` does, and a new key gives every show a fresh `Snackbar`. Each has
+    the site's 6-second timeout, closes on a click and tells the story with `OnClose`, so the next
+    trigger starts again from closed state.
+*@
+
+<Stories TComponent="SnackbarsGallery">
+    <Story Name="Snackbars">
+        <Template>
+            <div id="snackbars">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Snackbars</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_position" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_position">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("bottom")"><Label>bottom</Label></Radio>
+                            <Radio TValue="string" Value="@("top")"><Label>top</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Navigation Wrap>
+                    <Button Unstyled Color="Color.InverseSurface" @onclick="() => ShowAsync(SnackbarKind.Default)">Default</Button>
+                    <Button Unstyled Color="Color.Error" @onclick="() => ShowAsync(SnackbarKind.Error)">Error</Button>
+                    <Button Unstyled Color="Color.Primary" @onclick="() => ShowAsync(SnackbarKind.Primary)">Primary</Button>
+                    <Button Unstyled Color="Color.Secondary" @onclick="() => ShowAsync(SnackbarKind.Secondary)">Secondary</Button>
+                    <Button Unstyled Color="Color.Tertiary" @onclick="() => ShowAsync(SnackbarKind.Tertiary)">Tertiary</Button>
+                    <Button Unstyled Color="Color.InverseSurface" @onclick="() => ShowAsync(SnackbarKind.Action)">With action</Button>
+                </Navigation>
+
+                <SnackbarProvider>
+                    @if (_visible is { } kind)
+                    {
+                        @if (kind == SnackbarKind.Action)
+                        {
+                            <Snackbar @ref="_snackbar"
+                                      @key="_generation"
+                                      id="@SnackbarId(kind)"
+                                      Color="@SnackbarColor(kind)"
+                                      Timeout="@SnackbarTimeout"
+                                      Top="@IsTop"
+                                      OnClose="Hide">
+                                <ChildContent>Some text here</ChildContent>
+                                <Actions>
+                                    <Button Unstyled Href="javascript:;" TextColor="TextColor.InversePrimary">Action</Button>
+                                </Actions>
+                            </Snackbar>
+                        }
+                        else
+                        {
+                            <Snackbar @ref="_snackbar"
+                                      @key="_generation"
+                                      id="@SnackbarId(kind)"
+                                      Color="@SnackbarColor(kind)"
+                                      Timeout="@SnackbarTimeout"
+                                      Top="@IsTop"
+                                      OnClose="Hide">Some text here</Snackbar>
+                        }
+                    }
+                </SnackbarProvider>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    /// <summary>The site's `ui` hides a snackbar after six seconds by default.</summary>
+    private static readonly TimeSpan SnackbarTimeout = TimeSpan.FromSeconds(6);
+
+    private enum SnackbarKind
+    {
+        Default,
+        Error,
+        Primary,
+        Secondary,
+        Tertiary,
+        Action,
+    }
+
+    private string _position = "bottom";
+    private SnackbarKind? _visible;
+    private int _generation;
+    private Snackbar? _snackbar;
+
+    private bool IsTop => _position == "top";
+
+    private static Color SnackbarColor(SnackbarKind kind) => kind switch
+    {
+        SnackbarKind.Error => Color.Error,
+        SnackbarKind.Primary => Color.Primary,
+        SnackbarKind.Secondary => Color.Secondary,
+        SnackbarKind.Tertiary => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    private static string? SnackbarId(SnackbarKind kind) => kind switch
+    {
+        SnackbarKind.Default => "snackbar-default",
+        SnackbarKind.Action => "snackbar-action",
+        _ => null,
+    };
+
+    private async Task ShowAsync(SnackbarKind kind)
+    {
+        if (_snackbar is { } current)
+        {
+            await current.Close();
+        }
+
+        _generation++;
+        _visible = kind;
+    }
+
+    private void Hide()
+    {
+        _visible = null;
+        _snackbar = null;
+    }
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-snackbars--docs";
+}

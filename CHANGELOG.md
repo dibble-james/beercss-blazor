@@ -99,6 +99,10 @@ parameter changed its name, values or default, and no component loses a helper i
   was.
 - **`ListItem`** — wraps a list row as an `li` with `Wave` and `Rounding`, so the site's
   `wave round` navigation-drawer rows come from a component.
+- **Snackbar helpers** — `Snackbar.Top` adds BeerCSS's `top` position, and `Snackbar.OnClose` runs
+  once after a snackbar finishes closing. Both defaults leave an existing snackbar as it was.
+- **`Color.InverseSurface` and `TextColor.InversePrimary`** — add `inverse-surface` and
+  `inverse-primary-text`, for the site's snackbar triggers and action link.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.

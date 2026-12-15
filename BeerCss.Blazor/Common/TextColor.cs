@@ -13,6 +13,7 @@ public enum TextColor
     Secondary,
     Tertiary,
     Error,
+    InversePrimary,
 
     // The nineteen palette hues as text colours: `orange-text` paints text with the orange the
     // stylesheet uses for `.orange`, and so on. The shades (`orange3-text`) are left out; the plain
@@ -48,6 +49,7 @@ public static class TextColorExtensions
         TextColor.Secondary => "secondary-text",
         TextColor.Tertiary => "tertiary-text",
         TextColor.Error => "error-text",
+        TextColor.InversePrimary => "inverse-primary-text",
         TextColor.Default => string.Empty,
         // A palette hue is its own class name with the text suffix, the way PaletteColor names the
         // background class.

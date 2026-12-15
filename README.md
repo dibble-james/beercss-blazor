@@ -422,13 +422,19 @@ the provider's spacing class from the title.
 `Button.Link` adds BeerCSS's `link` style, and `ListItem` wraps a list row with `Wave` and
 `Rounding` for the site's `wave round` drawer rows.
 
+### Snackbars
+
+`Snackbar.Top` adds BeerCSS's `top` position, which moves the snackbar to the top of the screen.
+`Snackbar.OnClose` runs once after the timeout, a click or `Close` finishes closing it, so a caller
+can mount a fresh snackbar the next time it is shown. Its default is unchanged.
+
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
 [beercss.com](https://www.beercss.com) from components only — the site's chrome (navigation rail,
 mobile bar and floating toolbar pill), hero, navigations, buttons, FABs and split buttons, badges,
 cards, chips, lists and expansions, progress, steppers, tabs, tooltips, fieldsets and fields, menu, the
-three dialogs, table, typography, colours, containers, utilities, grid and the
+three dialogs, the snackbars, table, typography, colours, containers, utilities, grid and the
 two app bars — so anything the page needs that the wrappers cannot express shows up as hand-written
 BeerCSS markup in that story.
 

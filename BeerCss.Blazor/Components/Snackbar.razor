@@ -2,15 +2,30 @@
     private readonly CancellationTokenSource _closeRequested = new();
     private readonly Lock _closeGate = new();
     private Task? _closeTask;
+    private bool? _lastTop;
 
     [Parameter]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// Adds BeerCSS's <c>top</c> position, which places the snackbar at the top of the screen
+    /// instead of the bottom. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Top { get; set; }
 
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
     [Parameter]
     public RenderFragment? Actions { get; set; }
+
+    /// <summary>
+    /// Runs once after the snackbar finishes closing, whether the timeout, a click or a direct
+    /// <see cref="Close"/> call closed it.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnClose { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
@@ -51,11 +66,13 @@
         await this.InvokeAsync(() => this.IsOpen = false);
         await Task.Delay(TimeSpan.FromSeconds(1));
         await (Provider?.RemoveSnackbar(this) ?? Task.CompletedTask);
+        await OnClose.InvokeAsync();
     }
 
     public CssBuilder CssClass => new CssBuilder()
         .AddClass("active", IsOpen)
         .AddClass("snackbar")
+        .AddClass("top", Top)
         .AddClassFromAttributes(AdditionalAttributes);
 
     protected override void OnParametersSet()
@@ -65,6 +82,13 @@
             throw new ArgumentOutOfRangeException(
                 nameof(Timeout), Timeout, "Snackbar.Timeout must not be negative.");
         }
+
+        if (_lastTop is { } lastTop && lastTop != Top)
+        {
+            _ = Provider?.RefreshSnackbar(this);
+        }
+
+        _lastTop = Top;
     }
 
     protected async override Task OnAfterRenderAsync(bool isFirstRender)

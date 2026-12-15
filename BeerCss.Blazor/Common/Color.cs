@@ -24,6 +24,7 @@ public enum Color
     SecondaryBorder,
     TertiaryBorder,
     ErrorBorder,
+    InverseSurface,
 }
 
 public static class ColorExtensions
@@ -42,6 +43,7 @@ public static class ColorExtensions
         Color.SecondaryBorder => "secondary-border",
         Color.TertiaryBorder => "tertiary-border",
         Color.ErrorBorder => "error-border",
+        Color.InverseSurface => "inverse-surface",
         _ => string.Empty,
     };
 }
