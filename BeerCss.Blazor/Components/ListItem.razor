@@ -1,0 +1,22 @@
+@code {
+    /// <summary>Adds BeerCSS's <c>wave</c> animation to the list item.</summary>
+    [Parameter]
+    public bool Wave { get; set; }
+
+    /// <summary>Rounds the list item's corners, BeerCSS's <see cref="Rounding"/> class.</summary>
+    [Parameter]
+    public Rounding Rounding { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass("wave", Wave)
+        .AddClass(Rounding.ToCssClass())
+        .AddClassFromAttributes(AdditionalAttributes);
+}
+
+<li @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</li>

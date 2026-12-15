@@ -5,6 +5,12 @@
     [Parameter, EditorRequired]
     public required RenderFragment Title { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>max</c>, making the dialog fullscreen.</summary>
+    [Parameter]
+    public bool FullScreen { get; set; }
+
     [Parameter]
     public RenderFragment? Nav { get; set; }
+
+    public override CssBuilder CssClass => base.CssClass.AddClass("max", FullScreen);
 }

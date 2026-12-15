@@ -22,6 +22,10 @@
     [Parameter]
     public bool Transparent { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>link</c> style, the text-only button used in a dialog's actions.</summary>
+    [Parameter]
+    public bool Link { get; set; }
+
     [Parameter]
     public bool Circle { get; set; }
 
@@ -77,6 +81,7 @@
         .AddClass("responsive", Responsive)
         .AddClass("border", Border)
         .AddClass("transparent", Transparent)
+        .AddClass("link", Link)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
         .AddClass("vertical", Direction == Orientation.Vertical)

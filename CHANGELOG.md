@@ -90,6 +90,15 @@ parameter changed its name, values or default, and no component loses a helper i
   the docked popup size, and `NoWrap` controls the popup's width and defaults on. `Nested` renders
   only the popup, for a menu inside another menu's content. Every default leaves an existing
   menu's markup as it was.
+- **`Button.Link`** — adds BeerCSS's `link` style to a button, for the text-only dialog actions.
+  Off by default.
+- **Dialog helpers** — `Default.FullScreen` adds BeerCSS's `max`; `Dialog.OverlayBlur` adds `blur` to
+  the shared overlay; `Dialog.NavNoSpace` adds `no-space` to the action `nav`; `Dialog.TitleNoSpace`
+  drops the title's `large-space`; and `Dialog.RawContent` renders content directly inside the
+  dialog without the provider's wrapper. Every default leaves an existing dialog's markup as it
+  was.
+- **`ListItem`** — wraps a list row as an `li` with `Wave` and `Rounding`, so the site's
+  `wave round` navigation-drawer rows come from a component.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.

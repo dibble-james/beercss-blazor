@@ -30,6 +30,7 @@ public sealed class ButtonTests : BunitContext
     [InlineData(TextColor.Secondary, "secondary-text")]
     [InlineData(TextColor.Tertiary, "tertiary-text")]
     [InlineData(TextColor.Error, "error-text")]
+    [InlineData(TextColor.InversePrimary, "inverse-primary-text")]
     public void TextColorAddsItsClass(TextColor textColor, string expected)
     {
         var button = Render<Button>(b => b
@@ -86,6 +87,7 @@ public sealed class ButtonTests : BunitContext
     [InlineData(Color.Secondary, "secondary")]
     [InlineData(Color.Tertiary, "tertiary")]
     [InlineData(Color.Error, "error")]
+    [InlineData(Color.InverseSurface, "inverse-surface")]
     public void ColorAddsItsClass(Color color, string expected)
     {
         var button = Render<Button>(b => b
@@ -134,6 +136,31 @@ public sealed class ButtonTests : BunitContext
         cut.Render();
 
         Assert.Single(cut.Find("button").ClassList, className => className == "primary");
+    }
+
+    [Fact]
+    public void LinkAddsItsClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Link, true))
+            .Find("button");
+
+        Assert.Contains("link", button.ClassList);
+        Assert.Contains("button", button.ClassList);
+    }
+
+    [Fact]
+    public void AnUnstyledTransparentLinkKeepsTheSiteClasses()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Transparent, true)
+                .Add(x => x.Link, true))
+            .Find("button");
+
+        Assert.Equal("transparent link", button.GetAttribute("class"));
     }
 
     [Fact]

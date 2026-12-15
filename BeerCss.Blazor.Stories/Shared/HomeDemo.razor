@@ -96,48 +96,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="dialogs">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Dialogs and snackbars</H3>
-                    <Navigation Align="HorizontalPosition.Left" Wrap>
-                        <Button Fill Color="Color.Primary" @onclick="() => _dialogOpen = true">Open dialog</Button>
-                        <Button @onclick="() => _modalOpen = true">Open modal</Button>
-                        <Button @onclick="() => _sheetOpen = true">Open sheet</Button>
-                        <Button @onclick="ShowSnackbar">Show snackbar</Button>
-                    </Navigation>
-
-                    <Default Open="_dialogOpen">
-                        <Title>Cheers</Title>
-                        <Content>Your beer is ready. The dialog opened from the page's own state.</Content>
-                        <Nav>
-                            <Button @onclick="() => _dialogOpen = false">Close</Button>
-                        </Nav>
-                    </Default>
-
-                    <Modal Open="_modalOpen">
-                        <Title>One more round</Title>
-                        <Content>A modal is opened with <code>showModal()</code>, so neither Escape nor the
-                            backdrop closes it.</Content>
-                        <Nav>
-                            <Button @onclick="() => _modalOpen = false">Close</Button>
-                        </Nav>
-                    </Modal>
-
-                    <Sheet Open="_sheetOpen">
-                        <Content>
-                            <p>A sheet is the same dialog from the bottom edge of the screen.</p>
-                            <nav class="right-align">
-                                <Button @onclick="() => _sheetOpen = false">Close</Button>
-                            </nav>
-                        </Content>
-                    </Sheet>
-
-                    @if (_snackbarOpen)
-                    {
-                        <Snackbar Timeout="TimeSpan.FromSeconds(5)">
-                            Cheers! Your beer is ready.
-                        </Snackbar>
-                    }
-                </section>
+                <DialogsGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -335,11 +294,6 @@
         new(3, "Next", true, false),
     ];
 
-    private bool _dialogOpen;
-    private bool _modalOpen;
-    private bool _sheetOpen;
-    private bool _snackbarOpen;
-
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
     // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper.
     private RenderFragment _pill => @<AppBar Floating Transparent CenterAlign Min>
@@ -408,8 +362,6 @@
             <a href="#navigations"><Icon>code</Icon><span>Code</span></a>
         </BottomContent>
     </NavBar>;
-
-    private void ShowSnackbar() => _snackbarOpen = true;
 
     private void StepSelected(Stepper.Step step) { }
 

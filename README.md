@@ -233,7 +233,8 @@ Elevation on buttons, chips, menus and toolbars is an `Elevation` value — `Sma
 
 Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class. A chip's base size is the 2rem small one, so `Chip.Medium` adds the `medium` class the size helper cannot name, and `Chip.Direction` adds `vertical` for an icon over the label.
 
-`TextColor` on badges, icons, positions and progress bars is a `TextColor` value — `Black`, `White`, `Primary`, `Secondary`, `Tertiary`, `Error` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
+`TextColor` on badges, icons, positions and progress bars is a `TextColor` value — `Black`, `White`,
+`Primary`, `Secondary`, `Tertiary`, `Error`, `InversePrimary` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
 
 `Badge` also takes `Color` and `TextColor`, so a badge is `primary` or `primary-container` without a raw class, and a border badge is `primary-border` with `primary-text`. Its `Position` is a `BadgePosition`: `Default` adds no class, `Top` (the default), `Bottom`, `Left` and `Right` add their side, and the four corners (`TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`) write both side classes, such as `bottom left`. `Toolbar` takes `Color` and `Elevation`, and `Fill` for the filled bar: `Color="Color.PrimaryContainer"` with `Fill` is BeerCSS's coloured toolbar. `Navigation` takes `Color`, `Size` and `Spacing`, and `Vertical` stacks its items in a column. `Progress` takes `TextColor` and `Max`, and `Tabs` takes `Min` and `Max` for the strip that shrinks to its links or spans its container. `Table` takes `Min` and `Fixed`: the first shrinks the table to its content, the second holds the first row's column widths.
 
@@ -243,7 +244,8 @@ Spacing on grids, lists, navigations, spacers and tables is a `Space` value — 
 
 `Palette` takes a `PaletteColor` value — one of BeerCSS's nineteen palette hues in ten shades each, `Amber1` through `Yellow10` — from `IHavePaletteColor`, and `PaletteColor.Default` adds no class. The value is the stylesheet's own class name: `Palette="PaletteColor.Yellow4"` renders `yellow4` and `Palette="PaletteColor.BlueGrey10"` renders `blue-grey10`. Every value has a rule, and the enum is the whole list, so the parameter cannot name a class BeerCSS does not define. `Button`, `Card`, `Chip`, `Menu`, `Padding`, `Snackbar`, `Split`, `StepperButton` and `Align` take it. Palette colours are the tonal shades beside the theme colours, not a replacement for them: `Color` paints the theme's own `primary` and its containers, `Palette` paints a shade the theme does not name.
 
-`Color` also names BeerCSS's four tonal container colours — `PrimaryContainer`, `SecondaryContainer`, `TertiaryContainer` and `ErrorContainer` — and the four border colours (`PrimaryBorder`, `SecondaryBorder`, `TertiaryBorder` and `ErrorBorder`) that emit `primary-border` and its siblings, beside the four fills, so a container or border colour is a value and not a raw class. `Padding` takes `Color`, `TextColor` and `Rounding` from their families, so a panel that is padding, a colour and a corner radius is one component instead of a hand-written `div`.
+`Color` also names BeerCSS's four tonal container colours — `PrimaryContainer`,
+`SecondaryContainer`, `TertiaryContainer` and `ErrorContainer` — the four border colours (`PrimaryBorder`, `SecondaryBorder`, `TertiaryBorder` and `ErrorBorder`) that emit `primary-border` and its siblings, beside the four fills, and `InverseSurface` for `inverse-surface`, so a container, border or inverse colour is a value and not a raw class. `Padding` takes `Color`, `TextColor` and `Rounding` from their families, so a panel that is padding, a colour and a corner radius is one component instead of a hand-written `div`.
 
 `Align` also takes `BlockSize` and `Margin`, which write a CSS length where no class exists. `BlockSize` sets `block-size` and `Margin` sets the `margin` shorthand, so `BlockSize="100vh"` with `Margin="-6rem 0 0 0"` is a one-viewport band pulled up by 6rem — a size the three height helpers stop short of, and an offset the margin classes have no negative form for. Both are left out when unset, and a caller's own `style` merges beside them rather than being dropped.
 
@@ -408,13 +410,25 @@ trigger, `Min` adds the docked popup size, and `NoWrap` controls the popup's wid
 A menu nested inside another menu's content uses `Nested`, which renders only the popup and takes
 the same popup parameters, including `PopupColor`.
 
+### Dialogs
+
+`DialogProvider` holds the dialogs. `Default` and `Modal` take `Title`, `Content` and an optional
+`Nav`; `Modal` is the modal dialog, and both take `FullScreen` for BeerCSS's `max`. `Sheet` takes a
+`Direction`, and `RawContent` lets a dialog's own heading, body and action nav sit directly inside
+the dialog without the provider's wrapping `div`. `OverlayBlur` adds `blur` to the shared overlay,
+`NavNoSpace` keeps the action buttons beside each other with `no-space`, and `TitleNoSpace` drops
+the provider's spacing class from the title.
+
+`Button.Link` adds BeerCSS's `link` style, and `ListItem` wraps a list row with `Wave` and
+`Rounding` for the site's `wave round` drawer rows.
+
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
 [beercss.com](https://www.beercss.com) from components only — the site's chrome (navigation rail,
 mobile bar and floating toolbar pill), hero, navigations, buttons, FABs and split buttons, badges,
 cards, chips, lists and expansions, progress, steppers, tabs, tooltips, fieldsets and fields, menu, the
-three dialogs and the snackbar trigger, table, typography, colours, containers, utilities, grid and the
+three dialogs, table, typography, colours, containers, utilities, grid and the
 two app bars — so anything the page needs that the wrappers cannot express shows up as hand-written
 BeerCSS markup in that story.
 

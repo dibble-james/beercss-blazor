@@ -15,11 +15,23 @@
     }
 
     private List<Dialog> Dialogs { get; } = new();
+
+    private CssBuilder OverlayCssClass => new CssBuilder()
+        .AddClass("overlay")
+        .AddClass("active")
+        .AddClass("blur", Dialogs.Any(dialog => dialog.OverlayBlur));
+
+    private CssBuilder NavCssClass(Dialog dialog) => new CssBuilder()
+        .AddClass("right-align")
+        .AddClass("no-space", dialog.NavNoSpace);
+
+    private CssBuilder TitleCssClass(Dialog dialog) => new CssBuilder()
+        .AddClass("large-space", !dialog.TitleNoSpace);
 }
 
 @if (Dialogs.Any())
 {
-    <div class="overlay active"></div>
+    <div class="@OverlayCssClass"></div>
 }
 
 @foreach (var dialog in Dialogs)
@@ -27,12 +39,19 @@
     <dialog @attributes="@dialog.AdditionalAttributes" class="@dialog.CssClass">
         @if (dialog is IHaveTitle title)
         {
-            <h5 class="large-space">@title.Title</h5>
+            <h5 class="@TitleCssClass(dialog)">@title.Title</h5>
         }
-        <div>@dialog.Content</div>
+        @if (dialog.RawContent)
+        {
+            @dialog.Content
+        }
+        else
+        {
+            <div>@dialog.Content</div>
+        }
         @if (dialog is IHaveNav nav)
         {
-            <nav class="right-align">
+            <nav class="@NavCssClass(dialog)">
                 @nav.Nav
             </nav>
         }
