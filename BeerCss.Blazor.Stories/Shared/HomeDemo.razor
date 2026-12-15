@@ -144,13 +144,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="menus">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Menus</H3>
-                    @* The popup is drawn outside the button's box, so the menu leaves the room it needs. *@
-                    <Menu Active PopupRoom="12rem" MenuItems="_menuItems">
-                        <span>Menu</span>
-                    </Menu>
-                </section>
+                <MenusGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -386,13 +380,6 @@
     private readonly ICollection<Cell> _cells =
     [
         new(1), new(2), new(3),
-    ];
-
-    private readonly List<MenuItem> _menuItems =
-    [
-        new LinkMenuItem("Default", "/"),
-        new LinkMenuItem("Links", "/"),
-        new LinkMenuItem("Divider", "/"),
     ];
 
     private readonly Stepper.Step[] _steps =

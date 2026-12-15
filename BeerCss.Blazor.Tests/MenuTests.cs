@@ -88,6 +88,78 @@ public sealed class MenuTests : BunitContext
     }
 
     [Fact]
+    public void UnstyledDropsTheButtonClass()
+    {
+        var button = RenderMenu(menu => menu.Add(x => x.Unstyled, true)).Find("button");
+
+        Assert.DoesNotContain("button", button.ClassList);
+    }
+
+    [Fact]
+    public void MinAddsItsClassToThePopup()
+    {
+        var menu = RenderMenu(menu => menu.Add(x => x.Min, true)).Find("menu");
+
+        Assert.Contains("min", menu.ClassList);
+    }
+
+    [Fact]
+    public void NoWrapCanBeTurnedOff()
+    {
+        var menu = RenderMenu(menu => menu.Add(x => x.NoWrap, false)).Find("menu");
+
+        Assert.DoesNotContain("no-wrap", menu.ClassList);
+    }
+
+    [Fact]
+    public void PopupColorAddsItsClassToThePopupOnly()
+    {
+        var cut = RenderMenu(menu => menu.Add(x => x.PopupColor, Color.PrimaryContainer));
+
+        Assert.Contains("primary-container", cut.Find("menu").ClassList);
+        Assert.DoesNotContain("primary-container", cut.Find("button").ClassList);
+    }
+
+    [Fact]
+    public void MenuContentReplacesTheItems()
+    {
+        var cut = Render<Menu>(menu =>
+        {
+            menu.Add(x => x.ChildContent, "<span>Menu</span>");
+            menu.Add(x => x.MenuContent, "<li>Custom item</li>");
+        });
+
+        Assert.Equal("Custom item", cut.Find("menu li").TextContent);
+    }
+
+    [Fact]
+    public void NestedRendersOnlyThePopup()
+    {
+        var cut = Render<Menu>(menu =>
+        {
+            menu.Add(x => x.Nested, true);
+            menu.Add(x => x.MenuContent, "<li>Nested item</li>");
+        });
+
+        Assert.Empty(cut.FindAll("button"));
+        Assert.Equal("no-wrap bottom", cut.Find("menu").GetAttribute("class"));
+        Assert.Equal("Nested item", cut.Find("menu li").TextContent);
+    }
+
+    [Fact]
+    public void NestedPopupColorAddsItsClassToTheMenu()
+    {
+        var cut = Render<Menu>(menu =>
+        {
+            menu.Add(x => x.Nested, true);
+            menu.Add(x => x.PopupColor, Color.PrimaryContainer);
+            menu.Add(x => x.MenuContent, "<li>Nested item</li>");
+        });
+
+        Assert.Contains("primary-container", cut.Find("menu").ClassList);
+    }
+
+    [Fact]
     public void ACircleButtonCarriesTheCircleAndExtraClasses()
     {
         var button = RenderMenu(menu => menu

@@ -41,6 +41,49 @@
     public bool Circle { get; set; }
 
     /// <summary>
+    /// Drops BeerCSS's <c>button</c> class from the trigger, so a plain button keeps only the
+    /// classes the other parameters ask for. Off by default, so the trigger keeps its button class.
+    /// </summary>
+    [Parameter]
+    public bool Unstyled { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>min</c> to the popup, the docked menu size. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Min { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>no-wrap</c> to the popup, which sizes it to its content. On by default, so
+    /// existing menus keep their width; turn it off for a popup that wraps.
+    /// </summary>
+    [Parameter]
+    public bool NoWrap { get; set; } = true;
+
+    /// <summary>
+    /// The popup's colour, from <see cref="Color"/>. <see cref="Color.Default"/> adds no class, so
+    /// the popup keeps its surface. This is separate from <see cref="Color"/>, which paints the
+    /// trigger.
+    /// </summary>
+    [Parameter]
+    public Color PopupColor { get; set; }
+
+    /// <summary>
+    /// Renders only the popup <c>menu</c> without its trigger, for a menu nested inside another
+    /// menu's content. Its content comes from <see cref="MenuContent"/> or <see cref="MenuItems"/>,
+    /// and the popup parameters apply as they do on a trigger menu. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Nested { get; set; }
+
+    /// <summary>
+    /// The popup's own content, for a menu whose items are not plain <see cref="MenuItem"/>s. When
+    /// set, it replaces the <see cref="MenuItems"/> list.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? MenuContent { get; set; }
+
+    /// <summary>
     /// Renders BeerCSS's <c>active</c> class, which is what shows the menu. Beer's own JavaScript
     /// toggles it on click; this parameter is for a menu that is open when it renders.
     /// </summary>
@@ -65,34 +108,44 @@
     [Parameter]
     public HorizontalPosition Horizontal { get; set; } = HorizontalPosition.Center;
 
-    [Parameter, EditorRequired]
-    public required RenderFragment ChildContent { get; set; }
+    /// <summary>
+    /// The trigger's content. Ignored when <see cref="Nested"/> is set, because a nested menu has
+    /// no trigger.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
 
-    [Parameter, EditorRequired]
-    public required List<MenuItem> MenuItems { get; set; } = [];
+    [Parameter]
+    public List<MenuItem> MenuItems { get; set; } = [];
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
     private CssBuilder CssClass => new CssBuilder()
-    .AddClass("button")
+    .AddClass("button", !Unstyled)
     .AddClass("fill", Fill)
     .AddClass("border", Border)
     .AddClass("circle", Circle)
     .AddClassFromAttributes(AdditionalAttributes);
 
-    private CssBuilder MenuCssClass => new CssBuilder()
-    .AddClass("no-wrap")
+    private CssBuilder PopupCssClass => new CssBuilder()
+    .AddClass("no-wrap", NoWrap)
     .AddClass("group", Group)
     .AddClass("small-space", SmallSpace)
     .AddClass("transparent", Transparent)
+    .AddClass("min", Min)
     .AddClass("max", FullScreen)
     .AddClass("active", Active)
+    .AddClass(PopupColor.ToCssClass(), PopupColor != Color.Default)
     .AddClass("top", Vertical == VerticalPosition.Top)
     .AddClass("bottom", Vertical == VerticalPosition.Bottom)
     .AddClass("left", Horizontal == HorizontalPosition.Left)
     .AddClass("right-align", Horizontal == HorizontalPosition.Right)
     .AddClass("right", Horizontal == HorizontalPosition.Right);
+
+    private CssBuilder MenuCssClass => PopupCssClass;
+
+    private CssBuilder NestedCssClass => PopupCssClass.AddClassFromAttributes(AdditionalAttributes);
 
     private Dictionary<string, object> Attributes()
     {
@@ -135,23 +188,60 @@
     }
 }
 
-<button @attributes="Attributes()" class="@CssClass" style="@Style">
-    @ChildContent
-    <menu class="@MenuCssClass">
-        @foreach (var menuItem in MenuItems)
+@if (Nested)
+{
+    <menu @attributes="Attributes()" class="@NestedCssClass">
+        @if (MenuContent is not null)
         {
-            <li>
-                @if (menuItem is LinkMenuItem link)
-                {
-                    <Button Fill
-                        @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
-                }
-                @if (menuItem is ActionMenuItem action)
-                {
-                    <Button Fill
-                        @onclick="@action.OnClick">@menuItem.Text</Button>
-                }
-            </li>
+            @MenuContent
+        }
+        else
+        {
+            @foreach (var menuItem in MenuItems)
+            {
+                <li>
+                    @if (menuItem is LinkMenuItem link)
+                    {
+                        <Button Fill
+                            @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
+                    }
+                    @if (menuItem is ActionMenuItem action)
+                    {
+                        <Button Fill
+                            @onclick="@action.OnClick">@menuItem.Text</Button>
+                    }
+                </li>
+            }
         }
     </menu>
-</button>
+}
+else
+{
+    <button @attributes="Attributes()" class="@CssClass" style="@Style">
+        @ChildContent
+        <menu class="@MenuCssClass">
+            @if (MenuContent is not null)
+            {
+                @MenuContent
+            }
+            else
+            {
+                @foreach (var menuItem in MenuItems)
+                {
+                    <li>
+                        @if (menuItem is LinkMenuItem link)
+                        {
+                            <Button Fill
+                                @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
+                        }
+                        @if (menuItem is ActionMenuItem action)
+                        {
+                            <Button Fill
+                                @onclick="@action.OnClick">@menuItem.Text</Button>
+                        }
+                    </li>
+                }
+            }
+        </menu>
+    </button>
+}

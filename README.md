@@ -402,6 +402,12 @@ tall the popup is depends on how many items it holds. `Active` itself is BeerCSS
 state `beer.js` toggles on click, so a menu can be open before anyone has clicked it; a menu with
 neither renders closed and reserves nothing.
 
+A menu whose popup is not a list of `MenuItem`s takes `MenuContent`, which replaces `MenuItems`.
+`Unstyled` drops the trigger's `button` class, `PopupColor` paints the popup without painting the
+trigger, `Min` adds the docked popup size, and `NoWrap` controls the popup's width and defaults on.
+A menu nested inside another menu's content uses `Nested`, which renders only the popup and takes
+the same popup parameters, including `PopupColor`.
+
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds

@@ -84,6 +84,12 @@ parameter changed its name, values or default, and no component loses a helper i
   a flex row. Off by default.
 - **`Padding.Small`** — `Padding` takes BeerCSS's `small-padding` instead of its default `padding`.
   Off by default, so an ordinary `Padding` renders what it did.
+- **`Menu` popup content and helpers** — `MenuContent` replaces `MenuItems` for a popup whose items
+  are not plain menu items, and `MenuItems` is optional when it is set. `Unstyled` drops the
+  trigger's `button` class, `PopupColor` paints the popup without painting the trigger, `Min` adds
+  the docked popup size, and `NoWrap` controls the popup's width and defaults on. `Nested` renders
+  only the popup, for a menu inside another menu's content. Every default leaves an existing
+  menu's markup as it was.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.
