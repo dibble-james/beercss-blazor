@@ -280,6 +280,14 @@ This bar is the caller's, so the app bar's own parameters do not apply in this m
 `BackUri` and `IconUri` build the page's nav, and `Position` chooses its `header` or `footer` region.
 A floating bar always renders the `header`, with no `primary-container` fill.
 
+A non-floating bar also accepts its own `ChildContent`, which replaces the built-in nav and renders
+directly inside the `header` or `footer` — a bar with several buttons, or a heading under the nav.
+`Color` comes from `IHaveColor` and `Fill` adds BeerCSS's `fill`; a custom bar starts with no colour
+class, while the built-in bar keeps its `primary-container` unless `Fill` or `Color` replaces it.
+
+`Padding` takes `Small` for BeerCSS's `small-padding` instead of `padding`, and headings take `Max`
+for BeerCSS's `max`. Both default to off, so existing markup stays the same.
+
 ### Nav bars
 
 `NavBar` is both navigations BeerCSS builds from one component: the rail the page grid sets beside

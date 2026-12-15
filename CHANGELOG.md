@@ -74,6 +74,16 @@ parameter changed its name, values or default, and no component loses a helper i
   `header` or `footer` region `Position` chooses — is built from those parameters, so none of them
   applies in this mode. The home page's top bar is an `AppBar` now, so the story no longer
   hand-writes a `header` or a `margin` div.
+- **`AppBar.Fill`, `AppBar.Color` and custom content** — a non-floating `AppBar` can take its own
+  `ChildContent`, which replaces the built-in nav and renders directly inside the `header` or
+  `footer`. `Fill` adds BeerCSS's `fill`, and `Color` comes from `IHaveColor`; a custom bar's default
+  has no colour class, while the built-in bar keeps its `primary-container` unless either replaces
+  it. `Fill` is off by default and `Color` defaults to `Color.Default`, so existing app bars render
+  what they did.
+- **`Heading.Max`** — headings take BeerCSS's `max`, which stretches them across the free space of
+  a flex row. Off by default.
+- **`Padding.Small`** — `Padding` takes BeerCSS's `small-padding` instead of its default `padding`.
+  Off by default, so an ordinary `Padding` renders what it did.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.

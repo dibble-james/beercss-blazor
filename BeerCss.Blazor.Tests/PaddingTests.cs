@@ -93,4 +93,16 @@ public sealed class PaddingTests : BunitContext
 
         Assert.Single(cut.Find("div").ClassList, className => className == "primary-container");
     }
+
+    [Fact]
+    public void SmallReplacesTheDefaultPadding()
+    {
+        var padding = Render<Padding>(builder => builder
+                .Add(x => x.ChildContent, Text)
+                .Add(x => x.Small, true))
+            .Find("div");
+
+        Assert.Contains("small-padding", padding.ClassList);
+        Assert.DoesNotContain("padding", padding.ClassList);
+    }
 }

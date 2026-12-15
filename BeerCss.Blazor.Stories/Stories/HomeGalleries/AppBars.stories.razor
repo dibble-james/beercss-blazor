@@ -1,0 +1,175 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/App bars")]
+
+@*
+    beercss.com's App bars gallery: the section title, then the top app bars with their colour radios
+    and four headers, and the bottom app bar with its colour radios and one footer.
+
+    The bars are `AppBar` with its `ChildContent`: a custom bar renders its own `Navigation` directly
+    inside the `header` or `footer`, without the built-in single-title nav. The colour radios are
+    the site's `updateColorTheme`: `fill` is `AppBar.Fill`, and `primary`, `secondary` and `tertiary`
+    paint the bar with the matching `Color` container class. The same choice paints the bottom bar's
+    add button with the theme colour itself, so that button takes `Button.Color`.
+
+    The site's flex spacers are bare `div.max`, because no wrapper writes the `max` class. The
+    small area under the last two headers is a `Padding` with `Small`, the site's `small-padding`.
+*@
+
+<Stories TComponent="AppBarsGallery">
+    <Story Name="App bars">
+        <Template>
+            <div id="app-bars">
+                <H4>App bars</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="top-app-bars">
+                    <H5 Scale="6">
+                        <span>Top app bars</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Model="_topColor" Context="form">
+                        <InputRadioGroup TValue="string" @bind-Value="_topColor">
+                            <Navigation Wrap>
+                                <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                                <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                                <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                                <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                            </Navigation>
+                        </InputRadioGroup>
+                    </EditForm>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <AppBar Fill="@TopBarFill" Color="@TopBarColor">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>menu</Icon></Button>
+                            <H6 Max Alignment="HeadingAlignment.Center" aria-hidden="true">Headline</H6>
+                            <Button Circle Transparent aria-hidden="true"><Image Src="/favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                    </AppBar>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <AppBar Fill="@TopBarFill" Color="@TopBarColor">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>arrow_back</Icon></Button>
+                            <H6 Max aria-hidden="true">Headline</H6>
+                            <Button Circle Transparent><Icon>attach_file</Icon></Button>
+                            <Button Circle Transparent><Icon>today</Icon></Button>
+                            <Button Circle Transparent><Icon>more_vert</Icon></Button>
+                        </Navigation>
+                    </AppBar>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <AppBar Fill="@TopBarFill" Color="@TopBarColor">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>arrow_back</Icon></Button>
+                            <div class="max"></div>
+                            <Button Circle Transparent><Icon>attach_file</Icon></Button>
+                            <Button Circle Transparent><Icon>today</Icon></Button>
+                            <Button Circle Transparent><Icon>more_vert</Icon></Button>
+                        </Navigation>
+                        <Padding Small>
+                            <H5 aria-hidden="true">Headline</H5>
+                        </Padding>
+                    </AppBar>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <AppBar Fill="@TopBarFill" Color="@TopBarColor">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>arrow_back</Icon></Button>
+                            <div class="max"></div>
+                            <Button Circle Transparent><Icon>attach_file</Icon></Button>
+                            <Button Circle Transparent><Icon>today</Icon></Button>
+                            <Button Circle Transparent><Icon>more_vert</Icon></Button>
+                        </Navigation>
+                        <Padding Small>
+                            <H4 aria-hidden="true">Headline</H4>
+                        </Padding>
+                    </AppBar>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="bottom-app-bars">
+                    <H5 Scale="6">
+                        <span>Bottom app bars</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Model="_bottomColor" Context="form">
+                        <InputRadioGroup TValue="string" @bind-Value="_bottomColor">
+                            <Navigation Wrap>
+                                <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                                <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                                <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                                <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                            </Navigation>
+                        </InputRadioGroup>
+                    </EditForm>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <AppBar Position="AppBarPosition.Bottom" Fill="@BottomBarFill" Color="@BottomBarColor">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>check_box</Icon></Button>
+                            <Button Circle Transparent><Icon>brush</Icon></Button>
+                            <Button Circle Transparent><Icon>mic</Icon></Button>
+                            <Button Circle Transparent><Icon>image</Icon></Button>
+                            <div class="max"></div>
+                            <Button Square Rounding="Rounding.Round" Size="Size.Extra" Color="@BottomButtonColor"><Icon>add</Icon></Button>
+                        </Navigation>
+                    </AppBar>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private string _topColor = "default";
+    private string _bottomColor = "default";
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-app-bars--docs";
+
+    private bool TopBarFill => _topColor == "fill";
+    private bool BottomBarFill => _bottomColor == "fill";
+
+    /// <summary>
+    /// The site's `updateColorTheme` gives a bar the picked theme's container class, or `fill` alone.
+    /// </summary>
+    private Color TopBarColor => BarColor(_topColor);
+    private Color BottomBarColor => BarColor(_bottomColor);
+
+    /// <summary>
+    /// The bottom bar's add button takes the picked theme colour itself; `default` and `fill` leave it
+    /// without a colour class.
+    /// </summary>
+    private Color BottomButtonColor => _bottomColor switch
+    {
+        "primary" => Color.Primary,
+        "secondary" => Color.Secondary,
+        "tertiary" => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    private static Color BarColor(string choice) => choice switch
+    {
+        "primary" => Color.PrimaryContainer,
+        "secondary" => Color.SecondaryContainer,
+        "tertiary" => Color.TertiaryContainer,
+        _ => Color.Default,
+    };
+}

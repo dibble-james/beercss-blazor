@@ -23,9 +23,20 @@
   [Parameter]
   public bool Floating { get; set; }
 
-  /// <summary>The floating bar's contents — the toolbar it holds. Unused without <see cref="Floating"/>.</summary>
+  /// <summary>
+  /// The bar's own content. With <see cref="Floating"/> it is the toolbar inside the <c>margin</c>
+  /// wrapper; without it, it replaces the page bar's built-in <c>nav</c> and is rendered directly
+  /// inside the <c>header</c> or <c>footer</c>, so a bar can carry its own buttons and headings.
+  /// </summary>
   [Parameter]
   public RenderFragment? ChildContent { get; set; }
+
+  /// <summary>
+  /// Paints the bar with BeerCSS's <c>fill</c>. Off by default, so the built-in bar keeps its
+  /// <c>primary-container</c> and a custom-content bar stays bare.
+  /// </summary>
+  [Parameter]
+  public bool Fill { get; set; }
 
   /// <summary>BeerCSS's <c>transparent</c> modifier on the floating bar. Unused without <see cref="Floating"/>.</summary>
   [Parameter]
@@ -48,10 +59,12 @@
   [Parameter]
   public string? IconUri { get; set; }
 
-  // The fill belongs to the page's own app bar. The floating header is transparent by default and
-  // takes the site's three modifiers instead, so it never carries `primary-container`.
+  // The built-in page bar keeps its `primary-container` fill. A custom-content bar has no default
+  // colour, and the floating header is transparent by default and takes the site's three modifiers
+  // instead, so neither carries `primary-container`.
   private CssBuilder CssClass => new CssBuilder()
-  .AddClass("primary-container", !Floating)
+  .AddClass("primary-container", !Floating && ChildContent is null && !Fill && Color == Color.Default)
+  .AddClass("fill", Fill)
   .AddClass("fixed", Floating)
   .AddClass("transparent", Floating && Transparent)
   .AddClass("center-align", Floating && CenterAlign)
@@ -97,12 +110,26 @@
 else if (Position == AppBarPosition.Bottom)
 {
   <footer @attributes="AdditionalAttributes" class="@CssClass">
-    @Bar
+    @if (ChildContent is not null)
+    {
+      @ChildContent
+    }
+    else
+    {
+      @Bar
+    }
   </footer>
 }
 else
 {
   <header @attributes="AdditionalAttributes" class="@CssClass">
-    @Bar
+    @if (ChildContent is not null)
+    {
+      @ChildContent
+    }
+    else
+    {
+      @Bar
+    }
   </header>
 }
