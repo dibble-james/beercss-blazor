@@ -226,6 +226,9 @@ parameter changed its name, values or default, and no component loses a helper i
   button and the tooltip as siblings inside a `div`, the way the site draws its wrapped and rich
   tooltips so a tooltip can hold a button of its own. Both are off by default, so an existing
   tooltip renders what it did.
+- **`SideContent.SmallWidth` and `IHaveHeightSize`** — `SideContent` now takes BeerCSS's height
+  helper from `IHaveHeightSize`, so `Height="HeightSize.Small"` paints `small-height`, and
+  `SmallWidth` adds `small-width`. Both default to off, so an existing side panel renders what it did.
 - **`Color` neutral and inverse values** — `SurfaceDim`, `SurfaceBright`, `SurfaceVariant`,
   `Surface`, `Background`, the five `SurfaceContainerLowest`–`SurfaceContainerHighest` steps and
   `InversePrimary` emit the matching neutral and inverse classes, so the Colors gallery's panels

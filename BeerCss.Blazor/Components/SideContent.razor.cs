@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class SideContent
+using BeerCss.Blazor.Common;
+
+public partial class SideContent : IHaveHeightSize
 {
 }

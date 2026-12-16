@@ -1,0 +1,80 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Containers")]
+
+@*
+    beercss.com's Containers gallery: the section heading, the Main content heading with its code
+    chip and Default/Responsive chips, then the Side content heading and its two side panels.
+
+    The site's Default and Responsive chips toggle BeerCSS's `responsive` class on the page's
+    `<main>` element, which is outside this section; the gallery draws the chips without a handler.
+    The side panels use SideContent with Padding, Direction, SmallWidth and the height helper, and
+    Image with Responsive. The site's code sample dialog is its sample dialog and is left out, as
+    in the other galleries.
+*@
+
+<Stories TComponent="ContainersGallery">
+    <Story Name="Containers">
+        <Template>
+            <div id="containers">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Containers</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Main content</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <Navigation>
+                    <Chip>Default</Chip>
+                    <Chip>Responsive</Chip>
+                </Navigation>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Side content</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <Grid Spacing="Space.Default">
+                    <Column Small="12" Medium="6" Large="6">
+                        <div>
+                            <SideContent Padding Direction="Direction.Right" SmallWidth Height="HeightSize.Small">
+                                <Image Src="https://www.beercss.com/beer-and-woman.webp" Alt="" Responsive />
+                            </SideContent>
+                            <h5 aria-hidden="true">Title</h5>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                        </div>
+                    </Column>
+                    <Column Small="12" Medium="6" Large="6">
+                        <div>
+                            <SideContent Padding Direction="Direction.Left" SmallWidth Height="HeightSize.Small">
+                                <Image Src="https://www.beercss.com/beer-and-woman.webp" Alt="" Responsive />
+                            </SideContent>
+                            <h5 aria-hidden="true">Title</h5>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                        </div>
+                    </Column>
+                </Grid>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-containers--docs";
+}
