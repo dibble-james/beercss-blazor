@@ -102,6 +102,23 @@ public sealed class HeadingTests : BunitContext
     }
 
     [Fact]
+    public void LargeAddsItsClass()
+    {
+        var heading = RenderHeading<H2>(h => h.Add(x => x.Large, true)).Find("h2");
+
+        Assert.Contains("large", heading.ClassList);
+        Assert.Single(heading.ClassList);
+    }
+
+    [Fact]
+    public void LargeDefaultsToNoClass()
+    {
+        var heading = RenderHeading<H2>().Find("h2");
+
+        Assert.DoesNotContain("large", heading.ClassList);
+    }
+
+    [Fact]
     public void HeadingUsesItsLevelForTheClassWhenScaleIsUnset()
     {
         var heading = Render<Heading>(h => h

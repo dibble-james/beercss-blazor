@@ -1,0 +1,78 @@
+@code {
+    /// <summary>
+    /// Adds BeerCSS's <c>italic</c>.
+    /// </summary>
+    [Parameter]
+    public bool Italic { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>bold</c>.
+    /// </summary>
+    [Parameter]
+    public bool Bold { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>underline</c>.
+    /// </summary>
+    [Parameter]
+    public bool Underline { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>overline</c>, which its stylesheet draws as a line through the text.
+    /// </summary>
+    [Parameter]
+    public bool Overline { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>upper</c>, which uppercases the text.
+    /// </summary>
+    [Parameter]
+    public bool Upper { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>lower</c>, which lowercases the text.
+    /// </summary>
+    [Parameter]
+    public bool Lower { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>capitalize</c>, which capitalizes each word.
+    /// </summary>
+    [Parameter]
+    public bool Capitalize { get; set; }
+
+    /// <summary>
+    /// The text size helper: <c>small-text</c>, <c>medium-text</c> or <c>large-text</c>.
+    /// <see cref="TextSize.Default"/> adds no class.
+    /// </summary>
+    [Parameter]
+    public TextSize Size { get; set; } = TextSize.Default;
+
+    /// <summary>
+    /// The line height helper: <c>no-line</c>, <c>tiny-line</c>, <c>small-line</c>,
+    /// <c>medium-line</c>, <c>large-line</c> or <c>extra-line</c>. <see cref="LineHeight.Default"/>
+    /// adds no class.
+    /// </summary>
+    [Parameter]
+    public LineHeight LineHeight { get; set; } = LineHeight.Default;
+
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass("italic", Italic)
+        .AddClass("bold", Bold)
+        .AddClass("underline", Underline)
+        .AddClass("overline", Overline)
+        .AddClass("upper", Upper)
+        .AddClass("lower", Lower)
+        .AddClass("capitalize", Capitalize)
+        .AddClass(Size.ToCssClass())
+        .AddClass(LineHeight.ToCssClass())
+        .AddClassFromAttributes(AdditionalAttributes);
+}
+
+<p @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</p>

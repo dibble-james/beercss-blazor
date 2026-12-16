@@ -237,6 +237,15 @@ parameter changed its name, values or default, and no component loses a helper i
   class (`red` beside `red6`) and `Black` and `White` emit `black` and `white`, so the Colors
   gallery's swatches are unstyled circle buttons. Every existing shade keeps its class and
   `PaletteColor.Default` adds none.
+- **`Paragraph`** — a wrapper for `<p>` with BeerCSS's typography helpers: the formatting flags
+  `Italic`, `Bold`, `Underline`, `Overline`, `Upper`, `Lower` and `Capitalize`; `Size` from the new
+  `TextSize` enum (`Small`, `Medium`, `Large`, emitting `small-text`, `medium-text` and
+  `large-text`); and `LineHeight` from the new `LineHeight` enum (`NoLine`, `Tiny`, `Small`,
+  `Medium`, `Large`, `Extra`, emitting `no-line` through `extra-line`). Every default adds no class,
+  and a caller's `class` merges. The Typography gallery draws its formatting and line-spacing
+  samples with it.
+- **`Heading.Large`** — headings take BeerCSS's `large` scale variant, beside `Small`. Off by
+  default, so an existing heading renders what it did. The Typography gallery's size radios use it.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

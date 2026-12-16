@@ -240,6 +240,8 @@ Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size
 
 `SideContent` takes `Height` from `IHaveHeightSize` and `SmallWidth` for BeerCSS's `small-width`, beside its own `Padding` and `Direction`; all default to no class.
 
+`Paragraph` wraps a `p` with BeerCSS's typography helpers: the formatting flags `Italic`, `Bold`, `Underline`, `Overline`, `Upper`, `Lower` and `Capitalize`; `Size` from a `TextSize` value — `Default`, `Small`, `Medium`, `Large` — which emits `small-text`, `medium-text` and `large-text`; and `LineHeight` from a `LineHeight` value — `Default`, `NoLine`, `Tiny`, `Small`, `Medium`, `Large`, `Extra` — which emits `no-line` through `extra-line`. Every default adds no class. Headings also take `Large` for BeerCSS's `large` scale variant, beside `Small`.
+
 Spacing on grids, lists, navigations, spacers and tables is a `Space` value — `Default`, `Small`, `None`, `Medium`, `Large` — from `IHaveSpacing`. `Default` adds no class. `Grid` and `Table` default to `Small`, `List` and `Spacer` to `None`, and `Navigation` to `Default`, which keeps its own gap. `Grid` calls its parameter `Spacing`; `Tooltip` and `Divider` keep their own, because a tooltip's spacing class belongs to its popup and a divider's sizes are `hr` rules.
 
 `Margin` takes a `MarginSize` value — `Default`, `None`, `Tiny`, `Small`, `Large` — from `IHaveMarginSize`, and `Align` takes a `HeightSize` value — `Default`, `Small`, `Medium`, `Large` — from `IHaveHeightSize`. Both defaults add no class.
@@ -520,6 +522,7 @@ button shows the icon without switching anything: the canvas takes its mode from
 - [x] Typography
   - [x] Heading
   - [x] H1–H6
+  - [x] Paragraph
 - [x] Waves
   - [x] Wave components
 

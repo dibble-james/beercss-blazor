@@ -48,6 +48,12 @@ public abstract class HeadingBase : ComponentBase
     public bool Small { get; set; }
 
     /// <summary>
+    /// Renders the <c>large</c> variant of the heading scale.
+    /// </summary>
+    [Parameter]
+    public bool Large { get; set; }
+
+    /// <summary>
     /// Stretches the heading across the free space of its flex row, BeerCSS's <c>max</c>. Off by
     /// default.
     /// </summary>
@@ -75,6 +81,7 @@ public abstract class HeadingBase : ComponentBase
         .AddClass("max", Max)
         .AddClass(Alignment.ToCssClass())
         .AddClass("small", Small)
+        .AddClass("large", Large)
         .AddClassFromAttributes(AdditionalAttributes);
 
     protected override void OnParametersSet()
