@@ -172,6 +172,15 @@ public sealed class MenuTests : BunitContext
     }
 
     [Fact]
+    public void RoundingAddsItsClassToTheTrigger()
+    {
+        var cut = RenderMenu(menu => menu.Add(x => x.Rounding, Rounding.RightRound));
+
+        Assert.Contains("right-round", cut.Find("button").ClassList);
+        Assert.DoesNotContain("right-round", cut.Find("menu").ClassList);
+    }
+
+    [Fact]
     public void AnOpenMenuLeavesTheRoomBelowItsButton()
     {
         var button = RenderMenu(menu => menu

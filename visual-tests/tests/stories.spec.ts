@@ -104,9 +104,11 @@ for (const story of selected) {
       await openStory(page, story, capture);
 
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
-      // mid-render can never become a baseline.
+      // mid-render can never become a baseline. Full-page captures are tall enough that two
+      // consecutive captures can exceed the 5 s default, so they get a longer budget.
       await expect(page).toHaveScreenshot(baselineName(story, capture), {
         fullPage: capture.fullPage,
+        timeout: capture.fullPage ? 30_000 : 5_000,
       });
     });
   }
