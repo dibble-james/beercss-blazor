@@ -100,6 +100,22 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void AnUnstyledCircleButtonWithSizeAndPaletteIsASwatch()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Circle, true)
+                .Add(x => x.Size, Size.Small)
+                .Add(x => x.Palette, PaletteColor.Red)
+                .AddUnmatched("aria-hidden", "true"))
+            .Find("button");
+
+        Assert.Equal("circle small red", button.GetAttribute("class"));
+        Assert.Equal("true", button.GetAttribute("aria-hidden"));
+    }
+
+    [Fact]
     public void ColorKeepsTheCallersClass()
     {
         var button = Render<Button>(b => b

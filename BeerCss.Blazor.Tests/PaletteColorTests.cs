@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Components;
 using Xunit;
 
 /// <summary>
-/// The palette family: one value for each of the 190 classes BeerCSS's stylesheet paints, the
+/// The palette family: one value for each of the 211 classes BeerCSS's stylesheet paints, the
 /// <c>Palette</c> parameter the generator writes from <c>IHavePaletteColor</c>, and the class it
 /// renders on the wrappers that take the fill helper. <c>PaletteColor.Default</c> adds no class.
 /// </summary>
@@ -24,19 +24,29 @@ public sealed class PaletteColorTests : BunitContext
     [InlineData(PaletteColor.DeepPurple2, "deep-purple2")]
     [InlineData(PaletteColor.LightBlue5, "light-blue5")]
     [InlineData(PaletteColor.LightGreen9, "light-green9")]
+    [InlineData(PaletteColor.Red, "red")]
+    [InlineData(PaletteColor.BlueGrey, "blue-grey")]
+    [InlineData(PaletteColor.DeepOrange, "deep-orange")]
+    [InlineData(PaletteColor.Black, "black")]
+    [InlineData(PaletteColor.White, "white")]
     public void TheValueIsTheStylesheetsClass(PaletteColor palette, string expected)
     {
         Assert.Equal(expected, palette.ToCssClass());
     }
 
     [Fact]
-    public void EveryValueIsALowercaseClassWithAShade()
+    public void EveryValueIsALowercaseClass()
     {
-        var shades = Enum.GetValues<PaletteColor>().Where(value => value != PaletteColor.Default).ToArray();
+        var classes = Enum.GetValues<PaletteColor>()
+            .Where(value => value != PaletteColor.Default)
+            .Select(value => value.ToCssClass())
+            .ToArray();
 
-        Assert.Equal(190, shades.Length);
-        Assert.All(shades, value => Assert.Matches("^[a-z]+(-[a-z]+)*[0-9]{1,2}$", value.ToCssClass()));
-        Assert.Equal(shades.Length, shades.Select(value => value.ToCssClass()).Distinct().Count());
+        Assert.Equal(211, classes.Length);
+        Assert.Equal(190, classes.Count(css => char.IsDigit(css[^1])));
+        Assert.Equal(21, classes.Count(css => !char.IsDigit(css[^1])));
+        Assert.All(classes, css => Assert.Matches("^[a-z]+(-[a-z]+)*[0-9]{0,2}$", css));
+        Assert.Equal(classes.Length, classes.Distinct().Count());
     }
 
     [Fact]

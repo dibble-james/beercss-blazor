@@ -226,6 +226,14 @@ parameter changed its name, values or default, and no component loses a helper i
   button and the tooltip as siblings inside a `div`, the way the site draws its wrapped and rich
   tooltips so a tooltip can hold a button of its own. Both are off by default, so an existing
   tooltip renders what it did.
+- **`Color` neutral and inverse values** — `SurfaceDim`, `SurfaceBright`, `SurfaceVariant`,
+  `Surface`, `Background`, the five `SurfaceContainerLowest`–`SurfaceContainerHighest` steps and
+  `InversePrimary` emit the matching neutral and inverse classes, so the Colors gallery's panels
+  are `Padding` components. Existing values keep their classes and the default adds none.
+- **`PaletteColor` plain hues, black and white** — `Amber` through `Yellow` emit the hue's own
+  class (`red` beside `red6`) and `Black` and `White` emit `black` and `white`, so the Colors
+  gallery's swatches are unstyled circle buttons. Every existing shade keeps its class and
+  `PaletteColor.Default` adds none.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer
