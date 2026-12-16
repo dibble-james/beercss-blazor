@@ -11,8 +11,8 @@
     cells.
 
     The media radios swap the image, the video and the mountain outline inside each card; the image
-    and the video point at beercss.com like the storybook's other media stories, because the
-    storybook has no local copy of those two files. The colour radios are the site's
+    and the video point at the storybook's own copies in `wwwroot`, like the storybook's other media
+    stories. The colour radios are the site's
     `updateColorTheme`: they give each card `fill` or its container colour, and give a plain button
     inside a card the theme colour. So the cards take `Card.Fill` and `Card.Color`
     (`primary-container` and so on), and their plain buttons take `Button.Color`.
@@ -337,11 +337,11 @@
     /// </summary>
     private RenderFragment _mediaCircleLarge => @<text>@if (_media == "images")
         {
-            <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Circle Size="Size.Large" />
+            <Image Src="/beer-and-woman.svg" Alt="" Circle Size="Size.Large" />
         }
         else if (_media == "videos")
         {
-            <video class="circle large" autoplay="" loop="" muted="" playsinline=""><source src="https://www.beercss.com/dance.mp4" type="video/mp4" /></video>
+            <video class="circle large" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -351,11 +351,11 @@
     /// <summary>The site's `responsive small` card media.</summary>
     private RenderFragment _mediaSmall => @<text>@if (_media == "images")
         {
-            <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" />
+            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" />
         }
         else if (_media == "videos")
         {
-            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="https://www.beercss.com/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -368,11 +368,11 @@
     /// </summary>
     private RenderFragment _mediaSmallTopRound => @<text>@if (_media == "images")
         {
-            <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" TopRound />
+            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" TopRound />
         }
         else if (_media == "videos")
         {
-            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="https://www.beercss.com/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -382,11 +382,11 @@
     /// <summary>The site's `responsive medium` card media for the overlay cards.</summary>
     private RenderFragment _mediaMedium => @<text>@if (_media == "images")
         {
-            <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Responsive Size="Size.Medium" />
+            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Medium" />
         }
         else if (_media == "videos")
         {
-            <video class="responsive medium" autoplay="" loop="" muted="" playsinline=""><source src="https://www.beercss.com/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive medium" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -396,11 +396,11 @@
     /// <summary>The site's `responsive` card media for the two wide cards.</summary>
     private RenderFragment _mediaResponsive => @<text>@if (_media == "images")
         {
-            <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Responsive />
+            <Image Src="/beer-and-woman.svg" Alt="" Responsive />
         }
         else if (_media == "videos")
         {
-            <video class="responsive" autoplay="" loop="" muted="" playsinline=""><source src="https://www.beercss.com/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
         }
         else
         {

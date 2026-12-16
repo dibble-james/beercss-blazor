@@ -43,16 +43,6 @@ public sealed class TableTests : BunitContext
         Assert.Contains("card", table.ClassList);
     }
 
-    [Fact]
-    public void MinMarksTheTable()
-    {
-        // The cells belong to the caller's fragments, so the class stays on the table and the
-        // component's stylesheet gives the first column the rule BeerCSS puts on the cells.
-        var table = RenderTable(scroll: false, min: true).Find("table");
-
-        Assert.Contains("min", table.ClassList);
-    }
-
     [Theory]
     [InlineData(HorizontalPosition.Left, null)]
     [InlineData(HorizontalPosition.Center, "center-align")]
@@ -82,7 +72,6 @@ public sealed class TableTests : BunitContext
 
     private IRenderedComponent<Table<Row>> RenderTable(
         bool scroll,
-        bool min = false,
         bool fixedColumns = false,
         HorizontalPosition align = HorizontalPosition.Left)
     {
@@ -91,7 +80,6 @@ public sealed class TableTests : BunitContext
             .Add(x => x.ItemTemplate, Template)
             .Add(x => x.KeyExpression, (Expression<Func<Row, object>>)(row => row.Index))
             .Add(x => x.Stripes, true)
-            .Add(x => x.Min, min)
             .Add(x => x.Fixed, fixedColumns)
             .Add(x => x.Align, align)
             .Add(x => x.Scroll, scroll)

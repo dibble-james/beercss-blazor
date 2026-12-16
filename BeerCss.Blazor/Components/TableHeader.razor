@@ -1,0 +1,20 @@
+@code {
+    /// <summary>
+    /// Adds BeerCSS's <c>min</c> to the cell, which shrinks its column to the cell's content and
+    /// keeps it on one line. Put it on the first cell of each header and footer row.
+    /// </summary>
+    [Parameter]
+    public bool Min { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass("min", Min)
+        .AddClassFromAttributes(AdditionalAttributes);
+}
+
+<th @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</th>

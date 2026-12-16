@@ -8,8 +8,8 @@
     the first column, the text alignment and the cell padding, and the four cells in a two-column
     grid — default, stripes, border, and the scroll box with a sticky header and footer.
 
-    `Min` puts its class on the table, and the table's own stylesheet gives the first column the rule
-    BeerCSS writes for the site's cells. The text alignment is `Table.Align`; the padding is
+    `TableCell.Min` and `TableHeader.Min` put BeerCSS's `min` class on the first cell of every row,
+    which shrinks the first column to its content. The text alignment is `Table.Align`; the padding is
     `Table.Spacing`. `small-space` is the site's default, which paints no class, and `Space.Small`
     writes `space`, a class with no table rule. The scrolling table's
     `ScrollCssClass="small-height surface"` is the Table wrapper's own class hook for its
@@ -55,19 +55,19 @@
                             <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
-                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign">
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign">
                             <Header>
-                                <th>Header</th>
+                                <TableHeader Min="@_min">Header</TableHeader>
                                 <th>Header</th>
                                 <th>Header</th>
                             </Header>
                             <ItemTemplate Context="row">
-                                <td>Cell</td>
+                                <TableCell Min="@_min">Cell</TableCell>
                                 <td>Cell</td>
                                 <td>Cell</td>
                             </ItemTemplate>
                             <Footer>
-                                <th>Footer</th>
+                                <TableHeader Min="@_min">Footer</TableHeader>
                                 <th>Footer</th>
                                 <th>Footer</th>
                             </Footer>
@@ -82,19 +82,19 @@
                             <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
-                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign" Stripes>
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Stripes>
                             <Header>
-                                <th>Header</th>
+                                <TableHeader Min="@_min">Header</TableHeader>
                                 <th>Header</th>
                                 <th>Header</th>
                             </Header>
                             <ItemTemplate Context="row">
-                                <td>Cell</td>
+                                <TableCell Min="@_min">Cell</TableCell>
                                 <td>Cell</td>
                                 <td>Cell</td>
                             </ItemTemplate>
                             <Footer>
-                                <th>Footer</th>
+                                <TableHeader Min="@_min">Footer</TableHeader>
                                 <th>Footer</th>
                                 <th>Footer</th>
                             </Footer>
@@ -109,19 +109,19 @@
                             <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
-                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Min="@_min" Align="@CellAlign" Border>
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Border>
                             <Header>
-                                <th>Header</th>
+                                <TableHeader Min="@_min">Header</TableHeader>
                                 <th>Header</th>
                                 <th>Header</th>
                             </Header>
                             <ItemTemplate Context="row">
-                                <td>Cell</td>
+                                <TableCell Min="@_min">Cell</TableCell>
                                 <td>Cell</td>
                                 <td>Cell</td>
                             </ItemTemplate>
                             <Footer>
-                                <th>Footer</th>
+                                <TableHeader Min="@_min">Footer</TableHeader>
                                 <th>Footer</th>
                                 <th>Footer</th>
                             </Footer>
@@ -139,24 +139,23 @@
                         <Table Rows="_scrollCells"
                                KeyExpression="(row => row.Id)"
                                Spacing="@CellSpacing"
-                               Min="@_min"
                                Align="@CellAlign"
                                Scroll
                                Border
                                ScrollCssClass="small-height surface"
                                VisibleItems="3">
                             <Header>
-                                <th>Header</th>
+                                <TableHeader Min="@_min">Header</TableHeader>
                                 <th>Header</th>
                                 <th>Header</th>
                             </Header>
                             <ItemTemplate Context="row">
-                                <td>Cell</td>
+                                <TableCell Min="@_min">Cell</TableCell>
                                 <td>Cell</td>
                                 <td>Cell</td>
                             </ItemTemplate>
                             <Footer>
-                                <th>Footer</th>
+                                <TableHeader Min="@_min">Footer</TableHeader>
                                 <th>Footer</th>
                                 <th>Footer</th>
                             </Footer>

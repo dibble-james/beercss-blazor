@@ -7,10 +7,6 @@
     [Parameter]
     public bool Active { get; set; }
 
-    /// <summary>Rounds the list item's corners, BeerCSS's <see cref="Rounding"/> class.</summary>
-    [Parameter]
-    public Rounding Rounding { get; set; }
-
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
@@ -19,7 +15,6 @@
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("wave", Wave)
-        .AddClass(Rounding.ToCssClass())
         .AddClass("active", Active)
         .AddClassFromAttributes(AdditionalAttributes);
 }

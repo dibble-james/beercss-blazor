@@ -168,9 +168,10 @@ parameter changed its name, values or default, and no component loses a helper i
   `Wavy`, so the default markup is unchanged.
 - **`Tabs.Min` and `Tabs.Max`** — the strip that shrinks to its links, or spans its container. Both
   join the strip's own class list, and both are left out by default.
-- **`Table.Min` and `Table.Fixed`** — `min` shrinks a table's first column to its content, and
-  `fixed` holds the first row's column widths so a longer later row does not move them. Both are left
-  out by default.
+- **`Table.Fixed`, `TableCell.Min` and `TableHeader.Min`** — `fixed` holds the first row's column
+  widths so a longer later row does not move them. `TableCell` (`td`) and `TableHeader` (`th`) are the
+  two new cell wrappers; their `Min` adds BeerCSS's `min` to the cell, which shrinks the first column
+  to its content and keeps it on one line. All are left out by default.
 - **`Toolbar.Fill`, `Toolbar.Color`, `Toolbar.Elevation` and `Toolbar.Min`** — the toolbars gallery
   offers `fill`, the container colours, the four elevations and the docked size. `Fill` and `Min`
   are bools, and the other two come from `IHaveColor` and `IHaveElevation`, so
@@ -303,11 +304,6 @@ parameter changed its name, values or default, and no component loses a helper i
 
 ### Fixes
 
-- **`Table.Min`** — it wrote `min` on the `table`, and BeerCSS's rule is `:is(td,th).min`: the class
-  belongs on the cells of the first column. Those cells come from the caller's `Header`,
-  `ItemTemplate` and `Footer` fragments, which a wrapping component cannot reach into. The class
-  stays on the table and a stylesheet of the component's own gives the first cell of every row the
-  rule, so `Min` shrinks the first column instead of doing nothing.
 - **`Chip`** — its children were wrapped in a `span`. A `Badge` positions itself against its nearest
   positioned ancestor, so it placed itself on that `span` instead of the chip: the badge of a
   `chip circle` was drawn outside the chip and lost. The children are written straight into the chip,

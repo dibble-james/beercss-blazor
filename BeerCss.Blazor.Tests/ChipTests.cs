@@ -6,11 +6,6 @@ using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
 
-/// <summary>
-/// The classes on <see cref="Chip"/>: the colour helper it takes from <c>IHaveColor</c>, its
-/// <c>Medium</c> size and its <c>Direction</c>, and the caller's <c>class</c> beside them. Defaults
-/// add nothing, so a chip that asks for none renders the markup it always has.
-/// </summary>
 public sealed class ChipTests : BunitContext
 {
     private static readonly RenderFragment Label = builder => builder.AddContent(0, "Assist");

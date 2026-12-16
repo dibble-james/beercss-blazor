@@ -146,7 +146,6 @@
 
                 <ContainersGallery />
 
-                @* Dividers keeps its site slot: after Containers and Directions, before Dialogs. *@
                 <DividersGallery />
 
                 <Spacer Spacing="Space.Large" />
@@ -170,11 +169,6 @@
 </Beer>
 
 @code {
-    private readonly ICollection<Cell> _cells =
-    [
-        new(1), new(2), new(3),
-    ];
-
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
     // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper. The site's
     // pill is `primary elevate min`; `Color.Primary`, `Elevation.SmallElevate` (BeerCSS draws
@@ -205,19 +199,23 @@
         ("Chips", "chips"),
         ("Badges", "badges"),
         ("Icons", "icons"),
+        ("Fieldsets", "fieldsets"),
         ("Inputs", "inputs"),
         ("Menus", "menus"),
         ("Dialogs", "dialogs"),
+        ("Snackbars", "snackbars"),
         ("Tables", "tables"),
         ("Lists", "lists"),
         ("Expansions", "expansions"),
         ("Progress", "progress"),
         ("Steppers", "steppers"),
         ("Tabs", "tabs"),
+        ("Toolbars", "toolbars"),
         ("Tooltips", "tooltips"),
         ("Waves and ripples", "waves-and-ripples"),
         ("Colors", "colors"),
         ("Containers", "containers"),
+        ("Dividers", "dividers"),
         ("Utilities", "utilities"),
         ("Typography", "typography"),
         ("Grids", "grids"),
@@ -245,6 +243,4 @@
             <a href="#navigations"><Icon>code</Icon><span>Code</span></a>
         </BottomContent>
     </NavBar>;
-
-    private sealed record Cell(int Id);
 }

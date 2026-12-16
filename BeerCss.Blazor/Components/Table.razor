@@ -24,17 +24,6 @@
     [Parameter]
     public bool Border { get; set; }
 
-    /// <summary>Shrinks the table's first column to its content.</summary>
-    /// <remarks>
-    /// BeerCSS's <c>min</c> is a class on the cells ( <c>:is(td,th).min</c> shrinks the first column
-    /// and keeps it on one line), and the cells come from the caller's <see cref="Header"/>,
-    /// <see cref="ItemTemplate"/> and <see cref="Footer"/> fragments, which this component cannot
-    /// reach into. The class therefore sits on the table, and the component's stylesheet gives the
-    /// first cell of each row the same rule.
-    /// </remarks>
-    [Parameter]
-    public bool Min { get; set; }
-
     /// <summary>
     /// Takes the column widths from the first row and keeps them, so a later row with longer cells
     /// does not move the columns.
@@ -67,7 +56,6 @@
     private CssBuilder CssClass => new CssBuilder()
     .AddClass("stripes", Stripes)
     .AddClass("border", Border)
-    .AddClass("min", Min)
     .AddClass("fixed", Fixed)
     .AddClass(Align.ToCssClass())
     .AddClassFromAttributes(AdditionalAttributes);

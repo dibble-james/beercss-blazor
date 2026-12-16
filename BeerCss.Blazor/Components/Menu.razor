@@ -147,6 +147,31 @@
 
     private CssBuilder NestedCssClass => PopupCssClass.AddClassFromAttributes(AdditionalAttributes);
 
+    private RenderFragment MenuBody => @<text>
+        @if (MenuContent is not null)
+        {
+            @MenuContent
+        }
+        else
+        {
+            @foreach (var menuItem in MenuItems)
+            {
+                <li>
+                    @if (menuItem is LinkMenuItem link)
+                    {
+                        <Button Fill
+                            @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
+                    }
+                    @if (menuItem is ActionMenuItem action)
+                    {
+                        <Button Fill
+                            @onclick="@action.OnClick">@menuItem.Text</Button>
+                    }
+                </li>
+            }
+        }
+    </text>;
+
     private Dictionary<string, object> Attributes()
     {
         Dictionary<string, object> attributes = new(AdditionalAttributes);
@@ -191,28 +216,7 @@
 @if (Nested)
 {
     <menu @attributes="Attributes()" class="@NestedCssClass">
-        @if (MenuContent is not null)
-        {
-            @MenuContent
-        }
-        else
-        {
-            @foreach (var menuItem in MenuItems)
-            {
-                <li>
-                    @if (menuItem is LinkMenuItem link)
-                    {
-                        <Button Fill
-                            @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
-                    }
-                    @if (menuItem is ActionMenuItem action)
-                    {
-                        <Button Fill
-                            @onclick="@action.OnClick">@menuItem.Text</Button>
-                    }
-                </li>
-            }
-        }
+        @MenuBody
     </menu>
 }
 else
@@ -220,28 +224,7 @@ else
     <button @attributes="Attributes()" class="@CssClass" style="@Style">
         @ChildContent
         <menu class="@MenuCssClass">
-            @if (MenuContent is not null)
-            {
-                @MenuContent
-            }
-            else
-            {
-                @foreach (var menuItem in MenuItems)
-                {
-                    <li>
-                        @if (menuItem is LinkMenuItem link)
-                        {
-                            <Button Fill
-                                @onclick="@(() => Navigation.NavigateTo(link.Href ?? Navigation.Uri, false))">@menuItem.Text</Button>
-                        }
-                        @if (menuItem is ActionMenuItem action)
-                        {
-                            <Button Fill
-                                @onclick="@action.OnClick">@menuItem.Text</Button>
-                        }
-                    </li>
-                }
-            }
+            @MenuBody
         </menu>
     </button>
 }
