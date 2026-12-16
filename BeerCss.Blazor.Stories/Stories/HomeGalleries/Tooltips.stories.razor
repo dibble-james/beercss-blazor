@@ -1,0 +1,97 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Tooltips")]
+
+@*
+    beercss.com's Tooltips gallery: the section heading with its code chip, the spacing radios,
+    and one row of tooltips — plain, the four directions, wrapped and rich.
+
+    The spacing radios are the site's `updateSpace` on `#tooltips .tooltip`: `no-space` is
+    `Space.None`, and `medium-space` and `large-space` are their values. The checked `small-space`
+    radio calls `updateSpace` with no class, so it is `Space.Default`, which adds no class.
+
+    The site's text triggers are `chip round` and its direction triggers are `chip circle`, so
+    `Round` selects the text chip; the plain, wrapped and rich tooltips take it. `Wrapped` renders
+    the wrapped and rich tooltips with the button and the tooltip as siblings inside a `div`, so
+    the rich tooltip can hold its own button. `Direction.Default` keeps the plain and side-by-side
+    tooltips without a direction class.
+*@
+
+<Stories TComponent="TooltipsGallery">
+    <Story Name="Tooltips">
+        <Template>
+            <div id="tooltips">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Tooltips</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_space" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_space">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("no-space")"><Label>no-space</Label></Radio>
+                            <Radio TValue="string" Value="@("small-space")"><Label>small-space</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-space")"><Label>medium-space</Label></Radio>
+                            <Radio TValue="string" Value="@("large-space")"><Label>large-space</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Navigation Wrap id="tooltip-code">
+                    <Tooltip Round Direction="Direction.Default" Space="@TooltipSpace">
+                        <ChildContent><span>Plain tooltip</span></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Direction="Direction.Left" Space="@TooltipSpace">
+                        <ChildContent><Icon>arrow_back</Icon></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Direction="Direction.Top" Space="@TooltipSpace">
+                        <ChildContent><Icon>arrow_upward</Icon></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Direction="Direction.Bottom" Space="@TooltipSpace">
+                        <ChildContent><Icon>arrow_downward</Icon></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Direction="Direction.Right" Space="@TooltipSpace">
+                        <ChildContent><Icon>arrow_forward</Icon></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Round Wrapped Direction="Direction.Default" Space="@TooltipSpace">
+                        <ChildContent><span>Wrapped tooltip</span></ChildContent>
+                        <Text>Tooltip</Text>
+                    </Tooltip>
+                    <Tooltip Round Wrapped Max Direction="Direction.Default" Space="@TooltipSpace">
+                        <ChildContent><span>Rich tooltip</span></ChildContent>
+                        <Text>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                            <nav><button>Button</button></nav>
+                        </Text>
+                    </Tooltip>
+                </Navigation>
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private string _space = "small-space";
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-tooltips--docs";
+
+    private Space TooltipSpace => _space switch
+    {
+        "no-space" => Space.None,
+        "medium-space" => Space.Medium,
+        "large-space" => Space.Large,
+        _ => Space.Default,
+    };
+}

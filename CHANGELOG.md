@@ -221,6 +221,11 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`Stepper.Fill` and `StepperButton.Fill`** — `Stepper.Fill` adds BeerCSS's `fill` to every step's
   button, and `StepperButton.Fill` adds it to one button directly. Both are off by default, so an
   existing stepper renders the `circle small` button it did.
+- **`Tooltip.Round` and `Tooltip.Wrapped`** — `Tooltip.Round` draws the trigger as BeerCSS's text
+  chip, `chip round`, instead of the icon-only `chip circle`. `Tooltip.Wrapped` renders the trigger
+  button and the tooltip as siblings inside a `div`, the way the site draws its wrapped and rich
+  tooltips so a tooltip can hold a button of its own. Both are off by default, so an existing
+  tooltip renders what it did.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer
