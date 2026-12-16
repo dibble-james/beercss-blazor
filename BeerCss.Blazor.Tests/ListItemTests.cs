@@ -32,4 +32,15 @@ public sealed class ListItemTests : BunitContext
         Assert.Contains("wave", item.ClassList);
         Assert.Contains("round", item.ClassList);
     }
+
+    [Fact]
+    public void ActiveAddsTheStateClass()
+    {
+        var item = Render<ListItem>(i => i
+                .Add(x => x.ChildContent, "Item")
+                .Add(x => x.Active, true))
+            .Find("li");
+
+        Assert.Equal("active", item.GetAttribute("class"));
+    }
 }

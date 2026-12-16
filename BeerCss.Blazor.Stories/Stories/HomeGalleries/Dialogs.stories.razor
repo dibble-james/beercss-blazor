@@ -14,7 +14,9 @@
     `OverlayBlur` is the custom overlay's `blur`; `NavNoSpace` keeps the dialog action buttons beside
     each other where the site adds `no-space`; `Default.FullScreen` is the fullscreen dialog's `max`.
     The action buttons drop BeerCSS's `button` class with `Unstyled`, and the site's `link` style is
-    `Button.Link`. The drawer's list rows are `ListItem` with `Wave` and `Rounding.Round`.
+    `Button.Link`. The drawer's list rows are `ListItem` with `Wave` and `Rounding.Round`. Its
+    `span.max` stays a bare `span`, an allowed exception in the gallery README, because no wrapper
+    renders a plain inline `span` with `max`.
 *@
 
 <Stories TComponent="DialogsGallery">

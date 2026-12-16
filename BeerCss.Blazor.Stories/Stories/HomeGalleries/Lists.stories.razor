@@ -17,7 +17,7 @@
     The grid is a bare `grid` in the site, so `Grid` takes `Spacing="Space.Default"`. The site's plain
     buttons and anchors carry no wrapper class: the round letter button and the plain Button row are
     `Button` with `Unstyled` (and `Circle` for the letter), and the bare `a` rows stay anchors.
-    `div.max` is left bare because no wrapper writes the `max` class. The media image points at
+    `div.max` is a `Spacer` with `Max` and `Spacing="Space.Default"`. The media image points at
     beercss.com because the storybook has no local copy.
 *@
 
@@ -129,18 +129,18 @@
                         <List Border="@_border" Spacing="@ListSpacing">
                             <li>
                                 <Button Unstyled Circle>A</Button>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                             <li>
                                 <Button Unstyled Circle>A</Button>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                         </List>
@@ -158,18 +158,18 @@
                         <List Border="@_border" Spacing="@ListSpacing">
                             <li>
                                 <Icon>home</Icon>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                             <li>
                                 <Icon>home</Icon>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                         </List>
@@ -187,18 +187,18 @@
                         <List Border="@_border" Spacing="@ListSpacing">
                             <li>
                                 <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Round />
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                             <li>
                                 <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Round />
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <label>+15 min</label>
                             </li>
                         </List>
@@ -215,18 +215,18 @@
                     <Padding>
                         <List Border="@_border" Spacing="@ListSpacing">
                             <li>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <a href="javascript:;">Link</a>
                                 <Button Unstyled>Button</Button>
                             </li>
                             <li>
-                                <div class="max">
+                                <Spacer Max Spacing="Space.Default">
                                     <H6 Small aria-hidden="true">Headline</H6>
                                     <div>Supporting text</div>
-                                </div>
+                                </Spacer>
                                 <a href="javascript:;">Link</a>
                                 <Button Unstyled>Button</Button>
                             </li>

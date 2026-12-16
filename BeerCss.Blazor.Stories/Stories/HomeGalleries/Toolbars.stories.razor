@@ -14,8 +14,9 @@
     `m l` — and those breakpoint classes have no wrapper, so each demo here is the labelled bar the
     wide canvas shows.
 
-    The middle anchor carries `active`, which is how the site marks the picked control. No wrapper
-    sets an active anchor, so this gallery writes the class the site writes.
+    The middle anchor carries `active`, which is how the site marks the picked control. It stays a
+    bare `a`, an allowed exception in the gallery README, because no wrapper renders a plain anchor
+    without `link` or route-aware matching.
 *@
 
 <Stories TComponent="ToolbarsGallery">

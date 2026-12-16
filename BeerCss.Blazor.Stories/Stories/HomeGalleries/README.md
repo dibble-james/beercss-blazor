@@ -16,7 +16,23 @@ and the story's **Show code** prints it.
 - The heading's chip links to the section's docs page:
   `/?path=/docs/home-galleries-<section>--docs`, with `target="_top"` so the link leaves the canvas.
 - The markup is real markup. A class the library defines comes from a wrapper, never from a
-  hand-written `class`. Site-only classes are allowed case by case; `active` on the logo is one.
+  hand-written `class`, unless it is one of the allowed exceptions below.
+
+## Allowed exceptions
+
+These are the only hand-written BeerCSS classes or class strings in the stories. Each is either on
+a raw element that has no matching wrapper, or passed through a wrapper's own class hook.
+
+| Story | Markup | Why it stays |
+| --- | --- | --- |
+| `Dialogs.stories.razor` | `span.max` | No wrapper renders a plain inline `span` with `max`. |
+| `Toolbars.stories.razor` | `class="active"` on the picked toolbar anchor | No wrapper renders a plain `a` without `link` or route-aware matching. |
+| `Typography.stories.razor` | `div.wrap` | `Row` adds `row` and `Align` adds alignment classes, so neither renders a bare `div.wrap`. |
+| `Cards.stories.razor`, `Menus.stories.razor` | `video` classes (`circle large`, `responsive small`, `responsive medium`, `responsive`, `small-width`) and SVG mountain classes (`circle large fill`, `responsive small fill`, `responsive medium fill`, `responsive fill`) | The media module has no `video` or `svg` wrapper; the root README says they stay plain markup. |
+| `Tables.stories.razor` | `ScrollCssClass="small-height surface"` | This is `Table`'s own class hook for its `div.scroll`, not a raw `class` attribute. |
+
+The home page logo's `active` in `HomeDemo.razor` is the same kind of exception and is documented
+in the root README.
 
 ## Limits
 
@@ -39,4 +55,5 @@ Other limits to know:
 - Razor comments (`@* … *@`) are removed before the template is found, so a comment may name
   `<Template>` or `@code`.
 - A section that needs a parameter the library does not have waits for its gap issue. Do not
-  hand-write a BeerCSS class to get around the gap.
+  hand-write a BeerCSS class to get around the gap unless it is added to the allowed exceptions
+  table above.

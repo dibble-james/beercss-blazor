@@ -13,8 +13,9 @@
     paint the bar with the matching `Color` container class. The same choice paints the bottom bar's
     add button with the theme colour itself, so that button takes `Button.Color`.
 
-    The site's flex spacers are bare `div.max`, because no wrapper writes the `max` class. The
-    small area under the last two headers is a `Padding` with `Small`, the site's `small-padding`.
+    The site's flex spacers are `Spacer` with `Max` and `Spacing="Space.Default"`, which renders the
+    bare `div.max` without the spacer's default `no-space`. The small area under the last two headers
+    is a `Padding` with `Small`, the site's `small-padding`.
 *@
 
 <Stories TComponent="AppBarsGallery">
@@ -70,7 +71,7 @@
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
                         <Navigation>
                             <Button Circle Transparent><Icon>arrow_back</Icon></Button>
-                            <div class="max"></div>
+                            <Spacer Max Spacing="Space.Default" />
                             <Button Circle Transparent><Icon>attach_file</Icon></Button>
                             <Button Circle Transparent><Icon>today</Icon></Button>
                             <Button Circle Transparent><Icon>more_vert</Icon></Button>
@@ -85,7 +86,7 @@
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
                         <Navigation>
                             <Button Circle Transparent><Icon>arrow_back</Icon></Button>
-                            <div class="max"></div>
+                            <Spacer Max Spacing="Space.Default" />
                             <Button Circle Transparent><Icon>attach_file</Icon></Button>
                             <Button Circle Transparent><Icon>today</Icon></Button>
                             <Button Circle Transparent><Icon>more_vert</Icon></Button>
@@ -124,7 +125,7 @@
                             <Button Circle Transparent><Icon>brush</Icon></Button>
                             <Button Circle Transparent><Icon>mic</Icon></Button>
                             <Button Circle Transparent><Icon>image</Icon></Button>
-                            <div class="max"></div>
+                            <Spacer Max Spacing="Space.Default" />
                             <Button Square Rounding="Rounding.Round" Size="Size.Extra" Color="@BottomButtonColor"><Icon>add</Icon></Button>
                         </Navigation>
                     </AppBar>

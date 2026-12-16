@@ -256,6 +256,12 @@ parameter changed its name, values or default, and no component loses a helper i
   `Max`, `Left`, `Right`, `Top` and `Bottom` flags add BeerCSS's matching classes. Every flag is
   off by default and `Rounding.Default` adds no class, so an existing navigation renders what it
   did.
+- **`Spacer.Max`, `Button.Active` and `ListItem.Active`** — the remaining Home gallery classes now
+  come from wrappers. `Spacer.Max` adds BeerCSS's `max` to a flex spacer, and `Spacer` now takes
+  optional `ChildContent` to wrap content in that spacer; with `Spacer`'s default `Space.None`,
+  pass `Spacing="Space.Default"` when only `max` is wanted. `Button.Active` adds
+  BeerCSS's `active` state class to a button or its anchor, and `ListItem.Active` adds it to a list
+  row. Every parameter is off by default, so existing markup is unchanged.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

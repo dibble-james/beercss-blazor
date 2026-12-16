@@ -34,6 +34,12 @@
     public bool Square { get; set; }
 
     /// <summary>
+    /// Adds BeerCSS's <c>active</c> state class to the button or its anchor. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Active { get; set; }
+
+    /// <summary>
     /// Drops BeerCSS's <c>button</c> class, so the element keeps only the classes the other parameters
     /// ask for. A rail's header control is a chip built from the shape helpers, and the button's own
     /// rules would draw it as a button.
@@ -84,6 +90,7 @@
         .AddClass("link", Link)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
+        .AddClass("active", Active)
         .AddClass("vertical", Direction == Orientation.Vertical)
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)

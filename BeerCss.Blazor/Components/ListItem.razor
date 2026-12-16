@@ -3,6 +3,10 @@
     [Parameter]
     public bool Wave { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>active</c> state class to the list item. Off by default.</summary>
+    [Parameter]
+    public bool Active { get; set; }
+
     /// <summary>Rounds the list item's corners, BeerCSS's <see cref="Rounding"/> class.</summary>
     [Parameter]
     public Rounding Rounding { get; set; }
@@ -16,6 +20,7 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("wave", Wave)
         .AddClass(Rounding.ToCssClass())
+        .AddClass("active", Active)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

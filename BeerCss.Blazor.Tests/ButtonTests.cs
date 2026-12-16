@@ -280,4 +280,29 @@ public sealed class ButtonTests : BunitContext
 
         Assert.Equal(string.Empty, button.GetAttribute("class"));
     }
+
+    [Fact]
+    public void ActiveAddsTheStateClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Active, true))
+            .Find("button");
+
+        Assert.Equal("active", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void ActiveReachesTheAnchorToo()
+    {
+        var link = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Active, true)
+                .Add(x => x.Href, "https://github.com/beercss/beercss"))
+            .Find("a");
+
+        Assert.Equal("active", link.GetAttribute("class"));
+    }
 }

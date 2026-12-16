@@ -15,8 +15,10 @@
 
     The nested popups are `Menu` with `Nested`: that renders only the popup, without its trigger,
     and takes the same `PopupColor` so the colour radios reach them too. The site's grouped popup
-    is excluded from those radios, but a plain nested popup inside it is not. The video is a bare
-    `video`, which the README names as plain markup because the media module has no wrapper for it.
+    is excluded from those radios, but a plain nested popup inside it is not. The selected menu row
+    is a `ListItem` with `Active`, and the text beside each icon is a `Spacer` with `Max` and
+    `Spacing="Space.Default"`. The video is a bare `video`, allowed as plain markup in the gallery
+    README because the media module has no wrapper for it.
 *@
 
 <Stories TComponent="MenusGallery">
@@ -155,7 +157,7 @@
                                 </ChildContent>
                                 <MenuContent>
                                     <li>Item 1</li>
-                                    <li class="active">Item 2</li>
+                                    <ListItem Active>Item 2</ListItem>
                                     <li>Item 3</li>
                                 </MenuContent>
                             </Menu>
@@ -174,10 +176,10 @@
                                     </li>
                                     <li>
                                         <Icon>home</Icon>
-                                        <div class="max">
+                                        <Spacer Max Spacing="Space.Default">
                                             <div>Title</div>
                                             <label>Some text here</label>
-                                        </div>
+                                        </Spacer>
                                     </li>
                                     <li>
                                         <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Circle Size="Size.Tiny" />
@@ -185,10 +187,10 @@
                                     </li>
                                     <li>
                                         <Image Src="https://www.beercss.com/beer-and-woman.svg" Alt="" Circle Size="Size.Tiny" />
-                                        <div class="max">
+                                        <Spacer Max Spacing="Space.Default">
                                             <div>Title</div>
                                             <label>Some text here</label>
-                                        </div>
+                                        </Spacer>
                                     </li>
                                 </MenuContent>
                             </Menu>

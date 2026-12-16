@@ -11,7 +11,9 @@
     `Min` puts its class on the table, and the table's own stylesheet gives the first column the rule
     BeerCSS writes for the site's cells. The text alignment is `Table.Align`; the padding is
     `Table.Spacing`. `small-space` is the site's default, which paints no class, and `Space.Small`
-    writes `space`, a class with no table rule.
+    writes `space`, a class with no table rule. The scrolling table's
+    `ScrollCssClass="small-height surface"` is the Table wrapper's own class hook for its
+    `div.scroll`, recorded as an allowed exception in the gallery README.
 *@
 
 <Stories TComponent="TablesGallery">

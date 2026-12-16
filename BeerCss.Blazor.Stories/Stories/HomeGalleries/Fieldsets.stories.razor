@@ -17,10 +17,10 @@
     attribute reaches the native control. The form's `EditContext` gives every input its cascading
     EditContext.
 
-    The site wraps each field of the last fieldset in a bare `div.max`, because no wrapper writes
-    the `max` class; the first field also carries a second `max` on the field itself, which has no
-    effect inside that wrapper and is left out. The site's select has no arrow icon; `SelectField`
-    adds one.
+    The site wraps each field of the last fieldset in a bare `div.max`, here a `Spacer` with `Max`
+    and `Spacing="Space.Default"`; the first field also carries a second `max` on the field itself,
+    which has no effect inside that wrapper and is left out. The site's select has no arrow icon;
+    `SelectField` adds one.
 *@
 
 <Stories TComponent="FieldsetsGallery">
@@ -93,16 +93,16 @@
                         <Column Small="12" Medium="6" Large="6">
                             <Fieldset Legend="Fill all fields">
                                 <Row>
-                                    <div class="max">
+                                    <Spacer Max Spacing="Space.Default">
                                         <TextField Border Label="Input" aria-hidden="true" @bind-Value="_rowInput" />
-                                    </div>
-                                    <div class="max">
+                                    </Spacer>
+                                    <Spacer Max Spacing="Space.Default">
                                         <SelectField TValue="string" Border Label="Select" aria-hidden="true" @bind-Value="_rowSelect">
                                             <option>Item 1</option>
                                             <option>Item 2</option>
                                             <option>Item 3</option>
                                         </SelectField>
-                                    </div>
+                                    </Spacer>
                                 </Row>
                             </Fieldset>
                         </Column>

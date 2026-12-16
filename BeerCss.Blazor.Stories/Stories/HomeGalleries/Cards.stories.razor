@@ -25,11 +25,11 @@
     card's second overlay is a `Position` pinned `Top` with `top-shadow`. The images in the two
     round no-padding cards take `Image.TopRound`.
 
-    Two things the wrappers do not name: the site's mountain drawing and its video have no wrapper
-    type, so those stay plain markup with the site's classes, as the README says; and the spacer in
-    the overlay row is a bare `div.max`, because no wrapper writes the `max` class. The site's
-    control row also carries the `m l` breakpoint-visibility helpers, which no wrapper names, so
-    the control row here is always visible. The site's lorem copy is kept as it is there.
+    The overlay row's spacer is a `Spacer` with `Max` and `Spacing="Space.Default"`. The site's
+    mountain drawing and its video have no wrapper type, so their classes stay plain markup as an
+    allowed exception in the gallery README. The site's control row also carries the `m l`
+    breakpoint-visibility helpers, which no wrapper names, so the control row here is always
+    visible. The site's lorem copy is kept as it is there.
 *@
 
 <Stories TComponent="CardsGallery">
@@ -186,7 +186,7 @@
                             <Content>
                                 <Position Row Vertical="VerticalPosition.Bottom" Horizontal="HorizontalPosition.Left" Right Padding Shadow="ShadowSide.Bottom" TextColor="TextColor.White">
                                     <H5>Title</H5>
-                                    <div class="max"></div>
+                                    <Spacer Max Spacing="Space.Default" />
                                     <Button Circle Transparent><Icon>more_vert</Icon></Button>
                                 </Position>
                             </Content>
@@ -199,7 +199,7 @@
                             <Content>
                                 <Position Row Vertical="VerticalPosition.Bottom" Horizontal="HorizontalPosition.Left" Right Padding Shadow="ShadowSide.Bottom" TextColor="TextColor.White" Rounding="Rounding.BottomRound">
                                     <H5>Title</H5>
-                                    <div class="max"></div>
+                                    <Spacer Max Spacing="Space.Default" />
                                     <Button Circle Transparent><Icon>more_vert</Icon></Button>
                                 </Position>
                             </Content>
@@ -212,7 +212,7 @@
                             <Content>
                                 <Position Row Vertical="VerticalPosition.Bottom" Horizontal="HorizontalPosition.Left" Right Padding Shadow="ShadowSide.Bottom" TextColor="TextColor.White">
                                     <H5>Title</H5>
-                                    <div class="max"></div>
+                                    <Spacer Max Spacing="Space.Default" />
                                     <Button Circle Transparent><Icon>more_vert</Icon></Button>
                                 </Position>
                             </Content>
@@ -225,7 +225,7 @@
                             <Content>
                                 <Position Row Vertical="VerticalPosition.Bottom" Horizontal="HorizontalPosition.Left" Right Padding Shadow="ShadowSide.Bottom" TextColor="TextColor.White" Rounding="Rounding.BottomRound">
                                     <H5>Title</H5>
-                                    <div class="max"></div>
+                                    <Spacer Max Spacing="Space.Default" />
                                     <Button Circle Transparent><Icon>more_vert</Icon></Button>
                                 </Position>
                             </Content>

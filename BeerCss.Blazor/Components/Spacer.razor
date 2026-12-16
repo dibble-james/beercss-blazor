@@ -1,9 +1,21 @@
 @code {
+    /// <summary>
+    /// Adds BeerCSS's <c>max</c>, which stretches a spacer across the free space of a flex row.
+    /// Off by default, so an ordinary spacer keeps its spacing class alone.
+    /// </summary>
+    [Parameter]
+    public bool Max { get; set; }
+
+    /// <summary>The optional content the spacer wraps. Leave it out for an empty flex spacer.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
 
     private CssBuilder CssClass => new CssBuilder()
+        .AddClass("max", Max)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
-<div @attributes="AdditionalAttributes" class="@CssClass"></div>
+<div @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</div>

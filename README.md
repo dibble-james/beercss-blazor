@@ -236,9 +236,9 @@ Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size
 `TextColor` on badges, icons, positions and progress bars is a `TextColor` value — `Black`, `White`,
 `Primary`, `Secondary`, `Tertiary`, `Error`, `InversePrimary` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
 
-`Badge` also takes `Color` and `TextColor`, so a badge is `primary` or `primary-container` without a raw class, and a border badge is `primary-border` with `primary-text`. Its `Position` is a `BadgePosition`: `Default` adds no class, `Top` (the default), `Bottom`, `Left` and `Right` add their side, and the four corners (`TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`) write both side classes, such as `bottom left`. `Toolbar` takes `Color` and `Elevation`, `Fill` for the filled bar, and `Min` to shrink the bar to its content: `Color="Color.PrimaryContainer"` with `Fill` is BeerCSS's coloured toolbar, and `Min` is its `min` class. `Stepper` takes `Fill`, which passes BeerCSS's `fill` to each step's `StepperButton`; `StepperButton` also takes `Fill` directly. Both default off. `Tooltip` takes `Round` for the text chip, `chip round`, instead of the default `chip circle`, and `Wrapped` for a button and tooltip that sit side by side inside a `div`, as the wrapped and rich tooltips do. Both default off. `Navigation` takes `Color`, `Size`, `Spacing` and `Rounding`, and its `Fill`, `Border`, `Tabbed`, `Group`, `Toolbar`, `Connected`, `Split`, `Horizontal`, `NoWrap`, `Max` and `Left`, `Right`, `Top`, `Bottom` flags add BeerCSS's matching classes; `Vertical` stacks its items in a column. `Expansion` takes `Border` for BeerCSS's `border`. `Progress` takes `TextColor` and `Max`, and `Tabs` takes `Min` and `Max` for the strip that shrinks to its links or spans its container. `Table` takes `Min` and `Fixed`: the first shrinks the table to its content, the second holds the first row's column widths.
+`Badge` also takes `Color` and `TextColor`, so a badge is `primary` or `primary-container` without a raw class, and a border badge is `primary-border` with `primary-text`. Its `Position` is a `BadgePosition`: `Default` adds no class, `Top` (the default), `Bottom`, `Left` and `Right` add their side, and the four corners (`TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`) write both side classes, such as `bottom left`. `Toolbar` takes `Color` and `Elevation`, `Fill` for the filled bar, and `Min` to shrink the bar to its content: `Color="Color.PrimaryContainer"` with `Fill` is BeerCSS's coloured toolbar, and `Min` is its `min` class. `Stepper` takes `Fill`, which passes BeerCSS's `fill` to each step's `StepperButton`; `StepperButton` also takes `Fill` directly. Both default off. `Tooltip` takes `Round` for the text chip, `chip round`, instead of the default `chip circle`, and `Wrapped` for a button and tooltip that sit side by side inside a `div`, as the wrapped and rich tooltips do. Both default off. `Navigation` takes `Color`, `Size`, `Spacing` and `Rounding`, and its `Fill`, `Border`, `Tabbed`, `Group`, `Toolbar`, `Connected`, `Split`, `Horizontal`, `NoWrap`, `Max` and `Left`, `Right`, `Top`, `Bottom` flags add BeerCSS's matching classes; `Vertical` stacks its items in a column. `Expansion` takes `Border` for BeerCSS's `border`. `Progress` takes `TextColor` and `Max`, and `Tabs` takes `Min` and `Max` for the strip that shrinks to its links or spans its container. `Table` takes `Min` and `Fixed`: the first shrinks the table to its content, the second holds the first row's column widths. `ScrollCssClass` is its class hook for the `div.scroll` wrapper that `Scroll` renders.
 
-`SideContent` takes `Height` from `IHaveHeightSize` and `SmallWidth` for BeerCSS's `small-width`, beside its own `Padding` and `Direction`; all default to no class.
+`SideContent` takes `Height` from `IHaveHeightSize` and `SmallWidth` for BeerCSS's `small-width`, beside its own `Padding` and `Direction`; all default to no class. `Spacer` takes `Max` for BeerCSS's `max` in a flex row, and optional `ChildContent` to wrap content inside it; pass `Spacing="Space.Default"` with it to leave out the spacer's default `no-space`. `Button` and `ListItem` take `Active` for BeerCSS's `active` state class. All default off.
 
 `Paragraph` wraps a `p` with BeerCSS's typography helpers: the formatting flags `Italic`, `Bold`, `Underline`, `Overline`, `Upper`, `Lower` and `Capitalize`; `Size` from a `TextSize` value — `Default`, `Small`, `Medium`, `Large` — which emits `small-text`, `medium-text` and `large-text`; and `LineHeight` from a `LineHeight` value — `Default`, `NoLine`, `Tiny`, `Small`, `Medium`, `Large`, `Extra` — which emits `no-line` through `extra-line`. Every default adds no class. Headings also take `Large` for BeerCSS's `large` scale variant, beside `Small`.
 
@@ -422,8 +422,8 @@ the dialog without the provider's wrapping `div`. `OverlayBlur` adds `blur` to t
 `NavNoSpace` keeps the action buttons beside each other with `no-space`, and `TitleNoSpace` drops
 the provider's spacing class from the title.
 
-`Button.Link` adds BeerCSS's `link` style, and `ListItem` wraps a list row with `Wave` and
-`Rounding` for the site's `wave round` drawer rows.
+`Button.Link` adds BeerCSS's `link` style, and `ListItem` wraps a list row with `Wave`,
+`Rounding` and `Active` for the site's `wave round` drawer rows and selected menu row.
 
 ### Snackbars
 
@@ -464,9 +464,11 @@ sections.
 The only hand-written BeerCSS left in `HomeDemo` itself is `active` on the logo, the site's state
 class. The hero's yellow band is `Align.Palette`, its size and offset are `Align.BlockSize` and
 `Align.Margin`, and the top bar is `AppBar.Floating` holding a `Toolbar` with `Color`, `Elevation`
-and `Min`. The generated gallery stories document the bare wrappers they still keep in their header
-comments: the `max` spacers, the `wrap` row, `active` on plain anchors, group buttons and the
-selected menu item, and the raw video and SVG cells. The colour swatches are `Padding` components
+and `Min`. The generated gallery stories use `Spacer.Max` with `Spacing="Space.Default"`,
+`Button.Active` and `ListItem.Active`, and keep only the exceptions listed in the
+[gallery README](BeerCss.Blazor.Stories/Stories/HomeGalleries/README.md): `span.max` in the drawer,
+`div.wrap` in Typography, `active` on the picked toolbar anchor, raw video and SVG cells, and
+`Table.ScrollCssClass` on the scrolling table. The colour swatches are `Padding` components
 with `Color`, `TextColor` and `Rounding`, so `primary-container` and `primary-text` are values
 there, not classes.
 The pill's GitHub mark is an `Icon` with a `Path` inside a `Button` with `Href`, so the shape is written
