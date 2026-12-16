@@ -247,6 +247,15 @@ parameter changed its name, values or default, and no component loses a helper i
   samples with it.
 - **`Heading.Large`** — headings take BeerCSS's `large` scale variant, beside `Small`. Off by
   default, so an existing heading renders what it did. The Typography gallery's size radios use it.
+- **`Expansion.Border`** — adds BeerCSS's `border` to the expansion's `details`. Off by default,
+  so an existing expansion renders what it did.
+- **`Menu.Rounding`** — `Menu` takes the corner-rounding helper from `IHaveRounding`, so the
+  trigger can be `right-round` without a raw class. `Rounding.Default` adds no class.
+- **`Navigation` forms and helpers** — `Navigation` takes `Rounding` from `IHaveRounding`, and its
+  `Fill`, `Border`, `Tabbed`, `Group`, `Toolbar`, `Connected`, `Split`, `Horizontal`, `NoWrap`,
+  `Max`, `Left`, `Right`, `Top` and `Bottom` flags add BeerCSS's matching classes. Every flag is
+  off by default and `Rounding.Default` adds no class, so an existing navigation renders what it
+  did.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

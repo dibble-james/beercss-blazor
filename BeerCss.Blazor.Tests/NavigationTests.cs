@@ -65,6 +65,58 @@ public sealed class NavigationTests : BunitContext
         Assert.Contains("small", nav.ClassList);
     }
 
+    private void AssertAddsClass(string expected, Action<ComponentParameterCollectionBuilder<Navigation>> parameter)
+    {
+        var nav = RenderNavigation(parameter).Find("nav");
+
+        Assert.Contains(expected, nav.ClassList);
+    }
+
+    [Fact]
+    public void HorizontalAddsItsClass() => AssertAddsClass("horizontal", n => n.Add(x => x.Horizontal, true));
+
+    [Fact]
+    public void FillAddsItsClass() => AssertAddsClass("fill", n => n.Add(x => x.Fill, true));
+
+    [Fact]
+    public void BorderAddsItsClass() => AssertAddsClass("border", n => n.Add(x => x.Border, true));
+
+    [Fact]
+    public void TabbedAddsItsClass() => AssertAddsClass("tabbed", n => n.Add(x => x.Tabbed, true));
+
+    [Fact]
+    public void GroupAddsItsClass() => AssertAddsClass("group", n => n.Add(x => x.Group, true));
+
+    [Fact]
+    public void ToolbarAddsItsClass() => AssertAddsClass("toolbar", n => n.Add(x => x.Toolbar, true));
+
+    [Fact]
+    public void ConnectedAddsItsClass() => AssertAddsClass("connected", n => n.Add(x => x.Connected, true));
+
+    [Fact]
+    public void SplitAddsItsClass() => AssertAddsClass("split", n => n.Add(x => x.Split, true));
+
+    [Fact]
+    public void NoWrapAddsItsClass() => AssertAddsClass("no-wrap", n => n.Add(x => x.NoWrap, true));
+
+    [Fact]
+    public void MaxAddsItsClass() => AssertAddsClass("max", n => n.Add(x => x.Max, true));
+
+    [Fact]
+    public void LeftAddsItsClass() => AssertAddsClass("left", n => n.Add(x => x.Left, true));
+
+    [Fact]
+    public void RightAddsItsClass() => AssertAddsClass("right", n => n.Add(x => x.Right, true));
+
+    [Fact]
+    public void TopAddsItsClass() => AssertAddsClass("top", n => n.Add(x => x.Top, true));
+
+    [Fact]
+    public void BottomAddsItsClass() => AssertAddsClass("bottom", n => n.Add(x => x.Bottom, true));
+
+    [Fact]
+    public void RoundingAddsItsClass() => AssertAddsClass("right-round", n => n.Add(x => x.Rounding, Rounding.RightRound));
+
     [Fact]
     public void UnmatchedAttributesReachTheNav()
     {

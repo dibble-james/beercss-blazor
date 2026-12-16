@@ -61,6 +61,22 @@ public sealed class ExpansionTests : BunitContext
     }
 
     [Fact]
+    public void BorderAddsItsClassToTheDetails()
+    {
+        var details = RenderExpansion(expansion => expansion.Add(x => x.Border, true)).Find("details");
+
+        Assert.Contains("border", details.ClassList);
+    }
+
+    [Fact]
+    public void ADefaultExpansionHasNoBorderClass()
+    {
+        var details = RenderExpansion().Find("details");
+
+        Assert.DoesNotContain("border", details.ClassList);
+    }
+
+    [Fact]
     public void AdditionalAttributesLandOnTheDetails()
     {
         var details = RenderExpansion(expansion => expansion
