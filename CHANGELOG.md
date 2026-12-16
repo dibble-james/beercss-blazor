@@ -171,10 +171,11 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`Table.Min` and `Table.Fixed`** — `min` shrinks a table's first column to its content, and
   `fixed` holds the first row's column widths so a longer later row does not move them. Both are left
   out by default.
-- **`Toolbar.Fill`, `Toolbar.Color` and `Toolbar.Elevation`** — the toolbars gallery offers `fill`,
-  the container colours and the four elevations. `Fill` is a bool, and the other two come from
-  `IHaveColor` and `IHaveElevation`, so `Color="Color.PrimaryContainer"` renders `primary-container`
-  and `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default toolbar is still
+- **`Toolbar.Fill`, `Toolbar.Color`, `Toolbar.Elevation` and `Toolbar.Min`** — the toolbars gallery
+  offers `fill`, the container colours, the four elevations and the docked size. `Fill` and `Min`
+  are bools, and the other two come from `IHaveColor` and `IHaveElevation`, so
+  `Color="Color.PrimaryContainer"` renders `primary-container` and
+  `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default toolbar is still
   `nav.toolbar` alone.
 - **`Menu.Group`, `Menu.SmallSpace` and `Menu.Circle`** — the three classes a FAB's menu draws.
   `Group` drops the popup's own surface, shadow and minimum width so it can hold connected buttons,

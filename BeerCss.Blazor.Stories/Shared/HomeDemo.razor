@@ -176,9 +176,11 @@
     ];
 
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
-    // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper.
+    // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper. The site's
+    // pill is `primary elevate min`; `Color.Primary`, `Elevation.SmallElevate` (BeerCSS draws
+    // `elevate` and `small-elevate` with one rule) and `Min` are the wrapper's values.
     private RenderFragment _pill => @<AppBar Floating Transparent CenterAlign Min>
-        <Toolbar class="primary elevate min">
+        <Toolbar Min Color="Color.Primary" Elevation="Elevation.SmallElevate">
             <Image Src="favicon.png" Alt="" Circle />
             @* The site's own mark in the site's own shape: the GitHub outline in an `Icon`, because no
                ligature draws it, inside the link that carries the button classes. `Icon.Path` writes the

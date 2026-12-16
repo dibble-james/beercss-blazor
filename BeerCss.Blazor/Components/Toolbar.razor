@@ -9,6 +9,10 @@
   [Parameter]
   public bool Fill { get; set; }
 
+  /// <summary>Shrinks the toolbar to its content instead of stretching it, BeerCSS's <c>min</c>.</summary>
+  [Parameter]
+  public bool Min { get; set; }
+
   /// <summary>
   /// Stacks the bar's controls when <see cref="Orientation.Vertical"/>, which adds BeerCSS's
   /// <c>vertical</c> class to the bar. <see cref="Orientation.Horizontal"/> adds nothing.
@@ -26,6 +30,7 @@
   .AddClass("toolbar")
   .AddClass("max", Docked)
   .AddClass("fill", Fill)
+  .AddClass("min", Min)
   .AddClass("vertical", Direction == Orientation.Vertical)
   .AddClassFromAttributes(AdditionalAttributes);
 }

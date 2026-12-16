@@ -15,12 +15,14 @@ public sealed class ToolbarTests : BunitContext
         bool fill = false,
         Color color = Color.Default,
         Elevation elevation = Elevation.NoElevate,
-        Orientation direction = Orientation.Horizontal) =>
+        Orientation direction = Orientation.Horizontal,
+        bool min = false) =>
         Render<Toolbar>(toolbar => toolbar
             .Add(p => p.Fill, fill)
             .Add(p => p.Color, color)
             .Add(p => p.Elevation, elevation)
             .Add(p => p.Direction, direction)
+            .Add(p => p.Min, min)
             .AddChildContent("Toolbar"));
 
     [Fact]
@@ -45,6 +47,14 @@ public sealed class ToolbarTests : BunitContext
         var bar = RenderToolbar(elevation: Elevation.LargeElevate).Find("nav.toolbar");
 
         Assert.Contains("large-elevate", bar.ClassList);
+    }
+
+    [Fact]
+    public void AToolbarMinShrinksToItsContent()
+    {
+        var bar = RenderToolbar(min: true).Find("nav.toolbar");
+
+        Assert.Contains("min", bar.ClassList);
     }
 
     [Fact]
