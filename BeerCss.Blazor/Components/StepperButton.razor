@@ -1,4 +1,10 @@
 @code {
+    /// <summary>
+    /// Adds BeerCSS's <c>fill</c> to the button, for the filled button colour.
+    /// </summary>
+    [Parameter]
+    public bool Fill { get; set; }
+
     [Parameter, EditorRequired]
     public required Stepper.Step Step { get; set; }
 
@@ -11,6 +17,7 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("circle")
         .AddClass("small")
+        .AddClass("fill", Fill)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

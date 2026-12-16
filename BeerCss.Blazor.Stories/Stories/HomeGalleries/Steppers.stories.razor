@@ -1,0 +1,92 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@attribute [Stories("Home Galleries/Steppers")]
+
+@*
+    beercss.com's Steppers gallery: the section heading with its code chip, the colour radios, and
+    the three step arrangements — bare circles, horizontal titles beside the buttons, and vertical
+    titles centered under the buttons.
+
+    The colour radios are the site's `updateColor` on `#steppers button`: `fill` is `Stepper.Fill`,
+    `secondary` and `tertiary` are `Stepper.Color`, and the rest add no class. The site's `primary`
+    radio passes an empty class string, so it paints no class, like `default`.
+
+    Each arrangement is one `Stepper` over the same three steps: titles left out for the bare
+    circles, titles set for the horizontal layout, and `Orientation.Vertical` for the centered
+    blocks. The first step is complete, the second is current and the third is disabled.
+*@
+
+<Stories TComponent="SteppersGallery">
+    <Story Name="Steppers">
+        <Template>
+            <div id="steppers">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Steppers</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Steps="_plainSteps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+            </div>
+        </Template>
+    </Story>
+</Stories>
+
+@code {
+    private readonly Stepper.Step[] _plainSteps =
+    [
+        new(1, null, false, true),
+        new(2, null, false, false),
+        new(3, null, true, false),
+    ];
+
+    private readonly Stepper.Step[] _steps =
+    [
+        new(1, "Previous", false, true),
+        new(2, "Current", false, false),
+        new(3, "Next", true, false),
+    ];
+
+    private string _color = "default";
+
+    private bool Fill => _color == "fill";
+
+    private Color StepColor => _color switch
+    {
+        "secondary" => Color.Secondary,
+        "tertiary" => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    private void StepSelected(Stepper.Step step) { }
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    private const string DocsHref = "/?path=/docs/home-galleries-steppers--docs";
+}

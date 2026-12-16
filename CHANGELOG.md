@@ -218,6 +218,9 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`Navigation.Vertical`** — navigations take BeerCSS's `vertical`, which stacks their items in a
   column the way the Fieldsets gallery's vertical checkbox and radio rows do. It is off by default,
   so a navigation that asks for none renders what it did.
+- **`Stepper.Fill` and `StepperButton.Fill`** — `Stepper.Fill` adds BeerCSS's `fill` to every step's
+  button, and `StepperButton.Fill` adds it to one button directly. Both are off by default, so an
+  existing stepper renders the `circle small` button it did.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer

@@ -120,12 +120,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <section id="steppers">
-                    <H3 Scale="6" Alignment="HeadingAlignment.Middle">Steppers</H3>
-                    <Stepper Steps="_steps" OnStepSelected="StepSelected" />
-                    <Spacer Spacing="Space.Medium" />
-                    <Stepper Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" />
-                </section>
+                <SteppersGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -268,13 +263,6 @@
         new(1), new(2), new(3),
     ];
 
-    private readonly Stepper.Step[] _steps =
-    [
-        new(1, "Previous", false, true),
-        new(2, "Current", false, false),
-        new(3, "Next", true, false),
-    ];
-
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
     // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper.
     private RenderFragment _pill => @<AppBar Floating Transparent CenterAlign Min>
@@ -343,8 +331,6 @@
             <a href="#navigations"><Icon>code</Icon><span>Code</span></a>
         </BottomContent>
     </NavBar>;
-
-    private void StepSelected(Stepper.Step step) { }
 
     private sealed record Cell(int Id);
 }
