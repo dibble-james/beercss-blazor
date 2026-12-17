@@ -1,0 +1,79 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits SwitchesGalleryBase
+@attribute [Stories("Home Galleries/Switches")]
+
+@*
+    beercss.com's Switches gallery: the section heading with its code chip, the default row of four
+    switches (empty, empty, disabled and disabled-and-checked), the icon row with four toggle
+    icons, and three switches in field elements — a titled row, helper text and error text.
+
+    The switches are `Switch` wrappers; `ToggleIcon` fills the icon row, and `Label`/`HelpText`
+    build the field rows. The invalid row gets its output from the form's `EditContext`. The two
+    grouped rows sit in plain `div.field.middle-align` boxes because no wrapper renders a field
+    around several switches; that class is listed in the gallery README.
+*@
+
+<Stories TComponent="SwitchesGallery">
+    <Story Name="Switches">
+        <Template>
+            <div id="switches">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Switches</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" EditContext="_editContext">
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12">
+                            <Spacer Spacing="Space.Small" />
+
+                            <H5 Scale="6">Default switch</H5>
+
+                            <div class="field middle-align" id="switches1">
+                                <Navigation Wrap>
+                                    <Switch @bind-Value="_swEmpty1" aria-hidden="true" />
+                                    <Switch @bind-Value="_swEmpty2" aria-hidden="true" />
+                                    <Switch @bind-Value="_swDisabled" Disabled aria-hidden="true" />
+                                    <Switch @bind-Value="_swDisabledChecked" Disabled aria-hidden="true" />
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H5 Scale="6">Switch with icons</H5>
+
+                            <div class="field middle-align" id="switches2">
+                                <Navigation Wrap>
+                                    <Switch @bind-Value="_swWifi"><ToggleIcon><Icon>wifi</Icon></ToggleIcon></Switch>
+                                    <Switch @bind-Value="_swBluetooth"><ToggleIcon><Icon>bluetooth</Icon></ToggleIcon></Switch>
+                                    <Switch @bind-Value="_swDark"><ToggleIcon><Icon>dark_mode</Icon></ToggleIcon></Switch>
+                                    <Switch @bind-Value="_swDone"><ToggleIcon><Icon>close</Icon><Icon>done</Icon></ToggleIcon></Switch>
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H5 Scale="6">Switch in field elements</H5>
+                        </Column>
+
+                        <Column Small="12" Large="6">
+                            <Switch @bind-Value="_swField1">
+                                <Label><H6>Title</H6><div>Some text here</div></Label>
+                            </Switch>
+                            <Switch @bind-Value="_swField2" HelpText="Helper text">
+                                <Label><H6>Title</H6><div>Some text here</div></Label>
+                            </Switch>
+                            <Switch @bind-Value="_swField3">
+                                <Label><H6>Title</H6><div>Some text here</div></Label>
+                            </Switch>
+                        </Column>
+                    </Grid>
+                </EditForm>
+            </div>
+        </Template>
+    </Story>
+</Stories>

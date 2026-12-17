@@ -20,10 +20,35 @@ public class Shape : CssClassInjector
     [Parameter]
     public Rotation Rotate { get; set; } = Rotation.Default;
 
+    /// <summary>Lets the surface show through the shape, BeerCSS's <c>transparent</c>.</summary>
+    [Parameter]
+    public bool Transparent { get; set; }
+
+    /// <summary>Stretches the shape across its flex row, BeerCSS's <c>max</c>.</summary>
+    [Parameter]
+    public bool Max { get; set; }
+
+    /// <summary>Sizes the shape with BeerCSS's <c>small-width</c> helper.</summary>
+    [Parameter]
+    public bool SmallWidth { get; set; }
+
+    /// <summary>Sizes the shape with BeerCSS's <c>small-height</c> helper.</summary>
+    [Parameter]
+    public bool SmallHeight { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>medium-space</c>, the gap a shape inside a chip leaves around itself.</summary>
+    [Parameter]
+    public bool MediumSpace { get; set; }
+
     protected override string CssClass => new CssBuilder()
         .AddClass("shape")
         .AddClass(ShapeType)
         .AddClass(Size.ToCssClass())
         .AddClass(Rotate.ToCssClass())
+        .AddClass("transparent", Transparent)
+        .AddClass("max", Max)
+        .AddClass("small-width", SmallWidth)
+        .AddClass("small-height", SmallHeight)
+        .AddClass("medium-space", MediumSpace)
         .ToString();
 }

@@ -290,8 +290,10 @@ directly inside the `header` or `footer` — a bar with several buttons, or a he
 `Color` comes from `IHaveColor` and `Fill` adds BeerCSS's `fill`; a custom bar starts with no colour
 class, while the built-in bar keeps its `primary-container` unless `Fill` or `Color` replaces it.
 
-`Padding` takes `Small` for BeerCSS's `small-padding` instead of `padding`, and headings take `Max`
-for BeerCSS's `max`. Both default to off, so existing markup stays the same.
+`Padding` takes `Small` for BeerCSS's `small-padding` and `Large` for `large-padding` instead of
+`padding`, `BackgroundImage` for a centred cover background, and headings take `Max` for BeerCSS's
+`max`. All default to off, so existing markup stays the same. `Image` takes `Rounding` for the side
+corner classes and `SmallWidth`/`SmallHeight` for the sizing helpers.
 
 ### Nav bars
 
@@ -434,12 +436,14 @@ can mount a fresh snackbar the next time it is shown. Its default is unchanged.
 ### Coverage
 
 The checklist below is checked against the `Pages/Home` story in the storybook. It rebuilds
-[beercss.com](https://www.beercss.com) from components only — the site's chrome (navigation rail,
-mobile bar and floating toolbar pill), hero, navigations, buttons, FABs and split buttons, badges,
-cards, chips, lists and expansions, progress, steppers, tabs, tooltips, fieldsets and fields, menu, the
-three dialogs, the snackbars, table, typography, colours, containers, utilities, grid and the
-two app bars — so anything the page needs that the wrappers cannot express shows up as hand-written
-BeerCSS markup in that story.
+[beercss.com](https://www.beercss.com) from components, following the site's section order: the
+site's chrome (navigation rail, mobile bar and floating toolbar pill), hero, navigations, buttons,
+FABs and split buttons, badges, cards, checkboxes, chips, lists and expansions, directions,
+layouts, media, pages, progress, radios, responsive helpers, scrolls, search, selects, shapes,
+sliders, spaces, steppers, switches, tables, tabs, textareas, tooltips, fieldsets and fields, menu,
+the three dialogs, the snackbars, typography, colours, containers, utilities, grid and the two app
+bars — so anything the page needs that the wrappers cannot express shows up as hand-written
+BeerCSS markup in that story, each case listed in the gallery README.
 
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
 `medium-height` wrapper is an `Align` with `Height="HeightSize.Medium"`, so neither the hero's
@@ -467,8 +471,13 @@ class. The hero's yellow band is `Align.Palette`, its size and offset are `Align
 and `Min`. The generated gallery stories use `Spacer.Max` with `Spacing="Space.Default"`,
 `Button.Active` and `ListItem.Active`, and keep only the exceptions listed in the
 [gallery README](BeerCss.Blazor.Stories/Stories/HomeGalleries/README.md): `span.max` in the drawer,
-`div.wrap` in Typography, `active` on the picked toolbar anchor, raw video and SVG cells, and
-`Table.ScrollCssClass` on the scrolling table. The colour swatches are `Padding` components
+`div.wrap` in Typography, `active` on the picked toolbar anchor, raw video and SVG cells, the
+layout card and blur/shadow hooks, grouped field rows, responsive breakpoint hooks, raw search and
+slider markup, and `Table.ScrollCssClass` on the scrolling table. The new gallery wrappers take
+`Checkbox.Size`/`Icon`, `Radio.Size`/`Icon`, `Image.Rounding`/`SmallWidth`/`SmallHeight`,
+`Padding.Large`/`BackgroundImage`, `Page` id/class attributes, `Slider.Inset`/`IndicatorBottom`,
+`Position.Color` and `Shape.Transparent`/`Max`/`SmallWidth`/`SmallHeight`/`MediumSpace`, so those
+classes come from wrappers and the gallery state needs only the documented exceptions. The colour swatches are `Padding` components
 with `Color`, `TextColor` and `Rounding`, so `primary-container` and `primary-text` are values
 there, not classes.
 The pill's GitHub mark is an `Icon` with a `Path` inside a `Button` with `Href`, so the shape is written

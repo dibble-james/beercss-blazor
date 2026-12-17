@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Image
+using BeerCss.Blazor.Common;
+
+public partial class Image : IHaveRounding
 {
 }

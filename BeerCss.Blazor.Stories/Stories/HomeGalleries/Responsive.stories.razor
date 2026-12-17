@@ -1,0 +1,35 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ResponsiveGalleryBase
+@attribute [Stories("Home Galleries/Responsive")]
+
+@*
+    beercss.com's Responsive gallery: the section heading with its code chip and the six circle
+    buttons that show only at their breakpoint. `Button` has no breakpoint parameters, so the
+    `s`, `m` and `l` visibility classes are passed as its class hook; they are listed in the gallery
+    README. The border and extra size are the wrapper's own parameters.
+*@
+
+<Stories TComponent="ResponsiveGallery">
+    <Story Name="Responsive">
+        <Template>
+            <div id="responsive">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Responsive</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Navigation>
+                    <Button class="s" Circle Extra><Icon>phone_android</Icon></Button>
+                    <Button class="m l" Border Circle Extra><Icon>phone_android</Icon></Button>
+                    <Button class="m" Circle Extra><Icon>tablet_android</Icon></Button>
+                    <Button class="s l" Border Circle Extra><Icon>tablet_android</Icon></Button>
+                    <Button class="l" Circle Extra><Icon>laptop_windows</Icon></Button>
+                    <Button class="s m" Border Circle Extra><Icon>laptop_windows</Icon></Button>
+                </Navigation>
+            </div>
+        </Template>
+    </Story>
+</Stories>

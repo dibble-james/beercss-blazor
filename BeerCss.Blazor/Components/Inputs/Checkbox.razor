@@ -16,8 +16,18 @@
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>BeerCSS's checkbox size helper, such as <c>small</c>, <c>large</c> or <c>extra</c>.</summary>
+    [Parameter]
+    public Size Size { get; set; } = Size.Medium;
+
+    /// <summary>Renders BeerCSS's <c>icon</c> checkbox, whose span holds the icons the box swaps.</summary>
+    [Parameter]
+    public bool Icon { get; set; }
+
     private CssBuilder LabelCssClass => new CssBuilder()
         .AddClass("checkbox")
+        .AddClass("icon", Icon)
+        .AddClass(Size.ToCssClass())
         .AddClass(CssClass)
         .AddClassFromAttributes(AdditionalAttributes);
 

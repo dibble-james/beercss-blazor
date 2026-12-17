@@ -8,12 +8,16 @@
     [Parameter]
     public bool IsActive { get; set; } = true;
 
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("page")
         .AddClass("active", IsActive)
-        .AddClass(Direction.ToCssClass());
+        .AddClass(Direction.ToCssClass())
+        .AddClassFromAttributes(AdditionalAttributes);
 }
 
-<div class="@CssClass">
+<div @attributes="AdditionalAttributes" class="@CssClass">
     @ChildContent
 </div>

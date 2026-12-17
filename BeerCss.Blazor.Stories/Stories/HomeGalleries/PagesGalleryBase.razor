@@ -1,0 +1,27 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    protected string _page = "default";
+
+    private const string DefaultPage = "default";
+    private const string LeftPage = "left";
+    private const string TopPage = "top";
+    private const string BottomPage = "bottom";
+    private const string RightPage = "right";
+
+    protected void SelectPage(string page) => _page = page;
+
+    protected void SelectDefault() => SelectPage(DefaultPage);
+    protected void SelectLeft() => SelectPage(LeftPage);
+    protected void SelectTop() => SelectPage(TopPage);
+    protected void SelectBottom() => SelectPage(BottomPage);
+    protected void SelectRight() => SelectPage(RightPage);
+
+    protected const string Lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum elementum ante sit amet risus accumsan, id luctus massa gravida. Morbi fermentum vehicula leo sed rhoncus. Donec sapien lacus, rhoncus ut turpis at, elementum laoreet est. Sed ut diam eget tellus dictum varius eget vel mi. Morbi mattis posuere turpis viverra pulvinar. Sed purus nibh, tempus et sem vel, egestas consectetur eros. Sed tempus neque est. Etiam vitae eros vitae risus suscipit accumsan sed sit amet ex. Quisque eget sodales augue. Nullam eget viverra nunc. In interdum aliquam egestas. Suspendisse ultricies ante euismod, aliquam nisl eu, sagittis libero. Quisque vel condimentum ligula.";
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-pages--docs";
+}

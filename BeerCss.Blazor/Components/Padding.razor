@@ -8,15 +8,50 @@
     [Parameter]
     public bool Small { get; set; }
 
+    /// <summary>Renders BeerCSS's <c>large-padding</c> instead of the default <c>padding</c>. Off by default.</summary>
+    [Parameter]
+    public bool Large { get; set; }
+
+    /// <summary>
+    /// Paints the box with a background image, centred and covering it, the way the Layouts gallery
+    /// paints its blurred and shadowed panels. Off by default.
+    /// </summary>
+    [Parameter]
+    public string? BackgroundImage { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
 
     private CssBuilder CssClass => new CssBuilder()
-        .AddClass("padding", !Small)
-        .AddClass("small-padding", Small)
+        .AddClass("padding", !Small && !Large)
+        .AddClass("small-padding", Small && !Large)
+        .AddClass("large-padding", Large)
         .AddClassFromAttributes(AdditionalAttributes);
+
+    private string? Style
+    {
+        get
+        {
+            var declarations = new List<string>(1);
+
+            if (AdditionalAttributes.TryGetValue("style", out var style)
+                && style?.ToString()?.Trim().TrimEnd(';') is { Length: > 0 } callerStyle)
+            {
+                declarations.Add(callerStyle);
+            }
+
+            if (BackgroundImage is not null)
+            {
+                declarations.Add($"background-image: url('{BackgroundImage}')");
+                declarations.Add("background-position: center");
+                declarations.Add("background-size: cover");
+            }
+
+            return declarations.Count == 0 ? null : string.Join("; ", declarations);
+        }
+    }
 }
 
-<div @attributes="AdditionalAttributes" class="@CssClass">
+<div @attributes="AdditionalAttributes" class="@CssClass" style="@Style">
     @ChildContent
 </div>

@@ -51,6 +51,86 @@
                 <Spacer Spacing="Space.Small" />
                 <Spacer Spacing="Space.Small" />
 
+                <AppBarsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <BadgesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ButtonsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <CardsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <CheckboxesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ChipsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ColorsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ContainersGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <DialogsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <DirectionsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <DividersGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ExpansionsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <FieldsetsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <GridsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <IconsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <InputsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <LayoutsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ListsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <MediaGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <MenusGallery />
+
+                <Spacer Spacing="Space.Large" />
+
                 <section id="navigations">
                     <H3 Scale="6" Alignment="HeadingAlignment.Middle">Navigations</H3>
                     <Navigation Align="HorizontalPosition.Right">
@@ -64,55 +144,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <ButtonsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <CardsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <ChipsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <BadgesGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <IconsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <FieldsetsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <InputsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <MenusGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <DialogsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <SnackbarsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <TablesGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <ListsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <ExpansionsGallery />
+                <PagesGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -120,11 +152,59 @@
 
                 <Spacer Spacing="Space.Large" />
 
+                <RadiosGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ResponsiveGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ScrollsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <SearchGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <SelectsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <ShapesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <SlidersGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <SnackbarsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <SpacesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
                 <SteppersGallery />
 
                 <Spacer Spacing="Space.Large" />
 
+                <SwitchesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <TablesGallery />
+
+                <Spacer Spacing="Space.Large" />
+
                 <TabsGallery />
+
+                <Spacer Spacing="Space.Large" />
+
+                <TextareasGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -136,17 +216,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <WavesAndRipplesGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <ColorsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <ContainersGallery />
-
-                <DividersGallery />
+                <TypographyGallery />
 
                 <Spacer Spacing="Space.Large" />
 
@@ -154,15 +224,7 @@
 
                 <Spacer Spacing="Space.Large" />
 
-                <TypographyGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <GridsGallery />
-
-                <Spacer Spacing="Space.Large" />
-
-                <AppBarsGallery />
+                <WavesAndRipplesGallery />
             </div>
         </SnackbarProvider>
     </DialogProvider>
@@ -193,33 +255,48 @@
     // the site's five destinations instead, which is why it is passed separately.
     private readonly (string Label, string Target)[] _sections =
     [
-        ("Navigations", "navigations"),
+        ("App bars", "app-bars"),
+        ("Badges", "badges"),
         ("Buttons", "buttons"),
         ("Cards", "cards"),
+        ("Checkboxes", "checkboxes"),
         ("Chips", "chips"),
-        ("Badges", "badges"),
-        ("Icons", "icons"),
-        ("Fieldsets", "fieldsets"),
-        ("Inputs", "inputs"),
-        ("Menus", "menus"),
-        ("Dialogs", "dialogs"),
-        ("Snackbars", "snackbars"),
-        ("Tables", "tables"),
-        ("Lists", "lists"),
-        ("Expansions", "expansions"),
-        ("Progress", "progress"),
-        ("Steppers", "steppers"),
-        ("Tabs", "tabs"),
-        ("Toolbars", "toolbars"),
-        ("Tooltips", "tooltips"),
-        ("Waves and ripples", "waves-and-ripples"),
         ("Colors", "colors"),
         ("Containers", "containers"),
+        ("Dialogs", "dialogs"),
+        ("Directions", "directions"),
         ("Dividers", "dividers"),
-        ("Utilities", "utilities"),
-        ("Typography", "typography"),
+        ("Expansions", "expansions"),
+        ("Fieldsets", "fieldsets"),
         ("Grids", "grids"),
-        ("App bars", "app-bars"),
+        ("Icons", "icons"),
+        ("Inputs", "inputs"),
+        ("Layouts", "layouts"),
+        ("Lists", "lists"),
+        ("Media", "media"),
+        ("Menus", "menus"),
+        ("Navigations", "navigations"),
+        ("Pages", "pages"),
+        ("Progress", "progress"),
+        ("Radios", "radios"),
+        ("Responsive", "responsive"),
+        ("Scrolls", "scrolls"),
+        ("Search", "search"),
+        ("Selects", "selects"),
+        ("Shapes", "shapes"),
+        ("Sliders", "sliders"),
+        ("Snackbars", "snackbars"),
+        ("Spaces", "spaces"),
+        ("Steppers", "steppers"),
+        ("Switches", "switches"),
+        ("Tables", "tables"),
+        ("Tabs", "tabs"),
+        ("Textareas", "textareas"),
+        ("Toolbars", "toolbars"),
+        ("Tooltips", "tooltips"),
+        ("Typography", "typography"),
+        ("Utilities", "utilities"),
+        ("Waves and ripples", "waves-and-ripples"),
     ];
 
     // The GitHub mark's outline, drawn by `Icon.Path`: one 24 × 24 path, written once here.

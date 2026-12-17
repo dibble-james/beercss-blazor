@@ -20,6 +20,14 @@
     [Parameter]
     public bool ShowIndicator { get; set; }
 
+    /// <summary>Puts the value indicator below the track instead of above it.</summary>
+    [Parameter]
+    public bool IndicatorBottom { get; set; }
+
+    /// <summary>The element inside the slider's inset span, such as an <see cref="Icon"/>.</summary>
+    [Parameter]
+    public RenderFragment? Inset { get; set; }
+
     [Parameter]
     public string? HelpText { get; set; }
 
@@ -58,10 +66,10 @@
 <div class="field middle-align">
     <label class="@RealCssClass">
         @RenderInput()
-        <span></span>
+        <span>@Inset</span>
         @if (ShowIndicator)
         {
-            <div class="tooltip"></div>
+            <div class="tooltip @(IndicatorBottom ? "bottom" : null)"></div>
         }
     </label>
     @if (!(EditContext?.IsValid(this.FieldIdentifier) ?? true))
