@@ -42,18 +42,19 @@ in the root README.
 
 The copy is a text copy, and the generator does not parse Razor or check the story. It copies the
 lines between the `<Template>` and `</Template>` line pair and the story's `@using` and `@inherits`
-lines. It ignores `@code` blocks and Razor comments.
+lines. It does not read `@code` blocks.
 
-- The `<Template>` and `</Template>` tags must sit alone on their own lines. If the generator finds
-  no such pair, it writes no component for that story, so `HomeDemo`'s `<Section>Gallery />`
-  reference fails to compile.
+- The `<Template>` and `</Template>` tags must sit alone on their own lines. The generator takes
+  the first `<Template>` line and the first `</Template>` line after it. If it finds no such pair,
+  it writes no component for that story, so `HomeDemo`'s `<Section>Gallery />` reference fails to
+  compile.
 - `@code` is not copied. State that the markup reads belongs in `<Section>GalleryBase`, which both
   the story and its generated page component inherit.
 - Only the story's `@using` and `@inherits` lines are copied, so the page component gets the same
   usings and base class as the story.
 - The page copy has no story arguments. Do not read `context.*` inside a `<Template>`.
-- A Razor comment that contains a standalone `<Template>` or `</Template>` line would be taken as a
-  marker.
+- Because the copy is line-based, a standalone `<Template>` or `</Template>` line, or an `@using`
+  or `@inherits` line, inside a Razor comment is treated as real.
 - A section that needs a parameter the library does not have waits for its gap issue. Do not
   hand-write a BeerCSS class to get around the gap unless it is added to the allowed exceptions
   table above.

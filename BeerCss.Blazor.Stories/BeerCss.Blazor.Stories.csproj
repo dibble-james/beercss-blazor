@@ -42,23 +42,17 @@
       <Using Namespace="System.IO" />
       <Using Namespace="System.Text" />
       <Code Type="Fragment" Language="cs"><![CDATA[
-        var outDir = new DirectoryInfo(OutputDir);
-
-        if (outDir.Exists)
+        if (Directory.Exists(OutputDir))
         {
-            foreach (var stale in outDir.GetFiles("*.razor"))
-            {
-                stale.Delete();
-            }
-        }
-        else
-        {
-            outDir.Create();
+            Directory.Delete(OutputDir, true);
         }
 
-        foreach (var story in new DirectoryInfo(StoriesDir).GetFiles("*.stories.razor"))
+        Directory.CreateDirectory(OutputDir);
+
+        foreach (var path in Directory.GetFiles(StoriesDir, "*.stories.razor"))
         {
-            var lines = File.ReadAllLines(story.FullName);
+            var story = Path.GetFileName(path);
+            var lines = File.ReadAllLines(path);
 
             var open = Array.FindIndex(lines, line => line.Trim() == "<Template>");
             var close = open < 0
@@ -69,7 +63,7 @@
             // fail to compile at its <Story>Gallery reference, so an empty section cannot slip by.
             if (open < 0 || close < 0)
             {
-                Log.LogMessage(MessageImportance.High, "Skipped {0}: no <Template> ... </Template> line pair.", story.Name);
+                Log.LogMessage(MessageImportance.High, "Skipped {0}: no <Template> ... </Template> line pair.", story);
                 continue;
             }
 
@@ -91,10 +85,10 @@
                 source.AppendLine(lines[i]);
             }
 
-            var name = story.Name.Substring(0, story.Name.Length - ".stories.razor".Length);
-            var path = Path.Combine(outDir.FullName, name + "Gallery.razor");
-            File.WriteAllText(path, source.ToString());
-            Log.LogMessage(MessageImportance.Low, "Generated {0} from {1}.", path, story.Name);
+            var name = story.Substring(0, story.Length - ".stories.razor".Length);
+            var target = Path.Combine(OutputDir, name + "Gallery.razor");
+            File.WriteAllText(target, source.ToString());
+            Log.LogMessage(MessageImportance.Low, "Generated {0} from {1}.", target, story);
         }
       ]]></Code>
     </Task>
