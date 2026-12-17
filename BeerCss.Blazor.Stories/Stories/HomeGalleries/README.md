@@ -9,10 +9,14 @@ and the story's **Show code** prints it.
 
 - One file per section: `Stories/HomeGalleries/<Section>.stories.razor`, with kind
   `Home Galleries/<Section>`.
-- The section markup sits in the single `<Template>` of the single `<Story>`.
-- The state the markup uses (the picked variant, the docs link) sits in that story's `@code` block.
-- The build copies the `<Template>` body and every `@code` block into
-  `BeerCss.Blazor.Stories.Generated.<Section>Gallery`. `HomeDemo` renders `<Section>Gallery />`.
+- The section markup sits in the single `<Template>` of the single `<Story>`. The `<Template>` and
+  `</Template>` tags each sit alone on their own line.
+- The state the markup uses (the picked variant, the docs link) sits in
+  `<Section>GalleryBase.razor` beside the story, in namespace
+  `BeerCss.Blazor.Stories.HomeGalleries`. The story adds `@inherits <Section>GalleryBase`.
+- The build copies the lines between `<Template>` and `</Template>`, plus the story's `@using`
+  and `@inherits` lines, into `BeerCss.Blazor.Stories.Generated.<Section>Gallery`. `HomeDemo`
+  renders `<Section>Gallery />`.
 - The heading's chip links to the section's docs page:
   `/?path=/docs/home-galleries-<section>--docs`, with `target="_top"` so the link leaves the canvas.
 - The markup is real markup. A class the library defines comes from a wrapper, never from a
@@ -36,24 +40,20 @@ in the root README.
 
 ## Limits
 
-The copy is a text copy, and the generator does not parse Razor. It counts tags and skips over
-strings and comments. These rules are checked at build time, and a story that breaks one fails the
-build with a `BCG` error that names the file:
+The copy is a text copy, and the generator does not parse Razor or check the story. It copies the
+lines between the `<Template>` and `</Template>` line pair and the story's `@using` and `@inherits`
+lines. It ignores `@code` blocks and Razor comments.
 
-| Code | Rule |
-| --- | --- |
-| BCG001 | Exactly one `<Template>` and one `</Template>`. |
-| BCG002 | The `<Template>` is not empty. |
-| BCG003 | The template does not read `context.*`. The page copy has no story arguments. |
-| BCG004 | Every `@code` block is closed. Braces inside strings, character literals and comments do not count. |
-| BCG005 | The file has a `[Stories]` attribute and a `<Stories>` element. |
-
-Other limits to know:
-
-- The template and its `@code` copy into a plain component. A story parameter that the template
-  reads without a default reaches the page copy as its default value, so give each one a default.
-- Razor comments (`@* … *@`) are removed before the template is found, so a comment may name
-  `<Template>` or `@code`.
+- The `<Template>` and `</Template>` tags must sit alone on their own lines. If the generator finds
+  no such pair, it writes no component for that story, so `HomeDemo`'s `<Section>Gallery />`
+  reference fails to compile.
+- `@code` is not copied. State that the markup reads belongs in `<Section>GalleryBase`, which both
+  the story and its generated page component inherit.
+- Only the story's `@using` and `@inherits` lines are copied, so the page component gets the same
+  usings and base class as the story.
+- The page copy has no story arguments. Do not read `context.*` inside a `<Template>`.
+- A Razor comment that contains a standalone `<Template>` or `</Template>` line would be taken as a
+  marker.
 - A section that needs a parameter the library does not have waits for its gap issue. Do not
   hand-write a BeerCSS class to get around the gap unless it is added to the allowed exceptions
   table above.

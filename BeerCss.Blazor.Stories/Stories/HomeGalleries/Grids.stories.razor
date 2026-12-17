@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits GridsGalleryBase
 @attribute [Stories("Home Galleries/Grids")]
 
 @*
@@ -65,25 +66,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _spacing = "small-space";
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-grids--docs";
-
-    /// <summary>
-    /// The site's checked `small-space` radio leaves the grid without a spacing class, which is
-    /// <see cref="Space.Default"/> on <see cref="Grid"/>.
-    /// </summary>
-    private Space GridSpacing => _spacing switch
-    {
-        "no-space" => Space.None,
-        "medium-space" => Space.Medium,
-        "large-space" => Space.Large,
-        _ => Space.Default,
-    };
-}

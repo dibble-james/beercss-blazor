@@ -2,6 +2,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits ButtonsGalleryBase
 @attribute [Stories("Home Galleries/Buttons")]
 
 @*
@@ -571,83 +572,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _color = "default";
-    private string _direction = "horizontal";
-    private string _size = "medium";
-    private string _elevation = "no-elevate";
-
-    private string _responsiveColor = "default";
-    private string _responsiveDirection = "horizontal";
-    private string _responsiveSize = "medium";
-    private string _responsiveElevation = "no-elevate";
-
-    private string _fabColor = "default";
-    private string _fabSize = "extra";
-    private string _fabElevation = "no-elevate";
-
-    private string _extendedColor = "default";
-    private string _extendedElevation = "no-elevate";
-
-    private string _iconSize = "medium";
-
-    private string _groupColor = "default";
-    private string _groupSize = "medium";
-
-    private string _splitSize = "medium";
-
-    /// <summary>
-    /// The three items of each FABs menu, which the site draws as a filled icon button each.
-    /// `MenuItem` names the label, not an icon, so these are the labels it can draw.
-    /// </summary>
-    private readonly List<MenuItem> _fabMenuItems =
-    [
-        new ActionMenuItem("Search", () => { }),
-        new ActionMenuItem("Home", () => { }),
-        new ActionMenuItem("About us", () => { }),
-    ];
-
-    /// <summary>
-    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-buttons--docs";
-
-    private bool IsFill => _color == "fill";
-
-    private static Color ToColor(string value) => value switch
-    {
-        "primary" => Color.Primary,
-        "secondary" => Color.Secondary,
-        "tertiary" => Color.Tertiary,
-        _ => Color.Default,
-    };
-
-    private static Size ToSize(string value) => value switch
-    {
-        "small" => Size.Small,
-        "large" => Size.Large,
-        "extra" => Size.Extra,
-        _ => Size.Medium,
-    };
-
-    private static Orientation ToDirection(string value) =>
-        value == "vertical" ? Orientation.Vertical : Orientation.Horizontal;
-
-    private static Elevation ToElevation(string value) => value switch
-    {
-        "small-elevate" => Elevation.SmallElevate,
-        "medium-elevate" => Elevation.MediumElevate,
-        "large-elevate" => Elevation.LargeElevate,
-        _ => Elevation.NoElevate,
-    };
-
-    /// <summary>
-    /// The two halves of a split button: the action, and the plain button the site puts beside it.
-    /// `Split` names its second slot `Menu`, so a button goes there.
-    /// </summary>
-    private RenderFragment _splitButton => @<Button Unstyled Rounding="Rounding.LeftRound" Size="@ToSize(_splitSize)"><Icon>add_circle</Icon><span>Button</span></Button>;
-
-    private RenderFragment _splitMenu => @<Button Unstyled Rounding="Rounding.RightRound" Square Size="@ToSize(_splitSize)"><Icon>keyboard_arrow_down</Icon></Button>;
-}

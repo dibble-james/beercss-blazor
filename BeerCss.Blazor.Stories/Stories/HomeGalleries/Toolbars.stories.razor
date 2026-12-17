@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits ToolbarsGalleryBase
 @attribute [Stories("Home Galleries/Toolbars")]
 
 @*
@@ -110,35 +111,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _color = "default";
-    private string _direction = "horizontal";
-    private string _elevation = "no-elevate";
-
-    /// <summary>
-    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-toolbars--docs";
-
-    private Color BarColor => _color switch
-    {
-        "primary" => Color.PrimaryContainer,
-        "secondary" => Color.SecondaryContainer,
-        "tertiary" => Color.TertiaryContainer,
-        _ => Color.Default,
-    };
-
-    private Orientation BarDirection => _direction == "vertical"
-        ? Orientation.Vertical
-        : Orientation.Horizontal;
-
-    private Elevation BarElevation => _elevation switch
-    {
-        "small-elevate" => Elevation.SmallElevate,
-        "medium-elevate" => Elevation.MediumElevate,
-        "large-elevate" => Elevation.LargeElevate,
-        _ => Elevation.NoElevate,
-    };
-}

@@ -1,0 +1,31 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+
+@code {
+    protected string _align = "default";
+    protected string _direction = "horizontal";
+    protected string _size = "max";
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-tabs--docs";
+
+    /// <summary>
+    /// The strip's place. The site's `default` spreads the links across the strip, which is what an
+    /// unset alignment does, so that choice passes no value.
+    /// </summary>
+    protected HorizontalPosition? StripAlign => _align switch
+    {
+        "left-align" => HorizontalPosition.Left,
+        "center-align" => HorizontalPosition.Center,
+        "right-align" => HorizontalPosition.Right,
+        _ => null,
+    };
+
+    protected Orientation StripDirection => _direction == "vertical"
+        ? Orientation.Vertical
+        : Orientation.Horizontal;
+}

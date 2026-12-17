@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits ChipsGalleryBase
 @attribute [Stories("Home Galleries/Chips")]
 
 @*
@@ -98,29 +99,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _size = "small";
-    private string _elevation = "no-elevate";
-    private string _direction = "horizontal";
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-chips--docs";
-
-    private Size ChipSize => _size == "large" ? Size.Large : Size.Medium;
-
-    private bool IsMedium => _size == "medium";
-
-    private Orientation ChipDirection => _direction == "vertical" ? Orientation.Vertical : Orientation.Horizontal;
-
-    private Elevation ChipElevation => _elevation switch
-    {
-        "small-elevate" => Elevation.SmallElevate,
-        "medium-elevate" => Elevation.MediumElevate,
-        "large-elevate" => Elevation.LargeElevate,
-        _ => Elevation.NoElevate,
-    };
-}

@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits TooltipsGalleryBase
 @attribute [Stories("Home Galleries/Tooltips")]
 
 @*
@@ -77,21 +78,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _space = "small-space";
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-tooltips--docs";
-
-    private Space TooltipSpace => _space switch
-    {
-        "no-space" => Space.None,
-        "medium-space" => Space.Medium,
-        "large-space" => Space.Large,
-        _ => Space.Default,
-    };
-}

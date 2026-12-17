@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits TabsGalleryBase
 @attribute [Stories("Home Galleries/Tabs")]
 
 @*
@@ -97,31 +98,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _align = "default";
-    private string _direction = "horizontal";
-    private string _size = "max";
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-tabs--docs";
-
-    /// <summary>
-    /// The strip's place. The site's `default` spreads the links across the strip, which is what an
-    /// unset alignment does, so that choice passes no value.
-    /// </summary>
-    private HorizontalPosition? StripAlign => _align switch
-    {
-        "left-align" => HorizontalPosition.Left,
-        "center-align" => HorizontalPosition.Center,
-        "right-align" => HorizontalPosition.Right,
-        _ => null,
-    };
-
-    private Orientation StripDirection => _direction == "vertical"
-        ? Orientation.Vertical
-        : Orientation.Horizontal;
-}

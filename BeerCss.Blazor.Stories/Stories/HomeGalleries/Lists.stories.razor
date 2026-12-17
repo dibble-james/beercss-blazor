@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits ListsGalleryBase
 @attribute [Stories("Home Galleries/Lists")]
 
 @*
@@ -237,26 +238,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private bool _border = true;
-    private string _spacing = "small-space";
-
-    /// <summary>
-    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-lists--docs";
-
-    /// <summary>
-    /// The site's `updateSpace` leaves `small-space` with no class, the list's own row height, and
-    /// adds `no-space`, `medium-space` or `large-space` for the others.
-    /// </summary>
-    private Space ListSpacing => _spacing switch
-    {
-        "no-space" => Space.None,
-        "medium-space" => Space.Medium,
-        "large-space" => Space.Large,
-        _ => Space.Default,
-    };
-}

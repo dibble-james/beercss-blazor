@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits TypographyGalleryBase
 @attribute [Stories("Home Galleries/Typography")]
 
 @*
@@ -133,31 +134,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _displaySize = "medium";
-    private string _lineChoice = "small-line";
-
-    /// <summary>
-    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-typography--docs";
-
-    private const string PreLines = "First line.\nSecond line.\nThird line.";
-
-    private const string ConsoleSample = "// This logs a message to the console\nconsole.log('Hello, world!')";
-
-    private bool IsSmall => _displaySize == "small";
-    private bool IsLarge => _displaySize == "large";
-
-    private LineHeight SpacingLine => _lineChoice switch
-    {
-        "no-line" => LineHeight.NoLine,
-        "tiny-line" => LineHeight.Tiny,
-        "medium-line" => LineHeight.Medium,
-        "large-line" => LineHeight.Large,
-        "extra-line" => LineHeight.Extra,
-        _ => LineHeight.Default,
-    };
-}

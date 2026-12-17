@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits SteppersGalleryBase
 @attribute [Stories("Home Galleries/Steppers")]
 
 @*
@@ -55,38 +56,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private readonly Stepper.Step[] _plainSteps =
-    [
-        new(1, null, false, true),
-        new(2, null, false, false),
-        new(3, null, true, false),
-    ];
-
-    private readonly Stepper.Step[] _steps =
-    [
-        new(1, "Previous", false, true),
-        new(2, "Current", false, false),
-        new(3, "Next", true, false),
-    ];
-
-    private string _color = "default";
-
-    private bool Fill => _color == "fill";
-
-    private Color StepColor => _color switch
-    {
-        "secondary" => Color.Secondary,
-        "tertiary" => Color.Tertiary,
-        _ => Color.Default,
-    };
-
-    private void StepSelected(Stepper.Step step) { }
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-steppers--docs";
-}

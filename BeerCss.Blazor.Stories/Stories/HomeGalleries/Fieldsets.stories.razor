@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits FieldsetsGalleryBase
 @attribute [Stories("Home Galleries/Fieldsets")]
 
 @*
@@ -112,31 +113,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private bool _check1;
-    private bool _check2;
-    private bool _check3;
-    private bool _verticalCheck1;
-    private bool _verticalCheck2;
-    private bool _verticalCheck3;
-    private string _radio = "";
-    private string _verticalRadio = "";
-    private string? _input;
-    private string _select = "Item 1";
-    private string? _textarea;
-    private string? _rowInput;
-    private string _rowSelect = "Item 1";
-    private EditContext? _editContext;
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-fieldsets--docs";
-
-    protected override void OnInitialized()
-    {
-        _editContext = new EditContext(this);
-    }
-}

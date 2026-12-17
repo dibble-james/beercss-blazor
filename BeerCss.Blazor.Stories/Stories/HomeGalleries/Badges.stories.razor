@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits BadgesGalleryBase
 @attribute [Stories("Home Galleries/Badges")]
 
 @*
@@ -88,30 +89,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _color = "default";
-    private string _position = "default";
-
-    /// <summary>
-    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-badges--docs";
-
-    private (Color Fill, Color Border, TextColor Text) BadgeColours => _color switch
-    {
-        "primary" => (Color.Primary, Color.PrimaryBorder, TextColor.Primary),
-        "secondary" => (Color.Secondary, Color.SecondaryBorder, TextColor.Secondary),
-        "tertiary" => (Color.Tertiary, Color.TertiaryBorder, TextColor.Tertiary),
-        _ => (Color.Default, Color.Default, TextColor.Default),
-    };
-
-    private BadgePosition BadgeCorner => _position switch
-    {
-        "top left" => BadgePosition.TopLeft,
-        "bottom left" => BadgePosition.BottomLeft,
-        "bottom right" => BadgePosition.BottomRight,
-        _ => BadgePosition.Default,
-    };
-}

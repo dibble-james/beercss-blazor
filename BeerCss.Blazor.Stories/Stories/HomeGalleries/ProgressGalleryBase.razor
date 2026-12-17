@@ -1,0 +1,23 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+
+@code {
+    protected string _percent = "30";
+    protected string _color = "default";
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-progress--docs";
+
+    protected int Percentage => int.Parse(_percent);
+
+    protected TextColor ProgressColor => _color switch
+    {
+        "light-green" => TextColor.LightGreen,
+        "orange" => TextColor.Orange,
+        _ => TextColor.Default,
+    };
+}

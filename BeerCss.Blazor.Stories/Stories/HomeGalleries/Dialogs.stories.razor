@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Dialogs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits DialogsGalleryBase
 @attribute [Stories("Home Galleries/Dialogs")]
 
 @*
@@ -171,21 +172,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private bool _defaultOpen;
-    private bool _modalOpen;
-    private bool _customOverlayOpen;
-    private bool _leftOpen;
-    private bool _rightOpen;
-    private bool _topOpen;
-    private bool _bottomOpen;
-    private bool _fullScreenOpen;
-    private bool _navigationListOpen;
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-dialogs--docs";
-}

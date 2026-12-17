@@ -1,6 +1,7 @@
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits MenusGalleryBase
 @attribute [Stories("Home Galleries/Menus")]
 
 @*
@@ -279,25 +280,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    private string _color = "default";
-
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-menus--docs";
-
-    /// <summary>
-    /// The site's `updateColorTheme` paints each popup with the picked theme's container class, and
-    /// leaves the grouped popups alone.
-    /// </summary>
-    private Color PopupColor => _color switch
-    {
-        "primary" => Color.PrimaryContainer,
-        "secondary" => Color.SecondaryContainer,
-        "tertiary" => Color.TertiaryContainer,
-        _ => Color.Default,
-    };
-}

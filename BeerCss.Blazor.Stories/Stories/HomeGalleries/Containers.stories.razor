@@ -1,5 +1,6 @@
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
+@inherits ContainersGalleryBase
 @attribute [Stories("Home Galleries/Containers")]
 
 @*
@@ -70,11 +71,3 @@
         </Template>
     </Story>
 </Stories>
-
-@code {
-    /// <summary>
-    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
-    /// in an iframe, so the chip targets the top window rather than the frame.
-    /// </summary>
-    private const string DocsHref = "/?path=/docs/home-galleries-containers--docs";
-}
