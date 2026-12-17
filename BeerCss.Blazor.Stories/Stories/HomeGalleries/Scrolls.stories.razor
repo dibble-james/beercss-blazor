@@ -1,0 +1,123 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ScrollsGalleryBase
+@attribute [Stories("Home Galleries/Scrolls")]
+
+@*
+    beercss.com's Scrolls gallery: the section heading with its code chip, then three horizontal
+    `Scroll` strips — chips, images and cards — each under its own middle-aligned heading.
+
+    The chip and card strips use `Chip`, `Image` and `Card` wrappers. The image cells take
+    `Image.SmallWidth` and `Image.SmallHeight`; the cards use `Card`'s class hook for the site's
+    `small-width`, the same exception the Scroll component story uses, and it is listed in the
+    gallery README.
+*@
+
+<Stories TComponent="ScrollsGallery">
+    <Story Name="Scrolls">
+        <Template>
+            <div id="scrolls">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Scrolls</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" Alignment="HeadingAlignment.Middle"><span>Chips</span></H5>
+
+                <Scroll>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip Fill>Selected</Chip>
+                    <Chip Fill>Selected</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip Fill>Selected</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                    <Chip>Suggestion</Chip>
+                </Scroll>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" Alignment="HeadingAlignment.Middle"><span>Images</span></H5>
+
+                <Scroll Row>
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                    <Image Src="/favicon.png" Alt="" SmallWidth SmallHeight />
+                </Scroll>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" Alignment="HeadingAlignment.Middle"><span>Cards</span></H5>
+
+                <Scroll Row>
+                    <Card Border class="small-width">
+                        <Title>Title 1</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 2</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 3</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 4</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 5</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 6</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 7</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 8</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 9</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                    <Card Border class="small-width">
+                        <Title>Title 10</Title>
+                        <Content><p>Some text here</p><Spacer Spacing="Space.Small" /></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+                </Scroll>
+            </div>
+        </Template>
+    </Story>
+</Stories>

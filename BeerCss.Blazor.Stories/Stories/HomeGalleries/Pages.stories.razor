@@ -1,0 +1,60 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits PagesGalleryBase
+@attribute [Stories("Home Galleries/Pages")]
+
+@*
+    beercss.com's Pages gallery: the section heading with its code chip, five buttons and the five
+    `Page` wrappers — the default and the left, top, bottom and right drawer positions. Clicking a
+    button makes that page active, the same state the site's `updatePage` toggles.
+*@
+
+<Stories TComponent="PagesGallery">
+    <Story Name="Pages">
+        <Template>
+            <div id="pages">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Pages</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Navigation>
+                    <Button @onclick='() => SelectPage("default")'>Default</Button>
+                    <Button @onclick='() => SelectPage("left")'>Left</Button>
+                    <Button @onclick='() => SelectPage("top")'>Top</Button>
+                    <Button @onclick='() => SelectPage("bottom")'>Bottom</Button>
+                    <Button @onclick='() => SelectPage("right")'>Right</Button>
+                </Navigation>
+
+                <Spacer Spacing="Space.Small" />
+
+                <Page id="page" IsActive="@(_page == "default")">
+                    <H5 aria-hidden="true">Default</H5>
+                    <p>@Lorem</p>
+                </Page>
+
+                <Page id="page-left" Direction="Direction.Left" IsActive="@(_page == "left")">
+                    <H5 aria-hidden="true">Left</H5>
+                    <p>@Lorem</p>
+                </Page>
+
+                <Page id="page-top" Direction="Direction.Top" IsActive="@(_page == "top")">
+                    <H5 aria-hidden="true">Top</H5>
+                    <p>@Lorem</p>
+                </Page>
+
+                <Page id="page-bottom" Direction="Direction.Bottom" IsActive="@(_page == "bottom")">
+                    <H5 aria-hidden="true">Bottom</H5>
+                    <p>@Lorem</p>
+                </Page>
+
+                <Page id="page-right" Direction="Direction.Right" IsActive="@(_page == "right")">
+                    <H5 aria-hidden="true">Right</H5>
+                    <p>@Lorem</p>
+                </Page>
+            </div>
+        </Template>
+    </Story>
+</Stories>

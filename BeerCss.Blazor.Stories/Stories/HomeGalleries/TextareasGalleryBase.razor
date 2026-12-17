@@ -1,0 +1,36 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    protected bool _border = true;
+    protected bool _round;
+    protected bool _fill;
+    protected string _size = "medium";
+    protected string? _value;
+    protected string? _error;
+    protected string? _labelError;
+    protected EditContext? _editContext;
+
+    protected Size FieldSize => _size switch
+    {
+        "small" => Size.Small,
+        "large" => Size.Large,
+        "extra" => Size.Extra,
+        _ => Size.Medium,
+    };
+
+    protected Rounding FieldRounding => _round ? Rounding.Round : Rounding.Default;
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-textareas--docs";
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(this);
+        var messageStore = new ValidationMessageStore(_editContext);
+        messageStore.Add(() => _error!, "Error text");
+        messageStore.Add(() => _labelError!, "Error text");
+    }
+}
