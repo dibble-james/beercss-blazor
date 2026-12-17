@@ -22,6 +22,54 @@ export interface Capture {
 export const defaultViewport = { width: 1280, height: 800 };
 
 /**
+ * The kinds captured full-page as well as at the fold: Pages/Home and every Home Galleries section.
+ */
+const fullPageKinds = new Set<string>([
+  'Pages/Home',
+  'Home Galleries/App bars',
+  'Home Galleries/Badges',
+  'Home Galleries/Buttons',
+  'Home Galleries/Cards',
+  'Home Galleries/Checkboxes',
+  'Home Galleries/Chips',
+  'Home Galleries/Colors',
+  'Home Galleries/Containers',
+  'Home Galleries/Dialogs',
+  'Home Galleries/Directions',
+  'Home Galleries/Dividers',
+  'Home Galleries/Expansions',
+  'Home Galleries/Fieldsets',
+  'Home Galleries/Grids',
+  'Home Galleries/Icons',
+  'Home Galleries/Inputs',
+  'Home Galleries/Layouts',
+  'Home Galleries/Lists',
+  'Home Galleries/Media',
+  'Home Galleries/Menus',
+  'Home Galleries/Pages',
+  'Home Galleries/Progress',
+  'Home Galleries/Radios',
+  'Home Galleries/Responsive',
+  'Home Galleries/Scrolls',
+  'Home Galleries/Search',
+  'Home Galleries/Selects',
+  'Home Galleries/Shapes',
+  'Home Galleries/Sliders',
+  'Home Galleries/Snackbars',
+  'Home Galleries/Spaces',
+  'Home Galleries/Steppers',
+  'Home Galleries/Switches',
+  'Home Galleries/Tables',
+  'Home Galleries/Tabs',
+  'Home Galleries/Textareas',
+  'Home Galleries/Toolbars',
+  'Home Galleries/Tooltips',
+  'Home Galleries/Typography',
+  'Home Galleries/Utilities',
+  'Home Galleries/Waves and ripples',
+]);
+
+/**
  * The capture matrix. The first profile is canonical: every story is captured that way and its
  * baseline is named after the story alone, which is the name the committed baselines already have.
  *
@@ -40,14 +88,14 @@ export const captures: readonly Capture[] = [
     kinds: new Set<string>(['Components/Inputs/Text']),
   },
   {
-    // The whole scrollable page, for a story that is a page rather than a component. The canonical
-    // capture of such a story is its fold, which is what a reviewer compares with the site's; this
-    // one is everything below it, because a section that falls off the fold would otherwise be
-    // captured by nothing.
+    // The whole scrollable page, for a story that is a page or gallery section rather than a
+    // component. The canonical capture of such a story is its fold, which is what a reviewer compares
+    // with the site's; this one is everything below it, so a section that falls off the fold is
+    // captured and the side-by-side proof has the whole section.
     id: 'full',
     viewport: defaultViewport,
     fullPage: true,
-    kinds: new Set<string>(['Pages/Home', 'Home Galleries/Dividers']),
+    kinds: fullPageKinds,
   },
   {
     // Every story, in the other mode. Unlike the viewport axis the palette reaches each component
@@ -58,13 +106,13 @@ export const captures: readonly Capture[] = [
     mode: 'dark',
   },
   {
-    // The full page in dark too: on a page story the sections below the fold are half of what is
-    // being reviewed, and the `dark` profile above only reaches the first viewport.
+    // The full page in dark too: on a page or gallery story the sections below the fold are half of
+    // what is being reviewed, and the `dark` profile above only reaches the first viewport.
     id: 'full-dark',
     viewport: defaultViewport,
     fullPage: true,
     mode: 'dark',
-    kinds: new Set<string>(['Pages/Home', 'Home Galleries/Dividers']),
+    kinds: fullPageKinds,
   },
 ];
 
