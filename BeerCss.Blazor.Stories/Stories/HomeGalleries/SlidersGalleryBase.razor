@@ -25,17 +25,15 @@
     protected int _sliderInset3 = 25;
     protected int _sliderField = 25;
     protected int _sliderError = 25;
-    protected int _sliderCustomHorizontal = 30;
-    protected int _sliderCustomVertical = 30;
-
     protected EditContext? _sliderErrorContext;
 
     protected static Size SliderSize(string size) => size switch
     {
         "small" => Size.Small,
+        "medium" => Size.Medium,
         "large" => Size.Large,
         "extra" => Size.Extra,
-        _ => Size.Medium,
+        _ => Size.Tiny,
     };
 
     protected static Orientation SliderOrientation(string direction) =>

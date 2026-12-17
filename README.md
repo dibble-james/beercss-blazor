@@ -231,7 +231,7 @@ Corner rounding on badges, buttons, cards, chips, list items, menus, navigations
 
 Elevation on buttons, chips, menus and toolbars is an `Elevation` value — `SmallElevate`, `MediumElevate`, `LargeElevate` — from `IHaveElevation`, and `Elevation.NoElevate` adds no class.
 
-Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class. `Slider` defaults to `Size.Tiny`, so it stays the thin track without a class. A chip's base size is the 2rem small one, so `Chip.Medium` adds the `medium` class the size helper cannot name, `Chip.Circle` adds `circle` for the round icon chip, and `Chip.Direction` is an `Orientation` whose `Vertical` adds `vertical` for an icon over the label.
+Size on buttons, chips, icons, menus, navigations and the nine inputs is a `Size` value — `Tiny`, `Small`, `Medium`, `Large`, `Extra` — from `IHaveSize`, and `Size.Medium` adds no class except where the base element has its own size, as on `Image` and `Shape`. `Slider` defaults to `Size.Tiny`, so it stays the thin 1rem track; `Slider.Medium` adds the `medium` class for its 2.5rem track, which the size helper cannot name. A chip's base size is the 2rem small one, so `Chip.Medium` adds the `medium` class the size helper cannot name, `Chip.Circle` adds `circle` for the round icon chip, and `Chip.Direction` is an `Orientation` whose `Vertical` adds `vertical` for an icon over the label.
 
 `TextColor` on badges, icons, positions and progress bars is a `TextColor` value — `Black`, `White`,
 `Primary`, `Secondary`, `Tertiary`, `Error`, `InversePrimary` — from `IHaveTextColor`, and `TextColor.Default` adds no class. It also names the nineteen palette hues, `Amber` through `Yellow`, which paint the hue's text class: `TextColor.LightGreen` renders `light-green-text`. That is how BeerCSS's own galleries tint an icon or a progress bar, so those colours are values and not raw classes.
@@ -324,8 +324,10 @@ where a page's `id` belongs.
 `Shape` adds its class by rewriting the one literal element you put inside it:
 
 ```razor
-<Shape ShapeType="@ShapeTypes.Puffy"><div class="medium"></div></Shape>
+<Shape ShapeType="@ShapeTypes.Puffy" Size="Size.Medium"><div></div></Shape>
 ```
+
+`Size` is nullable: unset adds no size class (the bare 3.5rem shape), while `Small`, `Medium`, `Large` and `Extra` add their matching classes, including `medium` for the 4.5rem shape. `Transparent`, `Max`, `SmallWidth`, `SmallHeight` and `MediumSpace` add their matching classes; all default off.
 
 The element has to arrive as markup, because there is nothing else to rewrite: a child component is a
 frame with no markup of its own, and an element built with `OpenElement` is element frames rather than
@@ -475,8 +477,8 @@ and `Min`. The generated gallery stories use `Spacer.Max` with `Spacing="Space.D
 layout card and blur/shadow hooks, grouped field rows, responsive breakpoint hooks, raw search and
 slider markup, and `Table.ScrollCssClass` on the scrolling table. The new gallery wrappers take
 `Checkbox.Size`/`Icon`, `Radio.Size`/`Icon`, `Image.Rounding`/`SmallWidth`/`SmallHeight`,
-`Padding.Large`/`BackgroundImage`, `Page` id/class attributes, `Slider.Inset`/`IndicatorBottom`,
-`Position.Color` and `Shape.Transparent`/`Max`/`SmallWidth`/`SmallHeight`/`MediumSpace`, so those
+`Padding.Large`/`BackgroundImage`, `Page` id/class attributes, `Slider.Inset`/`IndicatorBottom`/`Medium`,
+`Position.Color` and `Shape.Size`/`Transparent`/`Max`/`SmallWidth`/`SmallHeight`/`MediumSpace`, so those
 classes come from wrappers and the gallery state needs only the documented exceptions. The colour swatches are `Padding` components
 with `Color`, `TextColor` and `Rounding`, so `primary-container` and `primary-text` are values
 there, not classes.

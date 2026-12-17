@@ -4,9 +4,9 @@
 @attribute [Stories("Home Galleries/Search")]
 
 @*
-    beercss.com's Search gallery: the section heading with its code chip and the compact and
-    fullscreen search demos, each with an inline search field, a circle search button and the
-    history menu that opens from them.
+    beercss.com's Search gallery: the section heading, the Docked and Fullscreen subsections
+    with their headings and code chips, and each subsection's inline search field, circle search
+    button and history menu that opens from them.
 
     There is no wrapper for the site's static field-and-menu markup, so the fields, menus and
     history rows stay raw elements with the site's class names, and the `front` icon class is a
@@ -19,10 +19,14 @@
             <div id="search">
                 <Spacer Spacing="Space.Large" />
 
-                <H4>
-                    <span>Search</span>
+                <H4>Search</H4>
+
+                <Spacer Spacing="Space.Small" />
+
+                <H5 Scale="6">
+                    <span>Docked</span>
                     <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
-                </H4>
+                </H5>
 
                 <Navigation id="search-compact">
                     <div class="field large prefix round fill" data-ui="#search1">
@@ -40,7 +44,7 @@
                             <li data-ui="#search1"><Icon>history</Icon><div>Item 3</div></li>
                         </menu>
                     </div>
-                    <div>
+                    <div data-ui="#search2">
                         <Button Extra Circle Fill><Icon>search</Icon></Button>
                         <menu class="no-wrap left min" id="search2">
                             <li class="transparent">
@@ -58,6 +62,11 @@
 
                 <Spacer Spacing="Space.Small" />
 
+                <H5 Scale="6">
+                    <span>Fullscreen</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
                 <Navigation id="search-fullscreen">
                     <div class="field large prefix round fill" data-ui="#search3">
                         <Icon class="front">search</Icon>
@@ -74,7 +83,7 @@
                             <li data-ui="#search3"><Icon>history</Icon><div>Item 3</div></li>
                         </menu>
                     </div>
-                    <div>
+                    <div data-ui="#search4">
                         <Button Extra Circle Fill><Icon>search</Icon></Button>
                         <menu class="max" id="search4">
                             <li class="transparent">

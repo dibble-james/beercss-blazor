@@ -128,6 +128,21 @@ public sealed class SizeTests : BunitContext
             defaultClass: "tiny");
 
     [Fact]
+    public void SliderMediumAddsTheMediumClass()
+    {
+        var slider = Render<Slider<int>>(builder => builder
+            .Add(x => x.Value, _number)
+            .Add(x => x.ValueExpression, (Expression<Func<int>>)(() => _number))
+            .Add(x => x.Step, 1)
+            .Add(x => x.Min, 0)
+            .Add(x => x.Max, 10)
+            .Add(x => x.Size, Size.Medium))
+            .Find("label");
+
+        Assert.Contains("medium", slider.ClassList);
+    }
+
+    [Fact]
     public void TextAreaTakesTheSizeHelper() =>
         AssertSize<TextArea>(
             "div",

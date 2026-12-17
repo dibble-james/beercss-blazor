@@ -21,11 +21,11 @@
                 </H4>
 
                 <Navigation>
-                    <Button @onclick="SelectDefault">Default</Button>
-                    <Button @onclick="SelectLeft">Left</Button>
-                    <Button @onclick="SelectTop">Top</Button>
-                    <Button @onclick="SelectBottom">Bottom</Button>
-                    <Button @onclick="SelectRight">Right</Button>
+                    <Button @onclick='() => SelectPage("default")'>Default</Button>
+                    <Button @onclick='() => SelectPage("left")'>Left</Button>
+                    <Button @onclick='() => SelectPage("top")'>Top</Button>
+                    <Button @onclick='() => SelectPage("bottom")'>Bottom</Button>
+                    <Button @onclick='() => SelectPage("right")'>Right</Button>
                 </Navigation>
 
                 <Spacer Spacing="Space.Small" />
