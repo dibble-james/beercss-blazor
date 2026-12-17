@@ -1,0 +1,43 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits WavesAndRipplesGalleryBase
+@attribute [Stories("Home Galleries/Waves and ripples")]
+
+@*
+    beercss.com's Waves and ripples gallery: the section title, then the four animations on a button
+    and on a chip. `Button.Wave` and `Button.Ripple` are the plain animations, and the slow and fast
+    ones are `WaveSpeed` and `RippleSpeed`; `Chip` takes the same four parameters.
+
+    The site's title is a `middle-align` heading with the code chip inside it, which is what this
+    gallery draws.
+*@
+
+<Stories TComponent="WavesAndRipplesGallery">
+    <Story Name="Waves and ripples">
+        <Template>
+            <div id="waves-and-ripples">
+                <Spacer Spacing="Space.Large" />
+
+                <H4 Alignment="HeadingAlignment.Middle">
+                    <span>Waves and ripples</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="waves-and-ripples-example">
+                    <Navigation Wrap>
+                        <Button Wave>Wave</Button>
+                        <Button Ripple>Ripple</Button>
+                        <Button Ripple RippleSpeed="Speed.Slow">Slow ripple</Button>
+                        <Button Ripple RippleSpeed="Speed.Fast">Fast ripple</Button>
+                        <Chip Wave>Wave</Chip>
+                        <Chip Ripple>Ripple</Chip>
+                        <Chip Ripple RippleSpeed="Speed.Slow">Slow ripple</Chip>
+                        <Chip Ripple RippleSpeed="Speed.Fast">Fast ripple</Chip>
+                    </Navigation>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

@@ -2,6 +2,7 @@ namespace BeerCss.Blazor.Tests;
 
 using System.Linq.Expressions;
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
@@ -42,13 +43,45 @@ public sealed class TableTests : BunitContext
         Assert.Contains("card", table.ClassList);
     }
 
-    private IRenderedComponent<Table<Row>> RenderTable(bool scroll)
+    [Theory]
+    [InlineData(HorizontalPosition.Left, null)]
+    [InlineData(HorizontalPosition.Center, "center-align")]
+    [InlineData(HorizontalPosition.Right, "right-align")]
+    public void AlignAddsTheTextsPosition(HorizontalPosition align, string? expected)
+    {
+        var table = RenderTable(scroll: false, align: align).Find("table");
+
+        if (expected is null)
+        {
+            Assert.DoesNotContain("center-align", table.ClassList);
+            Assert.DoesNotContain("right-align", table.ClassList);
+        }
+        else
+        {
+            Assert.Contains(expected, table.ClassList);
+        }
+    }
+
+    [Fact]
+    public void FixedHoldsTheColumns()
+    {
+        var table = RenderTable(scroll: false, fixedColumns: true).Find("table");
+
+        Assert.Contains("fixed", table.ClassList);
+    }
+
+    private IRenderedComponent<Table<Row>> RenderTable(
+        bool scroll,
+        bool fixedColumns = false,
+        HorizontalPosition align = HorizontalPosition.Left)
     {
         return Render<Table<Row>>(table => table
             .Add(x => x.Rows, new List<Row> { new(1, "Cell") })
             .Add(x => x.ItemTemplate, Template)
             .Add(x => x.KeyExpression, (Expression<Func<Row, object>>)(row => row.Index))
             .Add(x => x.Stripes, true)
+            .Add(x => x.Fixed, fixedColumns)
+            .Add(x => x.Align, align)
             .Add(x => x.Scroll, scroll)
             .Add(x => x.VisibleItems, 10)
             .AddUnmatched("class", "card"));

@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Position
+using BeerCss.Blazor.Common;
+
+public partial class Position : IHaveTextColor, IHaveRounding
 {
 }

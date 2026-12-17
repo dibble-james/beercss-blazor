@@ -26,6 +26,9 @@
     public async Task RemoveSnackbar(Snackbar snackbar)
         => await this.InvokeAsync(() => Snackbars.Remove(snackbar));
 
+    public Task RefreshSnackbar(Snackbar snackbar) =>
+        Snackbars.Contains(snackbar) ? InvokeAsync(StateHasChanged) : Task.CompletedTask;
+
     private List<Snackbar> Snackbars { get; } = new();
 }
 

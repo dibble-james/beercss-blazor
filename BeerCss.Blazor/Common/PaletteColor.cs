@@ -4,14 +4,16 @@ using System.Text;
 
 /// <summary>
 /// BeerCSS's palette: the nineteen hues its stylesheet paints, each in ten shades, from
-/// <see cref="Yellow1"/> to <see cref="Yellow10"/>. <see cref="Default"/> adds no class.
+/// <see cref="Yellow1"/> to <see cref="Yellow10"/>, and the plain hue classes the stylesheet
+/// names beside the sixth shade, with <see cref="Black"/> and <see cref="White"/>.
+/// <see cref="Default"/> adds no class.
 /// </summary>
 /// <remarks>
 /// One value is one class, the way <see cref="Color"/> works: <see cref="Yellow4"/> is
-/// <c>yellow4</c> and <see cref="BlueGrey10"/> is <c>blue-grey10</c>. The names are the
-/// stylesheet's own, and every one of the 190 has a rule, so a palette colour never names a
-/// class BeerCSS does not define. The hues are the five theme colours' tonal palette beside the
-/// theme, so a page can paint a band the theme does not name.
+/// <c>yellow4</c>, <see cref="BlueGrey10"/> is <c>blue-grey10</c> and <see cref="Red"/> is <c>red</c>.
+/// The names are the stylesheet's own, and every one of the 211 has a rule, so a palette colour
+/// never names a class BeerCSS does not define. The hues are the five theme colours' tonal palette
+/// beside the theme, so a page can paint a band the theme does not name.
 /// </remarks>
 public enum PaletteColor
 {
@@ -245,6 +247,31 @@ public enum PaletteColor
     Yellow8,
     Yellow9,
     Yellow10,
+
+    // Plain hues: the stylesheet names the sixth shade after the hue as well.
+    Amber,
+    Blue,
+    BlueGrey,
+    Brown,
+    Cyan,
+    DeepOrange,
+    DeepPurple,
+    Green,
+    Grey,
+    Indigo,
+    LightBlue,
+    LightGreen,
+    Lime,
+    Orange,
+    Pink,
+    Purple,
+    Red,
+    Teal,
+    Yellow,
+
+    // The two neutral extremes beside the hues.
+    Black,
+    White,
 }
 
 public static class PaletteColorExtensions
@@ -259,8 +286,9 @@ public static class PaletteColorExtensions
             : KebabCase(paletteColor.ToString());
 
     // The enum names are the class names in PascalCase, so the class is the name with a hyphen
-    // before each capital after the first: `BlueGrey10` is `blue-grey10`.
-    private static string KebabCase(string name)
+    // before each capital after the first: `BlueGrey10` is `blue-grey10`. TextColor reuses this for
+    // the palette hues' text class, which is the same name with a suffix.
+    internal static string KebabCase(string name)
     {
         var css = new StringBuilder(name.Length + 4);
 

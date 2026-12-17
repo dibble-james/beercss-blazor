@@ -14,8 +14,9 @@ public interface IHavePaletteColor
 {
     /// <summary>
     /// One of BeerCSS's palette colours — a hue and a shade, such as
-    /// <see cref="PaletteColor.Yellow4"/>. <see cref="PaletteColor.Default"/> paints nothing, which is
-    /// what an element without one of these classes already has.
+    /// <see cref="PaletteColor.Yellow4"/>, or a plain hue such as <see cref="PaletteColor.Red"/>.
+    /// <see cref="PaletteColor.Default"/> paints nothing, which is what an element without one of
+    /// these classes already has.
     /// </summary>
     PaletteColor Palette { get; set; }
 }

@@ -74,6 +74,35 @@ parameter changed its name, values or default, and no component loses a helper i
   `header` or `footer` region `Position` chooses — is built from those parameters, so none of them
   applies in this mode. The home page's top bar is an `AppBar` now, so the story no longer
   hand-writes a `header` or a `margin` div.
+- **`AppBar.Fill`, `AppBar.Color` and custom content** — a non-floating `AppBar` can take its own
+  `ChildContent`, which replaces the built-in nav and renders directly inside the `header` or
+  `footer`. `Fill` adds BeerCSS's `fill`, and `Color` comes from `IHaveColor`; a custom bar's default
+  has no colour class, while the built-in bar keeps its `primary-container` unless either replaces
+  it. `Fill` is off by default and `Color` defaults to `Color.Default`, so existing app bars render
+  what they did.
+- **`Heading.Max`** — headings take BeerCSS's `max`, which stretches them across the free space of
+  a flex row. Off by default.
+- **`Padding.Small`** — `Padding` takes BeerCSS's `small-padding` instead of its default `padding`.
+  Off by default, so an ordinary `Padding` renders what it did.
+- **`Menu` popup content and helpers** — `MenuContent` replaces `MenuItems` for a popup whose items
+  are not plain menu items, and `MenuItems` is optional when it is set. `Unstyled` drops the
+  trigger's `button` class, `PopupColor` paints the popup without painting the trigger, `Min` adds
+  the docked popup size, and `NoWrap` controls the popup's width and defaults on. `Nested` renders
+  only the popup, for a menu inside another menu's content. Every default leaves an existing
+  menu's markup as it was.
+- **`Button.Link`** — adds BeerCSS's `link` style to a button, for the text-only dialog actions.
+  Off by default.
+- **Dialog helpers** — `Default.FullScreen` adds BeerCSS's `max`; `Dialog.OverlayBlur` adds `blur` to
+  the shared overlay; `Dialog.NavNoSpace` adds `no-space` to the action `nav`; `Dialog.TitleNoSpace`
+  drops the title's `large-space`; and `Dialog.RawContent` renders content directly inside the
+  dialog without the provider's wrapper. Every default leaves an existing dialog's markup as it
+  was.
+- **`ListItem`** — wraps a list row as an `li` with `Wave` and `Rounding`, so the site's
+  `wave round` navigation-drawer rows come from a component.
+- **Snackbar helpers** — `Snackbar.Top` adds BeerCSS's `top` position, and `Snackbar.OnClose` runs
+  once after a snackbar finishes closing. Both defaults leave an existing snackbar as it was.
+- **`Color.InverseSurface` and `TextColor.InversePrimary`** — add `inverse-surface` and
+  `inverse-primary-text`, for the site's snackbar triggers and action link.
 - **A caller's `class` on `Padding` and `Divider`** — both now capture unmatched attributes and merge
   them, so a `class` renders on the root element. Before, an extra attribute could not render.
   `Padding` and `Divider` keep their own class beside it.
@@ -90,6 +119,11 @@ parameter changed its name, values or default, and no component loses a helper i
   parameter keeps its name, values and `Elevation.NoElevate` default, and the default adds no class.
   The generated class joins at the end of the component's own classes, so the rendered `class` order
   moves on a component that also takes `Size`; the set of classes is the same.
+- **`Rounding.SmallRound` and the four corner pairs** — `small-round` is BeerCSS's 0.5rem corner,
+  and `LeftTopRound`, `LeftBottomRound`, `RightTopRound` and `RightBottomRound` emit the two-class
+  pairs the site draws — `left-round top-round` and its three mirrors. The pairs round the two
+  adjacent corners they name and leave the opposite corner at the shared 0.5rem, which is what the
+  classes do on beercss.com's FABs and icon buttons. `Rounding.Default` still adds no class.
 - **`Rounding`** — `Button`, `Card` and the eight fields (`ColorField`, `DateField`, `FileField`,
   `NumberField`, `SearchField`, `SelectField`, `TextArea`, `TextField`) take the corner-rounding
   helper from `IHaveRounding`. The parameter keeps its name, values and `Rounding.Default` default,
@@ -110,6 +144,125 @@ parameter changed its name, values or default, and no component loses a helper i
 - **`TextColor`** — `Button` takes the text-colour helper for the first time, so a button that needs
   `white-text` no longer has to pass a raw `class`. `Align`'s parameter keeps its name, values and
   default. Both now get it from `IHaveTextColor`, and the default adds no class.
+- **`TextColor` palette hues** — the nineteen palette hues, `Amber` through `Yellow`, now have a text
+  value too: `TextColor.LightGreen` renders `light-green-text` and `TextColor.Orange` renders
+  `orange-text`. BeerCSS styles `.orange` and `.orange10` alike, so the plain hue is the class the
+  stylesheet has and the shade list stays on `PaletteColor`. `Badge`, `Icon` and `Progress` take
+  `TextColor` from `IHaveTextColor`, which is how the home galleries tint them; `TextColor.Default`
+  adds no class.
+- **`Badge.Color`** — the badges gallery offers `primary`, `secondary` and `tertiary`, and `Badge`
+  emitted none of them. It takes the colour helper from `IHaveColor`, so `Color.Primary` is
+  `primary` and `Color.PrimaryContainer` is `primary-container`. The default adds no class.
+- **`Badge.Rounding`** — badges take the corner-rounding helper from `IHaveRounding`, so
+  `Rounding="NoRound"` paints the square badge the badges gallery shows beside the default one.
+  `Rounding.Default` adds no class.
+- **`BadgePosition`** — the placement `Badge.Position` takes now: `Default` adds no class, `Top`
+  (the default), `Bottom`, `Left` and `Right` write the single side class, and `TopLeft`,
+  `TopRight`, `BottomLeft` and `BottomRight` write the two side classes the site's
+  `updatePosition` writes, such as `bottom left`. See `### Removed` for the type change.
+- **`Color` border colours** — `PrimaryBorder`, `SecondaryBorder`, `TertiaryBorder` and
+  `ErrorBorder` emit BeerCSS's `-border` classes beside the fills and containers. The badges
+  gallery uses them with `TextColor` on its border badges, the way the site's
+  `updateElementColor` paints a border badge `primary-border` and `primary-text`.
+- **`Progress.Max`** — BeerCSS's `max` stretches a bar across its container. A bool, like `Circle` and
+  `Wavy`, so the default markup is unchanged.
+- **`Tabs.Min` and `Tabs.Max`** — the strip that shrinks to its links, or spans its container. Both
+  join the strip's own class list, and both are left out by default.
+- **`Table.Fixed`, `TableCell.Min` and `TableHeader.Min`** — `fixed` holds the first row's column
+  widths so a longer later row does not move them. `TableCell` (`td`) and `TableHeader` (`th`) are the
+  two new cell wrappers; their `Min` adds BeerCSS's `min` to the cell, which shrinks the first column
+  to its content and keeps it on one line. All are left out by default.
+- **`Toolbar.Fill`, `Toolbar.Color`, `Toolbar.Elevation` and `Toolbar.Min`** — the toolbars gallery
+  offers `fill`, the container colours, the four elevations and the docked size. `Fill` and `Min`
+  are bools, and the other two come from `IHaveColor` and `IHaveElevation`, so
+  `Color="Color.PrimaryContainer"` renders `primary-container` and
+  `Elevation="Elevation.SmallElevate"` renders `small-elevate`. The default toolbar is still
+  `nav.toolbar` alone.
+- **`Menu.Group`, `Menu.SmallSpace` and `Menu.Circle`** — the three classes a FAB's menu draws.
+  `Group` drops the popup's own surface, shadow and minimum width so it can hold connected buttons,
+  `SmallSpace` sets the 0.25rem gap between its items, and `Circle` rounds the button that opens it.
+  With `Size="Size.Extra"` that button is the site's `extra circle`. The popup already carries
+  `no-wrap`; all three are off by default, so a menu that asks for none renders what it did.
+- **`Rounding.TopRound` and `Rounding.BottomRound`** — the two-sided corner helpers: `top-round`
+  rounds both top corners and `bottom-round` both bottom corners. They join `Rounding` beside the four
+  corner pairs the Buttons gallery needed.
+- **`Chip.Rounding`, `Chip.Direction` and `Chip.Medium`** — the chip's round, vertical and medium
+  classes. `Chip` takes the corner-rounding helper from `IHaveRounding`, so `Rounding="Round"` paints
+  `round`; `Direction` is an `Orientation`, and `Vertical` paints `vertical` while `Horizontal` adds
+  nothing; `Medium` paints `medium`, because the size helper's `Size.Medium` is its no-class default
+  and the chip's base size is the 2rem small one. All three are off by default.
+- **`Image.TopRound`** — rounds an image's top corners with BeerCSS's `top-round`, which a responsive
+  image inside a round card uses so its top follows the card's corners. Off by default.
+- **`Position.Row`, `Position.Right`, `Position.Shadow`, `Position.TextColor` and
+  `Position.Rounding`** — `Position` now draws the site's overlays: `Row` adds `row`, `Right` pins
+  the box to the inline-end edge beside the usual `Left`, and `Shadow` takes a `ShadowSide` (`Top`,
+  `Bottom`, `Left` or `Right`) for BeerCSS's gradient shadow helpers `top-shadow` and so on. The
+  component also takes the text colour and rounding helpers from `IHaveTextColor` and
+  `IHaveRounding`, so an overlay can be `white-text` and `bottom-round` from parameters. Every new
+  parameter defaults to no class.
+- **`Button.Direction`** — an `Orientation`: `Vertical` paints `vertical`, the class that stacks a
+  button's icon over its label, and `Horizontal` adds nothing. It reaches the `a` a button with
+  `Href` renders too. Off by default, so a button that asks for neither renders what it did.
+- **`Table.Align`, `Tabs.Align` and `Toolbar.Direction`** — the three controls a gallery could not
+  reach. `Table.Align` and `Tabs.Align` take a `HorizontalPosition` and paint `center-align` or
+  `right-align` on the one place the site writes it: the `table`, and the strip. `Table.Align` leaves
+  `HorizontalPosition.Left` alone, because a table is left-aligned to begin with; `Tabs.Align` is
+  nullable, because an unset strip spreads its links across its width, so every value paints a class,
+  `Left` included. `Toolbar.Direction` takes an `Orientation`: `Vertical` paints `vertical`, the bar
+  that stacks its controls and hides their labels, and `Horizontal` adds nothing.
+- **`Navigation.Color`, `Navigation.Size` and `Navigation.Spacing`** — navigations take the colour,
+  size and spacing helpers from `IHaveColor`, `IHaveSize` and `IHaveSpacing`, so a tabbed bar is
+  `nav.tabbed primary-container small` from parameters and the badges gallery's row is
+  `nav.wrap.large-space` from `Spacing="Space.Large"`. `Navigation` keeps its `Align` and `Wrap`
+  parameters, its colour and size defaults add no class, and its spacing defaults to the new
+  `Space.Default`, which adds no class and keeps the nav's own gap. `Grid` and `Table` keep their
+  `Space.Small` default, and `List` and `Spacer` their `Space.None`.
+- **`Navigation.Vertical`** — navigations take BeerCSS's `vertical`, which stacks their items in a
+  column the way the Fieldsets gallery's vertical checkbox and radio rows do. It is off by default,
+  so a navigation that asks for none renders what it did.
+- **`Stepper.Fill` and `StepperButton.Fill`** — `Stepper.Fill` adds BeerCSS's `fill` to every step's
+  button, and `StepperButton.Fill` adds it to one button directly. Both are off by default, so an
+  existing stepper renders the `circle small` button it did.
+- **`Tooltip.Round` and `Tooltip.Wrapped`** — `Tooltip.Round` draws the trigger as BeerCSS's text
+  chip, `chip round`, instead of the icon-only `chip circle`. `Tooltip.Wrapped` renders the trigger
+  button and the tooltip as siblings inside a `div`, the way the site draws its wrapped and rich
+  tooltips so a tooltip can hold a button of its own. Both are off by default, so an existing
+  tooltip renders what it did.
+- **`SideContent.SmallWidth` and `IHaveHeightSize`** — `SideContent` now takes BeerCSS's height
+  helper from `IHaveHeightSize`, so `Height="HeightSize.Small"` paints `small-height`, and
+  `SmallWidth` adds `small-width`. Both default to off, so an existing side panel renders what it did.
+- **`Color` neutral and inverse values** — `SurfaceDim`, `SurfaceBright`, `SurfaceVariant`,
+  `Surface`, `Background`, the five `SurfaceContainerLowest`–`SurfaceContainerHighest` steps and
+  `InversePrimary` emit the matching neutral and inverse classes, so the Colors gallery's panels
+  are `Padding` components. Existing values keep their classes and the default adds none.
+- **`PaletteColor` plain hues, black and white** — `Amber` through `Yellow` emit the hue's own
+  class (`red` beside `red6`) and `Black` and `White` emit `black` and `white`, so the Colors
+  gallery's swatches are unstyled circle buttons. Every existing shade keeps its class and
+  `PaletteColor.Default` adds none.
+- **`Paragraph`** — a wrapper for `<p>` with BeerCSS's typography helpers: the formatting flags
+  `Italic`, `Bold`, `Underline`, `Overline`, `Upper`, `Lower` and `Capitalize`; `Size` from the new
+  `TextSize` enum (`Small`, `Medium`, `Large`, emitting `small-text`, `medium-text` and
+  `large-text`); and `LineHeight` from the new `LineHeight` enum (`NoLine`, `Tiny`, `Small`,
+  `Medium`, `Large`, `Extra`, emitting `no-line` through `extra-line`). Every default adds no class,
+  and a caller's `class` merges. The Typography gallery draws its formatting and line-spacing
+  samples with it.
+- **`Heading.Large`** — headings take BeerCSS's `large` scale variant, beside `Small`. Off by
+  default, so an existing heading renders what it did. The Typography gallery's size radios use it.
+- **`Expansion.Border`** — adds BeerCSS's `border` to the expansion's `details`. Off by default,
+  so an existing expansion renders what it did.
+- **`Menu.Rounding`** — `Menu` takes the corner-rounding helper from `IHaveRounding`, so the
+  trigger can be `right-round` without a raw class. `Rounding.Default` adds no class.
+- **`Navigation` forms and helpers** — `Navigation` takes `Rounding` from `IHaveRounding`, and its
+  `Fill`, `Border`, `Tabbed`, `Group`, `Toolbar`, `Connected`, `Split`, `Horizontal`, `NoWrap`,
+  `Max`, `Left`, `Right`, `Top` and `Bottom` flags add BeerCSS's matching classes. Every flag is
+  off by default and `Rounding.Default` adds no class, so an existing navigation renders what it
+  did.
+- **`Spacer.Max`, `Button.Active` and `ListItem.Active`** — the remaining Home gallery classes now
+  come from wrappers. `Spacer.Max` adds BeerCSS's `max` to a flex spacer, and `Spacer` now takes
+  optional `ChildContent` to wrap content in that spacer; with `Spacer`'s default `Space.None`,
+  pass `Spacing="Space.Default"` when only `max` is wanted. `Button.Active` adds
+  BeerCSS's `active` state class to a button or its anchor, and `ListItem.Active` adds it to a list
+  row. Every parameter is off by default, so existing markup is unchanged.
 - **`[Variant]`** — a helper interface now says what the generator should write:
   `[Variant(nameof(TextColor), Precedence = 10)]`. The named property supplies the parameter's name,
   type and doc comment, and `Precedence` fixes the order the classes join. The generator no longer
@@ -122,6 +275,15 @@ parameter changed its name, values or default, and no component loses a helper i
   `Table` and `Spacer`. The class it renders is the same, but the attribute name is not: a `Space`
   attribute on a grid is now an unmatched attribute that renders as an attribute named `space` and
   does nothing, so delete it when you upgrade.
+- **`Tabs.Direction`'s type** — it took a `Direction` (`Left`, `Right`, `Top` or `Bottom`) and wrote
+  the class on each tab's page, where BeerCSS has no rule, so no value did anything. It takes an
+  `Orientation` now and writes `vertical` on each link, which is where the stylesheet stacks an icon
+  over its label; `Horizontal` adds nothing. A `Direction` value on `Tabs` is a build error.
+- **`Badge.Position`'s type** — it took a `Direction` (`Default`, `Top`, `Bottom`, `Left` or
+  `Right`), which has no way to name a corner. It takes a `BadgePosition` now, whose `Top`, `Bottom`,
+  `Left` and `Right` values render the same classes as before, plus the four corners and `Default`.
+  `Top` is still the default and still emits `top`, so the default markup is unchanged. A
+  `Direction` value on `Badge` is a build error.
 - **`Round`** — the bool shorthand on `Card` and the seven fields is gone, and so is
   `RoundingExtensions.Resolve`. `Rounding="Round"` was already the full spelling, and the bool could
   only say round or nothing, so the value covers it. A `Round` attribute on those eight components is
@@ -142,6 +304,14 @@ parameter changed its name, values or default, and no component loses a helper i
 
 ### Fixes
 
+- **`Chip`** — its children were wrapped in a `span`. A `Badge` positions itself against its nearest
+  positioned ancestor, so it placed itself on that `span` instead of the chip: the badge of a
+  `chip circle` was drawn outside the chip and lost. The children are written straight into the chip,
+  the way beercss.com writes them, and the badge sits on the chip. The markup of every chip changes
+  with it.
+- **`Navigation`** — unmatched attributes such as `id` were captured into `AdditionalAttributes`
+  and then dropped because the `nav` rendered only its class; they reach the `nav` now. The badges
+  gallery uses it for the site's `default-badges` and `inline-badges` ids.
 - **`Button`** — a `Button` with `Href` rendered its classes on the `a` but dropped every other
   attribute, so a link styled as a button lost `aria-label`, `target` and `rel`. The unmatched
   attributes now reach the `a`, without the `type` and `disabled` the `button` carries, and `class`

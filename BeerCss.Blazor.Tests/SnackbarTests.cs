@@ -1,6 +1,7 @@
 namespace BeerCss.Blazor.Tests;
 
 using Bunit;
+using Microsoft.AspNetCore.Components;
 using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Xunit;
@@ -18,17 +19,19 @@ public sealed class SnackbarTests : BunitContext
     /// <summary>Long enough for the close window plus scheduling slack, short enough to fail fast.</summary>
     private static readonly TimeSpan WaitLimit = CloseWindow + TimeSpan.FromSeconds(9);
 
-    private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout, Color color = Color.Default) =>
+    private IRenderedComponent<SnackbarProvider> RenderSnackbar(TimeSpan timeout, Color color = Color.Default, bool top = false) =>
         Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
             .AddChildContent("Mmmm... Snacks...")
             .Add(x => x.Timeout, timeout)
-            .Add(x => x.Color, color)));
+            .Add(x => x.Color, color)
+            .Add(x => x.Top, top)));
 
     [Theory]
     [InlineData(Color.Primary, "primary")]
     [InlineData(Color.Secondary, "secondary")]
     [InlineData(Color.Tertiary, "tertiary")]
     [InlineData(Color.Error, "error")]
+    [InlineData(Color.InverseSurface, "inverse-surface")]
     public void ColorAddsItsClassToTheProvidersDiv(Color color, string expected)
     {
         var cut = RenderSnackbar(TimeSpan.FromMinutes(5), color);
@@ -61,6 +64,16 @@ public sealed class SnackbarTests : BunitContext
 
         Assert.Contains("border", snackbar.ClassList);
         Assert.Contains("snackbar", snackbar.ClassList);
+    }
+
+    [Fact]
+    public void TopAddsItsClassToTheProvidersDiv()
+    {
+        var cut = RenderSnackbar(TimeSpan.FromMinutes(5), top: true);
+
+        var snackbar = cut.WaitForElement(".snackbar", WaitLimit);
+
+        Assert.Contains("top", snackbar.ClassList);
     }
 
     [Fact]
@@ -123,6 +136,26 @@ public sealed class SnackbarTests : BunitContext
         await cut.InvokeAsync(() => first);
 
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll(".snackbar")), WaitLimit);
+    }
+
+    [Fact]
+    public async Task OnCloseRunsOnceWhenTheSnackbarCloses()
+    {
+        var closed = 0;
+        var cut = Render<SnackbarProvider>(provider => provider.AddChildContent<Snackbar>(snackbar => snackbar
+            .AddChildContent("Mmmm... Snacks...")
+            .Add(x => x.Timeout, TimeSpan.FromMinutes(5))
+            .Add(x => x.OnClose, EventCallback.Factory.Create(this, () => closed++))));
+        cut.WaitForElement(".snackbar", WaitLimit);
+        var snackbar = cut.FindComponent<Snackbar>().Instance;
+
+        Task first = null!, second = null!;
+        await cut.InvokeAsync(() => first = snackbar.Close());
+        await cut.InvokeAsync(() => second = snackbar.Close());
+        await cut.InvokeAsync(() => first);
+
+        Assert.Same(first, second);
+        Assert.Equal(1, closed);
     }
 
     [Fact]

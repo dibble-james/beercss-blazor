@@ -1,0 +1,29 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    protected string _displaySize = "medium";
+    protected string _lineChoice = "small-line";
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-typography--docs";
+
+    protected const string PreLines = "First line.\nSecond line.\nThird line.";
+
+    protected const string ConsoleSample = "// This logs a message to the console\nconsole.log('Hello, world!')";
+
+    protected bool IsSmall => _displaySize == "small";
+    protected bool IsLarge => _displaySize == "large";
+
+    protected LineHeight SpacingLine => _lineChoice switch
+    {
+        "no-line" => LineHeight.NoLine,
+        "tiny-line" => LineHeight.Tiny,
+        "medium-line" => LineHeight.Medium,
+        "large-line" => LineHeight.Large,
+        "extra-line" => LineHeight.Extra,
+        _ => LineHeight.Default,
+    };
+}

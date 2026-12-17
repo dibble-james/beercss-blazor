@@ -1,6 +1,7 @@
 namespace BeerCss.Blazor.Tests;
 
 using Bunit;
+using BeerCss.Blazor.Common;
 using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
@@ -38,11 +39,17 @@ public sealed class TabsTests : BunitContext
         }
     };
 
-    private IRenderedComponent<Tabs> RenderTabs(bool pills = false, EventCallback<Tab?> onChanged = default) =>
+    private IRenderedComponent<Tabs> RenderTabs(
+        bool pills = false,
+        EventCallback<Tab?> onChanged = default,
+        Orientation direction = Orientation.Horizontal,
+        HorizontalPosition? align = null) =>
         Render<Tabs>(tabs =>
         {
             tabs.Add(p => p.Pills, pills);
             tabs.Add(p => p.OnTabChanged, onChanged);
+            tabs.Add(p => p.Direction, direction);
+            tabs.Add(p => p.Align, align);
             tabs.AddChildContent(TabStrip());
         });
 
@@ -96,6 +103,47 @@ public sealed class TabsTests : BunitContext
 
         // Re-selecting the tab that is already active is not a change, so nothing is raised.
         Assert.Equal(0, raises);
+    }
+
+    [Fact]
+    public void TheStripTakesMinAndMax()
+    {
+        var cut = Render<Tabs>(tabs => tabs
+            .Add(p => p.Min, true)
+            .Add(p => p.Max, true));
+
+        var strip = cut.Find(".tabs");
+        Assert.Contains("min", strip.ClassList);
+        Assert.Contains("max", strip.ClassList);
+    }
+
+    [Theory]
+    [InlineData(HorizontalPosition.Left, "left-align")]
+    [InlineData(HorizontalPosition.Center, "center-align")]
+    [InlineData(HorizontalPosition.Right, "right-align")]
+    public void AlignPutsTheStripInItsPlace(HorizontalPosition align, string expected)
+    {
+        var strip = RenderTabs(align: align).Find(".tabs");
+
+        Assert.Contains(expected, strip.ClassList);
+    }
+
+    [Fact]
+    public void AVerticalDirectionStacksEachLinkAndLeavesThePagesAlone()
+    {
+        var cut = RenderTabs(direction: Orientation.Vertical);
+
+        cut.WaitForAssertion(() => Assert.Equal(3, cut.FindAll(".tabs a.vertical").Count), WaitLimit);
+        Assert.All(cut.FindAll(".page"), page => Assert.DoesNotContain("vertical", page.ClassList));
+    }
+
+    [Fact]
+    public void AHorizontalDirectionAddsNothingToTheLinks()
+    {
+        var cut = RenderTabs(direction: Orientation.Horizontal);
+
+        cut.WaitForAssertion(() => Assert.Equal(3, cut.FindAll(".tabs a").Count), WaitLimit);
+        Assert.Empty(cut.FindAll(".tabs a.vertical"));
     }
 
     [Fact]

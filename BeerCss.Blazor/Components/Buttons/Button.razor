@@ -9,11 +9,22 @@
     [Parameter]
     public bool Responsive { get; set; }
 
+    /// <summary>
+    /// Stacks the button's icon over its label when <see cref="Orientation.Vertical"/>, which adds
+    /// BeerCSS's <c>vertical</c> class. <see cref="Orientation.Horizontal"/> adds nothing.
+    /// </summary>
+    [Parameter]
+    public Orientation Direction { get; set; }
+
     [Parameter]
     public bool Border { get; set; }
 
     [Parameter]
     public bool Transparent { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>link</c> style, the text-only button used in a dialog's actions.</summary>
+    [Parameter]
+    public bool Link { get; set; }
 
     [Parameter]
     public bool Circle { get; set; }
@@ -21,6 +32,12 @@
     /// <summary>Adds BeerCSS's <c>square</c>, which sizes the button to its slot and squares its corners.</summary>
     [Parameter]
     public bool Square { get; set; }
+
+    /// <summary>
+    /// Adds BeerCSS's <c>active</c> state class to the button or its anchor. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Active { get; set; }
 
     /// <summary>
     /// Drops BeerCSS's <c>button</c> class, so the element keeps only the classes the other parameters
@@ -70,8 +87,11 @@
         .AddClass("responsive", Responsive)
         .AddClass("border", Border)
         .AddClass("transparent", Transparent)
+        .AddClass("link", Link)
         .AddClass("circle", Circle)
         .AddClass("square", Square)
+        .AddClass("active", Active)
+        .AddClass("vertical", Direction == Orientation.Vertical)
         .AddClass("extend", () => Extend is not null)
         .AddClass("inverse-link", InverseLink)
         .AddClass($"{WaveSpeed.ToCssClass()}wave", Wave)

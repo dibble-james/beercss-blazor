@@ -1,0 +1,574 @@
+@using BeerCss.Blazor.Components.Buttons
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ButtonsGalleryBase
+@attribute [Stories("Home Galleries/Buttons")]
+
+@*
+    beercss.com's Buttons gallery: the common buttons, the responsive ones, the FABs, the extended
+    FABs, the icon buttons, the button groups and the split buttons, each under its own radios.
+
+    The colour radios are `Button.Color` — the site paints `primary`, `secondary` and `tertiary`
+    with the colour class itself, and `fill` is `Button.Fill`. The direction radios are
+    `Button.Direction`, the size radios are `Button.Size`, the elevation radios are
+    `Button.Elevation`, and the shapes are `Button.Square`, `Button.Circle` and `Button.Rounding`.
+
+    The "FABs menu" is a `Menu` with `Group` and `SmallSpace` on its popup — it carries `no-wrap`
+    always — and `Circle` with `Size.Extra` on its button, which is the site's `extra circle`. Its
+    menus stay closed until their button is clicked, as on the site. The site's items carry an icon
+    beside their label; `MenuItem` names the label only, so these items are labels alone.
+
+    The group buttons are bare `button` elements, which is `Button Unstyled`, and the picked one
+    takes `Active`. The split buttons are a `Split` whose second half is a plain button, which is
+    what the site draws there.
+*@
+
+<Stories TComponent="ButtonsGallery">
+    <Story Name="Buttons">
+        <Template>
+            <div id="buttons">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Buttons</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Common buttons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_direction">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_size">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_elevation">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="default-buttons">
+                    <Navigation Wrap>
+                        <Button Direction="@ToDirection(_direction)" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)">Button</Button>
+                        <Button Direction="@ToDirection(_direction)" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" Responsive /><span>Button</span></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Direction="@ToDirection(_direction)" Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)">Button</Button>
+                        <Button Direction="@ToDirection(_direction)" Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" Responsive /><span>Button</span></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Direction="@ToDirection(_direction)" Border Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)">Button</Button>
+                        <Button Direction="@ToDirection(_direction)" Border Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Border Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Border Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" Responsive /><span>Button</span></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Direction="@ToDirection(_direction)" Border Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)">Button</Button>
+                        <Button Direction="@ToDirection(_direction)" Border Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Border Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        <Button Direction="@ToDirection(_direction)" Border Rounding="Rounding.SmallRound" Fill="@IsFill" Color="@ToColor(_color)" Size="@ToSize(_size)" Elevation="@ToElevation(_elevation)"><Image Src="favicon.png" Alt="" Responsive /><span>Button</span></Button>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Responsive buttons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_responsiveColor" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_responsiveColor">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_responsiveDirection">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_responsiveSize">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_responsiveElevation">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Grid id="responsive-buttons">
+                    <Column Small="12" Medium="6">
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)">Button</Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Icon>home</Icon><span>Button</span></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        </Navigation>
+                    </Column>
+                    <Column Small="12" Medium="6">
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)">Button</Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Icon>home</Icon><span>Button</span></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        </Navigation>
+                    </Column>
+                    <Column Small="12" Medium="6">
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)">Button</Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Icon>home</Icon><span>Button</span></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        </Navigation>
+                    </Column>
+                    <Column Small="12" Medium="6">
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)">Button</Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Icon>home</Icon><span>Button</span></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Responsive Direction="@ToDirection(_responsiveDirection)" Border Rounding="Rounding.Round" Fill="@(_responsiveColor == "fill")" Color="@ToColor(_responsiveColor)" Size="@ToSize(_responsiveSize)" Elevation="@ToElevation(_responsiveElevation)"><Image Src="favicon.png" Alt="" /><span>Button</span></Button>
+                        </Navigation>
+                    </Column>
+                </Grid>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>FABs</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_fabColor" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_fabColor">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_fabSize">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_fabElevation">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="fabs">
+                    <Navigation Wrap>
+                        <Button Square Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Square Rounding="Rounding.Round" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.LeftTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.LeftBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.RightTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.RightBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.LeftRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Circle Rounding="Rounding.RightRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Border Square Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Square Rounding="Rounding.Round" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.LeftTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.LeftBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.RightTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.RightBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.LeftRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                        <Button Border Circle Rounding="Rounding.RightRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Icon>add</Icon></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Border Square Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Square Rounding="Rounding.Round" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.LeftTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.LeftBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.RightTopRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.RightBottomRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.LeftRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Border Circle Rounding="Rounding.RightRound" Fill="@(_fabColor == "fill")" Color="@ToColor(_fabColor)" Size="@ToSize(_fabSize)" Elevation="@ToElevation(_fabElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Extended FABs</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_extendedColor" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_extendedColor">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_extendedElevation">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
+                            <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Grid id="extended-fabs">
+                    <Column Small="6" Medium="6" Large="4">
+                        <Navigation>
+                            <Button Extend="Button" Square Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Square Rounding="Rounding.Round" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.LeftTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.LeftBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.RightTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.RightBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.LeftRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Circle Rounding="Rounding.RightRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                    </Column>
+                    <Column Small="6" Medium="6" Large="4">
+                        <Navigation>
+                            <Button Extend="Button" Border Square Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Square Rounding="Rounding.Round" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Icon>add</Icon></Button>
+                        </Navigation>
+                    </Column>
+                    <Column Small="6" Medium="6" Large="4">
+                        <Navigation>
+                            <Button Extend="Button" Border Square Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Square Rounding="Rounding.Round" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightTopRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightBottomRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.LeftRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                        <Navigation>
+                            <Button Extend="Button" Border Circle Rounding="Rounding.RightRound" Fill="@(_extendedColor == "fill")" Color="@ToColor(_extendedColor)" Elevation="@ToElevation(_extendedElevation)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        </Navigation>
+                    </Column>
+                </Grid>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>FABs menu</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="fabs-menu">
+                    <Navigation>
+                        <div>
+                            <Menu Circle Size="Size.Extra" Group SmallSpace Vertical="VerticalPosition.Top" MenuItems="@_fabMenuItems"><Icon>north_east</Icon></Menu>
+                        </div>
+                        <div>
+                            <Menu Circle Size="Size.Extra" Group SmallSpace Vertical="VerticalPosition.Top" Horizontal="HorizontalPosition.Right" MenuItems="@_fabMenuItems"><Icon>north_west</Icon></Menu>
+                        </div>
+                        <div>
+                            <Menu Circle Size="Size.Extra" Group SmallSpace MenuItems="@_fabMenuItems"><Icon>south_east</Icon></Menu>
+                        </div>
+                        <div>
+                            <Menu Circle Size="Size.Extra" Group SmallSpace Horizontal="HorizontalPosition.Right" MenuItems="@_fabMenuItems"><Icon>south_west</Icon></Menu>
+                        </div>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Icon buttons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_iconSize" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_iconSize">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="transparent-buttons">
+                    <Navigation Wrap>
+                        <Button Transparent Square Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftTopRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftBottomRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightTopRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightBottomRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightRound" Size="@ToSize(_iconSize)"><Icon>search</Icon></Button>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <Button Transparent Square Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftTopRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftBottomRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightTopRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightBottomRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.LeftRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                        <Button Transparent Circle Rounding="Rounding.RightRound" Size="@ToSize(_iconSize)"><Image Src="favicon.png" Alt="" Responsive /></Button>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Button groups</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_groupColor" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_groupColor">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+
+                    <InputRadioGroup TValue="string" @bind-Value="_groupSize">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <div id="group-buttons">
+                    <Spacer Spacing="Space.Medium" />
+
+                    <H3 Scale="6">Standard</H3>
+
+                    <Group>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                    </Group>
+
+                    <Group>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon></Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon></Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon></Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon></Button>
+                    </Group>
+
+                    <Group>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon><span>Button</span></Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon><span>Button</span></Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon><span>Button</span></Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon><span>Button</span></Button>
+                    </Group>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <H3 Scale="6">Connected</H3>
+
+                    <Group Connected>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
+                    </Group>
+
+                    <Group Connected>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon></Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon></Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon></Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon></Button>
+                    </Group>
+
+                    <Group Connected>
+                        <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon><span>Button</span></Button>
+                        <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon><span>Button</span></Button>
+                        <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon><span>Button</span></Button>
+                        <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon><span>Button</span></Button>
+                    </Group>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H3 Scale="6">
+                    <span>Split buttons</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H3>
+
+                <EditForm Model="_splitSize" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_splitSize">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="split-buttons">
+                    <Navigation Wrap>
+                        <Split Button="_splitButton" Menu="_splitMenu" />
+                    </Navigation>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

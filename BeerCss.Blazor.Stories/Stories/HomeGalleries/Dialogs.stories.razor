@@ -1,0 +1,174 @@
+@using BeerCss.Blazor.Components.Dialogs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits DialogsGalleryBase
+@attribute [Stories("Home Galleries/Dialogs")]
+
+@*
+    beercss.com's Dialogs gallery: the section title with its code chip, the nine dialog triggers,
+    and the nine dialogs they open.
+
+    Each dialog is the provider's wrapper with its own `Open` state, so the gallery starts with
+    every dialog closed as the site does. The default, modal, custom-overlay and fullscreen dialogs
+    use `Default` and `Modal`; the directional and drawer dialogs use `Sheet` with `Direction` and
+    `RawContent`, which lets their own heading, body and action nav sit directly inside the dialog.
+    `OverlayBlur` is the custom overlay's `blur`; `NavNoSpace` keeps the dialog action buttons beside
+    each other where the site adds `no-space`; `Default.FullScreen` is the fullscreen dialog's `max`.
+    The action buttons drop BeerCSS's `button` class with `Unstyled`, and the site's `link` style is
+    `Button.Link`. The drawer's list rows are `ListItem` with `Wave` and `Rounding.Round`. Its
+    `span.max` stays a bare `span`, an allowed exception in the gallery README, because no wrapper
+    renders a plain inline `span` with `max`.
+*@
+
+<Stories TComponent="DialogsGallery">
+    <Story Name="Dialogs">
+        <Template>
+            <div id="dialogs">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Dialogs</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <DialogProvider>
+                    <Navigation Wrap>
+                        <Button Unstyled @onclick="() => _defaultOpen = true">Default</Button>
+                        <Button Unstyled @onclick="() => _modalOpen = true">Modal</Button>
+                        <Button Unstyled @onclick="() => _customOverlayOpen = true">Custom overlay</Button>
+                        <Button Unstyled @onclick="() => _leftOpen = true">Left</Button>
+                        <Button Unstyled @onclick="() => _rightOpen = true">Right</Button>
+                        <Button Unstyled @onclick="() => _topOpen = true">Top</Button>
+                        <Button Unstyled @onclick="() => _bottomOpen = true">Bottom</Button>
+                        <Button Unstyled @onclick="() => _fullScreenOpen = true">Fullscreen</Button>
+                        <Button Unstyled @onclick="() => _navigationListOpen = true">Navigation list</Button>
+                    </Navigation>
+
+                    <Default id="dialog" Open="_defaultOpen" NavNoSpace="true" TitleNoSpace="true">
+                        <Title>Default</Title>
+                        <Content>Some text here</Content>
+                        <Nav>
+                            <Button Unstyled Transparent Link @onclick="() => _defaultOpen = false">Cancel</Button>
+                            <Button Unstyled Transparent Link @onclick="() => _defaultOpen = false">Confirm</Button>
+                        </Nav>
+                    </Default>
+
+                    <Modal id="dialog-modal" Open="_modalOpen" NavNoSpace="true" TitleNoSpace="true">
+                        <Title>Modal</Title>
+                        <Content>Some text here</Content>
+                        <Nav>
+                            <Button Unstyled Transparent Link @onclick="() => _modalOpen = false">Cancel</Button>
+                            <Button Unstyled Transparent Link @onclick="() => _modalOpen = false">Confirm</Button>
+                        </Nav>
+                    </Modal>
+
+                    <Default id="dialog-custom-overlay" Open="_customOverlayOpen" OverlayBlur="true" NavNoSpace="true" TitleNoSpace="true">
+                        <Title>Custom overlay</Title>
+                        <Content>Some text here</Content>
+                        <Nav>
+                            <Button Unstyled Transparent Link @onclick="() => _customOverlayOpen = false">Cancel</Button>
+                            <Button Unstyled Transparent Link @onclick="() => _customOverlayOpen = false">Confirm</Button>
+                        </Nav>
+                    </Default>
+
+                    <Sheet id="dialog-left" Direction="Direction.Left" Open="_leftOpen" RawContent="true">
+                        <Content>
+                            <H5>Left</H5>
+                            <div>Some text here</div>
+                            <Navigation Align="HorizontalPosition.Right">
+                                <Button Unstyled Border @onclick="() => _leftOpen = false">Cancel</Button>
+                                <Button Unstyled @onclick="() => _leftOpen = false">Confirm</Button>
+                            </Navigation>
+                        </Content>
+                    </Sheet>
+
+                    <Sheet id="dialog-right" Direction="Direction.Right" Open="_rightOpen" RawContent="true">
+                        <Content>
+                            <H5>Right</H5>
+                            <div>Some text here</div>
+                            <Navigation Align="HorizontalPosition.Right">
+                                <Button Unstyled Border @onclick="() => _rightOpen = false">Cancel</Button>
+                                <Button Unstyled @onclick="() => _rightOpen = false">Confirm</Button>
+                            </Navigation>
+                        </Content>
+                    </Sheet>
+
+                    <Sheet id="dialog-top" Direction="Direction.Top" Open="_topOpen" RawContent="true">
+                        <Content>
+                            <H5>Top</H5>
+                            <div>Some text here</div>
+                            <Navigation Align="HorizontalPosition.Right">
+                                <Button Unstyled Border @onclick="() => _topOpen = false">Cancel</Button>
+                                <Button Unstyled @onclick="() => _topOpen = false">Confirm</Button>
+                            </Navigation>
+                        </Content>
+                    </Sheet>
+
+                    <Sheet id="dialog-bottom" Direction="Direction.Bottom" Open="_bottomOpen" RawContent="true">
+                        <Content>
+                            <H5>Bottom</H5>
+                            <div>Some text here</div>
+                            <Navigation Align="HorizontalPosition.Right">
+                                <Button Unstyled Border @onclick="() => _bottomOpen = false">Cancel</Button>
+                                <Button Unstyled @onclick="() => _bottomOpen = false">Confirm</Button>
+                            </Navigation>
+                        </Content>
+                    </Sheet>
+
+                    <Default id="dialog-max" Open="_fullScreenOpen" FullScreen="true" TitleNoSpace="true">
+                        <Title>Fullscreen</Title>
+                        <Content>Some text here</Content>
+                        <Nav>
+                            <Button Unstyled Border @onclick="() => _fullScreenOpen = false">Cancel</Button>
+                            <Button Unstyled @onclick="() => _fullScreenOpen = false">Confirm</Button>
+                        </Nav>
+                    </Default>
+
+                    <Sheet id="dialog-navigation-drawer" Direction="Direction.Left" Open="_navigationListOpen" RawContent="true">
+                        <Content>
+                            <header>
+                                <Navigation>
+                                    <Image Src="/favicon.png" Alt="" Circle Size="Size.Large" />
+                                    <H6 Max aria-hidden="true">Title</H6>
+                                    <Button Unstyled Transparent Circle Size="Size.Large" @onclick="() => _navigationListOpen = false"><Icon>close</Icon></Button>
+                                </Navigation>
+                            </header>
+                            <Spacer Spacing="Space.Small" />
+                            <List Spacing="Space.Default">
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>inbox</Icon>
+                                    <span class="max">Inbox</span>
+                                    <b>24</b>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>send</Icon>
+                                    <span>Outbox</span>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>favorite</Icon>
+                                    <span>favorities</span>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>delete</Icon>
+                                    <span>Trash</span>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>fiber_manual_record</Icon>
+                                    <span>Label</span>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>change_history</Icon>
+                                    <span>Label</span>
+                                </ListItem>
+                                <ListItem Wave Rounding="Rounding.Round">
+                                    <Icon>stop</Icon>
+                                    <span>Label</span>
+                                </ListItem>
+                            </List>
+                        </Content>
+                    </Sheet>
+                </DialogProvider>
+            </div>
+        </Template>
+    </Story>
+</Stories>

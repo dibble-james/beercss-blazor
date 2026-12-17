@@ -82,6 +82,43 @@ public sealed class HeadingTests : BunitContext
     }
 
     [Fact]
+    public void MaxAddsItsClass()
+    {
+        var heading = RenderHeading<H6>(h => h
+                .Add(x => x.Max, true)
+                .Add(x => x.Alignment, HeadingAlignment.Center))
+            .Find("h6");
+
+        Assert.Contains("max", heading.ClassList);
+        Assert.Contains("center-align", heading.ClassList);
+    }
+
+    [Fact]
+    public void MaxDefaultsToNoClass()
+    {
+        var heading = RenderHeading<H6>().Find("h6");
+
+        Assert.Empty(heading.ClassList);
+    }
+
+    [Fact]
+    public void LargeAddsItsClass()
+    {
+        var heading = RenderHeading<H2>(h => h.Add(x => x.Large, true)).Find("h2");
+
+        Assert.Contains("large", heading.ClassList);
+        Assert.Single(heading.ClassList);
+    }
+
+    [Fact]
+    public void LargeDefaultsToNoClass()
+    {
+        var heading = RenderHeading<H2>().Find("h2");
+
+        Assert.DoesNotContain("large", heading.ClassList);
+    }
+
+    [Fact]
     public void HeadingUsesItsLevelForTheClassWhenScaleIsUnset()
     {
         var heading = Render<Heading>(h => h

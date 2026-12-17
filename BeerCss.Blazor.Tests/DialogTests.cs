@@ -22,12 +22,24 @@ public sealed class DialogTests : BunitContext
     private IRenderedComponent<DialogProvider> RenderProvider(RenderFragment content) =>
         Render<DialogProvider>(provider => provider.AddChildContent(content));
 
-    private static int BuildDefault(RenderTreeBuilder builder, int sequence, bool open, RenderFragment? nav = null)
+    private static int BuildDefault(
+        RenderTreeBuilder builder,
+        int sequence,
+        bool open,
+        RenderFragment? nav = null,
+        bool fullScreen = false,
+        bool overlayBlur = false,
+        bool navNoSpace = false,
+        bool titleNoSpace = false)
     {
         builder.OpenComponent<Default>(sequence++);
         builder.AddAttribute(sequence++, nameof(Default.Open), open);
         builder.AddAttribute(sequence++, nameof(Default.Title), Text("I am title"));
         builder.AddAttribute(sequence++, nameof(Default.Content), Text("I am dialog content"));
+        builder.AddAttribute(sequence++, nameof(Default.FullScreen), fullScreen);
+        builder.AddAttribute(sequence++, nameof(Default.OverlayBlur), overlayBlur);
+        builder.AddAttribute(sequence++, nameof(Default.NavNoSpace), navNoSpace);
+        builder.AddAttribute(sequence++, nameof(Default.TitleNoSpace), titleNoSpace);
 
         if (nav is not null)
         {
@@ -148,6 +160,71 @@ public sealed class DialogTests : BunitContext
         var dialog = cut.WaitForElement("dialog", WaitLimit);
 
         Assert.Contains("left", dialog.ClassList);
+    }
+
+    [Fact]
+    public void FullScreenDefaultAddsMax()
+    {
+        var cut = RenderProvider(builder => BuildDefault(builder, 0, open: true, fullScreen: true));
+
+        var dialog = cut.WaitForElement("dialog", WaitLimit);
+
+        Assert.Contains("max", dialog.ClassList);
+    }
+
+    [Fact]
+    public void OverlayIsNotBlurredByDefault()
+    {
+        var cut = RenderProvider(builder => BuildDefault(builder, 0, open: true));
+        cut.WaitForElement(".overlay", WaitLimit);
+
+        Assert.DoesNotContain("blur", cut.Find(".overlay").ClassList);
+    }
+
+    [Fact]
+    public void OverlayBlurAddsBlurToTheSharedOverlay()
+    {
+        var cut = RenderProvider(builder => BuildDefault(builder, 0, open: true, overlayBlur: true));
+        cut.WaitForElement(".overlay", WaitLimit);
+
+        Assert.Contains("blur", cut.Find(".overlay").ClassList);
+    }
+
+    [Fact]
+    public void TitleNoSpaceRemovesTheLargeSpaceFromTheTitle()
+    {
+        var cut = RenderProvider(builder => BuildDefault(builder, 0, open: true, titleNoSpace: true));
+        var title = cut.WaitForElement("dialog h5", WaitLimit);
+
+        Assert.DoesNotContain("large-space", title.ClassList);
+    }
+
+    [Fact]
+    public void NavNoSpaceAddsNoSpaceToTheActionNav()
+    {
+        var cut = RenderProvider(builder => BuildDefault(builder, 0, open: true, nav: Text("Me do"), navNoSpace: true));
+        var nav = cut.WaitForElement("dialog nav", WaitLimit);
+
+        Assert.Contains("right-align", nav.ClassList);
+        Assert.Contains("no-space", nav.ClassList);
+    }
+
+    [Fact]
+    public void RawContentRendersWithoutTheProvidersWrapper()
+    {
+        var cut = RenderProvider(builder =>
+        {
+            builder.OpenComponent<Sheet>(0);
+            builder.AddAttribute(1, nameof(Sheet.Open), true);
+            builder.AddAttribute(2, nameof(Sheet.RawContent), true);
+            builder.AddAttribute(3, nameof(Sheet.Content), Text("Raw content"));
+            builder.CloseComponent();
+        });
+
+        var dialog = cut.WaitForElement("dialog", WaitLimit);
+
+        Assert.Empty(dialog.QuerySelectorAll("div"));
+        Assert.Equal("Raw content", dialog.TextContent);
     }
 
     [Fact]

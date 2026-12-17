@@ -5,6 +5,68 @@
     [Parameter]
     public bool Wrap { get; set; }
 
+    /// <summary>
+    /// BeerCSS's <c>vertical</c>, which stacks the items in a column. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Vertical { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>horizontal</c> row layout. Off by default.</summary>
+    [Parameter]
+    public bool Horizontal { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>fill</c> colour helper. Off by default.</summary>
+    [Parameter]
+    public bool Fill { get; set; }
+
+    /// <summary>Outlines the nav with BeerCSS's <c>border</c>. Off by default.</summary>
+    [Parameter]
+    public bool Border { get; set; }
+
+    /// <summary>Renders BeerCSS's <c>tabbed</c> navigation bar. Off by default.</summary>
+    [Parameter]
+    public bool Tabbed { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>group</c> form, for a row of grouped buttons. Off by default.</summary>
+    [Parameter]
+    public bool Group { get; set; }
+
+    /// <summary>Renders BeerCSS's <c>toolbar</c> form. Off by default.</summary>
+    [Parameter]
+    public bool Toolbar { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>connected</c> form to a grouped nav. Off by default.</summary>
+    [Parameter]
+    public bool Connected { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>split</c> form to a grouped nav. Off by default.</summary>
+    [Parameter]
+    public bool Split { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>no-wrap</c>, keeping the items on one line. Off by default.</summary>
+    [Parameter]
+    public bool NoWrap { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>max</c>, the wide rail form. Off by default.</summary>
+    [Parameter]
+    public bool Max { get; set; }
+
+    /// <summary>Places the nav in BeerCSS's <c>left</c> layout area. Off by default.</summary>
+    [Parameter]
+    public bool Left { get; set; }
+
+    /// <summary>Places the nav in BeerCSS's <c>right</c> layout area. Off by default.</summary>
+    [Parameter]
+    public bool Right { get; set; }
+
+    /// <summary>Places the nav in BeerCSS's <c>top</c> layout area. Off by default.</summary>
+    [Parameter]
+    public bool Top { get; set; }
+
+    /// <summary>Places the nav in BeerCSS's <c>bottom</c> layout area. Off by default.</summary>
+    [Parameter]
+    public bool Bottom { get; set; }
+
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }    
     
@@ -14,9 +76,24 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass(Align.ToCssClass())
         .AddClass("wrap", Wrap)
+        .AddClass("no-wrap", NoWrap)
+        .AddClass("vertical", Vertical)
+        .AddClass("horizontal", Horizontal)
+        .AddClass("fill", Fill)
+        .AddClass("border", Border)
+        .AddClass("tabbed", Tabbed)
+        .AddClass("group", Group)
+        .AddClass("toolbar", Toolbar)
+        .AddClass("connected", Connected)
+        .AddClass("split", Split)
+        .AddClass("max", Max)
+        .AddClass("left", Left)
+        .AddClass("right", Right)
+        .AddClass("top", Top)
+        .AddClass("bottom", Bottom)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 
-<nav class="@CssClass">
+<nav @attributes="AdditionalAttributes" class="@CssClass">
     @ChildContent
 </nav>

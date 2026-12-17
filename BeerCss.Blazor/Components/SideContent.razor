@@ -5,6 +5,12 @@
     [Parameter]
     public Direction Direction { get; set; }
 
+    /// <summary>
+    /// Adds BeerCSS's <c>small-width</c>, the 12rem inline size. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool SmallWidth { get; set; }
+
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }
 
@@ -14,6 +20,7 @@
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("padding", Padding)
         .AddClass(Direction.ToCssClass())
+        .AddClass("small-width", SmallWidth)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

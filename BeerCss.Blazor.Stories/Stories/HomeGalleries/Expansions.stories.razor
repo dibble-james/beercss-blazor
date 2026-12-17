@@ -1,0 +1,93 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ExpansionsGalleryBase
+@attribute [Stories("Home Galleries/Expansions")]
+
+@*
+    beercss.com's Expansions gallery: the section heading with its code chip, then the default,
+    multiple levels and custom expansion samples.
+
+    Each sample's heading is an `H5`, and the expansion is `Expansion` with `Title` and `Content`:
+    its `<details>` and `<summary>` are the element the site writes. The multiple-levels sample
+    nests one `Expansion` inside another the way the site nests its `<details>`. The custom
+    sample's summary is the site's tabindex="-1" button around its label and `expand_more` icon,
+    which is `Button` with `Unstyled`, and its place is the two `<article>` blocks in `Content`.
+*@
+
+<Stories TComponent="ExpansionsGallery">
+    <Story Name="Expansions">
+        <Template>
+            <div id="expansions">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Expansions</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5>Default</H5>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Expansion>
+                    <Title>Default</Title>
+                    <Content>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                    </Content>
+                </Expansion>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5>Multiple levels</H5>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Expansion>
+                    <Title>Multiple levels</Title>
+                    <Content>
+                        <Expansion>
+                            <Title>First</Title>
+                            <Content>
+                                <Expansion>
+                                    <Title>Second</Title>
+                                    <Content>
+                                        <Expansion>
+                                            <Title>Third</Title>
+                                            <Content>
+                                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                                            </Content>
+                                        </Expansion>
+                                    </Content>
+                                </Expansion>
+                            </Content>
+                        </Expansion>
+                    </Content>
+                </Expansion>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5>Custom expansion</H5>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Expansion>
+                    <Title>
+                        <Button Unstyled tabindex="-1"><span>Button</span><Icon>expand_more</Icon></Button>
+                    </Title>
+                    <Content>
+                        <article>
+                            <h6>Title </h6>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </article>
+                        <article>
+                            <h6>Title</h6>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </article>
+                    </Content>
+                </Expansion>
+            </div>
+        </Template>
+    </Story>
+</Stories>

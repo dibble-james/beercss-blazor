@@ -23,4 +23,83 @@
   <ItemGroup>
     <ProjectReference Include="../BeerCss.Blazor/BeerCss.Blazor.csproj" />
   </ItemGroup>
+
+  <!--
+    The home galleries are written once, inside the <Template> of their story, so the storybook's
+    "Show code" prints the real wrapper markup. This step copies each Template's lines and the
+    story's @using and @inherits lines into a component named <Story>Gallery, which the home page
+    renders. The state the markup uses sits in a <Story>GalleryBase class beside the story, and
+    both inherit it through the copied @inherits line. Without it the page could only repeat the
+    markup, and the two copies would drift.
+  -->
+  <UsingTask TaskName="GenerateHomeGalleries" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <StoriesDir ParameterType="System.String" Required="true" />
+      <OutputDir ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        if (Directory.Exists(OutputDir))
+        {
+            Directory.Delete(OutputDir, true);
+        }
+
+        Directory.CreateDirectory(OutputDir);
+
+        foreach (var path in Directory.GetFiles(StoriesDir, "*.stories.razor"))
+        {
+            var story = Path.GetFileName(path);
+            var lines = File.ReadAllLines(path);
+
+            var open = Array.FindIndex(lines, line => line.Trim() == "<Template>");
+            var close = open < 0
+                ? -1
+                : Array.FindIndex(lines, open + 1, line => line.Trim() == "</Template>");
+
+            // No marker pair means nothing to copy. Leaving the component unwritten makes HomeDemo
+            // fail to compile at its <Story>Gallery reference, so an empty section cannot slip by.
+            if (open < 0 || close < 0)
+            {
+                Log.LogMessage(MessageImportance.High, "Skipped {0}: no <Template> ... </Template> line pair.", story);
+                continue;
+            }
+
+            var source = new StringBuilder();
+            source.AppendLine("@namespace BeerCss.Blazor.Stories.Generated");
+
+            foreach (var line in lines)
+            {
+                var trimmed = line.Trim();
+
+                if (trimmed.StartsWith("@using ", StringComparison.Ordinal) || trimmed.StartsWith("@inherits ", StringComparison.Ordinal))
+                {
+                    source.AppendLine(trimmed);
+                }
+            }
+
+            for (var i = open + 1; i < close; i++)
+            {
+                source.AppendLine(lines[i]);
+            }
+
+            var name = story.Substring(0, story.Length - ".stories.razor".Length);
+            var target = Path.Combine(OutputDir, name + "Gallery.razor");
+            File.WriteAllText(target, source.ToString());
+            Log.LogMessage(MessageImportance.Low, "Generated {0} from {1}.", target, story);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GenerateHomeGalleries" BeforeTargets="ResolveRazorComponentInputs">
+    <GenerateHomeGalleries
+      StoriesDir="$(MSBuildThisFileDirectory)Stories/HomeGalleries"
+      OutputDir="$(IntermediateOutputPath)homegalleries" />
+    <ItemGroup>
+      <RazorComponent Include="$(IntermediateOutputPath)homegalleries/*.razor" />
+    </ItemGroup>
+  </Target>
 </Project>

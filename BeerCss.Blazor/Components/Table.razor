@@ -24,8 +24,23 @@
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>
+    /// Takes the column widths from the first row and keeps them, so a later row with longer cells
+    /// does not move the columns.
+    /// </summary>
+    [Parameter]
+    public bool Fixed { get; set; }
+
     [Parameter]
     public bool Scroll { get; set; }
+
+    /// <summary>
+    /// Aligns the cells' text: <see cref="HorizontalPosition.Center"/> adds <c>center-align</c> and
+    /// <see cref="HorizontalPosition.Right"/> adds <c>right-align</c> to the table.
+    /// <see cref="HorizontalPosition.Left"/> adds nothing, which is the table's own alignment.
+    /// </summary>
+    [Parameter]
+    public HorizontalPosition Align { get; set; }
 
     [Parameter]
     public string? ScrollCssClass { get; set; }
@@ -41,6 +56,8 @@
     private CssBuilder CssClass => new CssBuilder()
     .AddClass("stripes", Stripes)
     .AddClass("border", Border)
+    .AddClass("fixed", Fixed)
+    .AddClass(Align.ToCssClass())
     .AddClassFromAttributes(AdditionalAttributes);
 
     protected override void OnParametersSet()

@@ -1,0 +1,22 @@
+@code {
+    /// <summary>Adds BeerCSS's <c>wave</c> animation to the list item.</summary>
+    [Parameter]
+    public bool Wave { get; set; }
+
+    /// <summary>Adds BeerCSS's <c>active</c> state class to the list item. Off by default.</summary>
+    [Parameter]
+    public bool Active { get; set; }
+
+    [Parameter, EditorRequired]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
+
+    private CssBuilder CssClass => new CssBuilder()
+        .AddClass("wave", Wave)
+        .AddClass("active", Active)
+        .AddClassFromAttributes(AdditionalAttributes);
+}
+
+<li @attributes="AdditionalAttributes" class="@CssClass">@ChildContent</li>

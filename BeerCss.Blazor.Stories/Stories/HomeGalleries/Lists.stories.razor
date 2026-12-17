@@ -1,0 +1,240 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ListsGalleryBase
+@attribute [Stories("Home Galleries/Lists")]
+
+@*
+    beercss.com's Lists gallery: the section heading, the border checkbox and the four spacing
+    radios, then the eight list samples — the four two-column samples (default, links, nested and
+    expansion) and the four full-width ones (headline and supporting text, icons, leading media or
+    avatar, and links and buttons).
+
+    The controls are the site's `updateBorder` and `updateSpace`: the border checkbox adds `border`
+    to every list in the section, which is `List.Border`, and the spacing radios add no class for
+    `small-space` and add `no-space`, `medium-space` or `large-space` for the others, which are
+    `List.Spacing`. Every list, including the nested ones, takes both so the controls reach them all.
+
+    The grid is a bare `grid` in the site, so `Grid` takes `Spacing="Space.Default"`. The site's plain
+    buttons and anchors carry no wrapper class: the round letter button and the plain Button row are
+    `Button` with `Unstyled` (and `Circle` for the letter), and the bare `a` rows stay anchors.
+    `div.max` is a `Spacer` with `Max` and `Spacing="Space.Default"`. The media image points at
+    the storybook's own copy in `wwwroot`.
+*@
+
+<Stories TComponent="ListsGallery">
+    <Story Name="Lists">
+        <Template>
+            <div id="lists">
+                <Spacer Spacing="Space.Large" />
+
+                <H4><span>Lists</span></H4>
+
+                <EditForm Model="_border" Context="form">
+                    <Navigation Wrap>
+                        <Checkbox @bind-Value="_border"><Label>border</Label></Checkbox>
+                        <InputRadioGroup TValue="string" @bind-Value="_spacing">
+                            <Radio TValue="string" Value="@("no-space")"><Label>no-space</Label></Radio>
+                            <Radio TValue="string" Value="@("small-space")"><Label>small-space</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-space")"><Label>medium-space</Label></Radio>
+                            <Radio TValue="string" Value="@("large-space")"><Label>large-space</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Grid Spacing="Space.Default">
+                    <Column Small="12" Medium="6" Large="6">
+                        <H5 Scale="6">
+                            <span>Default</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+                        <Padding>
+                            <List Border="@_border" Spacing="@ListSpacing">
+                                <li>Item</li>
+                                <li>Item</li>
+                                <li>Item</li>
+                                <li>Item</li>
+                            </List>
+                        </Padding>
+                    </Column>
+
+                    <Column Small="12" Medium="6" Large="6">
+                        <H5 Scale="6">
+                            <span>Links</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+                        <Padding>
+                            <List Border="@_border" Spacing="@ListSpacing">
+                                <li><a href="javascript:;">Item</a></li>
+                                <li><a href="javascript:;">Item</a></li>
+                                <li><a href="javascript:;">Item</a></li>
+                                <li><a href="javascript:;">Item</a></li>
+                            </List>
+                        </Padding>
+                    </Column>
+
+                    <Column Small="12" Medium="6" Large="6">
+                        <H5 Scale="6">
+                            <span>Nested</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+                        <Padding>
+                            <List Border="@_border" Spacing="@ListSpacing">
+                                <li>Item</li>
+                                <li>Item</li>
+                                <li>
+                                    <List Border="@_border" Spacing="@ListSpacing">
+                                        <li>Item</li>
+                                        <li>Item</li>
+                                    </List>
+                                </li>
+                            </List>
+                        </Padding>
+                    </Column>
+
+                    <Column Small="12" Medium="6" Large="6">
+                        <H5 Scale="6">
+                            <span>Expansion</span>
+                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+                        <Padding>
+                            <List Border="@_border" Spacing="@ListSpacing">
+                                <li>Item</li>
+                                <li>Item</li>
+                                <li>
+                                    <Expansion>
+                                        <Title>Header Item</Title>
+                                        <Content>
+                                            <List Border="@_border" Spacing="@ListSpacing">
+                                                <li>Item</li>
+                                                <li>Item</li>
+                                            </List>
+                                        </Content>
+                                    </Expansion>
+                                </li>
+                            </List>
+                        </Padding>
+                    </Column>
+                </Grid>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="list1">
+                    <H5 Scale="6">
+                        <span>Headline and supporting text</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+                    <Padding>
+                        <List Border="@_border" Spacing="@ListSpacing">
+                            <li>
+                                <Button Unstyled Circle>A</Button>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                            <li>
+                                <Button Unstyled Circle>A</Button>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                        </List>
+                    </Padding>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="list2">
+                    <H5 Scale="6">
+                        <span>Icons</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+                    <Padding>
+                        <List Border="@_border" Spacing="@ListSpacing">
+                            <li>
+                                <Icon>home</Icon>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                            <li>
+                                <Icon>home</Icon>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                        </List>
+                    </Padding>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="list3">
+                    <H5 Scale="6">
+                        <span>Leading media or avatar</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+                    <Padding>
+                        <List Border="@_border" Spacing="@ListSpacing">
+                            <li>
+                                <Image Src="/beer-and-woman.svg" Alt="" Round />
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                            <li>
+                                <Image Src="/beer-and-woman.svg" Alt="" Round />
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <label>+15 min</label>
+                            </li>
+                        </List>
+                    </Padding>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="list4">
+                    <H5 Scale="6">
+                        <span>Links and buttons</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+                    <Padding>
+                        <List Border="@_border" Spacing="@ListSpacing">
+                            <li>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <a href="javascript:;">Link</a>
+                                <Button Unstyled>Button</Button>
+                            </li>
+                            <li>
+                                <Spacer Max Spacing="Space.Default">
+                                    <H6 Small aria-hidden="true">Headline</H6>
+                                    <div>Supporting text</div>
+                                </Spacer>
+                                <a href="javascript:;">Link</a>
+                                <Button Unstyled>Button</Button>
+                            </li>
+                        </List>
+                    </Padding>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

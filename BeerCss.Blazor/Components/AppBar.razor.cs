@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class AppBar
+using BeerCss.Blazor.Common;
+
+public partial class AppBar : IHaveColor
 {
 }

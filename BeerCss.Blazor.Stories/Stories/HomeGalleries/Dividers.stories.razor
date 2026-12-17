@@ -1,0 +1,52 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits DividersGalleryBase
+@attribute [Stories("Home Galleries/Dividers")]
+
+@*
+    beercss.com's Dividers gallery, copied cell by cell: the section heading with its code chip,
+    the row of radio chips that picks the spacing, and three lines of text with a divider between
+    them. The site's `<div class="space">` gap is a `Spacer` at `Space.Small`, which is the class a
+    bare `space` carries.
+
+    The page does not repeat this markup: the build copies this Template into `DividersGallery`,
+    which `HomeDemo` renders, so the gallery has one source. The state sits in
+    `DividersGalleryBase`, which both inherit.
+*@
+
+<Stories TComponent="DividersGallery">
+    <Story Name="Dividers">
+        <Template>
+            <div id="dividers">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Dividers</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_choice" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_choice">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="divider">
+                    <div>Some text here</div>
+                    <Divider Spacing="@Chosen" />
+                    <div>Some text here</div>
+                    <Divider Spacing="@Chosen" />
+                    <div>Some text here</div>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

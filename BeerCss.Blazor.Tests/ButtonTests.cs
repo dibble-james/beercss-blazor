@@ -30,6 +30,7 @@ public sealed class ButtonTests : BunitContext
     [InlineData(TextColor.Secondary, "secondary-text")]
     [InlineData(TextColor.Tertiary, "tertiary-text")]
     [InlineData(TextColor.Error, "error-text")]
+    [InlineData(TextColor.InversePrimary, "inverse-primary-text")]
     public void TextColorAddsItsClass(TextColor textColor, string expected)
     {
         var button = Render<Button>(b => b
@@ -86,6 +87,7 @@ public sealed class ButtonTests : BunitContext
     [InlineData(Color.Secondary, "secondary")]
     [InlineData(Color.Tertiary, "tertiary")]
     [InlineData(Color.Error, "error")]
+    [InlineData(Color.InverseSurface, "inverse-surface")]
     public void ColorAddsItsClass(Color color, string expected)
     {
         var button = Render<Button>(b => b
@@ -95,6 +97,22 @@ public sealed class ButtonTests : BunitContext
 
         Assert.Contains("button", button.ClassList);
         Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void AnUnstyledCircleButtonWithSizeAndPaletteIsASwatch()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Circle, true)
+                .Add(x => x.Size, Size.Small)
+                .Add(x => x.Palette, PaletteColor.Red)
+                .AddUnmatched("aria-hidden", "true"))
+            .Find("button");
+
+        Assert.Equal("circle small red", button.GetAttribute("class"));
+        Assert.Equal("true", button.GetAttribute("aria-hidden"));
     }
 
     [Fact]
@@ -137,6 +155,31 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void LinkAddsItsClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Link, true))
+            .Find("button");
+
+        Assert.Contains("link", button.ClassList);
+        Assert.Contains("button", button.ClassList);
+    }
+
+    [Fact]
+    public void AnUnstyledTransparentLinkKeepsTheSiteClasses()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Transparent, true)
+                .Add(x => x.Link, true))
+            .Find("button");
+
+        Assert.Equal("transparent link", button.GetAttribute("class"));
+    }
+
+    [Fact]
     public void UnstyledDropsTheButtonClassAndKeepsTheShapeHelpers()
     {
         var button = Render<Button>(b => b
@@ -172,6 +215,62 @@ public sealed class ButtonTests : BunitContext
     }
 
     [Fact]
+    public void VerticalAddsTheVerticalClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical))
+            .Find("button");
+
+        Assert.Contains("button", button.ClassList);
+        Assert.Contains("vertical", button.ClassList);
+    }
+
+    [Fact]
+    public void HorizontalAddsNothing()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Horizontal))
+            .Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void TheDirectionIsOffUnlessAskedFor()
+    {
+        var button = Render<Button>(b => b.Add(x => x.ChildContent, Label)).Find("button");
+
+        Assert.Equal("button", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void VerticalKeepsTheCallersClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("vertical", button.ClassList);
+        Assert.Contains("border", button.ClassList);
+    }
+
+    [Fact]
+    public void VerticalReachesTheAnchorToo()
+    {
+        var link = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Direction, Orientation.Vertical)
+                .Add(x => x.Href, "https://github.com/beercss/beercss"))
+            .Find("a");
+
+        Assert.Equal("button vertical", link.GetAttribute("class"));
+    }
+
+    [Fact]
     public void SquareIsOffUnlessAskedFor()
     {
         var button = Render<Button>(b => b
@@ -180,5 +279,30 @@ public sealed class ButtonTests : BunitContext
             .Find("button");
 
         Assert.Equal(string.Empty, button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void ActiveAddsTheStateClass()
+    {
+        var button = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Active, true))
+            .Find("button");
+
+        Assert.Equal("active", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void ActiveReachesTheAnchorToo()
+    {
+        var link = Render<Button>(b => b
+                .Add(x => x.ChildContent, Label)
+                .Add(x => x.Unstyled, true)
+                .Add(x => x.Active, true)
+                .Add(x => x.Href, "https://github.com/beercss/beercss"))
+            .Find("a");
+
+        Assert.Equal("active", link.GetAttribute("class"));
     }
 }

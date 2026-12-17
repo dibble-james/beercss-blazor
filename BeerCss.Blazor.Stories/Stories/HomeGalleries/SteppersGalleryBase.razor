@@ -1,0 +1,36 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    protected readonly Stepper.Step[] _plainSteps =
+    [
+        new(1, null, false, true),
+        new(2, null, false, false),
+        new(3, null, true, false),
+    ];
+
+    protected readonly Stepper.Step[] _steps =
+    [
+        new(1, "Previous", false, true),
+        new(2, "Current", false, false),
+        new(3, "Next", true, false),
+    ];
+
+    protected string _color = "default";
+
+    protected bool Fill => _color == "fill";
+
+    protected Color StepColor => _color switch
+    {
+        "secondary" => Color.Secondary,
+        "tertiary" => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    protected void StepSelected(Stepper.Step step) { }
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-steppers--docs";
+}

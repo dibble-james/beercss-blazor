@@ -1,0 +1,58 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits SteppersGalleryBase
+@attribute [Stories("Home Galleries/Steppers")]
+
+@*
+    beercss.com's Steppers gallery: the section heading with its code chip, the colour radios, and
+    the three step arrangements — bare circles, horizontal titles beside the buttons, and vertical
+    titles centered under the buttons.
+
+    The colour radios are the site's `updateColor` on `#steppers button`: `fill` is `Stepper.Fill`,
+    `secondary` and `tertiary` are `Stepper.Color`, and the rest add no class. The site's `primary`
+    radio passes an empty class string, so it paints no class, like `default`.
+
+    Each arrangement is one `Stepper` over the same three steps: titles left out for the bare
+    circles, titles set for the horizontal layout, and `Orientation.Vertical` for the centered
+    blocks. The first step is complete, the second is current and the third is disabled.
+*@
+
+<Stories TComponent="SteppersGallery">
+    <Story Name="Steppers">
+        <Template>
+            <div id="steppers">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Steppers</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Steps="_plainSteps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Stepper Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+            </div>
+        </Template>
+    </Story>
+</Stories>

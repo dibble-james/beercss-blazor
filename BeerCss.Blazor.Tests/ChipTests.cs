@@ -6,11 +6,6 @@ using BeerCss.Blazor.Components;
 using Microsoft.AspNetCore.Components;
 using Xunit;
 
-/// <summary>
-/// The colour helper <see cref="Chip"/> takes from <c>IHaveColor</c>: the parameter the generator
-/// writes, the class it adds and the caller's <c>class</c> beside it. <c>Color.Default</c> adds
-/// nothing, so a chip that asks for no colour renders the markup it always has.
-/// </summary>
 public sealed class ChipTests : BunitContext
 {
     private static readonly RenderFragment Label = builder => builder.AddContent(0, "Assist");
@@ -33,6 +28,56 @@ public sealed class ChipTests : BunitContext
 
         Assert.Contains("chip", button.ClassList);
         Assert.Contains(expected, button.ClassList);
+    }
+
+    [Fact]
+    public void CircleAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Circle, true)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("circle", button.ClassList);
+    }
+
+    [Fact]
+    public void MediumAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Medium, true)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("medium", button.ClassList);
+    }
+
+    [Fact]
+    public void VerticalDirectionAddsItsClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Direction, Orientation.Vertical)).Find("button");
+
+        Assert.Contains("chip", button.ClassList);
+        Assert.Contains("vertical", button.ClassList);
+    }
+
+    [Fact]
+    public void HorizontalDirectionAddsNoClass()
+    {
+        var button = RenderChip(chip => chip.Add(x => x.Direction, Orientation.Horizontal)).Find("button");
+
+        Assert.Equal("chip", button.GetAttribute("class"));
+    }
+
+    [Fact]
+    public void HrefRendersTheChipAsALink()
+    {
+        var cut = RenderChip(chip => chip
+            .Add(x => x.Href, "/?path=/docs/home-galleries-dividers--docs")
+            .AddUnmatched("target", "_top"));
+
+        var anchor = cut.Find("a");
+
+        Assert.Equal("/?path=/docs/home-galleries-dividers--docs", anchor.GetAttribute("href"));
+        Assert.Equal("_top", anchor.GetAttribute("target"));
+        Assert.Contains("chip", anchor.ClassList);
+        Assert.Empty(cut.FindAll("button"));
     }
 
     [Fact]

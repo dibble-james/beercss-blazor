@@ -14,8 +14,34 @@
     [Parameter]
     public Size? Size { get; set; }
 
+    /// <summary>
+    /// Lays each tab's contents out in a column when <see cref="Orientation.Vertical"/>, which is
+    /// how an icon sits over its label. The class goes on the links, where BeerCSS's <c>.vertical</c>
+    /// rule reaches them; the strip stays a row.
+    /// </summary>
     [Parameter]
-    public Direction Direction { get; set; }
+    public Orientation Direction { get; set; }
+
+    /// <summary>
+    /// Places the strip's links: <see cref="HorizontalPosition.Left"/> adds <c>left-align</c>,
+    /// <see cref="HorizontalPosition.Center"/> <c>center-align</c> and
+    /// <see cref="HorizontalPosition.Right"/> <c>right-align</c>.
+    /// </summary>
+    /// <remarks>
+    /// Null — the default — leaves the strip spread across its width, which is the base the other
+    /// values move away from. So a value here always paints a class, <see cref="HorizontalPosition.Left"/>
+    /// included, unlike the other components that take a position, where <c>Left</c> is the base.
+    /// </remarks>
+    [Parameter]
+    public HorizontalPosition? Align { get; set; }
+
+    /// <summary>Shrinks the strip to the width of its links instead of the container.</summary>
+    [Parameter]
+    public bool Min { get; set; }
+
+    /// <summary>Stretches the strip across its container.</summary>
+    [Parameter]
+    public bool Max { get; set; }
 
     public async Task AddTab(Tab tab)
     {
@@ -37,7 +63,23 @@
         await OnTabChanged.InvokeAsync(tab);
     }
 
-    private CssBuilder TabsCssClass => new CssBuilder().AddClass(Pills ? "tabbed" : "tabs").AddClass(Size?.ToCssClass());
+    private CssBuilder TabsCssClass => new CssBuilder()
+        .AddClass(Pills ? "tabbed" : "tabs")
+        .AddClass(Size?.ToCssClass())
+        .AddClass("min", Min)
+        .AddClass("max", Max)
+        .AddClass(Align switch
+        {
+            HorizontalPosition.Left => "left-align",
+            HorizontalPosition.Center => "center-align",
+            HorizontalPosition.Right => "right-align",
+            _ => null,
+        });
+
+    private string LinkClass(Tab tab) => new CssBuilder()
+        .AddClass("active", tab.IsActive)
+        .AddClass("vertical", Direction == Orientation.Vertical)
+        .ToString();
 
     private List<Tab> TabCollection { get; } = new();
 }
@@ -50,7 +92,7 @@
             <nav class="@TabsCssClass">
                 @foreach (var tab in TabCollection)
                 {
-                    <a @onclick="async () => await SetActiveTab(tab)" class=@(tab.IsActive ? "active" : "")>
+                    <a @onclick="async () => await SetActiveTab(tab)" class="@LinkClass(tab)">
                         @tab.Title
                     </a>
                 }
@@ -62,7 +104,7 @@
             <div class="@TabsCssClass">
                 @foreach (var tab in TabCollection)
                 {
-                    <a @onclick="async () => await SetActiveTab(tab)" class=@(tab.IsActive ? "active" : "")>
+                    <a @onclick="async () => await SetActiveTab(tab)" class="@LinkClass(tab)">
                         @tab.Title
                     </a>
                 }

@@ -1,5 +1,7 @@
 namespace BeerCss.Blazor.Components;
 
-public partial class Progress
+using BeerCss.Blazor.Common;
+
+public partial class Progress : IHaveTextColor
 {
 }

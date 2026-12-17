@@ -1,0 +1,44 @@
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits UtilitiesGalleryBase
+@attribute [Stories("Home Galleries/Utilities")]
+
+@*
+    beercss.com's Utilities gallery: the section heading with its code chip, then the margin
+    samples, the padding samples and the height and alignment sample.
+
+    The margin row pairs a filled secondary card with each Margin size — None, the default,
+    Tiny and Large. The padding row wraps two bordered cards in Padding, and the last sample is
+    an Align with the small height, middle aligned and center aligned, holding a bordered Card.
+*@
+
+<Stories TComponent="UtilitiesGallery">
+    <Story Name="Utilities">
+        <Template>
+            <div id="utilities">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Utilities</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <Row Wrap>
+                    <Margin Size="MarginSize.None"><Card Fill Color="Color.Secondary"><Content>no margin</Content></Card></Margin>
+                    <Margin><Card Fill Color="Color.Secondary"><Content>margin</Content></Card></Margin>
+                    <Margin Size="MarginSize.Tiny"><Card Fill Color="Color.Secondary"><Content>tiny margin</Content></Card></Margin>
+                    <Margin Size="MarginSize.Large"><Card Fill Color="Color.Secondary"><Content>large margin</Content></Card></Margin>
+                </Row>
+                <Spacer Spacing="Space.Small" />
+                <Row Wrap>
+                    <Padding><Card Border><Content>padding</Content></Card></Padding>
+                    <Padding><Card Border><Content>padding</Content></Card></Padding>
+                </Row>
+                <Spacer Spacing="Space.Small" />
+                <Align Height="HeightSize.Small" Vertical="VerticalPosition.Middle" Horizontal="HorizontalPosition.Center">
+                    <Card Border><Content>small-height, middle and center aligned</Content></Card>
+                </Align>
+            </div>
+        </Template>
+    </Story>
+</Stories>

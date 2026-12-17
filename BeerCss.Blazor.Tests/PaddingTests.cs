@@ -45,6 +45,18 @@ public sealed class PaddingTests : BunitContext
     [InlineData(Color.SecondaryContainer, "secondary-container")]
     [InlineData(Color.TertiaryContainer, "tertiary-container")]
     [InlineData(Color.ErrorContainer, "error-container")]
+    [InlineData(Color.InverseSurface, "inverse-surface")]
+    [InlineData(Color.InversePrimary, "inverse-primary")]
+    [InlineData(Color.SurfaceDim, "surface-dim")]
+    [InlineData(Color.SurfaceBright, "surface-bright")]
+    [InlineData(Color.SurfaceVariant, "surface-variant")]
+    [InlineData(Color.Surface, "surface")]
+    [InlineData(Color.Background, "background")]
+    [InlineData(Color.SurfaceContainerLowest, "surface-container-lowest")]
+    [InlineData(Color.SurfaceContainerLow, "surface-container-low")]
+    [InlineData(Color.SurfaceContainer, "surface-container")]
+    [InlineData(Color.SurfaceContainerHigh, "surface-container-high")]
+    [InlineData(Color.SurfaceContainerHighest, "surface-container-highest")]
     public void ColorAddsItsClass(Color color, string expected)
     {
         var padding = Render<Padding>(builder => builder
@@ -92,5 +104,17 @@ public sealed class PaddingTests : BunitContext
         cut.Render();
 
         Assert.Single(cut.Find("div").ClassList, className => className == "primary-container");
+    }
+
+    [Fact]
+    public void SmallReplacesTheDefaultPadding()
+    {
+        var padding = Render<Padding>(builder => builder
+                .Add(x => x.ChildContent, Text)
+                .Add(x => x.Small, true))
+            .Find("div");
+
+        Assert.Contains("small-padding", padding.ClassList);
+        Assert.DoesNotContain("padding", padding.ClassList);
     }
 }

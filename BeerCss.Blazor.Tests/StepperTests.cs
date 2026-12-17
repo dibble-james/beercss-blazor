@@ -32,11 +32,13 @@ public sealed class StepperTests : BunitContext
         Stepper.Step[] steps,
         Orientation orientation = Orientation.Horizontal,
         Color color = Color.Default,
+        bool fill = false,
         EventCallback<Stepper.Step> onStepSelected = default) =>
         Render<Stepper>(stepper => stepper
             .Add(p => p.Steps, steps)
             .Add(p => p.Orientation, orientation)
             .Add(p => p.Color, color)
+            .Add(p => p.Fill, fill)
             .Add(p => p.OnStepSelected, onStepSelected));
 
     [Fact]
@@ -175,6 +177,42 @@ public sealed class StepperTests : BunitContext
         var button = RenderStepper(ThreeSteps()).Find("nav button");
 
         Assert.Equal("circle small", button.GetAttribute("class"));
+    }
+
+    [Theory]
+    [InlineData(Orientation.Horizontal)]
+    [InlineData(Orientation.Vertical)]
+    public void FillReachesEveryButton(Orientation orientation)
+    {
+        var buttons = RenderStepper(ThreeSteps(), orientation: orientation, fill: true).FindAll("nav button");
+
+        Assert.Equal(3, buttons.Count);
+        Assert.All(buttons, button => Assert.Contains("fill", button.ClassList));
+    }
+
+    [Fact]
+    public void FillOffAddsNoClassToTheButton()
+    {
+        var button = RenderStepper(ThreeSteps(), fill: false).Find("nav button");
+
+        Assert.DoesNotContain("fill", button.ClassList);
+    }
+
+    [Fact]
+    public void FillOnAStepperButtonSitsBesideItsOwnClassesAndColour()
+    {
+        var button = Render<StepperButton>(stepperButton => stepperButton
+                .Add(x => x.Step, new Stepper.Step(1, null, false, false))
+                .Add(x => x.Fill, true)
+                .Add(x => x.Color, Color.Secondary)
+                .AddUnmatched("class", "border"))
+            .Find("button");
+
+        Assert.Contains("circle", button.ClassList);
+        Assert.Contains("small", button.ClassList);
+        Assert.Contains("fill", button.ClassList);
+        Assert.Contains("secondary", button.ClassList);
+        Assert.Contains("border", button.ClassList);
     }
 
     [Fact]

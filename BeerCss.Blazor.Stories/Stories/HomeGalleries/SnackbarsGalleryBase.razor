@@ -1,0 +1,62 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    /// <summary>The site's `ui` hides a snackbar after six seconds by default.</summary>
+    protected static readonly TimeSpan SnackbarTimeout = TimeSpan.FromSeconds(6);
+
+    protected enum SnackbarKind
+    {
+        Default,
+        Error,
+        Primary,
+        Secondary,
+        Tertiary,
+        Action,
+    }
+
+    protected string _position = "bottom";
+    protected SnackbarKind? _visible;
+    protected int _generation;
+    protected Snackbar? _snackbar;
+
+    protected bool IsTop => _position == "top";
+
+    protected static Color SnackbarColor(SnackbarKind kind) => kind switch
+    {
+        SnackbarKind.Error => Color.Error,
+        SnackbarKind.Primary => Color.Primary,
+        SnackbarKind.Secondary => Color.Secondary,
+        SnackbarKind.Tertiary => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    protected static string? SnackbarId(SnackbarKind kind) => kind switch
+    {
+        SnackbarKind.Default => "snackbar-default",
+        SnackbarKind.Action => "snackbar-action",
+        _ => null,
+    };
+
+    protected async Task ShowAsync(SnackbarKind kind)
+    {
+        if (_snackbar is { } current)
+        {
+            await current.Close();
+        }
+
+        _generation++;
+        _visible = kind;
+    }
+
+    protected void Hide()
+    {
+        _visible = null;
+        _snackbar = null;
+    }
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-snackbars--docs";
+}

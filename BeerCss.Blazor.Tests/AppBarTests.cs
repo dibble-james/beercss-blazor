@@ -23,6 +23,7 @@ public sealed class AppBarTests : BunitContext
 
         Assert.Single(component.FindAll("header"));
         Assert.Empty(component.FindAll("footer"));
+        Assert.Equal("primary-container", component.Find("header").GetAttribute("class"));
         Assert.Equal("MyApp", component.Find("header h6").TextContent.Trim());
     }
 
@@ -100,6 +101,58 @@ public sealed class AppBarTests : BunitContext
 
         Assert.Contains("primary-container", header.ClassList);
         Assert.Contains("border", header.ClassList);
+    }
+
+    [Fact]
+    public void CustomContentReplacesThePagesOwnNavOnTheHeader()
+    {
+        var header = Render<AppBar>(appBar => appBar.Add(x => x.ChildContent, Pill)).Find("header");
+
+        Assert.Equal("pill", header.TextContent.Trim());
+        Assert.Empty(header.QuerySelectorAll("nav"));
+        Assert.Empty(header.ClassList);
+    }
+
+    [Fact]
+    public void CustomContentReplacesThePagesOwnNavOnTheFooter()
+    {
+        var component = Render<AppBar>(appBar => appBar
+            .Add(x => x.Position, AppBarPosition.Bottom)
+            .Add(x => x.ChildContent, Pill));
+        var footer = component.Find("footer");
+
+        Assert.Empty(component.FindAll("header"));
+        Assert.Equal("pill", footer.TextContent.Trim());
+        Assert.Empty(footer.QuerySelectorAll("nav"));
+        Assert.Empty(footer.ClassList);
+    }
+
+    [Fact]
+    public void FillPaintsTheBarWithoutTheDefaultContainer()
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Fill, true)
+                .Add(x => x.ChildContent, Pill))
+            .Find("header");
+
+        Assert.Contains("fill", header.ClassList);
+        Assert.DoesNotContain("primary-container", header.ClassList);
+    }
+
+    [Theory]
+    [InlineData(Color.Primary, "primary")]
+    [InlineData(Color.PrimaryContainer, "primary-container")]
+    [InlineData(Color.SecondaryContainer, "secondary-container")]
+    [InlineData(Color.TertiaryContainer, "tertiary-container")]
+    public void ColorPaintsTheBar(Color color, string expected)
+    {
+        var header = Render<AppBar>(appBar => appBar
+                .Add(x => x.Color, color)
+                .Add(x => x.ChildContent, Pill))
+            .Find("header");
+
+        Assert.Contains(expected, header.ClassList);
+        Assert.Single(header.ClassList, className => className == expected);
     }
 
     [Fact]

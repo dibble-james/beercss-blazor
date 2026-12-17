@@ -1,0 +1,19 @@
+@namespace BeerCss.Blazor.Stories.HomeGalleries
+
+@code {
+    protected string _space = "small-space";
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "/?path=/docs/home-galleries-tooltips--docs";
+
+    protected Space TooltipSpace => _space switch
+    {
+        "no-space" => Space.None,
+        "medium-space" => Space.Medium,
+        "large-space" => Space.Large,
+        _ => Space.Default,
+    };
+}

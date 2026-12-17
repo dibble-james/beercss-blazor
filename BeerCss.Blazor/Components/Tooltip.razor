@@ -14,11 +14,28 @@
     [Parameter]
     public bool Max { get; set; }
 
+    /// <summary>
+    /// Draws the trigger as BeerCSS's text chip, <c>chip round</c>, instead of the icon-only
+    /// <c>chip circle</c>. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Round { get; set; }
+
+    /// <summary>
+    /// Renders the trigger button and the tooltip as siblings inside a <c>div</c>, instead of
+    /// nesting the tooltip inside the button. The site uses this for its wrapped and rich tooltips,
+    /// where the tooltip may hold a button of its own. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Wrapped { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
     private CssBuilder ButtonCssClass => new CssBuilder()
-    .AddClass("chip circle")
+    .AddClass("chip")
+    .AddClass("circle", !Round)
+    .AddClass("round", Round)
     .AddClassFromAttributes(AdditionalAttributes);
 
     private CssBuilder ToolipCssClass => new CssBuilder()
@@ -28,9 +45,19 @@
     .AddClass(Space.ToCssClass());
 }
 
-<button @attributes="AdditionalAttributes" class="@ButtonCssClass">
-    @ChildContent
-    <div class="@ToolipCssClass">
-        @Text
+@if (Wrapped)
+{
+    <div>
+        <button @attributes="AdditionalAttributes" class="@ButtonCssClass">@ChildContent</button>
+        <div class="@ToolipCssClass">@Text</div>
     </div>
-</button>
+}
+else
+{
+    <button @attributes="AdditionalAttributes" class="@ButtonCssClass">
+        @ChildContent
+        <div class="@ToolipCssClass">
+            @Text
+        </div>
+    </button>
+}

@@ -5,6 +5,21 @@
   [Parameter]
   public bool Floating { get; set; }
 
+  /// <summary>Paints the toolbar with its container colour instead of leaving it transparent.</summary>
+  [Parameter]
+  public bool Fill { get; set; }
+
+  /// <summary>Shrinks the toolbar to its content instead of stretching it, BeerCSS's <c>min</c>.</summary>
+  [Parameter]
+  public bool Min { get; set; }
+
+  /// <summary>
+  /// Stacks the bar's controls when <see cref="Orientation.Vertical"/>, which adds BeerCSS's
+  /// <c>vertical</c> class to the bar. <see cref="Orientation.Horizontal"/> adds nothing.
+  /// </summary>
+  [Parameter]
+  public Orientation Direction { get; set; }
+
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
 
@@ -14,6 +29,9 @@
   private CssBuilder CssClass => new CssBuilder()
   .AddClass("toolbar")
   .AddClass("max", Docked)
+  .AddClass("fill", Fill)
+  .AddClass("min", Min)
+  .AddClass("vertical", Direction == Orientation.Vertical)
   .AddClassFromAttributes(AdditionalAttributes);
 }
 
