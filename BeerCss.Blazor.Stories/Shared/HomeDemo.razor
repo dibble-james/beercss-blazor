@@ -291,19 +291,24 @@
     // alone, so the `button` class is dropped and the rest of the element stays a wrapper's.
     private RenderFragment _railHeader => @<Button Unstyled Square Rounding="Rounding.Round" Extend="Get started"><Icon>code</Icon></Button>;
 
+    // The canvas base href points to the site root, so a bare #section link leaves the iframe.
+    // Prefix each hash with the current canvas URL so the link scrolls inside the story.
+    private string Anchor(string target) =>
+        $"{new Uri(Navigation.Uri).GetLeftPart(UriPartial.Query)}#{target}";
+
     private RenderFragment _drawer => @<NavBar Scroll Expanded id="navigation-rail1" Header="_railHeader">
         <ChildContent>
             @foreach (var entry in _sections)
             {
-                <a href="#@entry.Target"><Icon>widgets</Icon><span>@entry.Label</span></a>
+                <a href="@Anchor(entry.Target)"><Icon>widgets</Icon><span>@entry.Label</span></a>
             }
         </ChildContent>
         <BottomContent>
-            <a href="#begin"><Icon>home</Icon><span>Install</span></a>
-            <a href="#navigations"><Icon>widgets</Icon><span>Explore</span></a>
-            <a href="#begin"><Icon>arrow_upward</Icon><span>Top</span></a>
-            <a href="#app-bars"><Icon>arrow_downward</Icon><span>Bottom</span></a>
-            <a href="#navigations"><Icon>code</Icon><span>Code</span></a>
+            <a href="@Anchor("begin")"><Icon>home</Icon><span>Install</span></a>
+            <a href="@Anchor("navigations")"><Icon>widgets</Icon><span>Explore</span></a>
+            <a href="@Anchor("begin")"><Icon>arrow_upward</Icon><span>Top</span></a>
+            <a href="@Anchor("app-bars")"><Icon>arrow_downward</Icon><span>Bottom</span></a>
+            <a href="@Anchor("navigations")"><Icon>code</Icon><span>Code</span></a>
         </BottomContent>
     </NavBar>;
 }
