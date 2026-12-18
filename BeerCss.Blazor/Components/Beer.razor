@@ -44,6 +44,10 @@
 <HeadContent>
     <style>
         @Palette.GetTheme(Mode)
+        @* The scoped BeerCSS build nests its \`.dark [class*=blur]\` rule under the root, so the
+           mode class on this element is no longer an ancestor of the blurred element. Repeat the
+           same rule against the root here so dark blur panels match the unscoped stylesheet. *@
+        .beer.dark [class*=blur] { background-color: rgba(0, 0, 0, .5) !important; }
     </style>
 </HeadContent>
 
