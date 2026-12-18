@@ -4,17 +4,30 @@ const DARK_KEY = "beercss-blazor:home-dark";
 const PALETTE_KEY = "beercss-blazor:home-palette";
 const FRAME_LIGHT = "preferes-color-scheme-light";
 const FRAME_DARK = "preferes-color-scheme-dark";
+const FRAME_SELECTOR = `.${FRAME_LIGHT}, .${FRAME_DARK}, .color-scheme-container`;
+const NARROW_QUERY = "(max-width: 600px)";
 
 let viewportMedia = null;
 let viewportHandler = null;
 
-function readDark() {
+function read(key) {
     try {
-        const value = localStorage.getItem(DARK_KEY);
-        return value === null ? null : value === "true";
+        return localStorage.getItem(key);
     } catch {
         return null;
     }
+}
+
+function write(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+    }
+}
+
+function readDark() {
+    const value = read(DARK_KEY);
+    return value === null ? null : value === "true";
 }
 
 function applyFrameTheme(isDark) {
@@ -29,17 +42,7 @@ function applyFrameTheme(isDark) {
         return;
     }
 
-    const targets = [...doc.querySelectorAll(`.${FRAME_LIGHT}, .${FRAME_DARK}`)];
-    const fallback = doc.querySelector(".color-scheme-container");
-    if (fallback) {
-        targets.push(fallback);
-    }
-
-    if (!targets.length && doc === document) {
-        return;
-    }
-
-    for (const target of new Set(targets)) {
+    for (const target of doc.querySelectorAll(FRAME_SELECTOR)) {
         target.classList.remove(FRAME_LIGHT, FRAME_DARK);
         target.classList.add(isDark ? FRAME_DARK : FRAME_LIGHT);
     }
@@ -52,90 +55,60 @@ function restoreFrameTheme() {
     }
 }
 
-async function getMaterialDynamicColors() {
-    for (let attempt = 0; attempt < 120; attempt++) {
-        if (typeof globalThis.materialDynamicColors === "function") {
-            return globalThis.materialDynamicColors;
-        }
-
-        await new Promise(resolve => setTimeout(resolve, 50));
-    }
-
-    throw new Error("material-dynamic-colors is not loaded");
-}
-
-export function getStoredDark() {
+function getStoredDark() {
     return readDark();
 }
 
-export function saveDark(isDark) {
-    try {
-        localStorage.setItem(DARK_KEY, isDark ? "true" : "false");
-    } catch {
-    }
-
+function saveDark(isDark) {
+    write(DARK_KEY, isDark ? "true" : "false");
     applyFrameTheme(isDark);
 }
 
-export function getStoredPalette() {
-    try {
-        return localStorage.getItem(PALETTE_KEY);
-    } catch {
-        return null;
-    }
+function getStoredPalette() {
+    return read(PALETTE_KEY);
 }
 
-export function savePalette(json) {
-    try {
-        localStorage.setItem(PALETTE_KEY, json);
-    } catch {
-    }
+function savePalette(json) {
+    write(PALETTE_KEY, json);
 }
 
-export async function generateThemeFromColor(color) {
-    const materialDynamicColors = await getMaterialDynamicColors();
-    const theme = await materialDynamicColors(color);
-    return JSON.stringify(theme);
-}
-
-export async function generateThemeFromFile(base64, contentType) {
-    const materialDynamicColors = await getMaterialDynamicColors();
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index++) {
-        bytes[index] = binary.charCodeAt(index);
+async function generateTheme(source) {
+    if (typeof globalThis.materialDynamicColors !== "function") {
+        throw new Error("material-dynamic-colors is not loaded");
     }
 
+    return JSON.stringify(await globalThis.materialDynamicColors(source));
+}
+
+function generateThemeFromColor(color) {
+    return generateTheme(color);
+}
+
+function generateThemeFromFile(base64, contentType) {
+    const bytes = Uint8Array.from(atob(base64), char => char.charCodeAt(0));
     const file = new File([bytes], "theme-image", {
         type: contentType || "application/octet-stream",
     });
-    const theme = await materialDynamicColors(file);
-    return JSON.stringify(theme);
+    return generateTheme(file);
 }
 
-export function isNarrow() {
-    return window.matchMedia("(max-width: 600px)").matches;
-}
-
-export function watchViewport(dotNetRef) {
+function watchViewport(dotNetRef) {
     unwatchViewport();
-    viewportMedia = window.matchMedia("(max-width: 600px)");
+    viewportMedia = window.matchMedia(NARROW_QUERY);
     viewportHandler = event => {
         dotNetRef.invokeMethodAsync("OnHomeViewportChanged", event.matches).catch(() => { });
     };
     viewportMedia.addEventListener("change", viewportHandler);
+    return viewportMedia.matches;
 }
 
-export function unwatchViewport() {
-    if (viewportMedia && viewportHandler) {
-        viewportMedia.removeEventListener("change", viewportHandler);
-    }
-
+function unwatchViewport() {
+    viewportMedia?.removeEventListener("change", viewportHandler);
     viewportMedia = null;
     viewportHandler = null;
 }
 
-export function scrollToSection(id) {
+function scrollToSection(id) {
     setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 180);
@@ -148,7 +121,6 @@ globalThis.homeStory = {
     savePalette,
     generateThemeFromColor,
     generateThemeFromFile,
-    isNarrow,
     watchViewport,
     unwatchViewport,
     scrollToSection,

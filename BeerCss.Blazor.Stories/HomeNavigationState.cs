@@ -43,27 +43,16 @@ public sealed class HomeNavigationState
     /// <summary>Applies one of the four position values used by the radios and bottom bar.</summary>
     public void SetPosition(string position)
     {
-        if (position is "left" or "right")
+        switch (position)
         {
-            if (RailPosition == position)
-            {
+            case "left" or "right" when RailPosition != position:
+                RailPosition = position;
+                break;
+            case "top" or "bottom" when BarPosition != position:
+                BarPosition = position;
+                break;
+            default:
                 return;
-            }
-
-            RailPosition = position;
-        }
-        else if (position is "top" or "bottom")
-        {
-            if (BarPosition == position)
-            {
-                return;
-            }
-
-            BarPosition = position;
-        }
-        else
-        {
-            return;
         }
 
         Changed?.Invoke();

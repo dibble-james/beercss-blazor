@@ -1,4 +1,5 @@
 @namespace BeerCss.Blazor.Stories.HomeGalleries
+@implements IDisposable
 
 @code {
     [CascadingParameter]
@@ -7,10 +8,17 @@
     protected string _rowAlign = "left-align";
     protected string _navAlign = "left-align";
     protected string _railPosition = "left";
-    protected string _barPosition = "bottom";
     protected string _tabbedSize = "medium";
     protected string _tabbedPage = "default";
     protected string _tabbedTab = "overview";
+
+    protected override void OnInitialized()
+    {
+        if (HomeNavigation is not null)
+        {
+            HomeNavigation.Changed += OnHomeNavigationChanged;
+        }
+    }
 
     /// <summary>
     /// The checked rail/bar position. The home page supplies the shared state so the radios move
@@ -24,10 +32,6 @@
             if (HomeNavigation is not null)
             {
                 HomeNavigation.SetPosition(value);
-            }
-            else if (value is "top" or "bottom")
-            {
-                _barPosition = value;
             }
             else
             {
@@ -73,4 +77,8 @@
     /// in an iframe, so the chip targets the top window rather than the frame.
     /// </summary>
     protected const string DocsHref = "?path=/docs/home-galleries-navigations--docs";
+
+    private void OnHomeNavigationChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => HomeNavigation?.Changed -= OnHomeNavigationChanged;
 }

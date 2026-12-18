@@ -11,18 +11,29 @@ internal sealed class HomePaletteTheme
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public Dictionary<string, string> Light { get; init; } = new();
+    private static readonly string[] RequiredTokens =
+    [
+        "primary", "onPrimary", "primaryContainer", "onPrimaryContainer",
+        "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
+        "tertiary", "onTertiary", "tertiaryContainer", "onTertiaryContainer",
+        "error", "onError", "errorContainer", "onErrorContainer",
+        "background", "onBackground", "surface", "onSurface",
+        "surfaceVariant", "onSurfaceVariant", "outline", "outlineVariant",
+        "shadow", "scrim", "inverseSurface", "inverseOnSurface", "inversePrimary",
+        "surfaceDim", "surfaceBright", "surfaceContainerLowest", "surfaceContainerLow",
+        "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest",
+    ];
 
-    public Dictionary<string, string> Dark { get; init; } = new();
+    public Dictionary<string, string>? Light { get; init; }
 
-    public bool IsComplete => Light.Count >= 36 && Dark.Count >= 36;
+    public Dictionary<string, string>? Dark { get; init; }
 
     public static HomePaletteTheme? Deserialize(string json)
     {
         try
         {
             var theme = JsonSerializer.Deserialize<HomePaletteTheme>(json, JsonOptions);
-            return theme is { IsComplete: true } ? theme : null;
+            return theme is not null && IsComplete(theme.Light) && IsComplete(theme.Dark) ? theme : null;
         }
         catch (JsonException)
         {
@@ -30,12 +41,16 @@ internal sealed class HomePaletteTheme
         }
     }
 
+    private static bool IsComplete(Dictionary<string, string>? tokens) =>
+        tokens is not null &&
+        RequiredTokens.All(key => tokens.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value));
+
     public BeerTheme ToBeerTheme(bool dark)
     {
         var palette = dark ? Dark : Light;
 
         string Get(string key) =>
-            palette.TryGetValue(key, out var value) ? value : "#000000";
+            palette?.TryGetValue(key, out var value) == true ? value : "#000000";
 
         return new BeerTheme
         {

@@ -1,8 +1,11 @@
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
+@inject StoryThemeState StoryTheme
+@implements IDisposable
 @* Host for the story: a palette the library does not ship, and its dark counterpart. BeerCSS sets the
    same token names at element scope, which outranks :root, so a mode class that did not carry the
    palette with it would hand the built-in one back — and this canvas would stop looking teal. *@
-<Beer Theme="_brandLight" DarkTheme="_brandDark" Mode="@StoryQuery.ReadMode(Navigation)">
+<Beer Theme="_brandLight" DarkTheme="_brandDark" Mode="@StoryTheme.Mode">
     <main class="responsive">
         <Card>
             <Title>Brand palette</Title>
@@ -20,6 +23,16 @@
 </Beer>
 
 @code {
+    protected override async Task OnInitializedAsync()
+    {
+        StoryTheme.Changed += OnThemeChanged;
+        await StoryTheme.InitializeAsync(JS, Navigation);
+    }
+
+    private void OnThemeChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => StoryTheme.Changed -= OnThemeChanged;
+
     static readonly BeerTheme _brandLight = new()
     {
         Primary = "#00696d",

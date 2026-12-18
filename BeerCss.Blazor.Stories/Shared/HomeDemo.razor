@@ -1,4 +1,3 @@
-@using System.Text.Json
 @using BeerCss.Blazor.Components.Buttons
 @using BeerCss.Blazor.Components.Dialogs
 @using BeerCss.Blazor.Components.Inputs
@@ -13,8 +12,9 @@
     https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
     is the site's ladder under its logo, an `H2` at the `h5`/`h6` scale and centered, section
     titles are an `H3` at the `h6` scale and middle-aligned, and sections are separated by
-    `large-space` spacers rather than dividers. What is still raw BeerCSS is `active` on the logo, the
-    site's state class; everything else on the page is a wrapper, the GitHub mark included.
+    `large-space` spacers rather than dividers. The Colors and Explore dialogs keep the site's raw
+    `dialog`, `header` and `nav` markup; everything else on the page is a wrapper, except `active` on
+    the logo, the site's state class — the GitHub mark included.
 
     The page renders its own <Beer> so the rail and the fixed header land where the site's page grid
     puts them; the storybook layout already supplies a <Beer> around the canvas, hence the inset.
@@ -247,7 +247,7 @@
                         </div>
                         @foreach (var color in _presetColors)
                         {
-                            <button class="circle small @color.CssClass" type="button" aria-label="@color.Name" @onclick="() => ApplyPresetAsync(color.Hex)"></button>
+                            <button class="circle small @color.CssClass" type="button" aria-label="@color.Name" @onclick="() => ApplyColorAsync(color.Hex)"></button>
                         }
                     </nav>
                 </header>
@@ -275,7 +275,6 @@
 </Beer>
 
 @code {
-    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
     private static readonly (string Name, string CssClass, string Hex)[] _presetColors =
     [
         ("Red", "red", "#f44336"),
@@ -381,9 +380,9 @@
 
     // The GitHub mark's outline, drawn by `Icon.Path`: one 24 × 24 path, written once here.
     private const string GitHubMark = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z";
-    // The site's rail header adds one destination beside the toggle: a chip drawn from the shape helpers
-    // alone, so the `button` class is dropped and the rest of the element stays a wrapper's.
-    private RenderFragment _railHeader => @<Button Unstyled Square Rounding="Rounding.Round" Extend="Get started" Href="@ReadmeHref" target="_blank" rel="noopener noreferrer"><Icon>code</Icon></Button>;
+    // The site's rail header adds one destination beside the toggle: a link drawn as a button from the
+    // shape helpers, so it keeps the site's chip look while opening the README in a new tab.
+    private RenderFragment _railHeader => @<Button Square Rounding="Rounding.Round" Extend="Get started" Href="@ReadmeHref" target="_blank" rel="noopener noreferrer"><Icon>code</Icon></Button>;
 
     private RenderFragment _drawer => @<NavBar Scroll Expanded id="navigation-rail1" Header="_railHeader" RailPosition="@_navState.RailDirection" BarPosition="@_navState.BarDirection" BarId="navigation-bar1">
         <ChildContent>
@@ -403,6 +402,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        StoryTheme.Changed += OnStoryThemeChanged;
+        _navState.Changed += OnNavigationChanged;
         await StoryTheme.InitializeAsync(JS, Navigation);
 
         try
@@ -412,15 +413,13 @@
             {
                 TryApplyThemeJson(storedPalette);
             }
-
-            _navState.SetHorizontal(await JS.InvokeAsync<bool>("homeStory.isNarrow"));
         }
         catch (JSException)
         {
         }
-
-        StoryTheme.Changed += OnStoryThemeChanged;
-        _navState.Changed += OnNavigationChanged;
+        catch (OperationCanceledException)
+        {
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -433,10 +432,12 @@
         _selfReference = DotNetObjectReference.Create(this);
         try
         {
-            await JS.InvokeVoidAsync("homeStory.watchViewport", _selfReference);
-            _navState.SetHorizontal(await JS.InvokeAsync<bool>("homeStory.isNarrow"));
+            _navState.SetHorizontal(await JS.InvokeAsync<bool>("homeStory.watchViewport", _selfReference));
         }
         catch (JSException)
+        {
+        }
+        catch (OperationCanceledException)
         {
         }
     }
@@ -501,6 +502,9 @@
         catch (JSException)
         {
         }
+        catch (OperationCanceledException)
+        {
+        }
     }
 
     private Task ExploreToAsync(string target)
@@ -513,11 +517,11 @@
     {
         if (args.Value is string color && !string.IsNullOrWhiteSpace(color))
         {
-            await ApplyPresetAsync(color);
+            await ApplyColorAsync(color);
         }
     }
 
-    private async Task ApplyPresetAsync(string color)
+    private async Task ApplyColorAsync(string color)
     {
         try
         {
@@ -525,6 +529,9 @@
             await ApplyThemeJsonAsync(json);
         }
         catch (JSException)
+        {
+        }
+        catch (OperationCanceledException)
         {
         }
     }
@@ -541,7 +548,7 @@
             var json = await JS.InvokeAsync<string>("homeStory.generateThemeFromFile", base64, args.File.ContentType);
             await ApplyThemeJsonAsync(json);
         }
-        catch (Exception ex) when (ex is JSException or IOException or InvalidOperationException or NotSupportedException)
+        catch (Exception ex) when (ex is JSException or IOException or InvalidOperationException or NotSupportedException or OperationCanceledException)
         {
         }
         finally
@@ -562,6 +569,9 @@
             await JS.InvokeVoidAsync("homeStory.savePalette", json);
         }
         catch (JSException)
+        {
+        }
+        catch (OperationCanceledException)
         {
         }
     }

@@ -37,7 +37,4 @@ internal static class StoryQuery
 
         return null;
     }
-
-    public static BeerMode ReadMode(NavigationManager navigation) =>
-        TryReadMode(navigation) ?? BeerMode.Light;
 }
