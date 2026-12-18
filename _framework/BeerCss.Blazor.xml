@@ -1330,6 +1330,21 @@
             past the edge.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.NavBar.RailPosition">
+            <summary>
+            Which side the rail sits on. <see cref="F:BeerCss.Blazor.Common.Direction.Left"/> is the default and
+            <see cref="F:BeerCss.Blazor.Common.Direction.Right"/> moves the rail to the other side.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.NavBar.BarPosition">
+            <summary>
+            Which edge the mobile bar sits on. <see cref="F:BeerCss.Blazor.Common.Direction.Bottom"/> is the default and
+            <see cref="F:BeerCss.Blazor.Common.Direction.Top"/> moves the bar to the top.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.NavBar.BarId">
+            <summary>Optional id for the mobile bar.</summary>
+        </member>
         <member name="M:BeerCss.Blazor.Components.NavBar.Attributes">
             <summary>
             The caller's attributes without their <c>class</c>, which <see cref="P:BeerCss.Blazor.Components.NavBar.CssClass"/> has already
