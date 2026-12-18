@@ -4,6 +4,12 @@
         <name>BeerCss.Blazor.Stories</name>
     </assembly>
     <members>
+        <member name="T:BeerCss.Blazor.Stories.StoryAnchor">
+            <summary>
+            Builds a section link against the current canvas URL. The canvas sets its base href to the site
+            root, so a bare <c>#section</c> link leaves the iframe instead of scrolling the story.
+            </summary>
+        </member>
         <member name="T:BeerCss.Blazor.Stories.StoryQuery">
             <summary>
             Reads the capture matrix's parameters out of the story canvas URL. The visual tests append
@@ -91,6 +97,18 @@
         <member name="P:BeerCss.Blazor.Stories.HomeGalleries.CardsGalleryBase._mediaResponsive">
             <summary>The site's `responsive` card media for the two wide cards.</summary>
         </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.CheckboxesGalleryBase.ThumbUpPath">
+            <summary>
+            The thumb-up and thumb-down outlines the icon checkboxes swap: the two 24 × 24 paths the
+            site feeds to its SVG icon.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.CheckboxesGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ChipsGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where the code chip goes. The storybook's canvas runs
@@ -110,6 +128,12 @@
             </summary>
         </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.DialogsGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.DirectionsGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where the code chip goes. The storybook's canvas runs
             in an iframe, so the chip targets the top window rather than the frame.
@@ -151,10 +175,22 @@
             in an iframe, so the chip targets the top window rather than the frame.
             </summary>
         </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.IconsGalleryBase.HomeShape">
+            <summary>The home shape in the site's hidden SVG sprite.</summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.IconsGalleryBase.StarShape">
+            <summary>The star shape in the site's hidden SVG sprite.</summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.IconsGalleryBase.AccountCircle">
             <summary>The site's account_circle outline, the one its SVG row draws.</summary>
         </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.InputsGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.LayoutsGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where each code chip goes. The storybook's canvas runs
             in an iframe, so the chip targets the top window rather than the frame.
@@ -172,6 +208,18 @@
             adds `no-space`, `medium-space` or `large-space` for the others.
             </summary>
         </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.MediaGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Stories.HomeGalleries.MediaGalleryBase.Mountains(System.String)">
+            <summary>
+            The site's mountain drawing for the SVG row. The media module has no SVG wrapper, so the
+            shape is the site's own outline with the BeerCSS class list passed in.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.MenusGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where the code chip goes. The storybook's canvas runs
@@ -184,7 +232,67 @@
             leaves the grouped popups alone.
             </summary>
         </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.NavigationsGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.PagesGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ProgressGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.RadiosGalleryBase.ThumbUpPath">
+            <summary>
+            The thumb-up and thumb-down outlines the icon radios swap: the two 24 × 24 paths the site
+            feeds to its SVG icon.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.RadiosGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ResponsiveGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ScrollsGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SearchGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SelectsGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ShapesGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SlidersGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where each code chip goes. The storybook's canvas runs
             in an iframe, so the chip targets the top window rather than the frame.
@@ -199,7 +307,19 @@
             in an iframe, so the chip targets the top window rather than the frame.
             </summary>
         </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SpacesGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SteppersGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.SwitchesGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where the code chip goes. The storybook's canvas runs
             in an iframe, so the chip targets the top window rather than the frame.
@@ -223,6 +343,18 @@
             unset alignment does, so that choice passes no value.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Stories.HomeGalleries.TabsGalleryBase.PageAlign">
+            <summary>
+            The side each page enters from. The site's `default` removes the side classes, so that
+            choice passes no value.
+            </summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.TextareasGalleryBase.DocsHref">
+            <summary>
+            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+            in an iframe, so the chip targets the top window rather than the frame.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.ToolbarsGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where each code chip goes. The storybook's canvas runs
@@ -238,12 +370,6 @@
         <member name="F:BeerCss.Blazor.Stories.HomeGalleries.TypographyGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where each code chip goes. The storybook's canvas runs
-            in an iframe, so the chip targets the top window rather than the frame.
-            </summary>
-        </member>
-        <member name="F:BeerCss.Blazor.Stories.HomeGalleries.UtilitiesGalleryBase.DocsHref">
-            <summary>
-            The docs page of this section's story, where the code chip goes. The storybook's canvas runs
             in an iframe, so the chip targets the top window rather than the frame.
             </summary>
         </member>

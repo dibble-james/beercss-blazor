@@ -736,7 +736,9 @@
             <summary>
             The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is
             written after them — and without the <c>disabled</c> a chip that asks for it carries, which
-            an <c>a</c> has no use for.
+            an <c>a</c> has no use for. The anchor also gets <c>vertical-align: middle</c>, the alignment
+            BeerCSS's element reset gives a <c>button</c>; the reset gives <c>a</c> baseline instead, so
+            without it a linked chip sits lower and pushes the text beside it off the line.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Column.Small">
@@ -870,6 +872,13 @@
             <c>all: revert</c>, built from <see cref="P:BeerCss.Blazor.Components.Icon.Path"/> so the caller never writes it.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Image.Rounding">
+            <summary>
+            Corner rounding, covering every v5 combination. <see cref="F:BeerCss.Blazor.Common.Rounding.LeftRound"/> and
+            <see cref="F:BeerCss.Blazor.Common.Rounding.RightRound"/> are for the edge buttons of a <c>Group</c>.
+            <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/> adds no class.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Image.Src">
             <summary>The image's source URL. Left out of the markup when unset.</summary>
         </member>
@@ -910,6 +919,12 @@
         <member name="P:BeerCss.Blazor.Components.Image.TopRound">
             <summary>Rounds the two top corners, BeerCSS's <c>top-round</c>.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Image.SmallWidth">
+            <summary>Sizes the image with BeerCSS's <c>small-width</c> helper.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Image.SmallHeight">
+            <summary>Sizes the image with BeerCSS's <c>small-height</c> helper.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Image.MaxInlineSize">
             <summary>
             Fits the image to its container and caps its width, keeping the file's aspect ratio — the one
@@ -936,6 +951,12 @@
             <summary>
             Caption rendered in the <c>span</c> next to the box.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Checkbox.Size">
+            <summary>BeerCSS's checkbox size helper, such as <c>small</c>, <c>large</c> or <c>extra</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Checkbox.Icon">
+            <summary>Renders BeerCSS's <c>icon</c> checkbox, whose span holds the icons the box swaps.</summary>
         </member>
         <member name="T:BeerCss.Blazor.Components.Inputs.ColorField">
             <summary>
@@ -1056,6 +1077,12 @@
             does not inherit from <c>InputBase</c>, so there is no <c>CssClass</c> to reuse.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Size">
+            <summary>BeerCSS's radio size helper, such as <c>small</c>, <c>large</c> or <c>extra</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Icon">
+            <summary>Renders BeerCSS's <c>icon</c> radio, whose span holds the icons the button swaps.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.SearchField`1.Rounding">
             <summary>
             Corner rounding. Defaults to <see cref="F:BeerCss.Blazor.Common.Rounding.Round"/> because this field has always
@@ -1081,10 +1108,25 @@
             element already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.NoArrow">
+            <summary>Leaves off the <c>arrow_drop_down</c> icon, for a select the site shows bare.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.Slider`1.Size">
             <summary>
             Size. Defaults to <see cref="F:BeerCss.Blazor.Common.Size.Tiny"/> because this slider has always been the thin track;
             it is the one default the generator does not know.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Slider`1.IndicatorBottom">
+            <summary>Puts the value indicator below the track instead of above it.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Slider`1.Inset">
+            <summary>The element inside the slider's inset span, such as an <see cref="T:BeerCss.Blazor.Components.Icon"/>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Inputs.Slider`1.NoField">
+            <summary>
+            Draws only the bare slider label without the surrounding <c>field</c> div and its helper
+            output, for a slider that stands alone in a grid rather than inside a field.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding">
@@ -1405,9 +1447,24 @@
             Renders BeerCSS's <c>small-padding</c> instead of the default <c>padding</c>. Off by default.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Padding.Large">
+            <summary>Renders BeerCSS's <c>large-padding</c> instead of the default <c>padding</c>. Off by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Padding.BackgroundImage">
+            <summary>
+            Paints the box with a background image, centred and covering it, the way the Layouts gallery
+            paints its blurred and shadowed panels. Off by default.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Position.TextColor">
             <summary>
             BeerCSS's text-colour helper. <see cref="F:BeerCss.Blazor.Common.TextColor.Default"/> leaves the text the colour it
+            inherits, which is what an element without one of these classes already has.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Position.Color">
+            <summary>
+            BeerCSS's colour helper. <see cref="F:BeerCss.Blazor.Common.Color.Default"/> leaves the element the colours it
             inherits, which is what an element without one of these classes already has.
             </summary>
         </member>
@@ -1445,12 +1502,34 @@
         </member>
         <member name="P:BeerCss.Blazor.Components.Shape.Size">
             <summary>
-            Shape size. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> adds no class: the module's bare <c>.shape</c> rule is
-            already 3.5rem, and there is no <c>.shape.small</c> for <see cref="F:BeerCss.Blazor.Common.Size.Small"/> to reach.
+            Shape size. Null — the default — adds no class and keeps the module's bare 3.5rem <c>.shape</c>
+            rule; each value names its size class, including <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> for the 4.5rem shape.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.SizeClass">
+            <summary>
+            The size class. <see cref="M:BeerCss.Blazor.Common.SizeExtensions.ToCssClass(BeerCss.Blazor.Common.Size)"/> leaves <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> out
+            because it is the base size of the components that use it; for a shape the bare element is the base,
+            so every size names a class.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Shape.Rotate">
             <summary>Spins the shape. Still by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.Transparent">
+            <summary>Lets the surface show through the shape, BeerCSS's <c>transparent</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.Max">
+            <summary>Stretches the shape across its flex row, BeerCSS's <c>max</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.SmallWidth">
+            <summary>Sizes the shape with BeerCSS's <c>small-width</c> helper.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.SmallHeight">
+            <summary>Sizes the shape with BeerCSS's <c>small-height</c> helper.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.MediumSpace">
+            <summary>Adds BeerCSS's <c>medium-space</c>, the gap a shape inside a chip leaves around itself.</summary>
         </member>
         <member name="T:BeerCss.Blazor.Components.ShapeTypes">
             <summary>
@@ -1557,6 +1636,12 @@
         <member name="P:BeerCss.Blazor.Components.StepperButton.Fill">
             <summary>
             Adds BeerCSS's <c>fill</c> to the button, for the filled button colour.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tab.Align">
+            <summary>
+            The side the page enters from: <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Left"/> adds <c>left</c>,
+            <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Right"/> adds <c>right</c>, and null — the default — adds nothing.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Table`1.Spacing">
