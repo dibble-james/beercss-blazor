@@ -23,9 +23,12 @@
     .AddClass(CssClass)
     .AddClassFromAttributes(AdditionalAttributes);
 
+    private bool IsInvalid => !(EditContext?.IsValid(this.FieldIdentifier) ?? true);
+
     private CssBuilder FieldCssClass => new CssBuilder()
-    .AddClass(CssClass)
-    .AddClassFromAttributes(AdditionalAttributes);
+    .AddClass("field")
+    .AddClass("middle-align")
+    .AddClass("invalid", IsInvalid);
 
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
 
@@ -52,7 +55,7 @@
 
 @if (Label is not null || HelpText is not null)
 {
-    <div class="field middle-align">
+    <div class="@FieldCssClass">
         <nav>
             <div class="max">
                 @Label
@@ -62,9 +65,9 @@
                 <span>@ToggleIcon</span>
             </label>
         </nav>
-        @if (!(EditContext?.IsValid(this.FieldIdentifier) ?? true))
+        @if (IsInvalid)
         {
-            <output class="invalid">@EditContext.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
+            <output class="invalid">@EditContext!.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
         }
         else if (HelpText is not null)
         {

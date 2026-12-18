@@ -5,9 +5,9 @@
 @attribute [Stories("Home Galleries/Shapes")]
 
 @*
-    beercss.com's Shapes gallery: the thirty-three shape chips, the default-shapes row with its
-    none/image/video/button radios and five shapes, and the custom-shapes row that uses the same
-    shape in buttons, a field and a shape container.
+    beercss.com's Shapes gallery: the fifteen shape chips the site shows, the default-shapes row
+    with its none/image/video/button radios and five shapes, and the custom-shapes row that uses
+    the same shape in buttons, a field and a shape container.
 
     Every shape is a `Shape` wrapper carrying the picked `ShapeType`, and the custom row's buttons
     and field are `Button` and `TextField` wrappers. The shape's inner content is literal markup,
@@ -26,39 +26,19 @@
 
                 <Navigation Wrap>
                     <Chip @onclick="() => SelectShape(ShapeTypes.LoadingIndicator)">loading-indicator</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Arch)">arch</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Arrow)">arrow</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Boom)">boom</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Bun)">bun</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Burst)">burst</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Circle)">circle</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Clamshell)">clamshell</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Diamond)">diamond</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Fan)">fan</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Flower)">flower</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Gem)">gem</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.GhostIsh)">ghost-ish</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Heart)">heart</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.LeafClover4)">leaf-clover4</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.LeafClover8)">leaft-clover8</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Oval)">oval</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Pentagon)">pentagon</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Pill)">pill</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.PixelCircle)">pixel-circle</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.PixelTriangle)">pixel-triangle</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Puffy)">puffy</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Semicircle)">semicircle</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.SidedCookie4)">sided-cookie4</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SidedCookie6)">sided-cookie6</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SidedCookie7)">sided-cookie7</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SidedCookie9)">sided-cookie9</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SidedCookie12)">sided-cookie12</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Slanted)">slanted</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SoftBoom)">soft-boom</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.SoftBurst)">soft-burst</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Square)">square</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.Sunny)">sunny</Chip>
-                    <Chip @onclick="() => SelectShape(ShapeTypes.Triangle)">triangle</Chip>
                     <Chip @onclick="() => SelectShape(ShapeTypes.VerySunny)">very-sunny</Chip>
                 </Navigation>
 
@@ -66,8 +46,7 @@
                     <Spacer Spacing="Space.Large" />
 
                     <H5 Scale="6">
-                        <span>Default</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Default</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     <EditForm Context="form" Model="_mediaShape">
@@ -129,8 +108,7 @@
                     <Spacer Spacing="Space.Large" />
 
                     <H5 Scale="6">
-                        <span>Custom shape</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Custom shape</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     <Spacer Spacing="Space.Medium" />
@@ -138,16 +116,16 @@
                     <div id="custom-shapes">
                         <EditForm Context="form" Model="_shapeInput">
                             <Navigation Wrap>
-                                <Button Circle Extra Transparent aria-hidden="true">
+                                <Button Circle Size="Size.Extra" Transparent aria-hidden="true">
                                     <Shape ShapeType="@_shape" Max MediumSpace><span></span></Shape>
                                 </Button>
-                                <Button Circle Extra Fill aria-hidden="true">
+                                <Button Circle Size="Size.Extra" Fill aria-hidden="true">
                                     <Shape ShapeType="@_shape" Max MediumSpace><span></span></Shape>
                                 </Button>
                                 <Shape ShapeType="@_shape" Transparent Rotate="Rotation.Rotate">
                                     <div><button class="responsive" aria-hidden="true"><i>search</i></button></div>
                                 </Shape>
-                                <Button Extra Fill>
+                                <Button Size="Size.Extra" Fill>
                                     <Icon><Shape ShapeType="@_shape" Max><span></span></Shape></Icon>
                                     <span>Button</span>
                                 </Button>

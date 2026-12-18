@@ -4,6 +4,9 @@
     protected bool _min;
     protected string _align = "left-align";
     protected string _spacing = "small-space";
+    protected string _scrollColor = "surface";
+
+    protected string ScrollClasses => $"small-height {_scrollColor}";
 
     protected sealed record Row(int Id);
 

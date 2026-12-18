@@ -5,24 +5,38 @@
 @attribute [Stories("Home Galleries/Icons")]
 
 @*
-    beercss.com's Icons gallery: the section title, then the default icons with their fill and colour
-    radios, the SVG icons with their colour radios, and the image icons. The fill radios are
-    `Icon.Fill`, the colour radios are `Icon.TextColor`, and the five sizes are `Icon.Size` —
-    `Size.Medium` adds no class, which is the bare icon the site draws in the middle.
+    beercss.com's Icons gallery: the section title, the default icons with their fill and colour
+    radios, the SVG icons with their colour radios, the image icons, and the other libraries with
+    their colour radios. The fill radios are `Icon.Fill`, the colour radios are `Icon.TextColor`,
+    and the five sizes are `Icon.Size` — `Size.Medium` adds no class, which is the bare icon the
+    site draws in the middle.
 
     The site draws the SVG row twice: once with the outline written into the `svg`, which is
     `Icon.Path`, and once through `<use href="#account_circle">` from a hidden sprite at the top of
-    the section. A sprite is raw `svg` markup with no wrapper, so only the first row is here.
+    the section. The sprite is raw `svg` markup with no wrapper and the second row passes its raw
+    `svg` and `use` to `Icon`; those tags and the sprite's `display:none` style are listed in the
+    gallery README.
 
-    The site's "Other libs" sub-section shows Font Awesome and Pictogrammers icons. Those fonts are
-    loaded by the site's own page and not by this storybook, so the icons would draw as empty boxes;
-    that sub-section waits for a decision on loading the fonts.
+    The site's "Other libs" sub-section shows Font Awesome and Pictogrammers icons. The storybook's
+    `iframe.html` loads those stylesheets from the same CDNs the site uses, and the rows pass the
+    font library class (`fa-regular fa-circle-user` or `mdi mdi-account-circle-outline`) to `Icon`;
+    that class hook is listed in the gallery README.
 *@
 
 <Stories TComponent="IconsGallery">
     <Story Name="Icons">
         <Template>
+            <style>#icons .fa-regular{font-family:var(--_fa-family)!important}</style>
+
             <div id="icons">
+                <div id="svg-sample">
+                    <svg viewBox="0 0 24 24" style="display:none">
+                        <g id="home"><path d="@HomeShape"></path></g>
+                        <g id="star"><path d="@StarShape"></path></g>
+                        <g id="account_circle"><path d="@AccountCircle"></path></g>
+                    </svg>
+                </div>
+
                 <Spacer Spacing="Space.Large" />
 
                 <H4>Icons</H4>
@@ -30,26 +44,23 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6">
-                    <span>Default icons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Default icons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Model="_fill" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_fill">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_fill">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_color">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_color">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Spacer Spacing="Space.Medium" />
@@ -67,8 +78,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6">
-                    <span>SVG icons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>SVG icons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Model="_color" Context="form">
@@ -92,13 +102,20 @@
                         <Icon Size="Size.Large" Path="@AccountCircle" TextColor="@IconColor" />
                         <Icon Size="Size.Extra" Path="@AccountCircle" TextColor="@IconColor" />
                     </Navigation>
+
+                    <Navigation Wrap>
+                        <Icon Size="Size.Tiny" TextColor="@IconColor"><svg viewBox="0 0 24 24"><use href="#account_circle"></use></svg></Icon>
+                        <Icon Size="Size.Small" TextColor="@IconColor"><svg viewBox="0 0 24 24"><use href="#account_circle"></use></svg></Icon>
+                        <Icon TextColor="@IconColor"><svg viewBox="0 0 24 24"><use href="#account_circle"></use></svg></Icon>
+                        <Icon Size="Size.Large" TextColor="@IconColor"><svg viewBox="0 0 24 24"><use href="#account_circle"></use></svg></Icon>
+                        <Icon Size="Size.Extra" TextColor="@IconColor"><svg viewBox="0 0 24 24"><use href="#account_circle"></use></svg></Icon>
+                    </Navigation>
                 </div>
 
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6">
-                    <span>Image icons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Image icons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <Spacer Spacing="Space.Medium" />
@@ -110,6 +127,57 @@
                         <Icon><Image Src="favicon.png" Alt="" /></Icon>
                         <Icon Size="Size.Large"><Image Src="favicon.png" Alt="" /></Icon>
                         <Icon Size="Size.Extra"><Image Src="favicon.png" Alt="" /></Icon>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Other libs</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Model="_libsColor" Context="form">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_libsColor">
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="icons-libs">
+                    <Spacer Spacing="Space.Small" />
+
+                    <H5 Scale="6">
+                        <span>Font Awesome</span>
+                        <Link Href="https://fontawesome.com/search?m=free&o=r" target="_blank"><Icon>open_in_new</Icon></Link>
+                    </H5>
+
+                    <Navigation Wrap>
+                        <Icon class="fa-regular fa-circle-user" Size="Size.Tiny" TextColor="@LibsIconColor" />
+                        <Icon class="fa-regular fa-circle-user" Size="Size.Small" TextColor="@LibsIconColor" />
+                        <Icon class="fa-regular fa-circle-user" TextColor="@LibsIconColor" />
+                        <Icon class="fa-regular fa-circle-user" Size="Size.Large" TextColor="@LibsIconColor" />
+                        <Icon class="fa-regular fa-circle-user" Size="Size.Extra" TextColor="@LibsIconColor" />
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <H6 aria-hidden="true">
+                        <span>Pictogrammers</span>
+                        <Link Href="https://pictogrammers.com/library/mdi/" target="_blank"><Icon>open_in_new</Icon></Link>
+                    </H6>
+
+                    <Navigation Wrap>
+                        <Icon class="mdi mdi-account-circle-outline" Size="Size.Tiny" TextColor="@LibsIconColor" />
+                        <Icon class="mdi mdi-account-circle-outline" Size="Size.Small" TextColor="@LibsIconColor" />
+                        <Icon class="mdi mdi-account-circle-outline" TextColor="@LibsIconColor" />
+                        <Icon class="mdi mdi-account-circle-outline" Size="Size.Large" TextColor="@LibsIconColor" />
+                        <Icon class="mdi mdi-account-circle-outline" Size="Size.Extra" TextColor="@LibsIconColor" />
                     </Navigation>
                 </div>
             </div>

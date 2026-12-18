@@ -20,8 +20,9 @@
     beside their label; `MenuItem` names the label only, so these items are labels alone.
 
     The group buttons are bare `button` elements, which is `Button Unstyled`, and the picked one
-    takes `Active`. The split buttons are a `Split` whose second half is a plain button, which is
-    what the site draws there.
+    takes `Active`.     The split buttons are a `Split` whose second half is a plain button, which is
+    what the site draws there; the row draws the default, secondary and tertiary groups through
+    `Split.Color`.
 *@
 
 <Stories TComponent="ButtonsGallery">
@@ -35,45 +36,38 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Common buttons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Common buttons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_color" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_color">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_color">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_direction">
-                        <Navigation Wrap>
-                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
-                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
-
-                    <InputRadioGroup TValue="string" @bind-Value="_size">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_size">
                             <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
                             <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
                             <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
                             <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_elevation">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_elevation">
                             <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Spacer Spacing="Space.Small" />
@@ -111,45 +105,38 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Responsive buttons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Responsive buttons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_responsiveColor" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_responsiveColor">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_responsiveColor">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_responsiveDirection">
-                        <Navigation Wrap>
-                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
-                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
-
-                    <InputRadioGroup TValue="string" @bind-Value="_responsiveSize">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_responsiveSize">
                             <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
                             <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
                             <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
                             <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_responsiveElevation">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_responsiveElevation">
                             <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_responsiveDirection">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Grid id="responsive-buttons">
@@ -202,38 +189,33 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>FABs</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>FABs</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_fabColor" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_fabColor">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_fabColor">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_fabSize">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_fabSize">
                             <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
                             <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
                             <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
                             <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_fabElevation">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_fabElevation">
                             <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Spacer Spacing="Space.Small" />
@@ -279,29 +261,26 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Extended FABs</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Extended FABs</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_extendedColor" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_extendedColor">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_extendedColor">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_extendedElevation">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_extendedElevation">
                             <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Grid id="extended-fabs">
@@ -397,13 +376,12 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>FABs menu</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>FABs menu</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
-                <Spacer Spacing="Space.Small" />
-
                 <div id="fabs-menu">
+                    <Spacer Spacing="Space.Small" />
+
                     <Navigation>
                         <div>
                             <Menu Circle Size="Size.Extra" Group SmallSpace Vertical="VerticalPosition.Top" MenuItems="@_fabMenuItems"><Icon>north_east</Icon></Menu>
@@ -423,8 +401,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Icon buttons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Icon buttons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_iconSize" Context="form">
@@ -467,28 +444,25 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Button groups</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Button groups</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_groupColor" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_groupColor">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_groupColor">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_groupSize">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_groupSize">
                             <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
                             <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
                             <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
                             <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <div id="group-buttons">
@@ -546,8 +520,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H3 Scale="6">
-                    <span>Split buttons</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Split buttons</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
                 <EditForm Model="_splitSize" Context="form">
@@ -566,6 +539,8 @@
                 <div id="split-buttons">
                     <Navigation Wrap>
                         <Split Button="_splitButton" Menu="_splitMenu" />
+                        <Split Button="_splitButton" Menu="_splitMenu" Color="Color.Secondary" />
+                        <Split Button="_splitButton" Menu="_splitMenu" Color="Color.Tertiary" />
                     </Navigation>
                 </div>
             </div>

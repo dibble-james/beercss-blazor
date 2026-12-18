@@ -474,6 +474,11 @@ the same token names at element scope, which outranks `:root`, so a consumer pal
 replaced by the built-in one for everything inside the component. The signature is unchanged and the
 output is a superset of what it wrote before.
 
+- **`<Beer>` dark blur panels** — the scoped BeerCSS build nests its `.dark [class*=blur]` rule under
+`:is(.beer, beer-css)`, so the mode class on the root element did not count as an ancestor of a blurred
+element and dark blur panels kept their light background. `<Beer>` now repeats the dark background rule
+against `.beer.dark`, matching the unscoped BeerCSS stylesheet.
+
 ### Diagnostics
 
 - **`Shape`**, **`Wave`** and **`Ripple`** — a `ChildContent` the class injector cannot rewrite now fails

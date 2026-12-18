@@ -73,7 +73,9 @@
             @if (Header is not null)
             {
                 <thead class="fixed">
-                    @Header
+                    <tr>
+                        @Header
+                    </tr>
                 </thead>
             }
             <tbody>
@@ -86,7 +88,9 @@
             @if (Footer is not null)
             {
                 <tfoot class="fixed">
-                    @Footer
+                    <tr>
+                        @Footer
+                    </tr>
                 </tfoot>
             }
         </table>
@@ -98,7 +102,9 @@ else
         @if (Header is not null)
         {
             <thead>
-                @Header
+                <tr>
+                    @Header
+                </tr>
             </thead>
         }
         <tbody>
@@ -112,7 +118,9 @@ else
         @if (Footer is not null)
         {
             <tfoot>
-                @Footer
+                <tr>
+                    @Footer
+                </tr>
             </tfoot>
         }
     </table>

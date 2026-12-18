@@ -20,8 +20,8 @@
 
     The site wraps each field of the last fieldset in a bare `div.max`, here a `Spacer` with `Max`
     and `Spacing="Space.Default"`; the first field also carries a second `max` on the field itself,
-    which has no effect inside that wrapper and is left out. The site's select has no arrow icon;
-    `SelectField` adds one.
+    which has no effect inside that wrapper and is left out.     The site's selects have no arrow icon, so they use `SelectField`
+    with `NoArrow`.
 *@
 
 <Stories TComponent="FieldsetsGallery">
@@ -31,8 +31,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <H4>
-                    <span>Fieldsets</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Fieldsets</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H4>
 
                 <Spacer Spacing="Space.Small" />
@@ -82,7 +81,7 @@
                         <Column Small="12" Medium="6" Large="6">
                             <Fieldset Legend="Fill all fields">
                                 <TextField Border Label="Input" aria-hidden="true" @bind-Value="_input" />
-                                <SelectField TValue="string" Border Label="Select" aria-hidden="true" @bind-Value="_select">
+                                <SelectField TValue="string" Border Label="Select" aria-hidden="true" NoArrow @bind-Value="_select">
                                     <option>Item 1</option>
                                     <option>Item 2</option>
                                     <option>Item 3</option>
@@ -98,7 +97,7 @@
                                         <TextField Border Label="Input" aria-hidden="true" @bind-Value="_rowInput" />
                                     </Spacer>
                                     <Spacer Max Spacing="Space.Default">
-                                        <SelectField TValue="string" Border Label="Select" aria-hidden="true" @bind-Value="_rowSelect">
+                                        <SelectField TValue="string" Border Label="Select" aria-hidden="true" NoArrow @bind-Value="_rowSelect">
                                             <option>Item 1</option>
                                             <option>Item 2</option>
                                             <option>Item 3</option>
