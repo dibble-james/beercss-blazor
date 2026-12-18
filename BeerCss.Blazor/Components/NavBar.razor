@@ -33,13 +33,32 @@
     [Parameter]
     public bool Scroll { get; set; }
 
+    /// <summary>
+    /// Which side the rail sits on. <see cref="Direction.Left"/> is the default and
+    /// <see cref="Direction.Right"/> moves the rail to the other side.
+    /// </summary>
+    [Parameter]
+    public Direction RailPosition { get; set; } = Direction.Left;
+
+    /// <summary>
+    /// Which edge the mobile bar sits on. <see cref="Direction.Bottom"/> is the default and
+    /// <see cref="Direction.Top"/> moves the bar to the top.
+    /// </summary>
+    [Parameter]
+    public Direction BarPosition { get; set; } = Direction.Bottom;
+
+    /// <summary>Optional id for the mobile bar.</summary>
+    [Parameter]
+    public string? BarId { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
 
     private bool Open { get; set; }
 
     private CssBuilder CssClass => new CssBuilder()
-        .AddClass("m l left")
+        .AddClass("m l")
+        .AddClass(RailPosition.ToCssClass())
         .AddClass("scroll", Scroll)
         .AddClass("max", Open)
         .AddClassFromAttributes(AdditionalAttributes);
@@ -70,6 +89,6 @@
   </header>
   @ChildContent
 </nav>
-<nav class="s bottom">
+<nav id="@BarId" class="s @BarPosition.ToCssClass()">
   @(BottomContent ?? ChildContent)
 </nav>

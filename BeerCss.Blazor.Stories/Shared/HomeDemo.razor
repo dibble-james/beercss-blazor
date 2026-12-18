@@ -1,9 +1,13 @@
+@using System.Text.Json
 @using BeerCss.Blazor.Components.Buttons
 @using BeerCss.Blazor.Components.Dialogs
 @using BeerCss.Blazor.Components.Inputs
 @using BeerCss.Blazor.Components.Typography
 @using BeerCss.Blazor.Stories.Generated
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
+@inject StoryThemeState StoryTheme
+@implements IAsyncDisposable
 
 @*
     https://www.beercss.com rebuilt from wrappers only, following the live page's markup: the hero
@@ -14,13 +18,14 @@
 
     The page renders its own <Beer> so the rail and the fixed header land where the site's page grid
     puts them; the storybook layout already supplies a <Beer> around the canvas, hence the inset.
-    Mode is read from the canvas URL like the layout does, otherwise the dark capture would render a
-    light page.
+    Mode comes from the shared StoryThemeState, which starts from the canvas URL or the saved browser
+    choice, so the dark capture still renders a dark page and the header button can switch it live.
 *@
 
-<Beer Mode="@StoryQuery.ReadMode(Navigation)" NavBar="_drawer" AppBar="_pill">
-    <DialogProvider>
-        <SnackbarProvider>
+<Beer Mode="@StoryTheme.Mode" Theme="_lightTheme" DarkTheme="_darkTheme" NavBar="_drawer" AppBar="_pill">
+    <CascadingValue Value="_navState">
+        <DialogProvider>
+            <SnackbarProvider>
             @* The site paints the hero with an empty `absolute` band behind it; the same classes on the
                hero itself draw the same band and keep the section in the flow. `Palette` paints it, and
                the band's one-viewport size and -6rem offset come from `BlockSize` and `Margin`: the
@@ -213,11 +218,102 @@
 
                 <WavesAndRipplesGallery />
             </div>
+
+            @if (_colorsOpen || _menuOpen)
+            {
+                <div class="overlay active" @onclick="CloseDialogs"></div>
+            }
+
+            <dialog id="themes3" class="large-width @(_colorsOpen ? "active" : null)">
+                <header class="fixed">
+                    <nav>
+                        <div class="max">
+                            <h2 class="h5">
+                                <span>Colors</span>
+                                <Chip Circle Prefix="code" Href="@ColorsDocsHref" target="_top" />
+                            </h2>
+                        </div>
+                        <button class="circle transparent" type="button" aria-label="Close" @onclick="CloseDialogs"><i>close</i></button>
+                    </nav>
+                    <nav class="wrap">
+                        <button class="chip circle small" type="button" aria-label="Toggle dark mode" @onclick="ToggleModeAsync"><i>@(StoryTheme.Mode == BeerMode.Dark ? "light_mode" : "dark_mode")</i></button>
+                        <div>
+                            <button class="chip circle" type="button" aria-label="Pick a color"><i>palette</i></button>
+                            <input type="color" aria-label="Pick a color" @onchange="OnColorChanged" />
+                        </div>
+                        <div>
+                            <button class="chip circle" type="button" aria-label="Upload an image"><i>upload</i></button>
+                            <InputFile @key="_fileInputKey" OnChange="OnFileChanged" aria-label="Upload an image" />
+                        </div>
+                        @foreach (var color in _presetColors)
+                        {
+                            <button class="circle small @color.CssClass" type="button" aria-label="@color.Name" @onclick="() => ApplyPresetAsync(color.Hex)"></button>
+                        }
+                    </nav>
+                </header>
+            </dialog>
+
+            <dialog id="dialog-menu" class="left scroll small @(_menuOpen ? "active" : null)">
+                <header class="fixed">
+                    <nav>
+                        <div class="max padding">
+                            <h2 class="h6">Explore</h2>
+                        </div>
+                        <button class="transparent circle" type="button" aria-label="Close" @onclick="CloseDialogs"><i>close</i></button>
+                    </nav>
+                </header>
+                <ol class="list">
+                    @foreach (var entry in _sections)
+                    {
+                        <li class="wave round" @onclick="() => ExploreToAsync(entry.Target)"><Icon>widgets</Icon><span>@entry.Label</span></li>
+                    }
+                </ol>
+            </dialog>
         </SnackbarProvider>
-    </DialogProvider>
+        </DialogProvider>
+    </CascadingValue>
 </Beer>
 
 @code {
+    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly (string Name, string CssClass, string Hex)[] _presetColors =
+    [
+        ("Red", "red", "#f44336"),
+        ("Pink", "pink", "#e91e63"),
+        ("Purple", "purple", "#9c27b0"),
+        ("Deep purple", "deep-purple", "#673ab7"),
+        ("Indigo", "indigo", "#3f51b5"),
+        ("Blue", "blue", "#2196f3"),
+        ("Light blue", "light-blue", "#03a9f4"),
+        ("Cyan", "cyan", "#00bcd4"),
+        ("Teal", "teal", "#009688"),
+        ("Green", "green", "#4caf50"),
+        ("Light green", "light-green", "#8bc34a"),
+        ("Lime", "lime", "#cddc39"),
+        ("Yellow", "yellow", "#ffeb3b"),
+        ("Amber", "amber", "#ffc107"),
+        ("Orange", "orange", "#ff9800"),
+        ("Deep orange", "deep-orange", "#ff5722"),
+        ("Brown", "brown", "#795548"),
+        ("Grey", "grey", "#9e9e9e"),
+        ("Blue grey", "blue-grey", "#607d8b"),
+        ("Black", "black", "#000000"),
+        ("White", "white", "#ffffff"),
+    ];
+
+    private const string ReadmeHref = "https://github.com/dibble-james/beercss-blazor#readme";
+    private const string NavigationDocsHref = "?path=/docs/home-galleries-navigations--docs";
+    private const string ColorsDocsHref = "?path=/docs/home-galleries-colors--docs";
+
+    private readonly HomeNavigationState _navState = new();
+    private BeerTheme _lightTheme = BeerTheme.Light;
+    private BeerTheme _darkTheme = BeerTheme.Dark;
+    private bool _colorsOpen;
+    private bool _menuOpen;
+    private string? _activeSection;
+    private DotNetObjectReference<HomeDemo>? _selfReference;
+    private int _fileInputKey;
+
     // The page's own top bar is the site's fixed header holding a toolbar pill, which floats over
     // the hero: `AppBar` in `Floating` mode renders the `header` and the `margin` wrapper. The site's
     // pill is `primary elevate min`; `Color.Primary`, `Elevation.SmallElevate` (BeerCSS draws
@@ -230,11 +326,9 @@
                outline as the CSS `d` property as well as the attribute, which is the copy the scoped
                build's opening `all: revert` leaves alone. *@
             <Button Transparent Circle Href="https://github.com/beercss/beercss" target="_self" aria-label="GitHub"><Icon Path="@GitHubMark" /></Button>
-            <Button Transparent Circle><Icon>palette</Icon></Button>
-            <Button Transparent Circle><Icon>collections</Icon></Button>
-            @* The site's button switches the mode. The canvas takes its mode from the URL, so the
-               story shows the button and leaves the switch to the storybook's theme. *@
-            <Button Transparent Circle><Icon>dark_mode</Icon></Button>
+            <Button Transparent Circle @onclick="OpenColors" aria-label="Colors"><Icon>palette</Icon></Button>
+            <Button Transparent Circle aria-label="Collections"><Icon>collections</Icon></Button>
+            <Button Transparent Circle @onclick="ToggleModeAsync" aria-label="Toggle dark mode"><Icon>@(StoryTheme.Mode == BeerMode.Dark ? "light_mode" : "dark_mode")</Icon></Button>
         </Toolbar>
     </AppBar>;
 
@@ -289,21 +383,199 @@
     private const string GitHubMark = "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z";
     // The site's rail header adds one destination beside the toggle: a chip drawn from the shape helpers
     // alone, so the `button` class is dropped and the rest of the element stays a wrapper's.
-    private RenderFragment _railHeader => @<Button Unstyled Square Rounding="Rounding.Round" Extend="Get started"><Icon>code</Icon></Button>;
+    private RenderFragment _railHeader => @<Button Unstyled Square Rounding="Rounding.Round" Extend="Get started" Href="@ReadmeHref" target="_blank" rel="noopener noreferrer"><Icon>code</Icon></Button>;
 
-    private RenderFragment _drawer => @<NavBar Scroll Expanded id="navigation-rail1" Header="_railHeader">
+    private RenderFragment _drawer => @<NavBar Scroll Expanded id="navigation-rail1" Header="_railHeader" RailPosition="@_navState.RailDirection" BarPosition="@_navState.BarDirection" BarId="navigation-bar1">
         <ChildContent>
             @foreach (var entry in _sections)
             {
-                <a href="@(StoryAnchor.Href(Navigation, entry.Target))"><Icon>widgets</Icon><span>@entry.Label</span></a>
+                <a href="javascript:;" class="@(_activeSection == entry.Target ? "active" : null)" @onclick="() => NavigateToAsync(entry.Target)"><Icon>widgets</Icon><span>@entry.Label</span></a>
             }
         </ChildContent>
         <BottomContent>
-            <a href="@(StoryAnchor.Href(Navigation, "begin"))"><Icon>home</Icon><span>Install</span></a>
-            <a href="@(StoryAnchor.Href(Navigation, "navigations"))"><Icon>widgets</Icon><span>Explore</span></a>
-            <a href="@(StoryAnchor.Href(Navigation, "begin"))"><Icon>arrow_upward</Icon><span>Top</span></a>
-            <a href="@(StoryAnchor.Href(Navigation, "app-bars"))"><Icon>arrow_downward</Icon><span>Bottom</span></a>
-            <a href="@(StoryAnchor.Href(Navigation, "navigations"))"><Icon>code</Icon><span>Code</span></a>
+            <a href="@ReadmeHref" target="_blank" rel="noopener noreferrer"><Icon>home</Icon><span>Install</span></a>
+            <a href="javascript:;" @onclick="OpenExplore"><Icon>widgets</Icon><span>Explore</span></a>
+            <a href="javascript:;" @onclick="MoveBarTop"><Icon>arrow_upward</Icon><span>Top</span></a>
+            <a href="javascript:;" @onclick="MoveBarBottom"><Icon>arrow_downward</Icon><span>Bottom</span></a>
+            <a href="@NavigationDocsHref" target="_top"><Icon>code</Icon><span>Code</span></a>
         </BottomContent>
     </NavBar>;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await StoryTheme.InitializeAsync(JS, Navigation);
+
+        try
+        {
+            var storedPalette = await JS.InvokeAsync<string?>("homeStory.getStoredPalette");
+            if (!string.IsNullOrEmpty(storedPalette))
+            {
+                TryApplyThemeJson(storedPalette);
+            }
+
+            _navState.SetHorizontal(await JS.InvokeAsync<bool>("homeStory.isNarrow"));
+        }
+        catch (JSException)
+        {
+        }
+
+        StoryTheme.Changed += OnStoryThemeChanged;
+        _navState.Changed += OnNavigationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        _selfReference = DotNetObjectReference.Create(this);
+        try
+        {
+            await JS.InvokeVoidAsync("homeStory.watchViewport", _selfReference);
+            _navState.SetHorizontal(await JS.InvokeAsync<bool>("homeStory.isNarrow"));
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    [JSInvokable]
+    public void OnHomeViewportChanged(bool isNarrow) => _navState.SetHorizontal(isNarrow);
+
+    public async ValueTask DisposeAsync()
+    {
+        StoryTheme.Changed -= OnStoryThemeChanged;
+        _navState.Changed -= OnNavigationChanged;
+        _selfReference?.Dispose();
+
+        try
+        {
+            await JS.InvokeVoidAsync("homeStory.unwatchViewport");
+        }
+        catch (JSException)
+        {
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnStoryThemeChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private void OnNavigationChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private void OpenColors()
+    {
+        _colorsOpen = true;
+        _menuOpen = false;
+    }
+
+    private void OpenExplore()
+    {
+        _menuOpen = true;
+        _colorsOpen = false;
+    }
+
+    private void CloseDialogs()
+    {
+        _colorsOpen = false;
+        _menuOpen = false;
+    }
+
+    private Task ToggleModeAsync() => StoryTheme.ToggleAsync();
+
+    private void MoveBarTop() => _navState.SetPosition("top");
+
+    private void MoveBarBottom() => _navState.SetPosition("bottom");
+
+    private async Task NavigateToAsync(string target)
+    {
+        _activeSection = target;
+
+        try
+        {
+            await JS.InvokeVoidAsync("homeStory.scrollToSection", target);
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    private Task ExploreToAsync(string target)
+    {
+        _menuOpen = false;
+        return NavigateToAsync(target);
+    }
+
+    private async Task OnColorChanged(ChangeEventArgs args)
+    {
+        if (args.Value is string color && !string.IsNullOrWhiteSpace(color))
+        {
+            await ApplyPresetAsync(color);
+        }
+    }
+
+    private async Task ApplyPresetAsync(string color)
+    {
+        try
+        {
+            var json = await JS.InvokeAsync<string>("homeStory.generateThemeFromColor", color);
+            await ApplyThemeJsonAsync(json);
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    private async Task OnFileChanged(InputFileChangeEventArgs args)
+    {
+        try
+        {
+            const long maxFileSize = 10 * 1024 * 1024;
+            await using var stream = args.File.OpenReadStream(maxFileSize);
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync(memory);
+            var base64 = Convert.ToBase64String(memory.ToArray());
+            var json = await JS.InvokeAsync<string>("homeStory.generateThemeFromFile", base64, args.File.ContentType);
+            await ApplyThemeJsonAsync(json);
+        }
+        catch (Exception ex) when (ex is JSException or IOException or InvalidOperationException or NotSupportedException)
+        {
+        }
+        finally
+        {
+            _fileInputKey++;
+        }
+    }
+
+    private async Task ApplyThemeJsonAsync(string json)
+    {
+        if (!TryApplyThemeJson(json))
+        {
+            return;
+        }
+
+        try
+        {
+            await JS.InvokeVoidAsync("homeStory.savePalette", json);
+        }
+        catch (JSException)
+        {
+        }
+    }
+
+    private bool TryApplyThemeJson(string json)
+    {
+        var palette = HomePaletteTheme.Deserialize(json);
+        if (palette is null)
+        {
+            return false;
+        }
+
+        _lightTheme = palette.ToBeerTheme(dark: false);
+        _darkTheme = palette.ToBeerTheme(dark: true);
+        return true;
+    }
 }

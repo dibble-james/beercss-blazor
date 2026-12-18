@@ -13,8 +13,8 @@
     with `Tabbed` and `Size`, its links are `Button` with `Unstyled`, `Href` and `Active`, and the
     pages are `Page` wrappers so the page-position radios drive `Page.Direction`; the live page's
     `padding` sits inside each page as a `Padding`, since `Page` has no padding parameter. The
-    rail/bar radios have no sample of their own in the live section; its top and bottom radios are
-    hidden inline and are left out, since the gallery carries no inline style.
+    rail/bar radios move the home page's rail or bar through the shared HomeNavigationState. On
+    narrow layouts the top and bottom radios replace left and right and move the bottom bar.
 *@
 
 <Stories TComponent="NavigationsGallery">
@@ -140,11 +140,19 @@
                         <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
-                    <EditForm Model="_railPosition" Context="form">
+                    <EditForm Model="RailPosition" Context="form">
                         <Navigation Wrap>
-                            <InputRadioGroup TValue="string" @bind-Value="_railPosition">
-                                <Radio TValue="string" Value="@("left")"><Label>left</Label></Radio>
-                                <Radio TValue="string" Value="@("right")"><Label>right</Label></Radio>
+                            <InputRadioGroup TValue="string" @bind-Value="RailPosition">
+                                @if (!IsHorizontal)
+                                {
+                                    <Radio TValue="string" Value="@("left")"><Label>left</Label></Radio>
+                                    <Radio TValue="string" Value="@("right")"><Label>right</Label></Radio>
+                                }
+                                else
+                                {
+                                    <Radio TValue="string" Value="@("top")"><Label>top</Label></Radio>
+                                    <Radio TValue="string" Value="@("bottom")"><Label>bottom</Label></Radio>
+                                }
                             </InputRadioGroup>
                         </Navigation>
                     </EditForm>

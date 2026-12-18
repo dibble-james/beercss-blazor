@@ -1,12 +1,42 @@
 @namespace BeerCss.Blazor.Stories.HomeGalleries
 
 @code {
+    [CascadingParameter]
+    public HomeNavigationState? HomeNavigation { get; set; }
+
     protected string _rowAlign = "left-align";
     protected string _navAlign = "left-align";
     protected string _railPosition = "left";
+    protected string _barPosition = "bottom";
     protected string _tabbedSize = "medium";
     protected string _tabbedPage = "default";
     protected string _tabbedTab = "overview";
+
+    /// <summary>
+    /// The checked rail/bar position. The home page supplies the shared state so the radios move
+    /// its real rail or bar; a standalone Navigations story keeps a local value.
+    /// </summary>
+    protected string RailPosition
+    {
+        get => HomeNavigation?.RadioPosition ?? _railPosition;
+        set
+        {
+            if (HomeNavigation is not null)
+            {
+                HomeNavigation.SetPosition(value);
+            }
+            else if (value is "top" or "bottom")
+            {
+                _barPosition = value;
+            }
+            else
+            {
+                _railPosition = value;
+            }
+        }
+    }
+
+    protected bool IsHorizontal => HomeNavigation?.IsHorizontal ?? false;
 
     protected HorizontalPosition RowAlign => _rowAlign switch
     {

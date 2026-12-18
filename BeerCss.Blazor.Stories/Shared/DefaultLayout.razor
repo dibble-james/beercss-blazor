@@ -1,6 +1,21 @@
 @inherits LayoutComponentBase
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
+@inject StoryThemeState StoryTheme
+@implements IDisposable
 @* See also: https://github.com/jsakamoto/BlazingStory#%EF%B8%8F-configure-layouts *@
-<Beer Mode="@StoryQuery.ReadMode(Navigation)">
+<Beer Mode="@StoryTheme.Mode">
     @Body
 </Beer>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        StoryTheme.Changed += OnThemeChanged;
+        await StoryTheme.InitializeAsync(JS, Navigation);
+    }
+
+    private void OnThemeChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => StoryTheme.Changed -= OnThemeChanged;
+}

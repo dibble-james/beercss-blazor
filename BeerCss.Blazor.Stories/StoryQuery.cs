@@ -12,7 +12,7 @@ internal static class StoryQuery
 {
     private const string Parameter = "theme=";
 
-    public static BeerMode ReadMode(NavigationManager navigation)
+    public static BeerMode? TryReadMode(NavigationManager navigation)
     {
         var query = new Uri(navigation.Uri).Query.TrimStart('?');
 
@@ -23,12 +23,21 @@ internal static class StoryQuery
                 continue;
             }
 
-            if (pair[Parameter.Length..].Equals("dark", StringComparison.OrdinalIgnoreCase))
+            var value = pair[Parameter.Length..];
+            if (value.Equals("dark", StringComparison.OrdinalIgnoreCase))
             {
                 return BeerMode.Dark;
             }
+
+            if (value.Equals("light", StringComparison.OrdinalIgnoreCase))
+            {
+                return BeerMode.Light;
+            }
         }
 
-        return BeerMode.Light;
+        return null;
     }
+
+    public static BeerMode ReadMode(NavigationManager navigation) =>
+        TryReadMode(navigation) ?? BeerMode.Light;
 }
