@@ -1,8 +1,11 @@
 @namespace BeerCss.Blazor.Stories.HomeGalleries
+@inject NavigationManager Navigation
 
 @code {
     protected string _color = "default";
     protected string _position = "default";
+
+    protected string BeginHref => StoryAnchor.Href(Navigation, "begin");
 
     /// <summary>
     /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
