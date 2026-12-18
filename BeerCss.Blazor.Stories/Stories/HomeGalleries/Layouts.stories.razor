@@ -13,15 +13,19 @@
     article carries as an allowed raw class. The fixed header and footer rows and the empty-state
     cards are plain elements with the site's layout classes, because no wrapper builds those card
     shapes; their contents are wrappers (`H5`, `Icon`, `Padding`, `Navigation`, `Button`,
-    `TextField` and `Spacer`). The blurred and shadowed panels are `Padding` with `Large` and
+    `TextField` and `Spacer`).     The blurred and shadowed panels are `Padding` with `Large` and
     `BackgroundImage`, and their header, card, buttons and chip take the blur or shadow helper as a
-    class hook. All of those hooks are listed in the gallery README.
+    class hook. The section's `#layouts` div holds only the positions and alignments; the headers
+    and footers and empty states sit in their own `#headers-footers` and `#empty-state` divs as the
+    site nests them, with the blur and shadow groups as their siblings. All of those hooks are
+    listed in the gallery README.
 *@
 
 <Stories TComponent="LayoutsGallery">
     <Story Name="Layouts">
         <Template>
-            <div id="layouts">
+            <div>
+                <div id="layouts">
                 <Spacer Spacing="Space.Large" />
 
                 <H4>Layouts</H4>
@@ -29,8 +33,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6">
-                    <span>Positions</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Positions</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Context="form" Model="_horizontal">
@@ -63,8 +66,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6">
-                    <span>Alignments</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Alignments</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Context="form" Model="_alignHorizontal">
@@ -93,17 +95,18 @@
                         </Padding>
                     </article>
                 </div>
+                </div>
 
                 <Spacer Spacing="Space.Medium" />
 
-                <H6 aria-hidden="true">
-                    <span>Headers and footers</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
-                </H6>
+                <div id="headers-footers">
+                    <H6 aria-hidden="true">
+                        <span>Headers and footers</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H6>
 
-                <Spacer Spacing="Space.Small" />
+                    <Spacer Spacing="Space.Small" />
 
-                <Grid id="headers-footers" Spacing="Space.Default">
+                    <Grid Spacing="Space.Default">
                     <Column Small="12" Medium="6">
                         <article class="small scroll">
                             <header class="fixed">
@@ -122,16 +125,17 @@
                             </footer>
                         </article>
                     </Column>
-                </Grid>
+                    </Grid>
+                </div>
 
                 <Spacer Spacing="Space.Medium" />
 
-                <H6 aria-hidden="true">
-                    <span>Empty states</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
-                </H6>
+                <div id="empty-state">
+                    <H6 aria-hidden="true">
+                        <span>Empty states</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H6>
 
-                <Grid id="empty-state" Spacing="Space.Default">
+                    <Grid Spacing="Space.Default">
                     <Column Small="12" Medium="12" Large="6">
                         <article class="medium middle-align center-align">
                             <div>
@@ -175,13 +179,13 @@
                             </article>
                         </EditForm>
                     </Column>
-                </Grid>
+                    </Grid>
+                </div>
 
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6" aria-hidden="true">
-                    <span>Blurred elements</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Blurred elements</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Context="form" Model="_blur">
@@ -205,7 +209,7 @@
                         </Navigation>
                     </AppBar>
 
-                    <Card class="@BlurClass" NavCss="right-align">
+                    <Card HeaderResponsive class="@BlurClass" NavCss="right-align">
                         <Title>Card</Title>
                         <Content><p>Some text here</p></Content>
                         <Nav><Button>Button</Button></Nav>
@@ -220,8 +224,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <H5 Scale="6" aria-hidden="true">
-                    <span>Shadowed elements</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Shadowed elements</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H5>
 
                 <EditForm Context="form" Model="_shadow">
@@ -246,7 +249,7 @@
                         </Navigation>
                     </AppBar>
 
-                    <Card class="@ShadowClass" NavCss="right-align">
+                    <Card HeaderResponsive class="@ShadowClass" NavCss="right-align">
                         <Title>Card</Title>
                         <Content><p>Some text here</p></Content>
                         <Nav><Button>Button</Button></Nav>

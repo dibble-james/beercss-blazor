@@ -40,28 +40,25 @@
                 <Spacer Spacing="Space.Large" />
 
                 <H4>
-                    <span>Cards</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Cards</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H4>
 
                 <EditForm Model="_media" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_media">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_media">
                             <Radio TValue="string" Value="@("images")"><Label>images</Label></Radio>
                             <Radio TValue="string" Value="@("videos")"><Label>videos</Label></Radio>
                             <Radio TValue="string" Value="@("svgs")"><Label>svgs</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_color">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_color">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
                             <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
                             <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
                             <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Grid>

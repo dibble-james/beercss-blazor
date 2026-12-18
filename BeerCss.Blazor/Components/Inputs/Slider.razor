@@ -31,12 +31,25 @@
     [Parameter]
     public string? HelpText { get; set; }
 
+    /// <summary>
+    /// Draws only the bare slider label without the surrounding <c>field</c> div and its helper
+    /// output, for a slider that stands alone in a grid rather than inside a field.
+    /// </summary>
+    [Parameter]
+    public bool NoField { get; set; }
+
+    private bool IsInvalid => !(EditContext?.IsValid(this.FieldIdentifier) ?? true);
+
     private CssBuilder RealCssClass => new CssBuilder()
     .AddClass("slider")
     .AddClass(CssClass)
     .AddClass("medium", Size == Size.Medium)
-    .AddClass(Orientation.ToCssClass())
+    .AddClass("vertical", Orientation == Orientation.Vertical)
     .AddClass(RootClass);
+
+    private CssBuilder FieldCssClass => new CssBuilder()
+    .AddClass("field")
+    .AddClass("middle-align");
 
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
 
@@ -64,21 +77,35 @@
     }
 }
 
-<div class="field middle-align">
+@if (NoField)
+{
     <label class="@RealCssClass">
         @RenderInput()
         <span>@Inset</span>
         @if (ShowIndicator)
         {
-            <div class="tooltip @(IndicatorBottom ? "bottom" : null)"></div>
+            <span class="tooltip @(IndicatorBottom ? "bottom" : null)"></span>
         }
     </label>
-    @if (!(EditContext?.IsValid(this.FieldIdentifier) ?? true))
-    {
-        <output class="invalid">@EditContext.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
-    }
-    else if (HelpText is not null)
-    {
-        <output>@HelpText</output>
-    }
-</div>
+}
+else
+{
+    <div class="@FieldCssClass">
+        <label class="@RealCssClass">
+            @RenderInput()
+            <span>@Inset</span>
+            @if (ShowIndicator)
+            {
+                <span class="tooltip @(IndicatorBottom ? "bottom" : null)"></span>
+            }
+        </label>
+        @if (IsInvalid)
+        {
+            <output class="invalid">@EditContext!.GetValidationMessages(this.FieldIdentifier).FirstOrDefault()</output>
+        }
+        else if (HelpText is not null)
+        {
+            <output>@HelpText</output>
+        }
+    </div>
+}

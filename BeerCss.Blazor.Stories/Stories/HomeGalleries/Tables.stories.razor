@@ -7,14 +7,16 @@
 @*
     beercss.com's Tables gallery: the section heading with its code chip, the control row that picks
     the first column, the text alignment and the cell padding, and the four cells in a two-column
-    grid — default, stripes, border, and the scroll box with a sticky header and footer.
+    grid — default, stripes, border, and the scroll box with its colour radios, a sticky header
+    and footer.
 
     `TableCell.Min` and `TableHeader.Min` put BeerCSS's `min` class on the first cell of every row,
     which shrinks the first column to its content. The text alignment is `Table.Align`; the padding is
     `Table.Spacing`. `small-space` is the site's default, which paints no class, and `Space.Small`
-    writes `space`, a class with no table rule. The scrolling table's
-    `ScrollCssClass="small-height surface"` is the Table wrapper's own class hook for its
-    `div.scroll`, recorded as an allowed exception in the gallery README.
+    writes `space`, a class with no table rule. The scroll colour radios drive the scrolling
+    table's `ScrollCssClass`, which carries `small-height` and the picked colour; it is the Table
+    wrapper's own class hook for its `div.scroll`, recorded as an allowed exception in the gallery
+    README.
 *@
 
 <Stories TComponent="TablesGallery">
@@ -24,8 +26,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <H4>
-                    <span>Tables</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Tables</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H4>
 
                 <EditForm Model="_min" Context="form">
@@ -52,8 +53,7 @@
                         <Spacer Spacing="Space.Medium" />
 
                         <H5 Scale="6">
-                            <span>Default</span>
-                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                            <span>Default</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
                         <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign">
@@ -79,8 +79,7 @@
                         <Spacer Spacing="Space.Medium" />
 
                         <H5 Scale="6">
-                            <span>Stripes</span>
-                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                            <span>Stripes</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
                         <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Stripes>
@@ -106,8 +105,7 @@
                         <Spacer Spacing="Space.Medium" />
 
                         <H5 Scale="6">
-                            <span>Border</span>
-                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                            <span>Border</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
 
                         <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Border>
@@ -133,9 +131,21 @@
                         <Spacer Spacing="Space.Medium" />
 
                         <H5 Scale="6">
-                            <span>Scroll</span>
-                            <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                            <span>Scroll</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                         </H5>
+
+                        <EditForm Model="_scrollColor" Context="form">
+                            <InputRadioGroup TValue="string" @bind-Value="_scrollColor">
+                                <Navigation Wrap>
+                                    <Radio TValue="string" Value="@("surface")"><Label>surface</Label></Radio>
+                                    <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                    <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                                    <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                                </Navigation>
+                            </InputRadioGroup>
+                        </EditForm>
+
+                        <Spacer Spacing="Space.Small" />
 
                         <Table Rows="_scrollCells"
                                KeyExpression="(row => row.Id)"
@@ -143,7 +153,7 @@
                                Align="@CellAlign"
                                Scroll
                                Border
-                               ScrollCssClass="small-height surface"
+                               ScrollCssClass="@ScrollClasses"
                                VisibleItems="3">
                             <Header>
                                 <TableHeader Min="@_min">Header</TableHeader>

@@ -12,8 +12,11 @@
     and its siblings.
 
     The site draws two bars per demo — an icon-only one for narrow screens and a labelled one for
-    `m l` — and those breakpoint classes have no wrapper, so each demo here is the labelled bar the
-    wide canvas shows.
+    `m l` — and those breakpoint classes have no wrapper, so they are a class hook on `Navigation`
+    or `Toolbar`, listed with the other exceptions in the gallery README. The floating demo's
+    outer `Navigation` also carries the site's `tiny-space` helper as a class hook, the docked demo
+    keeps the site's two empty `div` siblings, and the default labelled bar's first label is a
+    `div` rather than a `span`.
 
     The middle anchor carries `active`, which is how the site marks the picked control. It stays a
     bare `a`, an allowed exception in the gallery README, because no wrapper renders a plain anchor
@@ -32,8 +35,7 @@
 
                 <div id="default-toolbars">
                     <H5 Scale="6">
-                        <span>Default</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Default</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     <EditForm Model="_color" Context="form">
@@ -62,8 +64,17 @@
 
                     <Navigation Align="HorizontalPosition.Center">
                         <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
-                            <a href="#begin"><Icon>videocam_off</Icon><span>Video</span></a>
-                            <a href="#begin"><Icon>mic</Icon><span>Mic</span></a>
+                            <a href="#begin"><Icon>videocam_off</Icon></a>
+                            <a href="#begin"><Icon>mic</Icon></a>
+                            <a href="#begin" class="active"><Icon>front_hand</Icon></a>
+                            <a href="#begin"><Icon>more_vert</Icon></a>
+                        </Toolbar>
+                    </Navigation>
+
+                    <Navigation Align="HorizontalPosition.Center" class="m l">
+                        <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
+                            <a href="#begin"><Icon>videocam_off</Icon><div>Video</div></a>
+                            <a href="#begin"><Icon>mic</Icon><span>Speech</span></a>
                             <a href="#begin" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
                             <a href="#begin"><Icon>more_vert</Icon><span>More</span></a>
                         </Toolbar>
@@ -74,16 +85,28 @@
 
                 <div id="floating-toolbars">
                     <H5 Scale="6">
-                        <span>Floating</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Floating</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
-                    <Navigation Align="HorizontalPosition.Center">
+                    <Navigation Align="HorizontalPosition.Center" class="tiny-space">
                         <Toolbar>
                             <a href="#begin"><Icon>videocam_off</Icon></a>
                             <a href="#begin"><Icon>mic</Icon></a>
                             <a href="#begin" class="active"><Icon>front_hand</Icon></a>
                             <a href="#begin"><Icon>more_vert</Icon></a>
+                        </Toolbar>
+
+                        <Button Unstyled Size="Size.Extra" Rounding="Rounding.Round" Circle Color="Color.Error">
+                            <Icon>call_end</Icon>
+                        </Button>
+                    </Navigation>
+
+                    <Navigation Align="HorizontalPosition.Center" class="tiny-space m l">
+                        <Toolbar>
+                            <a href="#begin"><Icon>videocam_off</Icon><div>Video</div></a>
+                            <a href="#begin"><Icon>mic</Icon><span>Mic</span></a>
+                            <a href="#begin" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
+                            <a href="#begin"><Icon>more_vert</Icon><span>More</span></a>
                         </Toolbar>
 
                         <Button Unstyled Size="Size.Extra" Rounding="Rounding.Round" Circle Color="Color.Error">
@@ -96,11 +119,21 @@
 
                 <div id="docked-toolbars">
                     <H5 Scale="6">
-                        <span>Docked</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Docked</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
+                    <div></div>
+
                     <Toolbar Docked>
+                        <a href="#begin"><Icon>videocam_off</Icon></a>
+                        <a href="#begin"><Icon>mic</Icon></a>
+                        <a href="#begin" class="active"><Icon>front_hand</Icon></a>
+                        <a href="#begin"><Icon>more_vert</Icon></a>
+                    </Toolbar>
+
+                    <div></div>
+
+                    <Toolbar Docked class="m l">
                         <a href="#begin"><Icon>videocam_off</Icon><span>Video</span></a>
                         <a href="#begin"><Icon>mic</Icon><span>Mic</span></a>
                         <a href="#begin" class="active"><Icon>front_hand</Icon><span>Attention</span></a>

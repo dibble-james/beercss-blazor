@@ -2,6 +2,7 @@
 
 @code {
     protected string _align = "default";
+    protected string _page = "default";
     protected string _direction = "horizontal";
     protected string _size = "max";
 
@@ -20,6 +21,17 @@
         "left-align" => HorizontalPosition.Left,
         "center-align" => HorizontalPosition.Center,
         "right-align" => HorizontalPosition.Right,
+        _ => null,
+    };
+
+    /// <summary>
+    /// The side each page enters from. The site's `default` removes the side classes, so that
+    /// choice passes no value.
+    /// </summary>
+    protected HorizontalPosition? PageAlign => _page switch
+    {
+        "left" => HorizontalPosition.Left,
+        "right" => HorizontalPosition.Right,
         _ => null,
     };
 

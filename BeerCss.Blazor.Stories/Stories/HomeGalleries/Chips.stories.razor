@@ -30,34 +30,29 @@
                 <Spacer Spacing="Space.Large" />
 
                 <H4>
-                    <span>Chips</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Chips</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H4>
 
                 <EditForm Model="_size" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_size">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_size">
                             <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
                             <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
                             <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_elevation">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_elevation">
                             <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
                             <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
 
-                    <InputRadioGroup TValue="string" @bind-Value="_direction">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_direction">
                             <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
                             <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Navigation Wrap>

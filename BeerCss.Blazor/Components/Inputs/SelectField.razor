@@ -27,6 +27,10 @@
     [Parameter]
     public RenderFragment? Suffix { get; set; }
 
+    /// <summary>Leaves off the <c>arrow_drop_down</c> icon, for a select the site shows bare.</summary>
+    [Parameter]
+    public bool NoArrow { get; set; }
+
     private CssBuilder RealCssClass => new CssBuilder()
     .AddClass("field")
     .AddClass(CssClass)
@@ -54,7 +58,7 @@
     {
         @Suffix
     }
-    else
+    else if (!NoArrow)
     {
         <i>arrow_drop_down</i>
     }

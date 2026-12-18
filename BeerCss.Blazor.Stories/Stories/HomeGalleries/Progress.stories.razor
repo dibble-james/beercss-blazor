@@ -6,12 +6,13 @@
 
 @*
     beercss.com's Progress gallery: the percent and colour radios, the four linear bars, the four
-    circular bars, and the three custom bars inside a card, a chip and a button. The percent is
+    circular bars, and the four custom bars inside a card, a chip, a button and an in-progress
+    field. The percent is
     `ProgressPercentage`, the colour is `Progress.TextColor` (the site paints `light-green-text` and
     `orange-text`), and the bars that fill their box are `Progress.Max`.
 
     The site's fourth custom bar is a `field border prefix` holding a circular progress and a hidden
-    input; no wrapper draws that field yet, so it waits for the gap issue.
+    input, which is `TextField` with `Border` and `InProgress`.
 *@
 
 <Stories TComponent="ProgressGallery">
@@ -23,32 +24,27 @@
                 <H4>Progress</H4>
 
                 <EditForm Model="_percent" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_percent">
-                        <Navigation Wrap>
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_percent">
                             <Radio TValue="string" Value="@("0")"><Label>0%</Label></Radio>
                             <Radio TValue="string" Value="@("30")"><Label>30%</Label></Radio>
                             <Radio TValue="string" Value="@("60")"><Label>60%</Label></Radio>
                             <Radio TValue="string" Value="@("100")"><Label>100%</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
-                </EditForm>
+                        </InputRadioGroup>
 
-                <EditForm Model="_color" Context="form">
-                    <InputRadioGroup TValue="string" @bind-Value="_color">
-                        <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_color">
                             <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
                             <Radio TValue="string" Value="@("light-green")"><Label>light-green</Label></Radio>
                             <Radio TValue="string" Value="@("orange")"><Label>orange</Label></Radio>
-                        </Navigation>
-                    </InputRadioGroup>
+                        </InputRadioGroup>
+                    </Navigation>
                 </EditForm>
 
                 <Spacer Spacing="Space.Large" />
 
                 <div id="linear-progress">
                     <H5 Scale="6">
-                        <span>Linear</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Linear</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     @* The first bar of each pair runs on its own; only the second one shows the picked
@@ -73,8 +69,7 @@
 
                 <div id="circular-progress">
                     <H5 Scale="6">
-                        <span>Circular</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Circular</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     <Navigation Wrap>
@@ -89,8 +84,7 @@
 
                 <div id="custom-progress">
                     <H5 Scale="6">
-                        <span>Custom progress</span>
-                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        <span>Custom progress</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
                     <Spacer Spacing="Space.Medium" />
@@ -108,6 +102,7 @@
                             <Progress Max ProgressPercentage="30" />
                             <span>Button</span>
                         </Button>
+                        <TextField Border InProgress aria-hidden="true" @bind-Value="_progressInput" />
                     </Navigation>
                 </div>
 

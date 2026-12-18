@@ -8,6 +8,13 @@
     [Parameter]
     public bool Active { get; set; }
 
+    /// <summary>
+    /// The side the page enters from: <see cref="HorizontalPosition.Left"/> adds <c>left</c>,
+    /// <see cref="HorizontalPosition.Right"/> adds <c>right</c>, and null — the default — adds nothing.
+    /// </summary>
+    [Parameter]
+    public HorizontalPosition? Align { get; set; }
+
     [CascadingParameter]
     public required Tabs Parent { get; set; }
 
@@ -28,6 +35,13 @@
         .AddClass("page")
         .AddClass("padding")
         .AddClass("active", IsActive)
+        .AddClass(Align switch
+        {
+            HorizontalPosition.Left => "left",
+            HorizontalPosition.Center => "center",
+            HorizontalPosition.Right => "right",
+            _ => null,
+        })
         .AddClassFromAttributes(AdditionalAttributes);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

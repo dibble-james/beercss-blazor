@@ -14,18 +14,21 @@
     checked `small-space` option passes no class, so the grid stays a bare `grid`, which is
     `Space.Default` on `Grid`. The site's `<div class="space">` gap above the grid is a `Spacer` at
     `Space.Small`. Each cell is a `Column`; the mixed cells take `Small="12"`, `Medium="6"` and
-    `Large="3"`, and the rest take only `Small`.
+    `Large="3"`, and the rest take only `Small`. The site gives every grid cell a hairline border
+    through a scoped `#grids .grid>*` rule; the story carries the same rule in a `<style>` tag, an
+    allowed exception in the gallery README.
 *@
 
 <Stories TComponent="GridsGallery">
     <Story Name="Grids">
         <Template>
+            <style>#grids .grid>*{border:.0625rem solid var(--outline)}</style>
+
             <div id="grids">
                 <Spacer Spacing="Space.Large" />
 
                 <H4>
-                    <span>Grids</span>
-                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    <span>Grids</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H4>
 
                 <EditForm Model="_spacing" Context="form">

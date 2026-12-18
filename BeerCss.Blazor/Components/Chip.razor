@@ -102,13 +102,18 @@
     /// <summary>
     /// The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is
     /// written after them — and without the <c>disabled</c> a chip that asks for it carries, which
-    /// an <c>a</c> has no use for.
+    /// an <c>a</c> has no use for. The anchor also gets <c>vertical-align: middle</c>, the alignment
+    /// BeerCSS's element reset gives a <c>button</c>; the reset gives <c>a</c> baseline instead, so
+    /// without it a linked chip sits lower and pushes the text beside it off the line.
     /// </summary>
     private Dictionary<string, object> AnchorAttributes()
     {
         var attributes = new Dictionary<string, object>(AdditionalAttributes);
         attributes.Remove("class");
         attributes.Remove("disabled");
+        attributes["style"] = attributes.TryGetValue("style", out var style) && !string.IsNullOrWhiteSpace(style?.ToString())
+            ? $"{style};vertical-align:middle"
+            : "vertical-align:middle";
         return attributes;
     }
 }
