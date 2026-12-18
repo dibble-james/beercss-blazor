@@ -46,6 +46,7 @@ const fullPageKinds = new Set<string>([
   'Home Galleries/Lists',
   'Home Galleries/Media',
   'Home Galleries/Menus',
+  'Home Galleries/Navigations',
   'Home Galleries/Pages',
   'Home Galleries/Progress',
   'Home Galleries/Radios',
@@ -65,7 +66,6 @@ const fullPageKinds = new Set<string>([
   'Home Galleries/Toolbars',
   'Home Galleries/Tooltips',
   'Home Galleries/Typography',
-  'Home Galleries/Utilities',
   'Home Galleries/Waves and ripples',
 ]);
 

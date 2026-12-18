@@ -1,0 +1,229 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits NavigationsGalleryBase
+@attribute [Stories("Home Galleries/Navigations")]
+
+@*
+    beercss.com's Navigations gallery: the section heading, then the Rows sample with its alignment
+    radios, the Navigations sample with its alignment radios, the Navigation rail/bar position
+    radios, and the Navigation tabbed sample with its size and page-position radios.
+
+    Rows and Navigations take `Row.Align` and `Navigation.Align`. The tab strip is a `Navigation`
+    with `Tabbed` and `Size`, its links are `Button` with `Unstyled`, `Href` and `Active`, and the
+    pages are `Page` wrappers so the page-position radios drive `Page.Direction`; the live page's
+    `padding` sits inside each page as a `Padding`, since `Page` has no padding parameter. The
+    rail/bar radios have no sample of their own in the live section; its top and bottom radios are
+    hidden inline and are left out, since the gallery carries no inline style.
+*@
+
+<Stories TComponent="NavigationsGallery">
+    <Story Name="Navigations">
+        <Template>
+            <div id="navigations">
+                <Spacer Spacing="Space.Large" />
+
+                <H4><span>Navigations</span></H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" Alignment="HeadingAlignment.Middle">
+                    <span>Rows</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Model="_rowAlign" Context="form">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_rowAlign">
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="row-default">
+                    <Row Align="@RowAlign">
+                        <div>min</div>
+                        <div>min</div>
+                        <div>min</div>
+                    </Row>
+                    <Divider Spacing="Space.Small" />
+                    <Row Align="@RowAlign">
+                        <div>min</div>
+                        <div>min</div>
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                    </Row>
+                    <Divider Spacing="Space.Small" />
+                    <Row Align="@RowAlign">
+                        <div>min</div>
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <div>min</div>
+                    </Row>
+                    <Divider Spacing="Space.Small" />
+                    <Row Align="@RowAlign">
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <div>min</div>
+                        <div>min</div>
+                    </Row>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" Alignment="HeadingAlignment.Middle">
+                    <span>Navigations</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Model="_navAlign" Context="form">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_navAlign">
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="navigation-default">
+                    <Navigation Align="@NavAlign">
+                        <Button>Button</Button>
+                        <Chip>Chip</Chip>
+                        <Icon>home</Icon>
+                        <Image Src="/beer-and-woman.svg" Alt="" Circle />
+                    </Navigation>
+                    <Divider Spacing="Space.Small" />
+                    <Navigation Align="@NavAlign">
+                        <Button>Button</Button>
+                        <Chip>Chip</Chip>
+                        <Icon>home</Icon>
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <Image Src="/beer-and-woman.svg" Alt="" Circle />
+                    </Navigation>
+                    <Divider Spacing="Space.Small" />
+                    <Navigation Align="@NavAlign">
+                        <Button>Button</Button>
+                        <Chip>Chip</Chip>
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <Icon>home</Icon>
+                        <Image Src="/beer-and-woman.svg" Alt="" Circle />
+                    </Navigation>
+                    <Divider Spacing="Space.Small" />
+                    <Navigation Align="@NavAlign">
+                        <Button>Button</Button>
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <Chip>Chip</Chip>
+                        <Icon>home</Icon>
+                        <Image Src="/beer-and-woman.svg" Alt="" Circle />
+                    </Navigation>
+                    <Divider Spacing="Space.Small" />
+                    <Navigation Align="@NavAlign">
+                        <Spacer Max Spacing="Space.Default">max</Spacer>
+                        <Button>Button</Button>
+                        <Chip>Chip</Chip>
+                        <Icon>home</Icon>
+                        <Image Src="/beer-and-woman.svg" Alt="" Circle />
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="navigation-rail">
+                    <Spacer Spacing="Space.Medium" />
+
+                    <H5 Scale="6" Alignment="HeadingAlignment.Middle">
+                        <span>Navigation rail/bar</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Model="_railPosition" Context="form">
+                        <Navigation Wrap>
+                            <InputRadioGroup TValue="string" @bind-Value="_railPosition">
+                                <Radio TValue="string" Value="@("left")"><Label>left</Label></Radio>
+                                <Radio TValue="string" Value="@("right")"><Label>right</Label></Radio>
+                            </InputRadioGroup>
+                        </Navigation>
+                    </EditForm>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="navigation-tabbed">
+                    <Spacer Spacing="Space.Medium" />
+
+                    <H5 Scale="6" Alignment="HeadingAlignment.Middle">
+                        <span>Navigation tabbed</span>
+                        <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Model="_tabbedSize" Context="form">
+                        <Navigation Wrap>
+                            <InputRadioGroup TValue="string" @bind-Value="_tabbedSize">
+                                <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                                <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                                <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            </InputRadioGroup>
+
+                            <InputRadioGroup TValue="string" @bind-Value="_tabbedPage">
+                                <Radio TValue="string" Value="@("default")"><Label>page default</Label></Radio>
+                                <Radio TValue="string" Value="@("left")"><Label>page left</Label></Radio>
+                                <Radio TValue="string" Value="@("right")"><Label>page right</Label></Radio>
+                            </InputRadioGroup>
+                        </Navigation>
+                    </EditForm>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <div id="navigation-tabbed-example">
+                        <Navigation Tabbed Size="@TabbedSize">
+                            <Button Unstyled Href="javascript:;" Active="@(_tabbedTab == "overview")" data-ui="#page-overview" tabindex="0" @onclick='() => SelectTab("overview")'>
+                                <Icon>info</Icon>
+                                <span>Overview</span>
+                            </Button>
+                            <Button Unstyled Href="javascript:;" Active="@(_tabbedTab == "specs")" data-ui="#page-specs" tabindex="0" @onclick='() => SelectTab("specs")'>
+                                <Icon>style</Icon>
+                                <span>Specs</span>
+                            </Button>
+                            <Button Unstyled Href="javascript:;" Active="@(_tabbedTab == "guidelines")" data-ui="#page-guidelines" tabindex="0" @onclick='() => SelectTab("guidelines")'>
+                                <Icon>design_services</Icon>
+                                <span>Guidelines</span>
+                            </Button>
+                            <Button Unstyled Href="javascript:;" Active="@(_tabbedTab == "acessibility")" data-ui="#page-acessibility" tabindex="0" @onclick='() => SelectTab("acessibility")'>
+                                <Icon>accessibility_new</Icon>
+                                <span>Acessibility</span>
+                            </Button>
+                        </Navigation>
+
+                        <Page id="page-overview" IsActive="@(_tabbedTab == "overview")" Direction="@TabbedPageDirection">
+                            <Padding>
+                                <H5 aria-hidden="true">Overview</H5>
+                            </Padding>
+                        </Page>
+
+                        <Page id="page-specs" IsActive="@(_tabbedTab == "specs")" Direction="@TabbedPageDirection">
+                            <Padding>
+                                <H5 aria-hidden="true">Specs</H5>
+                            </Padding>
+                        </Page>
+
+                        <Page id="page-guidelines" IsActive="@(_tabbedTab == "guidelines")" Direction="@TabbedPageDirection">
+                            <Padding>
+                                <H5 aria-hidden="true">Guidelines</H5>
+                            </Padding>
+                        </Page>
+
+                        <Page id="page-acessibility" IsActive="@(_tabbedTab == "acessibility")" Direction="@TabbedPageDirection">
+                            <Padding>
+                                <H5 aria-hidden="true">Acessibility</H5>
+                            </Padding>
+                        </Page>
+                    </div>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

@@ -443,8 +443,7 @@ site's chrome (navigation rail, mobile bar and floating toolbar pill), hero, nav
 FABs and split buttons, badges, cards, checkboxes, chips, lists and expansions, directions,
 layouts, media, pages, progress, radios, responsive helpers, scrolls, search, selects, shapes,
 sliders, spaces, steppers, switches, tables, tabs, textareas, tooltips, fieldsets and fields, menu,
-the three dialogs, the snackbars, typography, colours, containers, utilities, grid and the two app
-bars — so anything the page needs that the wrappers cannot express shows up as hand-written
+the three dialogs, the snackbars, typography, colours, containers, grid and the two app bars — so anything the page needs that the wrappers cannot express shows up as hand-written
 BeerCSS markup in that story, each case listed in the gallery README.
 
 The page follows the live markup. The hero is an `Align` with `TextColor.Black`, and the logo's
@@ -464,7 +463,7 @@ not raw elements, and the Github line is a `Link`, not a hand-written `class="li
 carries no inline size; it passes `active` through as the site does. The open menu's popup room is
 `PopupRoom`, so the section needs no padded wrapper. The rest of the page is components too, including
 the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `Slider`, `Switch` and
-`TextArea` — the `Modal` and `Sheet` beside the default dialog, and the colour, container and utility
+`TextArea` — the `Modal` and `Sheet` beside the default dialog, and the colour and container
 sections.
 
 The only hand-written BeerCSS left in `HomeDemo` itself is `active` on the logo, the site's state
