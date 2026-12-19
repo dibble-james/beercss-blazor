@@ -8,7 +8,7 @@
     /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
     /// in an iframe, so the chip targets the top window rather than the frame.
     /// </summary>
-    protected const string DocsHref = "/?path=/docs/home-galleries-cards--docs";
+    protected const string DocsHref = "?path=/docs/home-galleries-cards--docs";
 
     protected bool IsFill => _color == "fill";
 
@@ -60,11 +60,11 @@
     /// </summary>
     protected RenderFragment _mediaCircleLarge => @<text>@if (_media == "images")
         {
-            <Image Src="/beer-and-woman.svg" Alt="" Circle Size="Size.Large" />
+            <Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Large" />
         }
         else if (_media == "videos")
         {
-            <video class="circle large" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
+            <video class="circle large" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -74,11 +74,11 @@
     /// <summary>The site's `responsive small` card media.</summary>
     protected RenderFragment _mediaSmall => @<text>@if (_media == "images")
         {
-            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" />
+            <Image Src="beer-and-woman.svg" Alt="" Responsive Size="Size.Small" />
         }
         else if (_media == "videos")
         {
-            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -91,11 +91,11 @@
     /// </summary>
     protected RenderFragment _mediaSmallTopRound => @<text>@if (_media == "images")
         {
-            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Small" TopRound />
+            <Image Src="beer-and-woman.svg" Alt="" Responsive Size="Size.Small" TopRound />
         }
         else if (_media == "videos")
         {
-            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive small" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -105,11 +105,11 @@
     /// <summary>The site's `responsive medium` card media for the overlay cards.</summary>
     protected RenderFragment _mediaMedium => @<text>@if (_media == "images")
         {
-            <Image Src="/beer-and-woman.svg" Alt="" Responsive Size="Size.Medium" />
+            <Image Src="beer-and-woman.svg" Alt="" Responsive Size="Size.Medium" />
         }
         else if (_media == "videos")
         {
-            <video class="responsive medium" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video>
         }
         else
         {
@@ -119,11 +119,11 @@
     /// <summary>The site's `responsive` card media for the two wide cards.</summary>
     protected RenderFragment _mediaResponsive => @<text>@if (_media == "images")
         {
-            <Image Src="/beer-and-woman.svg" Alt="" Responsive />
+            <Image Src="beer-and-woman.svg" Alt="" Responsive />
         }
         else if (_media == "videos")
         {
-            <video class="responsive" autoplay="" loop="" muted="" playsinline=""><source src="/dance.mp4" type="video/mp4" /></video>
+            <video class="responsive" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video>
         }
         else
         {

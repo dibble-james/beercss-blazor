@@ -467,7 +467,7 @@ the inputs the fieldsets do not cover — `Checkbox`, `Radio`, `SelectField`, `S
 sections.
 
 The only hand-written BeerCSS left in `HomeDemo` itself is `active` on the logo, the site's state
-class. The hero's yellow band is `Align.Palette`, its size and offset are `Align.BlockSize` and
+class, and the raw `dialog`, `header` and `nav` elements of the Colors and Explore dialogs. The hero's yellow band is `Align.Palette`, its size and offset are `Align.BlockSize` and
 `Align.Margin`, and the top bar is `AppBar.Floating` holding a `Toolbar` with `Color`, `Elevation`
 and `Min`. The generated gallery stories use `Spacer.Max` with `Spacing="Space.Default"`,
 `Button.Active` and `ListItem.Active`, and keep only the exceptions listed in the
