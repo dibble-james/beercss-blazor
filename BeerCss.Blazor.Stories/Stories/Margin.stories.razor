@@ -7,9 +7,13 @@
 *@
 <Stories TComponent="Margin">
     <Story Name="Sizes">
+        <Arguments>
+            <Arg For="x => x.Size" Value="MarginSize.None" />
+            <Arg For="x => x.ChildContent" Value="_content" />
+        </Arguments>
         <Template>
             <div class="border padding">
-                <Margin Size="MarginSize.None"><span class="chip">none</span></Margin>
+                <Margin @attributes="context.Args" />
                 <Margin Size="MarginSize.Tiny"><span class="chip">tiny, 0.25rem</span></Margin>
                 <Margin Size="MarginSize.Small"><span class="chip">small, 0.5rem</span></Margin>
                 <Margin><span class="chip">default, 1rem</span></Margin>
@@ -18,3 +22,7 @@
         </Template>
     </Story>
 </Stories>
+
+@code {
+    RenderFragment _content = @<text><span class="chip">none</span></text>;
+}

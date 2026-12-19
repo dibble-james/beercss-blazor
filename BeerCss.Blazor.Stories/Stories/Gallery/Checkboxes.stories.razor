@@ -1,0 +1,112 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits CheckboxesGalleryBase
+@attribute [Stories("Gallery/Checkboxes")]
+
+@*
+    beercss.com's Checkboxes gallery: the section heading with its code chip, the default row of
+    eight boxes (empty, enabled, disabled, disabled-and-checked and the small, default, large and
+    extra sizes), the icon row (font icons, images and the thumb paths) and three field elements
+    with a group of three boxes, helper text and error text.
+
+    The boxes are `Checkbox` wrappers with `Size` and `Icon`; the labels hold `Icon` and `Image`
+    children, and the two thumb icons use `Icon.Path`. The three field columns are plain
+    `div.field.middle-align` boxes around a `Navigation` and an `output`, because no wrapper renders
+    a field around a group of boxes; their class is listed in the gallery README.
+*@
+
+<Stories TComponent="CheckboxesGallery">
+    <Story Name="Checkboxes">
+        <Template>
+            <div id="checkboxes">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Checkboxes</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" Model="_cbEmpty">
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12">
+                            <Spacer Spacing="Space.Small" />
+
+                            <H3 Scale="6">Default checkbox</H3>
+
+                            <div class="field middle-align" id="checkboxes1">
+                                <Navigation Wrap>
+                                    <Checkbox @bind-Value="_cbEmpty" aria-hidden="true" />
+                                    <Checkbox @bind-Value="_cbEnabled"><Label>Enabled</Label></Checkbox>
+                                    <Checkbox @bind-Value="_cbDisabled" Disabled><Label>Disabled</Label></Checkbox>
+                                    <Checkbox @bind-Value="_cbDisabledChecked" Disabled><Label>Disabled</Label></Checkbox>
+                                    <Checkbox @bind-Value="_cbSmall" Size="Size.Small" aria-hidden="true" />
+                                    <Checkbox @bind-Value="_cbDefault" Size="Size.Medium" aria-hidden="true" />
+                                    <Checkbox @bind-Value="_cbLarge" Size="Size.Large" aria-hidden="true" />
+                                    <Checkbox @bind-Value="_cbExtra" Size="Size.Extra" aria-hidden="true" />
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H3 Scale="6">Checkbox with icons</H3>
+
+                            <div class="field middle-align" id="checkboxes2">
+                                <Navigation Wrap>
+                                    <Checkbox @bind-Value="_cbIcon1" Icon>
+                                        <Label><Icon>close</Icon><Icon>done</Icon></Label>
+                                    </Checkbox>
+                                    <Checkbox @bind-Value="_cbIcon2" Icon aria-hidden="true">
+                                        <Label>
+                                            <Icon><Image Src="favicon.png" Alt="" /></Icon>
+                                            <Icon><Image Src="beer-and-woman.svg" Alt="" /></Icon>
+                                        </Label>
+                                    </Checkbox>
+                                    <Checkbox @bind-Value="_cbIcon3" Icon aria-hidden="true">
+                                        <Label><Icon Path="@ThumbUpPath" /><Icon Path="@ThumbDownPath" /></Label>
+                                    </Checkbox>
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H3 Scale="6">Checkbox in field elements</H3>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align">
+                                <Navigation>
+                                    <Checkbox @bind-Value="_checkField[0]"><Label>Item 1</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[1]"><Label>Item 2</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[2]"><Label>Item 3</Label></Checkbox>
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align">
+                                <Navigation>
+                                    <Checkbox @bind-Value="_checkField[3]"><Label>Item 1</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[4]"><Label>Item 2</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[5]"><Label>Item 3</Label></Checkbox>
+                                </Navigation>
+                                <output>Helper text</output>
+                            </div>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align invalid">
+                                <Navigation>
+                                    <Checkbox @bind-Value="_checkField[6]"><Label>Item 1</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[7]"><Label>Item 2</Label></Checkbox>
+                                    <Checkbox @bind-Value="_checkField[8]"><Label>Item 3</Label></Checkbox>
+                                </Navigation>
+                                <output class="invalid">Error text</output>
+                            </div>
+                        </Column>
+                    </Grid>
+                </EditForm>
+            </div>
+        </Template>
+    </Story>
+</Stories>

@@ -1,7 +1,9 @@
 @code {
+    /// <summary>The buttons in the group.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>connected</c> form to the group.</summary>
     [Parameter]
     public bool Connected { get; set; }
 

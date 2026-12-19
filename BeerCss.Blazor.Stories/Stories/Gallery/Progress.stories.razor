@@ -1,0 +1,113 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ProgressGalleryBase
+@attribute [Stories("Gallery/Progress")]
+
+@*
+    beercss.com's Progress gallery: the percent and colour radios, the four linear bars, the four
+    circular bars, and the four custom bars inside a card, a chip, a button and an in-progress
+    field. The percent is
+    `ProgressPercentage`, the colour is `Progress.TextColor` (the site paints `light-green-text` and
+    `orange-text`), and the bars that fill their box are `Progress.Max`.
+
+    The site's fourth custom bar is a `field border prefix` holding a circular progress and a hidden
+    input, which is `TextField` with `Border` and `InProgress`.
+*@
+
+<Stories TComponent="ProgressGallery">
+    <Story Name="Progress">
+        <Template>
+            <div id="progress">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Progress</H4>
+
+                <EditForm Model="_percent" Context="form">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_percent">
+                            <Radio TValue="string" Value="@("0")"><Label>0%</Label></Radio>
+                            <Radio TValue="string" Value="@("30")"><Label>30%</Label></Radio>
+                            <Radio TValue="string" Value="@("60")"><Label>60%</Label></Radio>
+                            <Radio TValue="string" Value="@("100")"><Label>100%</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_color">
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("light-green")"><Label>light-green</Label></Radio>
+                            <Radio TValue="string" Value="@("orange")"><Label>orange</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Large" />
+
+                <div id="linear-progress">
+                    <H5 Scale="6">
+                        <span>Linear</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    @* The first bar of each pair runs on its own; only the second one shows the picked
+                       percent, which is how the site draws the indeterminate and the measured bar. *@
+                    <Grid>
+                        <Column Small="6" Medium="3" Large="3">
+                            <Progress TextColor="@ProgressColor" />
+                        </Column>
+                        <Column Small="6" Medium="3" Large="3">
+                            <Progress TextColor="@ProgressColor" ProgressPercentage="@Percentage" />
+                        </Column>
+                        <Column Small="6" Medium="3" Large="3">
+                            <Progress TextColor="@ProgressColor" Wavy />
+                        </Column>
+                        <Column Small="6" Medium="3" Large="3">
+                            <Progress TextColor="@ProgressColor" ProgressPercentage="@Percentage" Wavy />
+                        </Column>
+                    </Grid>
+                </div>
+
+                <Spacer Spacing="Space.Large" />
+
+                <div id="circular-progress">
+                    <H5 Scale="6">
+                        <span>Circular</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <Navigation Wrap>
+                        <Progress Circle TextColor="@ProgressColor" />
+                        <Progress Circle TextColor="@ProgressColor" ProgressPercentage="@Percentage" />
+                        <Progress Circle Wavy TextColor="@ProgressColor" />
+                        <Progress Circle Wavy TextColor="@ProgressColor" ProgressPercentage="@Percentage" />
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Large" />
+
+                <div id="custom-progress">
+                    <H5 Scale="6">
+                        <span>Custom progress</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Navigation>
+                        <article>
+                            <Progress Max ProgressPercentage="30" />
+                            <h5 aria-hidden="true">Card</h5>
+                        </article>
+                        <Chip>
+                            <Progress Max ProgressPercentage="30" />
+                            <span>Chip</span>
+                        </Chip>
+                        <Button Unstyled>
+                            <Progress Max ProgressPercentage="30" />
+                            <span>Button</span>
+                        </Button>
+                        <TextField Border InProgress aria-hidden="true" @bind-Value="_progressInput" />
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Small" />
+            </div>
+        </Template>
+    </Story>
+</Stories>

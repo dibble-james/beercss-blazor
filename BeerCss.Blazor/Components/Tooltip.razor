@@ -1,16 +1,21 @@
 @code {
+    /// <summary>The trigger's content, usually an icon.</summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }
 
+    /// <summary>The tooltip's content: plain text, or markup such as a rich tooltip's title and paragraph.</summary>
     [Parameter, EditorRequired]
     public RenderFragment Text { get; set; }
 
+    /// <summary>The spacing helper on the tooltip popup; <see cref="Space.Default"/> adds no class.</summary>
     [Parameter]
     public Space Space { get; set; }
 
+    /// <summary>Which side of the trigger the tooltip appears on. <see cref="Direction.Top"/> by default.</summary>
     [Parameter]
     public Direction Direction { get; set; } = Direction.Top;
 
+    /// <summary>Adds BeerCSS's <c>max</c>, for a wider, richer tooltip.</summary>
     [Parameter]
     public bool Max { get; set; }
 

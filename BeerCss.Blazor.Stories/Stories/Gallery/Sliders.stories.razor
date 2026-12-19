@@ -1,0 +1,275 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits SlidersGalleryBase
+@attribute [Stories("Gallery/Sliders")]
+
+@*
+    beercss.com's Sliders gallery: the default slider, value indicator, value indicator bottom,
+    inset icon, slider in field elements and custom slider subsections.
+
+    The bare single-track sliders are `Slider` wrappers with `NoField`, `Size`, `Orientation`,
+    `ShowIndicator`, `IndicatorBottom`, `Inset` and `Disabled`; the field-element sliders keep the
+    wrapper's default field and its `HelpText`, and the error slider draws its invalid output from
+    the form's `EditContext`. The field-element form carries `no-margin`, listed in the gallery
+    README, because the site has no form there. There is no wrapper for a two-input slider, a slider
+    flanked by icons in a field, or the custom slider panel, so those cells remain raw markup with
+    the site's classes, and the centered grid columns and top-aligned custom row take class hooks;
+    all are listed in the gallery README.
+*@
+
+<Stories TComponent="SlidersGallery">
+    <Story Name="Sliders">
+        <Template>
+            <div id="sliders">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Sliders</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Default slider</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_slider1Size">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_slider1Size">
+                            <Radio TValue="string" Value="@("tiny")"><Label>tiny</Label></Radio>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_slider1Direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Grid id="sliders1" Spacing="Space.Default">
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_slider1" Min="0" Max="100" Step="1" Size="@SliderSize(_slider1Size)" Orientation="@SliderOrientation(_slider1Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_slider2" Min="4" Max="8" Step="1" Size="@SliderSize(_slider1Size)" Orientation="@SliderOrientation(_slider1Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <div class="slider @RawSize(_slider1Size) @RawDirection(_slider1Direction)">
+                                <input type="range" value="25" aria-hidden="true" />
+                                <input type="range" value="50" aria-hidden="true" />
+                                <span></span>
+                            </div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderDisabled" Min="0" Max="100" Step="1" Disabled="true" Size="@SliderSize(_slider1Size)" Orientation="@SliderOrientation(_slider1Direction)" aria-hidden="true" />
+                        </Column>
+                    </Grid>
+                </EditForm>
+
+                <H5 Scale="6">
+                    <span>Value indicator</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_slider2Size">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_slider2Size">
+                            <Radio TValue="string" Value="@("tiny")"><Label>tiny</Label></Radio>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_slider2Direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Grid id="sliders2" Spacing="Space.Default">
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderIndicator1" Min="0" Max="100" Step="1" ShowIndicator="true" Size="@SliderSize(_slider2Size)" Orientation="@SliderOrientation(_slider2Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderIndicator2" Min="4" Max="8" Step="1" ShowIndicator="true" Size="@SliderSize(_slider2Size)" Orientation="@SliderOrientation(_slider2Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <div class="slider @RawSize(_slider2Size) @RawDirection(_slider2Direction)">
+                                <input type="range" value="25" aria-hidden="true" />
+                                <input type="range" value="50" aria-hidden="true" />
+                                <span></span>
+                                <span class="tooltip"></span>
+                                <span class="tooltip"></span>
+                            </div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderIndicatorDisabled" Min="0" Max="100" Step="1" Disabled="true" ShowIndicator="true" Size="@SliderSize(_slider2Size)" Orientation="@SliderOrientation(_slider2Direction)" aria-hidden="true" />
+                        </Column>
+                    </Grid>
+
+                    <Spacer Spacing="Space.Medium" />
+                </EditForm>
+
+                <H5 Scale="6">
+                    <span>Value indicator bottom</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_slider3Size">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_slider3Size">
+                            <Radio TValue="string" Value="@("tiny")"><Label>tiny</Label></Radio>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_slider3Direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Grid id="sliders6" Spacing="Space.Default">
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderBottom1" Min="0" Max="100" Step="1" ShowIndicator="true" IndicatorBottom="true" Size="@SliderSize(_slider3Size)" Orientation="@SliderOrientation(_slider3Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderBottom2" Min="4" Max="8" Step="1" ShowIndicator="true" IndicatorBottom="true" Size="@SliderSize(_slider3Size)" Orientation="@SliderOrientation(_slider3Direction)" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <div class="slider @RawSize(_slider3Size) @RawDirection(_slider3Direction)">
+                                <input type="range" value="25" aria-hidden="true" />
+                                <input type="range" value="50" aria-hidden="true" />
+                                <span></span>
+                                <span class="tooltip bottom"></span>
+                                <span class="tooltip bottom"></span>
+                            </div>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="3" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderBottomDisabled" Min="0" Max="100" Step="1" Disabled="true" ShowIndicator="true" IndicatorBottom="true" Size="@SliderSize(_slider3Size)" Orientation="@SliderOrientation(_slider3Direction)" aria-hidden="true" />
+                        </Column>
+                    </Grid>
+
+                    <Spacer Spacing="Space.Medium" />
+                </EditForm>
+
+                <H5 Scale="6">
+                    <span>Inset icon</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_slider4Size">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_slider4Size">
+                            <Radio TValue="string" Value="@("tiny")"><Label>tiny</Label></Radio>
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_slider4Direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Grid id="sliders4" Spacing="Space.Large">
+                        <Column Small="12" Medium="6" Large="4" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderInset1" Min="0" Max="100" Step="1" Size="@SliderSize(_slider4Size)" Orientation="@SliderOrientation(_slider4Direction)" aria-hidden="true">
+                                <Inset><Icon>volume_up</Icon></Inset>
+                            </Slider>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="4" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderInset2" Min="0" Max="100" Step="1" Size="@SliderSize(_slider4Size)" Orientation="@SliderOrientation(_slider4Direction)" aria-hidden="true">
+                                <Inset><Icon>add</Icon></Inset>
+                            </Slider>
+                        </Column>
+                        <Column Small="12" Medium="6" Large="4" class="center-align">
+                            <Slider T="int" NoField @bind-Value="_sliderInset3" Min="0" Max="100" Step="1" Size="@SliderSize(_slider4Size)" Orientation="@SliderOrientation(_slider4Direction)" aria-hidden="true">
+                                <Inset><Icon>sunny</Icon></Inset>
+                            </Slider>
+                        </Column>
+                    </Grid>
+
+                    <Spacer Spacing="Space.Medium" />
+                </EditForm>
+
+                <H5 Scale="6">
+                    <span>Slider in field elements</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" EditContext="_sliderErrorContext" class="no-margin">
+                    <Spacer Spacing="Space.Medium" />
+
+                    <Grid id="sliders3" Spacing="Space.Default">
+                        <Column Small="12" Medium="6" Large="4">
+                            <Slider T="int" @bind-Value="_sliderField" Min="0" Max="100" Step="1" HelpText="Helper" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="4">
+                            <Slider T="int" @bind-Value="_sliderError" Min="0" Max="100" Step="1" aria-hidden="true" />
+                        </Column>
+                        <Column Small="12" Medium="6" Large="4">
+                            <div class="field middle-align prefix suffix">
+                                <Navigation>
+                                    <Icon>sunny</Icon>
+                                    <div class="slider">
+                                        <input type="range" value="25" aria-hidden="true" />
+                                        <span></span>
+                                    </div>
+                                    <Icon>rainy</Icon>
+                                </Navigation>
+                                <output>Helper</output>
+                            </div>
+                        </Column>
+                    </Grid>
+
+                    <Spacer Spacing="Space.Large" />
+                </EditForm>
+
+                <div id="sliders5">
+                    <H5 Scale="6">
+                        <span>Custom slider</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Context="form" Model="_slider5Color">
+                        <Navigation Wrap>
+                            <InputRadioGroup TValue="string" @bind-Value="_slider5Color">
+                                <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                <Radio TValue="string" Value="@("orange-text")"><Label>orange-text</Label></Radio>
+                                <Radio TValue="string" Value="@("green-text")"><Label>green-text</Label></Radio>
+                            </InputRadioGroup>
+                        </Navigation>
+
+                        <Spacer Spacing="Space.Medium" />
+
+                        <Navigation Wrap class="top-align">
+                            <div class="small-width small-height round fill">
+                                <div class="slider max @ColorClass">
+                                    <input type="range" value="30" max="100" aria-hidden="true" />
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="small-width small-height round fill">
+                                <div class="slider max vertical @ColorClass">
+                                    <input type="range" value="30" max="100" aria-hidden="true" />
+                                    <span></span>
+                                </div>
+                            </div>
+                        </Navigation>
+                    </EditForm>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

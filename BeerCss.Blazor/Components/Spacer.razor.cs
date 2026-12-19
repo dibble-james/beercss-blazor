@@ -3,6 +3,12 @@ namespace BeerCss.Blazor.Components;
 using BeerCss.Blazor.Common;
 using Microsoft.AspNetCore.Components;
 
+/// <summary>
+/// A flexible spacer: a <c>div</c> taking BeerCSS's spacing helper as a block size, optionally
+/// <see cref="Max"/> to fill the free space of a flex row. Give it <see cref="ChildContent"/> to
+/// wrap content inside it; pass <c>Spacing="Space.Default"</c> with content to leave out the
+/// spacer's default <c>no-space</c>.
+/// </summary>
 public partial class Spacer : IHaveSpacing
 {
     /// <summary>

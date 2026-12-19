@@ -1,7 +1,9 @@
 @code {
+    /// <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
     [Parameter]
     public bool Padding { get; set; }
 
+    /// <summary>Places the aside on a side of the content. <see cref="Direction.Default"/> adds no class.</summary>
     [Parameter]
     public Direction Direction { get; set; }
 
@@ -11,6 +13,7 @@
     [Parameter]
     public bool SmallWidth { get; set; }
 
+    /// <summary>The side content's content.</summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }
 

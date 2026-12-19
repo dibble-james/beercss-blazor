@@ -1,0 +1,282 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits MenusGalleryBase
+@attribute [Stories("Gallery/Menus")]
+
+@*
+    beercss.com's Menus gallery: the section title with its code chip, the colour radios, and the
+    two rows of menu triggers with their popups.
+
+    Each cell is a `Menu` with its own `MenuContent`, because the site's popups hold links, nested
+    menus, images, a video and a divider rather than the plain `MenuItem` list. `Unstyled` keeps the
+    trigger a plain button, `NoWrap` follows the site's `no-wrap` class, `Min` is the docked popup
+    and `FullScreen` is the fullscreen popup. The colour radios paint the popups with
+    `Menu.PopupColor`; the site leaves the grouped popups alone, so those menus keep the default.
+
+    The nested popups are `Menu` with `Nested`: that renders only the popup, without its trigger,
+    and takes the same `PopupColor` so the colour radios reach them too. The site's grouped popup
+    is excluded from those radios, but a plain nested popup inside it is not. The selected menu row
+    is a `ListItem` with `Active`, and the text beside each icon is a `Spacer` with `Max` and
+    `Spacing="Space.Default"`. The video is a bare `video`, allowed as plain markup in the gallery
+    README because the media module has no wrapper for it.
+*@
+
+<Stories TComponent="MenusGallery">
+    <Story Name="Menus">
+        <Template>
+            <div id="menus">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Menus</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_color" Context="form">
+                    <InputRadioGroup TValue="string" @bind-Value="_color">
+                        <Navigation Wrap>
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                            <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                            <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                        </Navigation>
+                    </InputRadioGroup>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="default-menus">
+                    <Navigation Wrap>
+                        <div>
+                            <Menu Unstyled NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Default</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Links</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li><a href="@BeginHref">Item 1</a></li>
+                                    <li><a href="@BeginHref">Item 2</a></li>
+                                    <li><a href="@BeginHref">Item 3</a></li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Circle Horizontal="HorizontalPosition.Left" PopupColor="@PopupColor">
+                                <ChildContent><Icon>arrow_back</Icon></ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Circle Horizontal="HorizontalPosition.Right" PopupColor="@PopupColor">
+                                <ChildContent><Icon>arrow_forward</Icon></ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Circle Vertical="VerticalPosition.Top" PopupColor="@PopupColor">
+                                <ChildContent><Icon>arrow_upward</Icon></ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Divider</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li><Divider /></li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Group NoWrap="false">
+                                <ChildContent>
+                                    <span>Grouped</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>
+                                        <Menu Nested NoWrap="false" PopupColor="@PopupColor">
+                                            <MenuContent>
+                                                <li>Item 1</li>
+                                                <li>Item 2</li>
+                                            </MenuContent>
+                                        </Menu>
+                                    </li>
+                                    <li>
+                                        <Menu Nested NoWrap="false" PopupColor="@PopupColor">
+                                            <MenuContent>
+                                                <li>Item 3</li>
+                                            </MenuContent>
+                                        </Menu>
+                                    </li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Selected</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <ListItem Active>Item 2</ListItem>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Images and icons</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>
+                                        <Icon>home</Icon>
+                                        <span>Title</span>
+                                    </li>
+                                    <li>
+                                        <Icon>home</Icon>
+                                        <Spacer Max Spacing="Space.Default">
+                                            <div>Title</div>
+                                            <label>Some text here</label>
+                                        </Spacer>
+                                    </li>
+                                    <li>
+                                        <Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Tiny" />
+                                        <span>Title</span>
+                                    </li>
+                                    <li>
+                                        <Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Tiny" />
+                                        <Spacer Max Spacing="Space.Default">
+                                            <div>Title</div>
+                                            <label>Some text here</label>
+                                        </Spacer>
+                                    </li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Group>
+                                <ChildContent>
+                                    <span>Video</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>
+                                        <video class="small-width" autoplay="" loop="" muted="" playsinline="">
+                                            <source src="dance.mp4" type="video/mp4" />
+                                        </video>
+                                    </li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+                    </Navigation>
+
+                    <Navigation Wrap>
+                        <div>
+                            <Menu Unstyled NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Multi level</span>
+                                    <Icon>arrow_drop_down</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item</li>
+                                    <li>Item</li>
+                                    <li>
+                                        More items
+                                        <Menu Nested NoWrap="false" PopupColor="@PopupColor">
+                                            <MenuContent>
+                                                <li>Item</li>
+                                                <li>Item</li>
+                                                <li>
+                                                    More items
+                                                    <Menu Nested NoWrap="false" PopupColor="@PopupColor">
+                                                        <MenuContent>
+                                                            <li>Item</li>
+                                                            <li>Item</li>
+                                                            <li>item</li>
+                                                        </MenuContent>
+                                                    </Menu>
+                                                </li>
+                                            </MenuContent>
+                                        </Menu>
+                                    </li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled Min NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Docked menu</span>
+                                    <Icon>dock_to_bottom</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+
+                        <div>
+                            <Menu Unstyled FullScreen NoWrap="false" PopupColor="@PopupColor">
+                                <ChildContent>
+                                    <span>Fullscreen</span>
+                                    <Icon>fullscreen</Icon>
+                                </ChildContent>
+                                <MenuContent>
+                                    <li>Item 1</li>
+                                    <li>Item 2</li>
+                                    <li>Item 3</li>
+                                </MenuContent>
+                            </Menu>
+                        </div>
+                    </Navigation>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

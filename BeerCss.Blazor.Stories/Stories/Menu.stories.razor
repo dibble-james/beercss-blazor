@@ -4,39 +4,10 @@
     <Story Name="Default">
         <Arguments>
             <Arg For="x => x.ChildContent" Value="_content" />
+            <Arg For="x => x.MenuItems" Value="_items" />
         </Arguments>
         <Template>
-            <Menu @attributes="context.Args" MenuItems="@([
-                                    new LinkMenuItem("Link", "/"),
-                                    new LinkMenuItem("Another link", "/"),
-                                    new LinkMenuItem("Yes another link", "/"),
-                                ])" />
-        </Template>
-    </Story>
-    <Story Name="Open bottom">
-        <Template>
-            <div style="padding: 2rem 4rem 14rem;">
-                <Menu Active Vertical="VerticalPosition.Bottom" MenuItems="_items">
-                    <span>Menu</span>
-                </Menu>
-            </div>
-        </Template>
-    </Story>
-    <Story Name="Open top">
-        <Template>
-            <div style="padding: 14rem 4rem 2rem;">
-                <Menu Active Vertical="VerticalPosition.Top" MenuItems="_items">
-                    <span>Menu</span>
-                </Menu>
-            </div>
-        </Template>
-    </Story>
-    <Story Name="Room for the popup">
-        <Template>
-            <Menu Active PopupRoom="12rem" MenuItems="_items">
-                <span>Menu</span>
-            </Menu>
-            <p>The popup is drawn outside the button's box, so the menu leaves the room it needs below it.</p>
+            <Menu @attributes="context.Args" />
         </Template>
     </Story>
 </Stories>

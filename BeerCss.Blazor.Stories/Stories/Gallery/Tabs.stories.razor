@@ -1,0 +1,103 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits TabsGalleryBase
+@attribute [Stories("Gallery/Tabs")]
+
+@*
+    beercss.com's Tabs gallery: the section heading with its code chip, the control row, and the three
+    tab groups — text, icon and image titles — each with a page per tab. The strip's place is
+    `Tabs.Align`, each link's stack is `Tabs.Direction`, and the strip width is `Tabs.Min`; the
+    site's `max` radio paints no class, so it is an unset `Min`. The page radios set each page's
+    side through `Tab.Align`; `page default` removes the side classes, so it passes no value.
+*@
+
+<Stories TComponent="TabsGallery">
+    <Story Name="Tabs">
+        <Template>
+            <div id="tabs">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Tabs</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_size" Context="form">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_align">
+                            <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_page">
+                            <Radio TValue="string" Value="@("default")"><Label>page default</Label></Radio>
+                            <Radio TValue="string" Value="@("left")"><Label>page left</Label></Radio>
+                            <Radio TValue="string" Value="@("right")"><Label>page right</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_size">
+                            <Radio TValue="string" Value="@("min")"><Label>min</Label></Radio>
+                            <Radio TValue="string" Value="@("max")"><Label>max</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <p class="space"></p>
+
+                <div>
+                    <Tabs Min="@(_size == "min")" Align="@StripAlign" Direction="@StripDirection">
+                        <Tab Active Align="@PageAlign">
+                            <Title>Tab 1</Title>
+                            <Content><h5 aria-hidden="true">Tab 1</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title>Tab 2</Title>
+                            <Content><h5 aria-hidden="true">Tab 2</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title>Tab 3</Title>
+                            <Content><h5 aria-hidden="true">Tab 3</h5></Content>
+                        </Tab>
+                    </Tabs>
+
+                    <Tabs Min="@(_size == "min")" Align="@StripAlign" Direction="@StripDirection">
+                        <Tab Active Align="@PageAlign">
+                            <Title><Icon>home</Icon><span>Tab 1</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 1</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title><Icon>home</Icon><span>Tab 2</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 2</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title><Icon>home</Icon><span>Tab 3</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 3</h5></Content>
+                        </Tab>
+                    </Tabs>
+
+                    <Tabs Min="@(_size == "min")" Align="@StripAlign" Direction="@StripDirection">
+                        <Tab Active Align="@PageAlign">
+                            <Title><Image Circle Src="favicon.png" Alt="" /><span>Tab 1</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 1</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title><Image Circle Src="favicon.png" Alt="" /><span>Tab 2</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 2</h5></Content>
+                        </Tab>
+                        <Tab Align="@PageAlign">
+                            <Title><Image Circle Src="favicon.png" Alt="" /><span>Tab 3</span></Title>
+                            <Content><h5 aria-hidden="true">Tab 3</h5></Content>
+                        </Tab>
+                    </Tabs>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

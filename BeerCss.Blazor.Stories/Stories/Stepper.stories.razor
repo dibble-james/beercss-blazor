@@ -18,46 +18,6 @@
             </div>
         </Template>
     </Story>
-    <Story Name="Horizontal">
-        <Arguments>
-            <Arg For="x => x.Orientation" Value="Orientation.Horizontal" />
-        </Arguments>
-        <Template>
-            @{
-                Stepper.Step[] steps = 
-                {
-                    new(1, "Previous", false, true),
-                    new(2, "Current", false, false),
-                    new(3, "Next", true, false),
-                };
-            }
-
-            <Stepper @attributes="context.Args" OnStepSelected="StepSelected" Steps="steps" />
-            <div>
-                Selected: @_selectedStep?.Index
-            </div>
-        </Template>
-    </Story>
-    <Story Name="Vertical">
-        <Arguments>
-            <Arg For="x => x.Orientation" Value="Orientation.Vertical" />
-        </Arguments>
-        <Template>
-            @{
-                Stepper.Step[] steps = 
-                {
-                    new(1, "Previous", false, true),
-                    new(2, "Current", false, false),
-                    new(3, "Next", true, false),
-                };
-            }
-
-            <Stepper @attributes="context.Args" OnStepSelected="StepSelected" Steps="steps" />
-            <div>
-                Selected: @_selectedStep?.Index
-            </div>
-        </Template>
-    </Story>
 </Stories>
 
 @code {

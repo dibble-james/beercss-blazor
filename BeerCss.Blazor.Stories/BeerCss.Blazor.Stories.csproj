@@ -25,14 +25,14 @@
   </ItemGroup>
 
   <!--
-    The home galleries are written once, inside the <Template> of their story, so the storybook's
+    The gallery stories are written once, inside the <Template> of their story, so the storybook's
     "Show code" prints the real wrapper markup. This step copies each Template's lines and the
     story's @using and @inherits lines into a component named <Story>Gallery, which the home page
     renders. The state the markup uses sits in a <Story>GalleryBase class beside the story, and
     both inherit it through the copied @inherits line. Without it the page could only repeat the
     markup, and the two copies would drift.
   -->
-  <UsingTask TaskName="GenerateHomeGalleries" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+  <UsingTask TaskName="GenerateGallery" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
       <StoriesDir ParameterType="System.String" Required="true" />
       <OutputDir ParameterType="System.String" Required="true" />
@@ -59,7 +59,7 @@
                 ? -1
                 : Array.FindIndex(lines, open + 1, line => line.Trim() == "</Template>");
 
-            // No marker pair means nothing to copy. Leaving the component unwritten makes HomeDemo
+            // No marker pair means nothing to copy. Leaving the component unwritten makes GalleryDemo
             // fail to compile at its <Story>Gallery reference, so an empty section cannot slip by.
             if (open < 0 || close < 0)
             {
@@ -94,12 +94,12 @@
     </Task>
   </UsingTask>
 
-  <Target Name="GenerateHomeGalleries" BeforeTargets="ResolveRazorComponentInputs">
-    <GenerateHomeGalleries
-      StoriesDir="$(MSBuildThisFileDirectory)Stories/HomeGalleries"
-      OutputDir="$(IntermediateOutputPath)homegalleries" />
+  <Target Name="GenerateGallery" BeforeTargets="ResolveRazorComponentInputs">
+    <GenerateGallery
+      StoriesDir="$(MSBuildThisFileDirectory)Stories/Gallery"
+      OutputDir="$(IntermediateOutputPath)gallery" />
     <ItemGroup>
-      <RazorComponent Include="$(IntermediateOutputPath)homegalleries/*.razor" />
+      <RazorComponent Include="$(IntermediateOutputPath)gallery/*.razor" />
     </ItemGroup>
   </Target>
 </Project>

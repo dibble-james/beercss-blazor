@@ -1,11 +1,14 @@
 @using Microsoft.AspNetCore.Components.Routing
 @code {
+    /// <summary>Renders <c>type="submit"</c>; otherwise the button is <c>type="button"</c>.</summary>
     [Parameter]
     public bool Submit { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>fill</c>.</summary>
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>responsive</c>.</summary>
     [Parameter]
     public bool Responsive { get; set; }
 
@@ -16,9 +19,11 @@
     [Parameter]
     public Orientation Direction { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>border</c>.</summary>
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>transparent</c>.</summary>
     [Parameter]
     public bool Transparent { get; set; }
 
@@ -26,6 +31,7 @@
     [Parameter]
     public bool Link { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>circle</c>, for an icon button.</summary>
     [Parameter]
     public bool Circle { get; set; }
 
@@ -47,9 +53,11 @@
     [Parameter]
     public bool Unstyled { get; set; }
 
+    /// <summary>Sets <c>disabled</c> on the button. Ignored when the button renders as an anchor.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>inverse-link</c>.</summary>
     [Parameter]
     public bool InverseLink { get; set; }
 
@@ -69,12 +77,19 @@
     [Parameter]
     public Speed RippleSpeed { get; set; }
 
+    /// <summary>The button's content, such as an icon or a label.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>When set, renders this text in a <c>span</c> after the content and adds BeerCSS's <c>extend</c>.</summary>
     [Parameter]
     public string? Extend { get; set; }
 
+    /// <summary>
+    /// Renders an anchor with the button classes that navigates to this URL instead of a
+    /// <c>button</c>. The caller's other anchor attributes pass through; <c>type</c> and
+    /// <c>disabled</c> are not written on the anchor.
+    /// </summary>
     [Parameter]
     public string? Href { get; set; }
 

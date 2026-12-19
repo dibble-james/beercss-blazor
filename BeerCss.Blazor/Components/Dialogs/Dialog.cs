@@ -3,13 +3,25 @@ namespace BeerCss.Blazor.Components.Dialogs;
 using BlazorComponentUtilities;
 using Microsoft.AspNetCore.Components;
 
+/// <summary>
+/// The behaviour shared by the dialog components that a <see cref="DialogProvider"/> holds:
+/// opening and closing through the provider, the shared overlay and the dialog's trailing options.
+/// </summary>
 public abstract class Dialog : ComponentBase
 {
     private bool isOpen;
 
+    /// <summary>
+    /// The dialog's body. The provider wraps it in a <c>div</c> unless <see cref="RawContent"/> is
+    /// set.
+    /// </summary>
     [Parameter, EditorRequired]
     public required RenderFragment Content { get; set; }
 
+    /// <summary>
+    /// Opens the dialog while true. Changing it adds or removes the dialog from its provider and
+    /// shows or hides the shared overlay.
+    /// </summary>
     [Parameter]
     public bool Open { get; set; }
 

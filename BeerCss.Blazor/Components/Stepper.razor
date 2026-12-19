@@ -1,4 +1,5 @@
 @code {
+    /// <summary>Paints the step buttons with the colour helper; <see cref="Color.Default"/> adds no class.</summary>
     [Parameter]
     public Color Color { get; set; }
 
@@ -8,12 +9,18 @@
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>
+    /// <see cref="Orientation.Horizontal"/> places a step's title beside its button and
+    /// <see cref="Orientation.Vertical"/> places it under the button.
+    /// </summary>
     [Parameter]
     public Orientation Orientation { get; set; }
 
+    /// <summary>The steps to show, in any order; each step's <c>Index</c> decides the order.</summary>
     [Parameter, EditorRequired]
     public required Step[] Steps { get; set; }
 
+    /// <summary>Raised when a step button is clicked.</summary>
     [Parameter, EditorRequired]
     public EventCallback<Step> OnStepSelected { get; set; }
 

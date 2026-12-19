@@ -2,9 +2,11 @@
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>The side the page enters from; <see cref="Direction.Default"/> adds no class.</summary>
     [Parameter]
     public Direction Direction { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>active</c> state class. On by default.</summary>
     [Parameter]
     public bool IsActive { get; set; } = true;
 

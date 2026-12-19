@@ -1,0 +1,37 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+
+@code {
+    protected bool _min;
+    protected string _align = "left-align";
+    protected string _spacing = "small-space";
+    protected string _scrollColor = "surface";
+
+    protected string ScrollClasses => $"small-height {_scrollColor}";
+
+    protected sealed record Row(int Id);
+
+    protected ICollection<Row> _cells = Enumerable.Range(1, 3).Select(id => new Row(id)).ToList();
+
+    protected ICollection<Row> _scrollCells = Enumerable.Range(1, 6).Select(id => new Row(id)).ToList();
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-tables--docs";
+
+    protected Space CellSpacing => _spacing switch
+    {
+        "no-space" => Space.None,
+        "medium-space" => Space.Medium,
+        "large-space" => Space.Large,
+        _ => Space.Small,
+    };
+
+    protected HorizontalPosition CellAlign => _align switch
+    {
+        "center-align" => HorizontalPosition.Center,
+        "right-align" => HorizontalPosition.Right,
+        _ => HorizontalPosition.Left,
+    };
+}

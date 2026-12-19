@@ -1,0 +1,146 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits ToolbarsGalleryBase
+@attribute [Stories("Gallery/Toolbars")]
+
+@*
+    beercss.com's Toolbars gallery: the section heading, then the default, floating and docked bars.
+    The colour radios are `Toolbar.Color` and `Toolbar.Fill`, the direction radios are
+    `Toolbar.Direction`, and the elevation radios are `Toolbar.Elevation`. The site paints `primary`,
+    `secondary` and `tertiary` with their container class, so those values are `Color.PrimaryContainer`
+    and its siblings.
+
+    The site draws two bars per demo — an icon-only one for narrow screens and a labelled one for
+    `m l` — and those breakpoint classes have no wrapper, so they are a class hook on `Navigation`
+    or `Toolbar`, listed with the other exceptions in the gallery README. The floating demo's
+    outer `Navigation` also carries the site's `tiny-space` helper as a class hook, the docked demo
+    keeps the site's two empty `div` siblings, and the default labelled bar's first label is a
+    `div` rather than a `span`.
+
+    The middle anchor carries `active`, which is how the site marks the picked control. It stays a
+    bare `a`, an allowed exception in the gallery README, because no wrapper renders a plain anchor
+    without `link` or route-aware matching.
+*@
+
+<Stories TComponent="ToolbarsGallery">
+    <Story Name="Toolbars">
+        <Template>
+            <div id="toolbars">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Toolbars</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="default-toolbars">
+                    <H5 Scale="6">
+                        <span>Default</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <EditForm Model="_color" Context="form">
+                        <Navigation Wrap>
+                            <InputRadioGroup TValue="string" @bind-Value="_color">
+                                <Radio TValue="string" Value="@("default")"><Label>default</Label></Radio>
+                                <Radio TValue="string" Value="@("fill")"><Label>fill</Label></Radio>
+                                <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                                <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                            </InputRadioGroup>
+
+                            <InputRadioGroup TValue="string" @bind-Value="_direction">
+                                <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                                <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                            </InputRadioGroup>
+
+                            <InputRadioGroup TValue="string" @bind-Value="_elevation">
+                                <Radio TValue="string" Value="@("no-elevate")"><Label>no-elevate</Label></Radio>
+                                <Radio TValue="string" Value="@("small-elevate")"><Label>small-elevate</Label></Radio>
+                                <Radio TValue="string" Value="@("medium-elevate")"><Label>medium-elevate</Label></Radio>
+                                <Radio TValue="string" Value="@("large-elevate")"><Label>large-elevate</Label></Radio>
+                            </InputRadioGroup>
+                        </Navigation>
+                    </EditForm>
+
+                    <Navigation Align="HorizontalPosition.Center">
+                        <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
+                            <a href="@BeginHref"><Icon>videocam_off</Icon></a>
+                            <a href="@BeginHref"><Icon>mic</Icon></a>
+                            <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
+                            <a href="@BeginHref"><Icon>more_vert</Icon></a>
+                        </Toolbar>
+                    </Navigation>
+
+                    <Navigation Align="HorizontalPosition.Center" class="m l">
+                        <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
+                            <a href="@BeginHref"><Icon>videocam_off</Icon><div>Video</div></a>
+                            <a href="@BeginHref"><Icon>mic</Icon><span>Speech</span></a>
+                            <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
+                            <a href="@BeginHref"><Icon>more_vert</Icon><span>More</span></a>
+                        </Toolbar>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Large" />
+
+                <div id="floating-toolbars">
+                    <H5 Scale="6">
+                        <span>Floating</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <Navigation Align="HorizontalPosition.Center" class="tiny-space">
+                        <Toolbar>
+                            <a href="@BeginHref"><Icon>videocam_off</Icon></a>
+                            <a href="@BeginHref"><Icon>mic</Icon></a>
+                            <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
+                            <a href="@BeginHref"><Icon>more_vert</Icon></a>
+                        </Toolbar>
+
+                        <Button Unstyled Size="Size.Extra" Rounding="Rounding.Round" Circle Color="Color.Error">
+                            <Icon>call_end</Icon>
+                        </Button>
+                    </Navigation>
+
+                    <Navigation Align="HorizontalPosition.Center" class="tiny-space m l">
+                        <Toolbar>
+                            <a href="@BeginHref"><Icon>videocam_off</Icon><div>Video</div></a>
+                            <a href="@BeginHref"><Icon>mic</Icon><span>Mic</span></a>
+                            <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
+                            <a href="@BeginHref"><Icon>more_vert</Icon><span>More</span></a>
+                        </Toolbar>
+
+                        <Button Unstyled Size="Size.Extra" Rounding="Rounding.Round" Circle Color="Color.Error">
+                            <Icon>call_end</Icon>
+                        </Button>
+                    </Navigation>
+                </div>
+
+                <Spacer Spacing="Space.Large" />
+
+                <div id="docked-toolbars">
+                    <H5 Scale="6">
+                        <span>Docked</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H5>
+
+                    <div></div>
+
+                    <Toolbar Docked>
+                        <a href="@BeginHref"><Icon>videocam_off</Icon></a>
+                        <a href="@BeginHref"><Icon>mic</Icon></a>
+                        <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
+                        <a href="@BeginHref"><Icon>more_vert</Icon></a>
+                    </Toolbar>
+
+                    <div></div>
+
+                    <Toolbar Docked class="m l">
+                        <a href="@BeginHref"><Icon>videocam_off</Icon><span>Video</span></a>
+                        <a href="@BeginHref"><Icon>mic</Icon><span>Mic</span></a>
+                        <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
+                        <a href="@BeginHref"><Icon>more_vert</Icon><span>More</span></a>
+                    </Toolbar>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

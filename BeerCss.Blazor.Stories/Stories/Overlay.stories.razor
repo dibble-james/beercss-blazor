@@ -4,12 +4,7 @@
     <Story Name="Toggle">
         <Template>
             <button class="button" @onclick="ToggleActive">Toggle overlay</button>
-            <Overlay Active="_active" />
-        </Template>
-    </Story>
-    <Story Name="Active">
-        <Template>
-            <Overlay Active="true" />
+            <Overlay @attributes="context.Args" Active="_active" />
         </Template>
     </Story>
 </Stories>

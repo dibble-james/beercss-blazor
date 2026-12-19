@@ -1,0 +1,266 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits LayoutsGalleryBase
+@attribute [Stories("Gallery/Layouts")]
+
+@*
+    beercss.com's Layouts gallery: positions, alignments, fixed headers and footers, empty states,
+    blurred elements and shadowed elements.
+
+    The position radios drive `Position` with `HorizontalPosition` and `VerticalPosition`,
+    `Padding` and `Color.Primary`. The alignment radios drive the site's align classes, which the
+    article carries as an allowed raw class. The fixed header and footer rows and the empty-state
+    cards are plain elements with the site's layout classes, because no wrapper builds those card
+    shapes; their contents are wrappers (`H5`, `Icon`, `Padding`, `Navigation`, `Button`,
+    `TextField` and `Spacer`).     The blurred and shadowed panels are `Padding` with `Large` and
+    `BackgroundImage`, and their header, card, buttons and chip take the blur or shadow helper as a
+    class hook. The section's `#layouts` div holds only the positions and alignments; the headers
+    and footers and empty states sit in their own `#headers-footers` and `#empty-state` divs as the
+    site nests them, with the blur and shadow groups as their siblings. All of those hooks are
+    listed in the gallery README.
+*@
+
+<Stories TComponent="LayoutsGallery">
+    <Story Name="Layouts">
+        <Template>
+            <div>
+                <div id="layouts">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>Layouts</H4>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Positions</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_horizontal">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_horizontal">
+                            <Radio TValue="string" Value="@("left")"><Label>left</Label></Radio>
+                            <Radio TValue="string" Value="@("center")"><Label>center</Label></Radio>
+                            <Radio TValue="string" Value="@("right")"><Label>right</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_vertical">
+                            <Radio TValue="string" Value="@("top")"><Label>top</Label></Radio>
+                            <Radio TValue="string" Value="@("middle")"><Label>middle</Label></Radio>
+                            <Radio TValue="string" Value="@("bottom")"><Label>bottom</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="positions">
+                    <article class="small-round padding border medium no-padding">
+                        <Position Padding Horizontal="@PositionHorizontal" Vertical="@PositionVertical" Color="Color.Primary">
+                            <H5 aria-hidden="true">Position</H5>
+                            <div>Lorem ipsum dolor...</div>
+                        </Position>
+                    </article>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Alignments</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_alignHorizontal">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_alignHorizontal">
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_alignVertical">
+                            <Radio TValue="string" Value="@("top-align")"><Label>top-align</Label></Radio>
+                            <Radio TValue="string" Value="@("middle-align")"><Label>middle-align</Label></Radio>
+                            <Radio TValue="string" Value="@("bottom-align")"><Label>bottom-align</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <div id="alignments">
+                    <article class="border medium no-padding @_alignHorizontal @_alignVertical">
+                        <Padding>
+                            <H5 aria-hidden="true">Alignment</H5>
+                            <div>Lorem ipsum dolor...</div>
+                        </Padding>
+                    </article>
+                </div>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="headers-footers">
+                    <H6 aria-hidden="true">
+                        <span>Headers and footers</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H6>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <Grid Spacing="Space.Default">
+                    <Column Small="12" Medium="6">
+                        <article class="small scroll">
+                            <header class="fixed">
+                                <H5 class="no-margin" aria-hidden="true">Fixed header</H5>
+                            </header>
+                            <p>@Lorem</p>
+                            <p>@Lorem</p>
+                        </article>
+                    </Column>
+                    <Column Small="12" Medium="6">
+                        <article class="small scroll">
+                            <p>@Lorem</p>
+                            <p>@Lorem</p>
+                            <footer class="fixed">
+                                <H5 class="no-margin" aria-hidden="true">Fixed footer</H5>
+                            </footer>
+                        </article>
+                    </Column>
+                    </Grid>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="empty-state">
+                    <H6 aria-hidden="true">
+                        <span>Empty states</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                    </H6>
+
+                    <Grid Spacing="Space.Default">
+                    <Column Small="12" Medium="12" Large="6">
+                        <article class="medium middle-align center-align">
+                            <div>
+                                <Icon Size="Size.Extra">mail</Icon>
+                                <H5 aria-hidden="true">You have no new messages</H5>
+                                <p>Click the button to start a conversation</p>
+                                <Spacer Spacing="Space.Small" />
+                                <Navigation Align="HorizontalPosition.Center">
+                                    <Button>Send a message</Button>
+                                </Navigation>
+                            </div>
+                        </article>
+                    </Column>
+                    <Column Small="12" Medium="12" Large="6">
+                        <article class="medium middle-align center-align">
+                            <div>
+                                <Icon Size="Size.Extra">mail</Icon>
+                                <H5 aria-hidden="true">You've successfully signed up</H5>
+                                <p>Click the button to invite your friends</p>
+                                <Spacer Spacing="Space.Small" />
+                                <Navigation Align="HorizontalPosition.Center">
+                                    <Button Border Rounding="Rounding.Round">Skip</Button>
+                                    <Button>Invite your friends</Button>
+                                </Navigation>
+                            </div>
+                        </article>
+                    </Column>
+                    <Column Small="12" Medium="12" Large="6">
+                        <EditForm Context="form" EditContext="_editContext">
+                            <article class="medium middle-align center-align">
+                                <div>
+                                    <Icon Size="Size.Extra">person</Icon>
+                                    <H5 aria-hidden="true">You are not following anyone</H5>
+                                    <p>Start to meet new friends</p>
+                                    <Spacer Spacing="Space.Small" />
+                                    <Navigation Spacing="Space.None">
+                                        <TextField class="max" Border Rounding="Rounding.LeftRound" aria-hidden="true" @bind-Value="_emptySearch" />
+                                        <Button Size="Size.Large" Rounding="Rounding.RightRound">Search</Button>
+                                    </Navigation>
+                                </div>
+                            </article>
+                        </EditForm>
+                    </Column>
+                    </Grid>
+                </div>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" aria-hidden="true">
+                    <span>Blurred elements</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_blur">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_blur">
+                            <Radio TValue="string" Value="@("small-blur")"><Label>small-blur</Label></Radio>
+                            <Radio TValue="string" Value="@("blur")"><Label>medium-blur</Label></Radio>
+                            <Radio TValue="string" Value="@("large-blur")"><Label>large-blur</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Padding Large BackgroundImage="beer-and-woman.svg" id="blurs">
+                    <AppBar class="@BlurClass">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>arrow_back</Icon></Button>
+                            <H5 Max aria-hidden="true">App bar</H5>
+                            <Button Circle Transparent><Icon>more_vert</Icon></Button>
+                        </Navigation>
+                    </AppBar>
+
+                    <Card HeaderResponsive class="@BlurClass" NavCss="right-align">
+                        <Title>Card</Title>
+                        <Content><p>Some text here</p></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+
+                    <Navigation>
+                        <Button class="@BlurClass">Button</Button>
+                        <Chip class="@BlurClass">Chip</Chip>
+                    </Navigation>
+                </Padding>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6" aria-hidden="true">
+                    <span>Shadowed elements</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <EditForm Context="form" Model="_shadow">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_shadow">
+                            <Radio TValue="string" Value="@("left-shadow")"><Label>left-shadow</Label></Radio>
+                            <Radio TValue="string" Value="@("right-shadow")"><Label>right-shadow</Label></Radio>
+                            <Radio TValue="string" Value="@("top-shadow")"><Label>top-shadow</Label></Radio>
+                            <Radio TValue="string" Value="@("bottom-shadow")"><Label>bottom-shadow</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <Padding Large BackgroundImage="beer-and-woman.svg" id="shadows">
+                    <AppBar class="@ShadowClass">
+                        <Navigation>
+                            <Button Circle Transparent><Icon>arrow_back</Icon></Button>
+                            <H5 Max aria-hidden="true">App bar</H5>
+                            <Button Circle Transparent><Icon>more_vert</Icon></Button>
+                        </Navigation>
+                    </AppBar>
+
+                    <Card HeaderResponsive class="@ShadowClass" NavCss="right-align">
+                        <Title>Card</Title>
+                        <Content><p>Some text here</p></Content>
+                        <Nav><Button>Button</Button></Nav>
+                    </Card>
+
+                    <Navigation>
+                        <Button class="@ShadowClass">Button</Button>
+                        <Chip class="@ShadowClass">Chip</Chip>
+                    </Navigation>
+                </Padding>
+            </div>
+        </Template>
+    </Story>
+</Stories>

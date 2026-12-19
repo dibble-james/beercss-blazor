@@ -3,6 +3,11 @@ namespace BeerCss.Blazor.Components;
 using BeerCss.Blazor.Common;
 using Microsoft.AspNetCore.Components;
 
+/// <summary>
+/// A BeerCSS list: a <c>ul.list</c>, optionally bordered with <see cref="Border"/>, with its row
+/// spacing from the spacing helper — <see cref="Space.None"/> by default, the list's own 2.5rem
+/// rows.
+/// </summary>
 public partial class List : IHaveSpacing
 {
     /// <summary>

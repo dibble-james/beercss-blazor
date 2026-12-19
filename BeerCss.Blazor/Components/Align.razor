@@ -1,10 +1,13 @@
 @code {
+    /// <summary>The box's vertical alignment.</summary>
     [Parameter]
     public VerticalPosition Vertical { get; set; }
 
+    /// <summary>The box's horizontal alignment.</summary>
     [Parameter]
     public HorizontalPosition Horizontal { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
     [Parameter]
     public bool Padding { get; set; }
 
@@ -25,6 +28,7 @@
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
+    /// <summary>The content being aligned.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 

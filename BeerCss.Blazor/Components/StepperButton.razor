@@ -5,9 +5,11 @@
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>The step this button renders.</summary>
     [Parameter, EditorRequired]
     public required Stepper.Step Step { get; set; }
 
+    /// <summary>Raised when the button is clicked.</summary>
     [Parameter, EditorRequired]
     public EventCallback<Stepper.Step> OnStepSelect { get; set; }
 

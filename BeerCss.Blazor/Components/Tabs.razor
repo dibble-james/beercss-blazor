@@ -1,16 +1,20 @@
 @code {
+    /// <summary>The tab strip's <see cref="Tab"/> children.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
+    /// <summary>Raised when the active tab changes, with the tab that became active.</summary>
     [Parameter]
     public EventCallback<Tab?> OnTabChanged { get; set; }
 
+    /// <summary>Renders the strip as a <c>nav.tabbed</c> pill navigation instead of a <c>div.tabs</c> strip.</summary>
     [Parameter]
     public bool Pills { get; set; }
 
+    /// <summary>Sizes the strip with the size helper; null adds no class.</summary>
     [Parameter]
     public Size? Size { get; set; }
 

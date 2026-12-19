@@ -1,0 +1,27 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+
+@code {
+    protected string _size = "small";
+    protected string _elevation = "no-elevate";
+    protected string _direction = "horizontal";
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-chips--docs";
+
+    protected Size ChipSize => _size == "large" ? Size.Large : Size.Medium;
+
+    protected bool IsMedium => _size == "medium";
+
+    protected Orientation ChipDirection => _direction == "vertical" ? Orientation.Vertical : Orientation.Horizontal;
+
+    protected Elevation ChipElevation => _elevation switch
+    {
+        "small-elevate" => Elevation.SmallElevate,
+        "medium-elevate" => Elevation.MediumElevate,
+        "large-elevate" => Elevation.LargeElevate,
+        _ => Elevation.NoElevate,
+    };
+}

@@ -1,8 +1,10 @@
 @using Microsoft.AspNetCore.Components.Routing
 @code {
+    /// <summary>The summary shown in the closed row.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Title { get; set; }
 
+    /// <summary>The markup revealed when the expansion opens.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Content { get; set; }
 

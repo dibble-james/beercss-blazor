@@ -3,6 +3,7 @@
     [Parameter]
     public string? Href { get; set; }
 
+    /// <summary>The link's content.</summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }
 

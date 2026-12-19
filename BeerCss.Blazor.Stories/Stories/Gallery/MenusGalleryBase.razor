@@ -1,0 +1,26 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+@inject NavigationManager Navigation
+
+@code {
+    protected string _color = "default";
+
+    protected string BeginHref => StoryAnchor.Href(Navigation, "begin");
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-menus--docs";
+
+    /// <summary>
+    /// The site's `updateColorTheme` paints each popup with the picked theme's container class, and
+    /// leaves the grouped popups alone.
+    /// </summary>
+    protected Color PopupColor => _color switch
+    {
+        "primary" => Color.PrimaryContainer,
+        "secondary" => Color.SecondaryContainer,
+        "tertiary" => Color.TertiaryContainer,
+        _ => Color.Default,
+    };
+}

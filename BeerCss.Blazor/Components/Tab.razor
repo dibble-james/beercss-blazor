@@ -1,10 +1,13 @@
 @code {
+    /// <summary>The link's label in the parent strip.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Title { get; set; }
 
+    /// <summary>The page's content, shown while this tab is active.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Content { get; set; }
 
+    /// <summary>Makes this the active tab when the tabs first render.</summary>
     [Parameter]
     public bool Active { get; set; }
 

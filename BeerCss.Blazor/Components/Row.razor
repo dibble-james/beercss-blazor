@@ -1,10 +1,13 @@
 @code {
+    /// <summary>Aligns the row's children horizontally; unset adds no class.</summary>
     [Parameter]
     public HorizontalPosition Align { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>wrap</c>, letting the children flow onto more lines.</summary>
     [Parameter]
     public bool Wrap { get; set; }
 
+    /// <summary>The row's children.</summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }    
     
