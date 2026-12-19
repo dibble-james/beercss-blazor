@@ -1,0 +1,58 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits DirectionsGalleryBase
+@attribute [Stories("Gallery/Directions")]
+
+@*
+    beercss.com's Directions gallery: the section heading with its code chip, the horizontal and
+    vertical radios, and a wrapped direction row holding a button, a chip, a connected group of
+    three border buttons and a strip of three tab links.
+
+    `Button.Direction` and `Chip.Direction` take the picked orientation; horizontal adds nothing and
+    vertical adds BeerCSS's `vertical`. The tab links have no bare row wrapper, so they stay a
+    `div.tabs` with the same `active`/`vertical` state classes, listed in the gallery README.
+*@
+
+<Stories TComponent="DirectionsGallery">
+    <Story Name="Directions">
+        <Template>
+            <div id="directions">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Directions</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" Model="_direction">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_direction">
+                            <Radio TValue="string" Value="@("horizontal")"><Label>horizontal</Label></Radio>
+                            <Radio TValue="string" Value="@("vertical")"><Label>vertical</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Spacer Spacing="Space.Small" />
+
+                <Navigation Wrap id="direction">
+                    <Button Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
+                    <Chip Direction="@ButtonDirection"><Icon>home</Icon><span>Chip</span></Chip>
+
+                    <Navigation Group Connected>
+                        <Button Border Rounding="Rounding.LeftRound" Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Border Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
+                        <Button Border Rounding="Rounding.RightRound" Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
+                    </Navigation>
+
+                    <div class="tabs">
+                        <a class="@TabClass(true)" tabindex="0" href="javascript:;"><Icon>home</Icon><span>Tab 1</span></a>
+                        <a class="@TabClass(false)" tabindex="0" href="javascript:;"><Icon>home</Icon><span>Tab 2</span></a>
+                        <a class="@TabClass(false)" tabindex="0" href="javascript:;"><Icon>home</Icon><span>Tab 3</span></a>
+                    </div>
+                </Navigation>
+            </div>
+        </Template>
+    </Story>
+</Stories>

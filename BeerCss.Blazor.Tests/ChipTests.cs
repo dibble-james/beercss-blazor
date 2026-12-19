@@ -69,12 +69,12 @@ public sealed class ChipTests : BunitContext
     public void HrefRendersTheChipAsALink()
     {
         var cut = RenderChip(chip => chip
-            .Add(x => x.Href, "/?path=/docs/home-galleries-dividers--docs")
+            .Add(x => x.Href, "/?path=/docs/gallery-dividers--docs")
             .AddUnmatched("target", "_top"));
 
         var anchor = cut.Find("a");
 
-        Assert.Equal("/?path=/docs/home-galleries-dividers--docs", anchor.GetAttribute("href"));
+        Assert.Equal("/?path=/docs/gallery-dividers--docs", anchor.GetAttribute("href"));
         Assert.Equal("_top", anchor.GetAttribute("target"));
         Assert.Contains("chip", anchor.ClassList);
         Assert.Empty(cut.FindAll("button"));

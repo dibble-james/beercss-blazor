@@ -1,0 +1,21 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+
+@code {
+    protected string _direction = "horizontal";
+
+    protected Orientation ButtonDirection => _direction == "vertical" ? Orientation.Vertical : Orientation.Horizontal;
+
+    protected string TabClass(bool active) => (_direction == "vertical", active) switch
+    {
+        (true, true) => "active vertical",
+        (true, false) => "vertical",
+        (false, true) => "active",
+        _ => "",
+    };
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-directions--docs";
+}

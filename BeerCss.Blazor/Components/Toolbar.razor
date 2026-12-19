@@ -1,7 +1,13 @@
 @code {
+  /// <summary>Adds BeerCSS's <c>max</c> to the toolbar, its docked width.</summary>
   [Parameter]
   public bool Docked { get; set; }
 
+  /// <summary>
+  /// Renders the toolbar floating at the bottom of the viewport inside a fixed
+  /// <see cref="Position"/> with BeerCSS's <c>tiny-space</c> wrapper, the site's floating toolbar
+  /// shell, instead of in the flow.
+  /// </summary>
   [Parameter]
   public bool Floating { get; set; }
 

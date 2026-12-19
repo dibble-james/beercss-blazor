@@ -1,35 +1,49 @@
 @using Microsoft.AspNetCore.Components.Routing
 @code {
+    /// <summary>Adds BeerCSS's <c>no-padding</c>.</summary>
     [Parameter]
     public bool NoPadding { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>fill</c>.</summary>
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>border</c>.</summary>
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>
+    /// Renders <see cref="Header"/>, title and content directly in the card instead of in the
+    /// content row, for a card led by an image or an SVG.
+    /// </summary>
     [Parameter]
     public bool HeaderResponsive { get; set; }
 
+    /// <summary>The card's heading, rendered in an <c>h5</c>.</summary>
     [Parameter]
     public RenderFragment? Title { get; set; }
 
+    /// <summary>The card's body.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Content { get; set; }
 
+    /// <summary>Extra classes for the content row.</summary>
     [Parameter]
     public string? ContentCss { get; set; }
 
+    /// <summary>Optional action buttons, rendered in the card's <c>nav</c>.</summary>
     [Parameter]
     public RenderFragment? Nav { get; set; }
 
+    /// <summary>Extra classes for the card's <c>nav</c>.</summary>
     [Parameter]
     public string? NavCss { get; set; }
 
+    /// <summary>Optional content above the title, or the card's whole header with <see cref="HeaderResponsive"/>.</summary>
     [Parameter]
     public RenderFragment? Header { get; set; }
 
+    /// <summary>Runs when the card is clicked; the card is an <c>article</c> either way.</summary>
     [Parameter]
     public EventCallback OnClick { get; set; }
 

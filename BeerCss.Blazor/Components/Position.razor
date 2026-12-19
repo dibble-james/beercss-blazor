@@ -1,13 +1,17 @@
 ﻿@code {
+    /// <summary>Fixes the box to the viewport instead of positioning it absolutely.</summary>
     [Parameter]
     public bool Fixed { get; set; }
 
+    /// <summary>The box's vertical position in its container.</summary>
     [Parameter]
     public VerticalPosition Vertical { get; set; }
 
+    /// <summary>The box's horizontal position in its container.</summary>
     [Parameter]
     public HorizontalPosition Horizontal { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
     [Parameter]
     public bool Padding { get; set; }
 

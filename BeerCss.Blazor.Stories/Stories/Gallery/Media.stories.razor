@@ -1,0 +1,110 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits MediaGalleryBase
+@attribute [Stories("Gallery/Media")]
+
+@*
+    beercss.com's Media gallery: the section heading with its code chip, the images/videos/svgs
+    radios and the two rows of media at each size and corner rounding.
+
+    The images are `Image` wrappers with `Circle`, `Rounding`, `Size`, `SmallWidth` and
+    `SmallHeight`; each sits in a plain anchor so the row keeps the site's link wrapper. The video
+    and SVG rows are raw media elements with the site's class lists, which the media module has no
+    wrapper for; they are listed in the gallery README.
+*@
+
+<Stories TComponent="MediaGallery">
+    <Story Name="Media">
+        <Template>
+            <div id="media">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Media</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" Model="_media">
+                    <Navigation Wrap>
+                        <InputRadioGroup TValue="string" @bind-Value="_media">
+                            <Radio TValue="string" Value="@("images")"><Label>images</Label></Radio>
+                            <Radio TValue="string" Value="@("videos")"><Label>videos</Label></Radio>
+                            <Radio TValue="string" Value="@("svgs")"><Label>svgs</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                @if (_media == "images")
+                {
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Tiny" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Small" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Circle /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Large" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Circle Size="Size.Extra" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.Round" Size="Size.Tiny" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.Round" Size="Size.Small" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.Round" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.Round" Size="Size.Large" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.Round" Size="Size.Extra" /></a>
+                    </Navigation>
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.LeftRound" Size="Size.Medium" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.TopRound" Size="Size.Medium" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.RightRound" Size="Size.Medium" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.BottomRound" Size="Size.Medium" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.LeftTopRound" Size="Size.Medium" /></a>
+                        <a href="javascript:;" aria-hidden="true"><Image Src="beer-and-woman.svg" Alt="" Rounding="Rounding.RightBottomRound" Size="Size.Medium" /></a>
+                    </Navigation>
+                }
+                else if (_media == "videos")
+                {
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true"><video class="circle tiny" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="circle small" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="circle medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="circle large" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="circle extra" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="round tiny" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="round small" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="round large" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="round extra" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                    </Navigation>
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true"><video class="left-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="top-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="right-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="bottom-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="top-round left-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                        <a href="javascript:;" aria-hidden="true"><video class="bottom-round right-round medium" autoplay="" loop="" muted="" playsinline=""><source src="dance.mp4" type="video/mp4" /></video></a>
+                    </Navigation>
+                }
+                else
+                {
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("circle tiny primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("circle small primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("circle primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("circle large primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("circle extra primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("round tiny primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("round small primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("round primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("round large primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("round extra primary")</a>
+                    </Navigation>
+                    <Navigation>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("left-round medium primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("top-round medium primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("right-round medium primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("bottom-round medium primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("top-round left-round medium primary")</a>
+                        <a href="javascript:;" aria-hidden="true">@Mountains("bottom-round right-round medium primary")</a>
+                    </Navigation>
+                }
+            </div>
+        </Template>
+    </Story>
+</Stories>

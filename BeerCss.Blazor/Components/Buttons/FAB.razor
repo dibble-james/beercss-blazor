@@ -2,18 +2,26 @@
 @inject NavigationManager Navigation
 
 @code {
+    /// <summary>The corner the button sits in vertically; the menu opens away from it.</summary>
     [Parameter]
     public VerticalPosition Vertical { get; set; }
 
+    /// <summary>The corner the button sits in horizontally.</summary>
     [Parameter]
     public HorizontalPosition Horizontal { get; set; }
 
+    /// <summary>The button's content, usually an icon; with <see cref="Extend"/> the icon and its label.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Optional menu entries shown in a popup beside the button. A <see cref="LinkMenuItem"/>
+    /// navigates and an <see cref="ActionMenuItem"/> runs its delegate.
+    /// </summary>
     [Parameter]
     public List<MenuItem> Menu { get; set; } = [];
 
+    /// <summary>Wraps the button in a <c>nav</c> for the extended FAB with a label.</summary>
     [Parameter]
     public bool Extend { get; set; }
 

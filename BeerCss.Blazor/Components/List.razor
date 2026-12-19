@@ -1,7 +1,9 @@
 @code {
+    /// <summary>Adds BeerCSS's <c>border</c>. Off by default.</summary>
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>The list's rows, usually <c>ListItem</c>s.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

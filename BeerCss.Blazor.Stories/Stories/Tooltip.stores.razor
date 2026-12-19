@@ -1,14 +1,14 @@
-@using BeerCss.Blazor.Components.Buttons
 @attribute [Stories("Components/Tooltip")]
 
 <Stories TComponent="Tooltip">
     <Story Name="Default">
+        <Arguments>
+            <Arg For="x => x.ChildContent" Value="_childContent" />
+            <Arg For="x => x.Text" Value="_text" />
+        </Arguments>
         <Template>
             <Position Horizontal="HorizontalPosition.Center" Vertical="VerticalPosition.Middle">
-                <Tooltip @attributes="context.Args">
-                    <ChildContent>Plain tooltip</ChildContent>
-                    <Text>Tooltip</Text>
-                </Tooltip>
+                <Tooltip @attributes="context.Args" />
             </Position>
         </Template>
     </Story>
@@ -54,3 +54,8 @@
         </Template>
     </Story>
 </Stories>
+
+@code {
+    RenderFragment _childContent = @<text>Plain tooltip</text>;
+    RenderFragment _text = @<text>Tooltip</text>;
+}

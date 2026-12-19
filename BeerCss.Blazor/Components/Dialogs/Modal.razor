@@ -3,12 +3,15 @@
 @implements IHaveNav
 
 @code {
+    /// <summary>The dialog's heading, rendered in the provider's <c>h5</c>.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Title { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>max</c>, making the dialog fullscreen.</summary>
     [Parameter]
     public bool FullScreen { get; set; }
 
+    /// <summary>Optional action buttons, rendered in the <c>nav</c> at the dialog's foot.</summary>
     [Parameter]
     public RenderFragment? Nav { get; set; }
 

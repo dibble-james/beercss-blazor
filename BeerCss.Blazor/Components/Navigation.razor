@@ -1,7 +1,9 @@
 @code {
+    /// <summary>Aligns the items horizontally; unset adds no class.</summary>
     [Parameter]
     public HorizontalPosition Align { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>wrap</c>, letting the items flow onto more lines. Off by default.</summary>
     [Parameter]
     public bool Wrap { get; set; }
 
@@ -67,6 +69,7 @@
     [Parameter]
     public bool Bottom { get; set; }
 
+    /// <summary>The nav's items, usually links or buttons.</summary>
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; }    
     

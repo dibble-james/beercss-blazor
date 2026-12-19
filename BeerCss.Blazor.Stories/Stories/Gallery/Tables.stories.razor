@@ -1,0 +1,179 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits TablesGalleryBase
+@attribute [Stories("Gallery/Tables")]
+
+@*
+    beercss.com's Tables gallery: the section heading with its code chip, the control row that picks
+    the first column, the text alignment and the cell padding, and the four cells in a two-column
+    grid — default, stripes, border, and the scroll box with its colour radios, a sticky header
+    and footer.
+
+    `TableCell.Min` and `TableHeader.Min` put BeerCSS's `min` class on the first cell of every row,
+    which shrinks the first column to its content. The text alignment is `Table.Align`; the padding is
+    `Table.Spacing`. `small-space` is the site's default, which paints no class, and `Space.Small`
+    writes `space`, a class with no table rule. The scroll colour radios drive the scrolling
+    table's `ScrollCssClass`, which carries `small-height` and the picked colour; it is the Table
+    wrapper's own class hook for its `div.scroll`, recorded as an allowed exception in the gallery
+    README.
+*@
+
+<Stories TComponent="TablesGallery">
+    <Story Name="Tables">
+        <Template>
+            <div id="tables">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Tables</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Model="_min" Context="form">
+                    <Navigation Wrap>
+                        <Checkbox @bind-Value="_min"><Label>min</Label></Checkbox>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_align">
+                            <Radio TValue="string" Value="@("left-align")"><Label>left-align</Label></Radio>
+                            <Radio TValue="string" Value="@("center-align")"><Label>center-align</Label></Radio>
+                            <Radio TValue="string" Value="@("right-align")"><Label>right-align</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_spacing">
+                            <Radio TValue="string" Value="@("no-space")"><Label>no-space</Label></Radio>
+                            <Radio TValue="string" Value="@("small-space")"><Label>small-space</Label></Radio>
+                            <Radio TValue="string" Value="@("medium-space")"><Label>medium-space</Label></Radio>
+                            <Radio TValue="string" Value="@("large-space")"><Label>large-space</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+                </EditForm>
+
+                <Grid Spacing="Space.Large">
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Default</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign">
+                            <Header>
+                                <TableHeader Min="@_min">Header</TableHeader>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <TableCell Min="@_min">Cell</TableCell>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <TableHeader Min="@_min">Footer</TableHeader>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Stripes</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Stripes>
+                            <Header>
+                                <TableHeader Min="@_min">Header</TableHeader>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <TableCell Min="@_min">Cell</TableCell>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <TableHeader Min="@_min">Footer</TableHeader>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Border</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <Table Rows="_cells" KeyExpression="(row => row.Id)" Spacing="@CellSpacing" Align="@CellAlign" Border>
+                            <Header>
+                                <TableHeader Min="@_min">Header</TableHeader>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <TableCell Min="@_min">Cell</TableCell>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <TableHeader Min="@_min">Footer</TableHeader>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+
+                    <Column Small="12" Medium="12" Large="6">
+                        <Spacer Spacing="Space.Medium" />
+
+                        <H5 Scale="6">
+                            <span>Scroll</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                        </H5>
+
+                        <EditForm Model="_scrollColor" Context="form">
+                            <InputRadioGroup TValue="string" @bind-Value="_scrollColor">
+                                <Navigation Wrap>
+                                    <Radio TValue="string" Value="@("surface")"><Label>surface</Label></Radio>
+                                    <Radio TValue="string" Value="@("primary")"><Label>primary</Label></Radio>
+                                    <Radio TValue="string" Value="@("secondary")"><Label>secondary</Label></Radio>
+                                    <Radio TValue="string" Value="@("tertiary")"><Label>tertiary</Label></Radio>
+                                </Navigation>
+                            </InputRadioGroup>
+                        </EditForm>
+
+                        <Spacer Spacing="Space.Small" />
+
+                        <Table Rows="_scrollCells"
+                               KeyExpression="(row => row.Id)"
+                               Spacing="@CellSpacing"
+                               Align="@CellAlign"
+                               Scroll
+                               Border
+                               ScrollCssClass="@ScrollClasses"
+                               VisibleItems="3">
+                            <Header>
+                                <TableHeader Min="@_min">Header</TableHeader>
+                                <th>Header</th>
+                                <th>Header</th>
+                            </Header>
+                            <ItemTemplate Context="row">
+                                <TableCell Min="@_min">Cell</TableCell>
+                                <td>Cell</td>
+                                <td>Cell</td>
+                            </ItemTemplate>
+                            <Footer>
+                                <TableHeader Min="@_min">Footer</TableHeader>
+                                <th>Footer</th>
+                                <th>Footer</th>
+                            </Footer>
+                        </Table>
+                    </Column>
+                </Grid>
+            </div>
+        </Template>
+    </Story>
+</Stories>

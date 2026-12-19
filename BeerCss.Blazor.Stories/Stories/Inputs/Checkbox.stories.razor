@@ -5,7 +5,7 @@
     <Story Name="Default">
         <Template>
             <EditForm Context="form" Model="_value">
-                <Checkbox @bind-Value="_value" />
+                <Checkbox @attributes="context.Args" @bind-Value="_value" />
             </EditForm>
         </Template>
     </Story>

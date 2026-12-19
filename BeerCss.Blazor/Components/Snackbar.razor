@@ -4,6 +4,10 @@
     private Task? _closeTask;
     private bool? _lastTop;
 
+    /// <summary>
+    /// How long the snackbar stays open before it closes. Ten seconds by default; a negative value
+    /// throws.
+    /// </summary>
     [Parameter]
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(10);
 
@@ -14,15 +18,21 @@
     [Parameter]
     public bool Top { get; set; }
 
+    /// <summary>The snackbar's message.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment ChildContent { get; set; }
 
+    /// <summary>
+    /// Optional actions shown beside the message. When set, the message is wrapped in a
+    /// <c>max</c> element and the actions follow it.
+    /// </summary>
     [Parameter]
     public RenderFragment? Actions { get; set; }
 
     /// <summary>
     /// Runs once after the snackbar finishes closing, whether the timeout, a click or a direct
-    /// <see cref="Close"/> call closed it.
+    /// <see cref="Close"/> call closed it. Use it to mount a fresh snackbar the next time one is
+    /// needed. Its default is unchanged.
     /// </summary>
     [Parameter]
     public EventCallback OnClose { get; set; }

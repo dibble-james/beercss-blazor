@@ -1,0 +1,29 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+
+@code {
+    protected bool _check1;
+    protected bool _check2;
+    protected bool _check3;
+    protected bool _verticalCheck1;
+    protected bool _verticalCheck2;
+    protected bool _verticalCheck3;
+    protected string _radio = "";
+    protected string _verticalRadio = "";
+    protected string? _input;
+    protected string _select = "Item 1";
+    protected string? _textarea;
+    protected string? _rowInput;
+    protected string _rowSelect = "Item 1";
+    protected EditContext? _editContext;
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-fieldsets--docs";
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(this);
+    }
+}

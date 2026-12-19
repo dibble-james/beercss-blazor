@@ -17,6 +17,7 @@
     [Parameter]
     public bool Max { get; set; }
 
+    /// <summary>The palette rendered in light mode. <see cref="BeerTheme.Light"/> by default.</summary>
     [Parameter]
     public BeerTheme Theme { get; set; } = BeerTheme.Light;
 
@@ -24,6 +25,14 @@
     [Parameter]
     public BeerTheme? DarkTheme { get; set; }
 
+    /// <summary>
+    /// Which variant of the palette to render. <see cref="BeerMode.Light"/> is the default and
+    /// renders the <c>light</c> class; <see cref="BeerMode.Dark"/> renders the <c>dark</c> class and
+    /// <see cref="DarkTheme"/>. The mode comes from the component, not the operating system:
+    /// BeerCSS ships no <c>prefers-color-scheme</c> rules, so read the preference yourself and set
+    /// <see cref="Mode"/>. The rendered palette also paints the page background and writes the
+    /// matching <c>color-scheme</c>.
+    /// </summary>
     [Parameter]
     public BeerMode Mode { get; set; } = BeerMode.Light;
 

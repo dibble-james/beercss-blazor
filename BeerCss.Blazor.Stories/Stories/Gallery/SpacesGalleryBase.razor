@@ -1,0 +1,18 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+
+@code {
+    protected string _space = "space";
+
+    protected Space CurrentSpace => _space switch
+    {
+        "medium-space" => Space.Medium,
+        "large-space" => Space.Large,
+        _ => Space.Small,
+    };
+
+    /// <summary>
+    /// The docs page of this section's story, where the code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-spaces--docs";
+}

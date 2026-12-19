@@ -51,6 +51,10 @@
     [Parameter]
     public string? BarId { get; set; }
 
+    /// <summary>
+    /// Unmatched attributes land on the rail — which is where a page's <c>id</c> belongs. The
+    /// mobile bar has its own <see cref="BarId"/>.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, object>();
 

@@ -3,24 +3,30 @@
 @typeparam TRow
 
 @code {
+    /// <summary>The rows to show.</summary>
     [Parameter, EditorRequired]
     public ICollection<TRow> Rows { get; set; }
 
+    /// <summary>Renders the cells of each row.</summary>
     [Parameter, EditorRequired]
     public RenderFragment<TRow> ItemTemplate { get; set; }
 
+    /// <summary>Optional cells for the header row.</summary>
     [Parameter]
     public RenderFragment? Header { get; set; }
 
+    /// <summary>Optional cells for the footer row.</summary>
     [Parameter]
     public RenderFragment? Footer { get; set; }
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
+    /// <summary>Adds BeerCSS's <c>stripes</c>.</summary>
     [Parameter]
     public bool Stripes { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>border</c>.</summary>
     [Parameter]
     public bool Border { get; set; }
 
@@ -31,6 +37,7 @@
     [Parameter]
     public bool Fixed { get; set; }
 
+    /// <summary>Wraps the table in a <c>div.scroll</c> and virtualizes its rows.</summary>
     [Parameter]
     public bool Scroll { get; set; }
 
@@ -42,12 +49,15 @@
     [Parameter]
     public HorizontalPosition Align { get; set; }
 
+    /// <summary>Class hook for the <c>div.scroll</c> wrapper that <see cref="Scroll"/> renders.</summary>
     [Parameter]
     public string? ScrollCssClass { get; set; }
 
+    /// <summary>The height of each virtualized row, in pixels; used only when <see cref="Scroll"/> is set.</summary>
     [Parameter]
     public int VisibleItems { get; set; }
 
+    /// <summary>Selects a key for each row so Blazor can match rows when the list changes.</summary>
     [Parameter, EditorRequired]
     public Expression<Func<TRow, object>> KeyExpression { get; set; }
 

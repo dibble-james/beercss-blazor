@@ -2,10 +2,13 @@
 
 <Stories TComponent="Badge">
     <Story Name="On a button">
+        <Arguments>
+            <Arg For="x => x.ChildContent" Value="_content" />
+        </Arguments>
         <Template>
             <Button Circle style="position: relative">
                 <i>notifications</i>
-                <Badge>5</Badge>
+                <Badge @attributes="context.Args" />
             </Button>
         </Template>
     </Story>
@@ -109,3 +112,7 @@
         </Template>
     </Story>
 </Stories>
+
+@code {
+    RenderFragment _content = @<text>5</text>;
+}

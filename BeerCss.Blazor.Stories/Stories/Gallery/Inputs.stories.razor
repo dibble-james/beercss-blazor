@@ -1,0 +1,121 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits InputsGalleryBase
+@attribute [Stories("Gallery/Inputs")]
+
+@*
+    beercss.com's Inputs gallery: the section heading with its code chip, the border, round, fill,
+    size and type controls, the grid of field variants, and the custom input row.
+
+    The controls are `Checkbox`, `Radio` and `InputRadioGroup` bound to the gallery state. The
+    field variants are `TextField` with `Border`, `Fill`, `Rounding`, `Size`, `Label`, `HelpText`
+    and the `Prefix` and `Suffix` fragments. The type radio reaches every field's `input` through
+    the unmatched `type` attribute. The two error fields get their `invalid` class and output from
+    the form's `EditContext` validation messages, as on the site.
+
+    The custom input cells are a button beside a hidden native input. No wrapper emits a hidden
+    file, colour, date or time input, so those inputs stay raw markup with no class, beside the
+    `Button Unstyled` wrapper that draws the bare button.
+*@
+
+<Stories TComponent="InputsGallery">
+    <Story Name="Inputs">
+        <Template>
+            <div id="inputs">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Inputs</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" EditContext="_editContext">
+                    <Navigation Wrap>
+                        <Checkbox @bind-Value="_border"><Label>border</Label></Checkbox>
+                        <Checkbox @bind-Value="_round"><Label>round</Label></Checkbox>
+                        <Checkbox @bind-Value="_fill"><Label>fill</Label></Checkbox>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_size">
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_type">
+                            <Radio TValue="string" Value="@("text")"><Label>text</Label></Radio>
+                            <Radio TValue="string" Value="@("number")"><Label>number</Label></Radio>
+                            <Radio TValue="string" Value="@("password")"><Label>password</Label></Radio>
+                            <Radio TValue="string" Value="@("file")"><Label>file</Label></Radio>
+                            <Radio TValue="string" Value="@("color")"><Label>color</Label></Radio>
+                            <Radio TValue="string" Value="@("date")"><Label>date</Label></Radio>
+                            <Radio TValue="string" Value="@("time")"><Label>time</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" @bind-Value="_value" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" HelpText="Helper text" @bind-Value="_value" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" @bind-Value="_error" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" @bind-Value="_value" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" HelpText="Helper text" @bind-Value="_value" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" @bind-Value="_labelError" />
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" @bind-Value="_value">
+                                <Prefix><Icon>search</Icon></Prefix>
+                            </TextField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" @bind-Value="_value">
+                                <Suffix><Icon>search</Icon></Suffix>
+                            </TextField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <TextField Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" type="@_type" aria-hidden="true" Label="Label" @bind-Value="_value">
+                                <Prefix><Icon>search</Icon></Prefix>
+                                <Suffix><Icon>search</Icon></Suffix>
+                            </TextField>
+                        </Column>
+                    </Grid>
+                </EditForm>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <H5 Scale="6">
+                    <span>Custom input</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H5>
+
+                <Spacer Spacing="Space.Medium" />
+
+                <div id="inputs-custom">
+                    <Navigation Wrap>
+                        <div><Button Unstyled Circle><Icon>attach_file</Icon></Button><input type="file" aria-hidden="true" /></div>
+                        <div><Button Unstyled Circle><Icon>palette</Icon></Button><input type="color" aria-hidden="true" /></div>
+                        <div><Button Unstyled Circle><Icon>today</Icon></Button><input type="date" aria-hidden="true" /></div>
+                        <div><Button Unstyled Circle><Icon>schedule</Icon></Button><input type="time" aria-hidden="true" /></div>
+                        <div><Button Unstyled><Icon>attach_file</Icon><span>File</span></Button><input type="file" aria-hidden="true" /></div>
+                        <div><Button Unstyled><Icon>palette</Icon><span>Color</span></Button><input type="color" aria-hidden="true" /></div>
+                        <div><Button Unstyled><Icon>today</Icon><span>Date</span></Button><input type="date" aria-hidden="true" /></div>
+                        <div><Button Unstyled><Icon>schedule</Icon><span>Time</span></Button><input type="time" aria-hidden="true" /></div>
+                    </Navigation>
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

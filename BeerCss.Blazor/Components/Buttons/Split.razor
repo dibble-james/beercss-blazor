@@ -1,7 +1,9 @@
 @code {
+    /// <summary>The main button of the split button.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Button { get; set; }
 
+    /// <summary>The dropdown menu beside the main button.</summary>
     [Parameter, EditorRequired]
     public required RenderFragment Menu { get; set; }
 

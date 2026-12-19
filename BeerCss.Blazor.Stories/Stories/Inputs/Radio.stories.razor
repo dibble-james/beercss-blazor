@@ -3,12 +3,13 @@
 
 <Stories TComponent="Radio<string>">
     <Story Name="Group">
+        <Arguments>
+            <Arg For="x => x.Label" Value="_label" />
+        </Arguments>
         <Template>
             <EditForm Context="form" Model="_choice">
                 <InputRadioGroup TValue="string" @bind-Value="_choice">
-                    <Radio TValue="string" Value="@("one")">
-                        <Label>One</Label>
-                    </Radio>
+                    <Radio TValue="string" Value="@("one")" @attributes="context.Args" />
                     <Radio TValue="string" Value="@("two")">
                         <Label>Two</Label>
                     </Radio>
@@ -52,4 +53,5 @@
 @code {
     string _choice = "two";
     string _helpText = "Help me!";
+    RenderFragment _label = @<label>One</label>;
 }

@@ -50,12 +50,25 @@
   [Parameter]
   public bool Min { get; set; }
 
+  /// <summary>
+  /// The title shown in the built-in nav, left-aligned after a back button. Ignored in
+  /// <see cref="Floating"/> mode and when <see cref="ChildContent"/> replaces the nav.
+  /// </summary>
   [Parameter]
   public string? Headline { get; set; }
 
+  /// <summary>
+  /// Makes the built-in nav render a back button that navigates to this URI. Ignored in
+  /// <see cref="Floating"/> mode and when <see cref="ChildContent"/> replaces the nav.
+  /// </summary>
   [Parameter]
   public string? BackUri { get; set; }
 
+  /// <summary>
+  /// The bar's mark, given as an image URI. It is centred in the bar on both axes, out of the row
+  /// of controls, so neither the back button nor the headline pushes it off centre. Ignored in
+  /// <see cref="Floating"/> mode and when <see cref="ChildContent"/> replaces the nav.
+  /// </summary>
   [Parameter]
   public string? IconUri { get; set; }
 

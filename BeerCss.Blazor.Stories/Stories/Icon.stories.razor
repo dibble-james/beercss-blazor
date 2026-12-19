@@ -2,8 +2,11 @@
 
 <Stories TComponent="Icon">
     <Story Name="Default">
+        <Arguments>
+            <Arg For="x => x.ChildContent" Value="_content" />
+        </Arguments>
         <Template>
-            <Icon>home</Icon>
+            <Icon @attributes="context.Args" />
         </Template>
     </Story>
     <Story Name="Sizes">
@@ -39,3 +42,7 @@
         </Template>
     </Story>
 </Stories>
+
+@code {
+    RenderFragment _content = @<text>home</text>;
+}

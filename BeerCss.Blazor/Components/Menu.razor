@@ -2,15 +2,19 @@
 @inject NavigationManager Navigation
 
 @code {
+    /// <summary>Adds BeerCSS's <c>fill</c> to the trigger.</summary>
     [Parameter]
     public bool Fill { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>border</c> to the trigger.</summary>
     [Parameter]
     public bool Border { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>transparent</c> to the popup. Off by default.</summary>
     [Parameter]
     public bool Transparent { get; set; }
 
+    /// <summary>Sets <c>disabled</c> on the trigger button.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 
@@ -22,6 +26,7 @@
     [Parameter]
     public bool Docked { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>max</c> to the popup, making it fill the screen.</summary>
     [Parameter]
     public bool FullScreen { get; set; }
 
@@ -102,9 +107,19 @@
     [Parameter]
     public string? PopupRoom { get; set; }
 
+    /// <summary>
+    /// The side of the trigger the popup opens towards. <see cref="VerticalPosition.Bottom"/> is
+    /// the default; <see cref="VerticalPosition.Top"/> opens upwards, which also moves the margin
+    /// <see cref="PopupRoom"/> writes to the button's top.
+    /// </summary>
     [Parameter]
     public VerticalPosition Vertical { get; set; } = VerticalPosition.Bottom;
 
+    /// <summary>
+    /// How the popup aligns across the trigger. <see cref="HorizontalPosition.Center"/> is the
+    /// default and adds no alignment class; <see cref="HorizontalPosition.Left"/> adds <c>left</c>
+    /// and <see cref="HorizontalPosition.Right"/> adds <c>right</c> and <c>right-align</c>.
+    /// </summary>
     [Parameter]
     public HorizontalPosition Horizontal { get; set; } = HorizontalPosition.Center;
 
@@ -115,6 +130,11 @@
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// The popup's items. A <see cref="LinkMenuItem"/> navigates to its href when chosen and an
+    /// <see cref="ActionMenuItem"/> invokes its delegate. Replaced by <see cref="MenuContent"/> when
+    /// that is set.
+    /// </summary>
     [Parameter]
     public List<MenuItem> MenuItems { get; set; } = [];
 

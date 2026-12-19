@@ -1,0 +1,128 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits RadiosGalleryBase
+@attribute [Stories("Gallery/Radios")]
+
+@*
+    beercss.com's Radios gallery: the section heading with its code chip, the default row of eight
+    radios (empty, enabled, disabled, disabled-and-checked and the small, default, large and extra
+    sizes), the icon row (font icons, images and the thumb paths) and three field elements with a
+    group of three radios, helper text and error text.
+
+    The radios are `Radio` wrappers with `Size`, `Icon` and `Disabled`; the labels hold `Icon` and
+    `Image` children, and the two thumb icons use `Icon.Path`. The three field columns are plain
+    `div.field.middle-align` boxes around a `Navigation` and an `output`, because no wrapper renders
+    a field around a group of radios; their class is listed in the gallery README.
+*@
+
+<Stories TComponent="RadiosGallery">
+    <Story Name="Radios">
+        <Template>
+            <div id="radios">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Radios</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" Model="_radioMain">
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12">
+                            <Spacer Spacing="Space.Small" />
+
+                            <H5 Scale="6">Default radio</H5>
+
+                            <div class="field middle-align" id="radios1">
+                                <Navigation Wrap>
+                                    <InputRadioGroup TValue="string" @bind-Value="_radioMain">
+                                        <Radio TValue="string" Value="@("empty")" aria-hidden="true" />
+                                        <Radio TValue="string" Value="@("enabled")"><Label>Enabled</Label></Radio>
+                                    </InputRadioGroup>
+
+                                    <InputRadioGroup TValue="string" @bind-Value="_radioDisabled">
+                                        <Radio TValue="string" Value="@("disabled")" Disabled><Label>Disabled</Label></Radio>
+                                        <Radio TValue="string" Value="@("checked")" Disabled><Label>Disabled</Label></Radio>
+                                    </InputRadioGroup>
+
+                                    <InputRadioGroup TValue="string" @bind-Value="_radioSizes">
+                                        <Radio TValue="string" Value="@("small")" Size="Size.Small" aria-hidden="true" />
+                                        <Radio TValue="string" Value="@("medium")" Size="Size.Medium" aria-hidden="true" />
+                                        <Radio TValue="string" Value="@("large")" Size="Size.Large" aria-hidden="true" />
+                                        <Radio TValue="string" Value="@("extra")" Size="Size.Extra" aria-hidden="true" />
+                                    </InputRadioGroup>
+                                </Navigation>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H5 Scale="6">Radio with icons</H5>
+
+                            <div class="field middle-align" id="radios2">
+                                <InputRadioGroup TValue="string" @bind-Value="_radioIcons">
+                                    <Navigation>
+                                        <Radio TValue="string" Value="@("icons1")" Icon>
+                                            <Label><Icon>close</Icon><Icon>done</Icon></Label>
+                                        </Radio>
+                                        <Radio TValue="string" Value="@("icons2")" Icon aria-hidden="true">
+                                            <Label>
+                                                <Icon><Image Src="favicon.png" Alt="" /></Icon>
+                                                <Icon><Image Src="beer-and-woman.svg" Alt="" /></Icon>
+                                            </Label>
+                                        </Radio>
+                                        <Radio TValue="string" Value="@("icons3")" Icon aria-hidden="true">
+                                            <Label><Icon Path="@ThumbUpPath" /><Icon Path="@ThumbDownPath" /></Label>
+                                        </Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                            </div>
+                        </Column>
+
+                        <Column Small="12">
+                            <H5 Scale="6">Radio in field elements</H5>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align">
+                                <InputRadioGroup TValue="string" @bind-Value="_radioField1">
+                                    <Navigation>
+                                        <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                            </div>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align">
+                                <InputRadioGroup TValue="string" @bind-Value="_radioField2">
+                                    <Navigation>
+                                        <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                                <output>Helper text</output>
+                            </div>
+                        </Column>
+
+                        <Column Small="12" Large="4">
+                            <div class="field middle-align invalid">
+                                <InputRadioGroup TValue="string" @bind-Value="_radioField3">
+                                    <Navigation>
+                                        <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
+                                        <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
+                                    </Navigation>
+                                </InputRadioGroup>
+                                <output class="invalid">Error text</output>
+                            </div>
+                        </Column>
+                    </Grid>
+                </EditForm>
+            </div>
+        </Template>
+    </Story>
+</Stories>

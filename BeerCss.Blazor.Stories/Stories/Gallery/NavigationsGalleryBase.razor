@@ -1,0 +1,84 @@
+@namespace BeerCss.Blazor.Stories.Gallery
+@implements IDisposable
+
+@code {
+    [CascadingParameter]
+    public HomeNavigationState? HomeNavigation { get; set; }
+
+    protected string _rowAlign = "left-align";
+    protected string _navAlign = "left-align";
+    protected string _railPosition = "left";
+    protected string _tabbedSize = "medium";
+    protected string _tabbedPage = "default";
+    protected string _tabbedTab = "overview";
+
+    protected override void OnInitialized()
+    {
+        if (HomeNavigation is not null)
+        {
+            HomeNavigation.Changed += OnHomeNavigationChanged;
+        }
+    }
+
+    /// <summary>
+    /// The checked rail/bar position. The home page supplies the shared state so the radios move
+    /// its real rail or bar; a standalone Navigations story keeps a local value.
+    /// </summary>
+    protected string RailPosition
+    {
+        get => HomeNavigation?.RadioPosition ?? _railPosition;
+        set
+        {
+            if (HomeNavigation is not null)
+            {
+                HomeNavigation.SetPosition(value);
+            }
+            else
+            {
+                _railPosition = value;
+            }
+        }
+    }
+
+    protected bool IsHorizontal => HomeNavigation?.IsHorizontal ?? false;
+
+    protected HorizontalPosition RowAlign => _rowAlign switch
+    {
+        "center-align" => HorizontalPosition.Center,
+        "right-align" => HorizontalPosition.Right,
+        _ => HorizontalPosition.Left,
+    };
+
+    protected HorizontalPosition NavAlign => _navAlign switch
+    {
+        "center-align" => HorizontalPosition.Center,
+        "right-align" => HorizontalPosition.Right,
+        _ => HorizontalPosition.Left,
+    };
+
+    protected Size TabbedSize => _tabbedSize switch
+    {
+        "small" => Size.Small,
+        "large" => Size.Large,
+        _ => Size.Medium,
+    };
+
+    protected Direction TabbedPageDirection => _tabbedPage switch
+    {
+        "left" => Direction.Left,
+        "right" => Direction.Right,
+        _ => Direction.Default,
+    };
+
+    protected void SelectTab(string tab) => _tabbedTab = tab;
+
+    /// <summary>
+    /// The docs page of this section's story, where each code chip goes. The storybook's canvas runs
+    /// in an iframe, so the chip targets the top window rather than the frame.
+    /// </summary>
+    protected const string DocsHref = "?path=/docs/gallery-navigations--docs";
+
+    private void OnHomeNavigationChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => HomeNavigation?.Changed -= OnHomeNavigationChanged;
+}

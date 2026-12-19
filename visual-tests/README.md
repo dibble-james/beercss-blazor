@@ -77,10 +77,10 @@ opted in adds no captures and no baselines.
 
 ### Page stories are captured full-page
 
-The canonical 1280×800 capture only shows the fold, and `Pages/Home` and each `Home Galleries/*`
+The canonical 1280×800 capture only shows the fold, and `Pages/Home` and each `Gallery/*`
 story are pages rather than components, so they are split by profile instead of by content:
 `full` and `full-dark` capture the whole scrollable page at 1280 wide, one per mode, and cover
-`Pages/Home` and all 41 Home Galleries kinds. That keeps one story for the page — the sections stay
+`Pages/Home` and all 41 Gallery kinds. That keeps one story for the page — the sections stay
 in the order the site has them, which is the point of the comparison — while every section below
 the fold is still captured. The page is given a scrollable canvas by the storybook layout's
 `<main>`; if it ever stops growing, the full-page captures come back 800px tall and fail on size.

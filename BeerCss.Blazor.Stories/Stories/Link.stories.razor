@@ -2,11 +2,20 @@
 
 <Stories TComponent="Link">
     <Story Name="Default">
+        <Arguments>
+            <Arg For="x => x.Href" Value="_href" />
+            <Arg For="x => x.ChildContent" Value="_content" />
+        </Arguments>
         <Template>
             <p>
                 BeerCSS is guided by the Reinheitsgebot of 1516.
-                <Link Href="https://github.com/beercss/beercss">Don't forget to star us on Github</Link>
+                <Link @attributes="context.Args" />
             </p>
         </Template>
     </Story>
 </Stories>
+
+@code {
+    string _href = "https://github.com/beercss/beercss";
+    RenderFragment _content = @<text>Don't forget to star us on Github</text>;
+}

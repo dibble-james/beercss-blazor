@@ -1,0 +1,92 @@
+@using BeerCss.Blazor.Components.Inputs
+@using BeerCss.Blazor.Components.Typography
+@using BeerCss.Blazor.Stories.Generated
+@inherits SelectsGalleryBase
+@attribute [Stories("Gallery/Selects")]
+
+@*
+    beercss.com's Selects gallery: the section heading with its code chip, the border, round, fill
+    and size controls, and six select fields — plain, helper text, invalid, labelled, labelled with
+    helper text and labelled invalid.
+
+    The controls are `Checkbox`, `Radio` and `InputRadioGroup` bound to the gallery state. The
+    fields are `SelectField` with `Border`, `Fill`, `Rounding`, `Size`, `Label` and `HelpText`; the
+    two error fields get their invalid output from the form's `EditContext` validation messages.
+*@
+
+<Stories TComponent="SelectsGallery">
+    <Story Name="Selects">
+        <Template>
+            <div id="selects">
+                <Spacer Spacing="Space.Large" />
+
+                <H4>
+                    <span>Selects</span>
+                    <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
+                </H4>
+
+                <EditForm Context="form" EditContext="_editContext">
+                    <Navigation Wrap>
+                        <Checkbox @bind-Value="_border"><Label>border</Label></Checkbox>
+                        <Checkbox @bind-Value="_round"><Label>round</Label></Checkbox>
+                        <Checkbox @bind-Value="_fill"><Label>fill</Label></Checkbox>
+
+                        <InputRadioGroup TValue="string" @bind-Value="_size">
+                            <Radio TValue="string" Value="@("small")"><Label>small</Label></Radio>
+                            <Radio TValue="string" Value="@("medium")"><Label>medium</Label></Radio>
+                            <Radio TValue="string" Value="@("large")"><Label>large</Label></Radio>
+                            <Radio TValue="string" Value="@("extra")"><Label>extra</Label></Radio>
+                        </InputRadioGroup>
+                    </Navigation>
+
+                    <Spacer Spacing="Space.Small" />
+
+                    <Grid Spacing="Space.Default">
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" @bind-Value="_value">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" HelpText="Helper text" @bind-Value="_value">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" @bind-Value="_error">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" Label="Label" @bind-Value="_value">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" Label="Label" HelpText="Helper text" @bind-Value="_value">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                        <Column Small="12" Large="4">
+                            <SelectField TValue="string" aria-hidden="true" Border="@_border" Fill="@_fill" Rounding="@FieldRounding" Size="@FieldSize" Label="Label" @bind-Value="_labelError">
+                                <option>Item 1</option>
+                                <option>Item 2</option>
+                                <option>Item 3</option>
+                            </SelectField>
+                        </Column>
+                    </Grid>
+                </EditForm>
+            </div>
+        </Template>
+    </Story>
+</Stories>
