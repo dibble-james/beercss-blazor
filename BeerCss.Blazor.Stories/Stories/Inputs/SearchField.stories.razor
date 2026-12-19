@@ -16,6 +16,19 @@
             </EditForm>
         </Template>
     </Story>
+    <Story Name="Fullscreen">
+        <Template>
+            <EditForm Context="form" Model="_value">
+                <SearchField TSearchResult="Result" @attributes="context.Args" @bind-SelectedItem="_selectedResult"
+                    SearchItems="ExecuteSearch" Context="result" FullScreen>
+                    <ItemTemplate>
+                        <div>@result.Word</div>
+                    </ItemTemplate>
+                </SearchField>
+                <p>Selected result: @_selectedResult?.Word</p>
+            </EditForm>
+        </Template>
+    </Story>
 </Stories>
 
 @code {

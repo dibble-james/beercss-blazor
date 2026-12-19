@@ -9,4 +9,26 @@
             </FAB>
         </Template>
     </Story>
+    <Story Name="Menu">
+        <Template>
+            <FAB @attributes="context.Args" Menu="@([
+                                                        new LinkMenuItem("Link", "/"),
+                                                        new ActionMenuItem("Action", () => { }),
+                                                    ])">
+                <Button Circle><i>more_vert</i></Button>
+            </FAB>
+        </Template>
+    </Story>
+    <Story Name="Extended">
+        <Arguments>
+            <Arg For="x => x.Extend" Value="true" />
+        </Arguments>
+        <Template>
+            <FAB @attributes="context.Args">
+                <Button @attributes="context.Args" Extend="I am big" Circle>
+                    <i>add</i>
+                </Button>
+            </FAB>
+        </Template>
+    </Story>
 </Stories>
