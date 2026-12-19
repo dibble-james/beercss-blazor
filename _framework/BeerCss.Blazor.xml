@@ -284,6 +284,24 @@
         <member name="F:BeerCss.Blazor.Common.MarginSize.Large">
             <summary>1.5rem.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Common.MenuItem">
+            <summary>A menu entry: its text and what choosing it does.</summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.MenuItem.#ctor(System.String)">
+            <summary>A menu entry: its text and what choosing it does.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Common.LinkMenuItem">
+            <summary>A menu entry that navigates to <paramref name="Href"/> when chosen; a null href keeps the current URI.</summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.LinkMenuItem.#ctor(System.String,System.String)">
+            <summary>A menu entry that navigates to <paramref name="Href"/> when chosen; a null href keeps the current URI.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Common.ActionMenuItem">
+            <summary>A menu entry that runs <paramref name="OnClick"/> when chosen.</summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.ActionMenuItem.#ctor(System.String,System.Action)">
+            <summary>A menu entry that runs <paramref name="OnClick"/> when chosen.</summary>
+        </member>
         <member name="T:BeerCss.Blazor.Common.PaletteColor">
             <summary>
             BeerCSS's palette: the nineteen hues its stylesheet paints, each in ten shades, from
@@ -407,6 +425,13 @@
             keep the order the component lists their interfaces.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Align">
+            <summary>
+            BeerCSS's alignment box: a <c>div</c> with vertical and horizontal alignment classes, optional
+            padding, the text-colour, height and palette helpers, and <see cref="P:BeerCss.Blazor.Components.Align.BlockSize"/> and
+            <see cref="P:BeerCss.Blazor.Components.Align.Margin"/> for a size and offset no BeerCSS class names.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Align.TextColor">
             <summary>
             BeerCSS's text-colour helper. <see cref="F:BeerCss.Blazor.Common.TextColor.Default"/> leaves the text the colour it
@@ -427,6 +452,15 @@
             these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Align.Vertical">
+            <summary>The box's vertical alignment.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Align.Horizontal">
+            <summary>The box's horizontal alignment.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Align.Padding">
+            <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Align.BlockSize">
             <summary>
             A CSS length for the element's <c>block-size</c> — the one size the height helper has no class
@@ -439,11 +473,47 @@
             BeerCSS's margin classes have no negative form. Renders <c>margin: …</c>; null adds nothing.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Align.ChildContent">
+            <summary>The content being aligned.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Align.Style">
             <summary>
             The two lengths, and the caller's own <c>style</c> beside them: the attribute below overrides
             the one the splatted attributes would have written, so the caller's declarations have to be
             merged in rather than dropped.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.AppBar">
+            <summary>
+            The page's app bar. By default it renders BeerCSS's top app bar — a <c>primary-container</c>
+            <c>header</c> holding a <c>nav</c> — and with <see cref="P:BeerCss.Blazor.Components.AppBar.Position"/> set to
+            <see cref="F:BeerCss.Blazor.Common.AppBarPosition.Bottom"/> it renders the same bar on the page's <c>footer</c>.
+            <para>
+            Only the element changes: BeerCSS's page grid gives <c>header</c> and <c>footer</c> their own
+            rows, with <c>footer</c> below <c>main</c> and a taller minimum height, so the placement is
+            the element rather than a class. The bottom navigation is a different thing: it is
+            <see cref="T:BeerCss.Blazor.Components.NavBar"/>'s <c>nav.bottom</c>.
+            </para>
+            <para>
+            The built-in nav is built from <see cref="P:BeerCss.Blazor.Components.AppBar.BackUri"/>, <see cref="P:BeerCss.Blazor.Components.AppBar.Headline"/> and
+            <see cref="P:BeerCss.Blazor.Components.AppBar.IconUri"/>: a back button takes the left when <see cref="P:BeerCss.Blazor.Components.AppBar.BackUri"/> is set, the
+            headline is a title left-aligned after it, and the icon is the bar's mark, centred in the bar
+            on both axes out of the row of controls so neither the button nor the title can push it off
+            centre. Given <see cref="P:BeerCss.Blazor.Components.AppBar.ChildContent"/> instead, a bar replaces the built-in nav and renders
+            the caller's markup directly inside the <c>header</c> or <c>footer</c>.
+            </para>
+            <para>
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Floating"/> renders BeerCSS's other shell: a fixed <c>header</c> over the content,
+            with the caller's own bar inside its <c>margin</c> wrapper. Its own parameters do not apply
+            there — the floating bar is the caller's, always the <c>header</c>, with no
+            <c>primary-container</c> fill — and <see cref="P:BeerCss.Blazor.Components.AppBar.Transparent"/>, <see cref="P:BeerCss.Blazor.Components.AppBar.CenterAlign"/> and
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Min"/> add the modifiers beercss.com's header carries.
+            </para>
+            <para>
+            Colour comes from the colour helper and <see cref="P:BeerCss.Blazor.Components.AppBar.Fill"/> adds BeerCSS's <c>fill</c>. A
+            custom-content bar starts with no colour class, while the built-in bar keeps its
+            <c>primary-container</c> unless <see cref="P:BeerCss.Blazor.Components.AppBar.Fill"/> or <see cref="P:BeerCss.Blazor.Components.AppBar.Color"/> replaces it.
+            </para>
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.AppBar.Color">
@@ -491,6 +561,34 @@
         <member name="P:BeerCss.Blazor.Components.AppBar.Min">
             <summary>BeerCSS's <c>min</c> modifier on the floating bar. Unused without <see cref="P:BeerCss.Blazor.Components.AppBar.Floating"/>.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.AppBar.Headline">
+            <summary>
+            The title shown in the built-in nav, left-aligned after a back button. Ignored in
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Floating"/> mode and when <see cref="P:BeerCss.Blazor.Components.AppBar.ChildContent"/> replaces the nav.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.AppBar.BackUri">
+            <summary>
+            Makes the built-in nav render a back button that navigates to this URI. Ignored in
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Floating"/> mode and when <see cref="P:BeerCss.Blazor.Components.AppBar.ChildContent"/> replaces the nav.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.AppBar.IconUri">
+            <summary>
+            The bar's mark, given as an image URI. It is centred in the bar on both axes, out of the row
+            of controls, so neither the back button nor the headline pushes it off centre. Ignored in
+            <see cref="P:BeerCss.Blazor.Components.AppBar.Floating"/> mode and when <see cref="P:BeerCss.Blazor.Components.AppBar.ChildContent"/> replaces the nav.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Badge">
+            <summary>
+            A BeerCSS badge, positioned in a corner of its parent — which needs <c>position: relative</c> —
+            or in the flow with <c>None</c>. It takes the colour and text-colour helpers, so a badge can be
+            <c>primary</c> or <c>primary-container</c> without a raw class, and a border badge
+            <c>primary-border</c> with <c>primary-text</c>. <see cref="P:BeerCss.Blazor.Components.Badge.Border"/>, <see cref="P:BeerCss.Blazor.Components.Badge.Circle"/>,
+            <see cref="P:BeerCss.Blazor.Components.Badge.Square"/> and <see cref="P:BeerCss.Blazor.Components.Badge.Min"/> change its shape.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Badge.TextColor">
             <summary>
             BeerCSS's text-colour helper. <see cref="F:BeerCss.Blazor.Common.TextColor.Default"/> leaves the text the colour it
@@ -532,13 +630,42 @@
         <member name="P:BeerCss.Blazor.Components.Badge.None">
             <summary>Renders in the flow of the parent instead of in one of its corners.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Beer">
+            <summary>
+            The app's root: renders BeerCSS's page grid with an optional navigation rail and app bar,
+            paints the selected palette into the page and cascades it to its content. <see cref="P:BeerCss.Blazor.Components.Beer.Mode"/>
+            defaults to <see cref="F:BeerCss.Blazor.Common.BeerMode.Light"/>; with <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/>, <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>
+            is the palette, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Beer.Theme">
+            <summary>The palette rendered in light mode. <see cref="F:BeerCss.Blazor.Common.BeerTheme.Light"/> by default.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Beer.DarkTheme">
             <summary>The dark counterpart of <see cref="P:BeerCss.Blazor.Components.Beer.Theme"/>. Left out, <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/> is used.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Beer.Mode">
+            <summary>
+            Which variant of the palette to render. <see cref="F:BeerCss.Blazor.Common.BeerMode.Light"/> is the default and
+            renders the <c>light</c> class; <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/> renders the <c>dark</c> class and
+            <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>. The mode comes from the component, not the operating system:
+            BeerCSS ships no <c>prefers-color-scheme</c> rules, so read the preference yourself and set
+            <see cref="P:BeerCss.Blazor.Components.Beer.Mode"/>. The rendered palette also paints the page background and writes the
+            matching <c>color-scheme</c>.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Beer.Palette">
             <summary>
             The palette in effect. One property decides it, so the tokens written to the page, the class on
             the root and the cascaded value can never disagree about which mode is being rendered.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Buttons.Button">
+            <summary>
+            BeerCSS's button: a <c>button</c> element by default, or an <c>a</c> carrying the button classes
+            when <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Href"/> is set, so a link styled as a button navigates like a link. It takes
+            the text-colour, colour, rounding, elevation, size and palette helpers. <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Wave"/> and
+            <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Ripple"/> add BeerCSS's animations, each with its own speed parameter.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.TextColor">
@@ -579,14 +706,32 @@
             these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Submit">
+            <summary>Renders <c>type="submit"</c>; otherwise the button is <c>type="button"</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Fill">
+            <summary>Adds BeerCSS's <c>fill</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Responsive">
+            <summary>Adds BeerCSS's <c>responsive</c>.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.Direction">
             <summary>
             Stacks the button's icon over its label when <see cref="F:BeerCss.Blazor.Common.Orientation.Vertical"/>, which adds
             BeerCSS's <c>vertical</c> class. <see cref="F:BeerCss.Blazor.Common.Orientation.Horizontal"/> adds nothing.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Border">
+            <summary>Adds BeerCSS's <c>border</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Transparent">
+            <summary>Adds BeerCSS's <c>transparent</c>.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.Link">
             <summary>Adds BeerCSS's <c>link</c> style, the text-only button used in a dialog's actions.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Circle">
+            <summary>Adds BeerCSS's <c>circle</c>, for an icon button.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.Square">
             <summary>Adds BeerCSS's <c>square</c>, which sizes the button to its slot and squares its corners.</summary>
@@ -603,6 +748,12 @@
             rules would draw it as a button.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Disabled">
+            <summary>Sets <c>disabled</c> on the button. Ignored when the button renders as an anchor.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.InverseLink">
+            <summary>Adds BeerCSS's <c>inverse-link</c>.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.Wave">
             <summary>Adds BeerCSS's <c>wave</c> animation to the button.</summary>
         </member>
@@ -615,11 +766,68 @@
         <member name="P:BeerCss.Blazor.Components.Buttons.Button.RippleSpeed">
             <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Buttons.Button.Ripple"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.ChildContent">
+            <summary>The button's content, such as an icon or a label.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Extend">
+            <summary>When set, renders this text in a <c>span</c> after the content and adds BeerCSS's <c>extend</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Button.Href">
+            <summary>
+            Renders an anchor with the button classes that navigates to this URL instead of a
+            <c>button</c>. The caller's other anchor attributes pass through; <c>type</c> and
+            <c>disabled</c> are not written on the anchor.
+            </summary>
+        </member>
         <member name="M:BeerCss.Blazor.Components.Buttons.Button.AnchorAttributes">
             <summary>
             The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is written
             after them — and without the <c>type</c> and <c>disabled</c> the <c>button</c> carries, which an
             <c>a</c> has no use for.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Buttons.FAB">
+            <summary>
+            BeerCSS's floating action button: a fixed <see cref="T:BeerCss.Blazor.Components.Position"/> holding the button, with its
+            <see cref="P:BeerCss.Blazor.Components.Buttons.FAB.Menu"/> popup when menu items are given, or an extended <c>nav</c> wrapper when
+            <see cref="P:BeerCss.Blazor.Components.Buttons.FAB.Extend"/> is set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.FAB.Vertical">
+            <summary>The corner the button sits in vertically; the menu opens away from it.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.FAB.Horizontal">
+            <summary>The corner the button sits in horizontally.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.FAB.ChildContent">
+            <summary>The button's content, usually an icon; with <see cref="P:BeerCss.Blazor.Components.Buttons.FAB.Extend"/> the icon and its label.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.FAB.Menu">
+            <summary>
+            Optional menu entries shown in a popup beside the button. A <see cref="T:BeerCss.Blazor.Common.LinkMenuItem"/>
+            navigates and an <see cref="T:BeerCss.Blazor.Common.ActionMenuItem"/> runs its delegate.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.FAB.Extend">
+            <summary>Wraps the button in a <c>nav</c> for the extended FAB with a label.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Buttons.Group">
+            <summary>
+            BeerCSS's grouped buttons: renders <c>nav.group</c>. In BeerCSS v5 the buttons inside round
+            themselves (the first <c>left-round</c>, the last <c>right-round</c>, the middle ones plain),
+            and <see cref="P:BeerCss.Blazor.Components.Buttons.Group.Connected"/> adds BeerCSS's <c>connected</c> form.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Group.ChildContent">
+            <summary>The buttons in the group.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Group.Connected">
+            <summary>Adds BeerCSS's <c>connected</c> form to the group.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Buttons.Split">
+            <summary>
+            BeerCSS's split button: a <c>nav.group.split</c> holding the main <see cref="P:BeerCss.Blazor.Components.Buttons.Split.Button"/> and its
+            dropdown <see cref="P:BeerCss.Blazor.Components.Buttons.Split.Menu"/>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Buttons.Split.Color">
@@ -634,6 +842,20 @@
             <see cref="F:BeerCss.Blazor.Common.PaletteColor.Yellow4"/>, or a plain hue such as <see cref="F:BeerCss.Blazor.Common.PaletteColor.Red"/>.
             <see cref="F:BeerCss.Blazor.Common.PaletteColor.Default"/> paints nothing, which is what an element without one of
             these classes already has.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Split.Button">
+            <summary>The main button of the split button.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Split.Menu">
+            <summary>The dropdown menu beside the main button.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Card">
+            <summary>
+            BeerCSS's card: an <c>article</c> holding an optional header, title and content in a row, with
+            an optional action <c>nav</c> at its foot. It takes the colour, rounding and palette helpers;
+            <see cref="P:BeerCss.Blazor.Components.Card.Fill"/>, <see cref="P:BeerCss.Blazor.Components.Card.Border"/>, <see cref="P:BeerCss.Blazor.Components.Card.NoPadding"/> and
+            <see cref="P:BeerCss.Blazor.Components.Card.HeaderResponsive"/> shape it.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Card.Color">
@@ -655,6 +877,50 @@
             <see cref="F:BeerCss.Blazor.Common.PaletteColor.Yellow4"/>, or a plain hue such as <see cref="F:BeerCss.Blazor.Common.PaletteColor.Red"/>.
             <see cref="F:BeerCss.Blazor.Common.PaletteColor.Default"/> paints nothing, which is what an element without one of
             these classes already has.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.NoPadding">
+            <summary>Adds BeerCSS's <c>no-padding</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Fill">
+            <summary>Adds BeerCSS's <c>fill</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Border">
+            <summary>Adds BeerCSS's <c>border</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.HeaderResponsive">
+            <summary>
+            Renders <see cref="P:BeerCss.Blazor.Components.Card.Header"/>, title and content directly in the card instead of in the
+            content row, for a card led by an image or an SVG.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Title">
+            <summary>The card's heading, rendered in an <c>h5</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Content">
+            <summary>The card's body.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.ContentCss">
+            <summary>Extra classes for the content row.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Nav">
+            <summary>Optional action buttons, rendered in the card's <c>nav</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.NavCss">
+            <summary>Extra classes for the card's <c>nav</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.Header">
+            <summary>Optional content above the title, or the card's whole header with <see cref="P:BeerCss.Blazor.Components.Card.HeaderResponsive"/>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Card.OnClick">
+            <summary>Runs when the card is clicked; the card is an <c>article</c> either way.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Chip">
+            <summary>
+            BeerCSS's chip: a <c>button</c> by default, or an <c>a</c> when <see cref="P:BeerCss.Blazor.Components.Chip.Href"/> is set, with
+            an optional <see cref="P:BeerCss.Blazor.Components.Chip.Prefix"/> or <see cref="P:BeerCss.Blazor.Components.Chip.Suffix"/> icon. It takes the colour, elevation,
+            rounding, size and palette helpers, and <see cref="P:BeerCss.Blazor.Components.Chip.Wave"/> and <see cref="P:BeerCss.Blazor.Components.Chip.Ripple"/> add
+            BeerCSS's animations with their speed parameters.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Chip.Color">
@@ -689,12 +955,30 @@
             these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Fill">
+            <summary>Adds BeerCSS's <c>fill</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Border">
+            <summary>Adds BeerCSS's <c>border</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Disabled">
+            <summary>Sets <c>disabled</c> on the button. Ignored when the chip renders as an anchor.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Chip.Href">
             <summary>
             Renders the chip as an <c>a</c> with this <c>href</c> instead of a <c>button</c>, so a chip
             can be a link — the gallery headings' code chip goes to its docs page. The anchor keeps the
             caller's attributes, so <c>target</c> and <c>rel</c> reach it too.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Prefix">
+            <summary>An icon ligature rendered in an <c>i</c> before the content.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Suffix">
+            <summary>An icon ligature rendered in an <c>i</c> after the content.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.Transparent">
+            <summary>Adds BeerCSS's <c>transparent</c>.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Chip.Circle">
             <summary>
@@ -732,6 +1016,9 @@
         <member name="P:BeerCss.Blazor.Components.Chip.RippleSpeed">
             <summary>Speed of the <see cref="P:BeerCss.Blazor.Components.Chip.Ripple"/> animation. <see cref="F:BeerCss.Blazor.Common.Speed.Default"/> adds no prefix.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Chip.ChildContent">
+            <summary>The chip's content, such as its label or an icon.</summary>
+        </member>
         <member name="M:BeerCss.Blazor.Components.Chip.AnchorAttributes">
             <summary>
             The attributes the anchor takes: the caller's own, minus <c>class</c> — the merged one is
@@ -739,6 +1026,12 @@
             an <c>a</c> has no use for. The anchor also gets <c>vertical-align: middle</c>, the alignment
             BeerCSS's element reset gives a <c>button</c>; the reset gives <c>a</c> baseline instead, so
             without it a linked chip sits lower and pushes the text beside it off the line.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Column">
+            <summary>
+            A grid cell inside <see cref="T:BeerCss.Blazor.Components.Grid"/>: spans one to twelve columns at the small, medium and
+            large breakpoints.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Column.Small">
@@ -750,8 +1043,39 @@
         <member name="P:BeerCss.Blazor.Components.Column.Large">
             <summary>The number of columns the cell spans at the large breakpoint, from 1 to 12.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Dialogs.Default">
+            <summary>
+            BeerCSS's standard dialog: a title, content and an optional action nav, rendered inside its
+            <see cref="T:BeerCss.Blazor.Components.Dialogs.DialogProvider"/>. <see cref="P:BeerCss.Blazor.Components.Dialogs.Default.FullScreen"/> adds BeerCSS's <c>max</c> to fill the
+            screen.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Default.Title">
+            <summary>The dialog's heading, rendered in the provider's <c>h5</c>.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Dialogs.Default.FullScreen">
             <summary>Adds BeerCSS's <c>max</c>, making the dialog fullscreen.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Default.Nav">
+            <summary>Optional action buttons, rendered in the <c>nav</c> at the dialog's foot.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Dialogs.Dialog">
+            <summary>
+            The behaviour shared by the dialog components that a <see cref="T:BeerCss.Blazor.Components.Dialogs.DialogProvider"/> holds:
+            opening and closing through the provider, the shared overlay and the dialog's trailing options.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Dialog.Content">
+            <summary>
+            The dialog's body. The provider wraps it in a <c>div</c> unless <see cref="P:BeerCss.Blazor.Components.Dialogs.Dialog.RawContent"/> is
+            set.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Dialog.Open">
+            <summary>
+            Opens the dialog while true. Changing it adds or removes the dialog from its provider and
+            shows or hides the shared overlay.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Dialogs.Dialog.OverlayBlur">
             <summary>
@@ -778,12 +1102,75 @@
             <c>h5</c>. Off by default, so existing dialogs keep the spacing class.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Dialogs.DialogProvider">
+            <summary>
+            Holds the open dialogs and renders each in its own <c>dialog</c> element with the shared
+            <c>overlay</c> behind them. Every <see cref="T:BeerCss.Blazor.Components.Dialogs.Default"/>, <see cref="T:BeerCss.Blazor.Components.Dialogs.Modal"/> and
+            <see cref="T:BeerCss.Blazor.Components.Dialogs.Sheet"/> needs a provider above it. The provider renders the title in an
+            <c>h5</c>, the content inside a wrapping <c>div</c> unless <see cref="P:BeerCss.Blazor.Components.Dialogs.Dialog.RawContent"/> is
+            set, and the action <c>nav</c> when the dialog has one.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Dialogs.Modal">
+            <summary>
+            The modal dialog: the same <see cref="P:BeerCss.Blazor.Components.Dialogs.Modal.Title"/>, content and action <see cref="P:BeerCss.Blazor.Components.Dialogs.Modal.Nav"/> as
+            <see cref="T:BeerCss.Blazor.Components.Dialogs.Default"/>, rendered with the <c>modal</c> class so BeerCSS's script opens it with
+            <c>showModal()</c> instead of <c>show()</c> — Escape and the backdrop cannot close it.
+            <see cref="P:BeerCss.Blazor.Components.Dialogs.Modal.FullScreen"/> adds BeerCSS's <c>max</c>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Modal.Title">
+            <summary>The dialog's heading, rendered in the provider's <c>h5</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Modal.FullScreen">
+            <summary>Adds BeerCSS's <c>max</c>, making the dialog fullscreen.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Modal.Nav">
+            <summary>Optional action buttons, rendered in the <c>nav</c> at the dialog's foot.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Dialogs.Modal.CssClass">
             <summary>
             No BeerCSS stylesheet defines <c>modal</c>, but its script reads the class on a
             <c>dialog</c> and opens it with <c>showModal()</c> rather than <c>show()</c>, so the class
             is the modal behaviour — Escape and the backdrop cannot close it — and the class stays.
             </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Dialogs.Sheet">
+            <summary>
+            A BeerCSS sheet dialog that slides in from one edge of the screen. <see cref="P:BeerCss.Blazor.Components.Dialogs.Sheet.Direction"/> chooses
+            the edge — <see cref="F:BeerCss.Blazor.Common.Direction.Bottom"/> is the default. It has no title of its own: the
+            content, raw-content mode and trailing options come from the <see cref="T:BeerCss.Blazor.Components.Dialogs.DialogProvider"/> and
+            <see cref="T:BeerCss.Blazor.Components.Dialogs.Dialog"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Dialogs.Sheet.Direction">
+            <summary>The edge the sheet slides in from. <see cref="F:BeerCss.Blazor.Common.Direction.Bottom"/> by default.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Divider">
+            <summary>
+            BeerCSS's divider: an <c>hr</c>, with <see cref="P:BeerCss.Blazor.Components.Divider.Spacing"/> choosing a small, medium or large
+            size rule; <see cref="F:BeerCss.Blazor.Common.Space.Default"/> and <see cref="F:BeerCss.Blazor.Common.Space.None"/> add no class.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Divider.Spacing">
+            <summary>
+            The size of the rule: <see cref="F:BeerCss.Blazor.Common.Space.Small"/>, <see cref="F:BeerCss.Blazor.Common.Space.Medium"/> and
+            <see cref="F:BeerCss.Blazor.Common.Space.Large"/> add <c>small</c>, <c>medium</c> or <c>large</c>;
+            <see cref="F:BeerCss.Blazor.Common.Space.Default"/> and <see cref="F:BeerCss.Blazor.Common.Space.None"/> add nothing.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Expansion">
+            <summary>
+            A BeerCSS expansion built on a native <c>details</c> element: <see cref="P:BeerCss.Blazor.Components.Expansion.Title"/> is shown in
+            its <c>summary</c> and <see cref="P:BeerCss.Blazor.Components.Expansion.Content"/> is revealed when it opens. <see cref="P:BeerCss.Blazor.Components.Expansion.Border"/>
+            outlines it.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Expansion.Title">
+            <summary>The summary shown in the closed row.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Expansion.Content">
+            <summary>The markup revealed when the expansion opens.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Expansion.Border">
             <summary>Outlines the expansion with BeerCSS's <c>border</c>. Off by default.</summary>
@@ -820,12 +1207,27 @@
             legend in the fieldset's top border, so an empty one would still leave a gap in the line.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Grid">
+            <summary>
+            BeerCSS's grid container (<c>div.grid</c>). Its children size themselves with
+            <see cref="T:BeerCss.Blazor.Components.Column"/>, and its spacing comes from the spacing helper, defaulting to
+            <see cref="F:BeerCss.Blazor.Common.Space.Small"/>.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Grid.Spacing">
             <summary>
             BeerCSS's spacing helper. What a value draws depends on the element: on a spacer a size is a
             block size, on a grid it is the gap, on a list the row height and on a table the cell padding.
             <see cref="F:BeerCss.Blazor.Common.Space.Small"/> is the class a bare <c>.space</c> carries. <see cref="F:BeerCss.Blazor.Common.Space.Default"/>
             adds no class and keeps the element's own gap or padding; <c>Navigation</c> defaults to it.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Icon">
+            <summary>
+            A BeerCSS icon: a Material Symbols ligature inside an <c>i</c>, optionally filled or sized.
+            Another font's icon, such as Font Awesome, is given by class on the icon instead, with the
+            ligature as a fallback. <see cref="P:BeerCss.Blazor.Components.Icon.Path"/> draws an SVG outline for a mark no ligature has
+            beside the content, where a <see cref="T:BeerCss.Blazor.Components.Badge"/> sits. The size and text-colour helpers apply.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Icon.TextColor">
@@ -870,6 +1272,16 @@
             <summary>
             The outline as the CSS <c>d</c> property: the copy that survives the scoped build's
             <c>all: revert</c>, built from <see cref="P:BeerCss.Blazor.Components.Icon.Path"/> so the caller never writes it.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Image">
+            <summary>
+            An <c>img</c> with BeerCSS's media classes: <see cref="P:BeerCss.Blazor.Components.Image.Size"/> crops the image into its box,
+            <see cref="P:BeerCss.Blazor.Components.Image.Responsive"/> fills its container's width, <see cref="P:BeerCss.Blazor.Components.Image.EmptyState"/> is the placeholder
+            size, and <see cref="P:BeerCss.Blazor.Components.Image.Round"/>, <see cref="P:BeerCss.Blazor.Components.Image.Circle"/>, <see cref="P:BeerCss.Blazor.Components.Image.Square"/> and
+            <see cref="P:BeerCss.Blazor.Components.Image.TopRound"/> shape its corners. <see cref="P:BeerCss.Blazor.Components.Image.MaxInlineSize"/> fits and caps the image
+            while keeping its aspect ratio. Other attributes such as <c>id</c>, <c>loading</c> and
+            <c>class</c> pass through to the <c>img</c>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Image.Rounding">
@@ -945,6 +1357,13 @@
             The cap, and the caller's own <c>style</c> beside it: the attribute below overrides the one
             the splatted attributes would have written, so the caller's declarations have to be merged in
             rather than dropped.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.Checkbox">
+            <summary>
+            A checkbox bound to a <c>bool</c>: BeerCSS's <c>checkbox</c> label around Blazor's
+            <c>InputCheckbox</c>, with an optional label and help text, a size from the size helper and
+            <see cref="P:BeerCss.Blazor.Components.Inputs.Checkbox.Icon"/> for BeerCSS's icon checkbox.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.Checkbox.Label">
@@ -1033,6 +1452,13 @@
             element already has.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.FileField">
+            <summary>
+            A file upload field: BeerCSS's field around Blazor's <c>InputFile</c>, with a read-only text
+            input beside the hidden file input that <c>beer.js</c> mirrors the chosen file's name into, plus
+            optional label, help text, prefix, suffix, progress state, size and rounding.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.FileField.Rounding">
             <summary>
             Corner rounding, covering every v5 combination. <see cref="F:BeerCss.Blazor.Common.Rounding.LeftRound"/> and
@@ -1053,6 +1479,13 @@
             not this value: the script owns that input and clears it when no file is selected.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.NumberField`1">
+            <summary>
+            A numeric field bound to <typeparamref name="TValue"/>: BeerCSS's <c>field</c> around Blazor's
+            <c>InputNumber&lt;TValue&gt;</c>, with label, help text, prefix, suffix, validation output, size
+            and rounding like the other fields.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.NumberField`1.Rounding">
             <summary>
             Corner rounding, covering every v5 combination. <see cref="F:BeerCss.Blazor.Common.Rounding.LeftRound"/> and
@@ -1064,6 +1497,13 @@
             <summary>
             BeerCSS's size helper. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> adds no class, because it is the size the
             element already has.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.Radio`1">
+            <summary>
+            A radio button bound to <typeparamref name="TValue"/>: BeerCSS's <c>radio</c> label around
+            Blazor's <c>InputRadio&lt;TValue&gt;</c>, with an optional label and help text, a size from the
+            size helper and <see cref="P:BeerCss.Blazor.Components.Inputs.Radio`1.Icon"/> for BeerCSS's icon radio. Group several in a radio group.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Label">
@@ -1083,6 +1523,14 @@
         <member name="P:BeerCss.Blazor.Components.Inputs.Radio`1.Icon">
             <summary>Renders BeerCSS's <c>icon</c> radio, whose span holds the icons the button swaps.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.SearchField`1">
+            <summary>
+            A search field with results: BeerCSS's search form, with a results menu populated by
+            <c>SearchItems</c> after <c>DebounceInterval</c> and rendered with <c>ItemTemplate</c>.
+            <c>SelectedItem</c> is two-way bound, <c>FullScreen</c> expands the results menu into a full
+            search page and the size and rounding helpers shape the field.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.SearchField`1.Rounding">
             <summary>
             Corner rounding. Defaults to <see cref="F:BeerCss.Blazor.Common.Rounding.Round"/> because this field has always
@@ -1093,6 +1541,14 @@
             <summary>
             BeerCSS's size helper. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> adds no class, because it is the size the
             element already has.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.SelectField`1">
+            <summary>
+            A select bound to <typeparamref name="TValue"/>: BeerCSS's field around Blazor's
+            <c>InputSelect&lt;TValue&gt;</c>, with label, help text, prefix, suffix, validation output, size
+            and rounding like the other fields. <see cref="P:BeerCss.Blazor.Components.Inputs.SelectField`1.NoArrow"/> leaves off its
+            <c>arrow_drop_down</c> icon, for a select the site shows bare.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.Rounding">
@@ -1110,6 +1566,15 @@
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.SelectField`1.NoArrow">
             <summary>Leaves off the <c>arrow_drop_down</c> icon, for a select the site shows bare.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.Slider`1">
+            <summary>
+            A range slider bound to a number: BeerCSS's <c>slider</c> label around Blazor's
+            <c>InputNumber&lt;T&gt;</c>, with <c>Min</c>, <c>Max</c>, <c>Step</c>, an optional value
+            indicator, inset content and help text. <see cref="P:BeerCss.Blazor.Components.Inputs.Slider`1.NoField"/> draws the bare slider without
+            the surrounding field. <see cref="P:BeerCss.Blazor.Components.Inputs.Slider`1.Size"/> defaults to <c>Size.Tiny</c>, the thin 1rem track;
+            <c>Size.Medium</c> adds BeerCSS's <c>medium</c> track, which the size helper cannot name.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.Slider`1.Size">
             <summary>
@@ -1129,6 +1594,20 @@
             output, for a slider that stands alone in a grid rather than inside a field.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.Switch">
+            <summary>
+            A switch bound to a <c>bool</c>: BeerCSS's <c>switch</c> label around Blazor's
+            <c>InputCheckbox</c>, with an optional label, help text and a <see cref="P:BeerCss.Blazor.Components.Inputs.Switch.ToggleIcon"/> shown in
+            the track while on.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.TextArea">
+            <summary>
+            A multi-line text field bound to a string: BeerCSS's <c>field</c> around Blazor's
+            <c>InputTextArea</c>, with label, help text, prefix, suffix, validation output, size and
+            rounding like the other fields.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.TextArea.Rounding">
             <summary>
             Corner rounding, covering every v5 combination. <see cref="F:BeerCss.Blazor.Common.Rounding.LeftRound"/> and
@@ -1140,6 +1619,13 @@
             <summary>
             BeerCSS's size helper. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> adds no class, because it is the size the
             element already has.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Inputs.TextField">
+            <summary>
+            A single-line text field bound to a string: BeerCSS's <c>field</c> around Blazor's
+            <c>InputText</c>, with label, help text, prefix, suffix, validation output, size and rounding
+            like the other fields. <c>Disabled</c> sets <c>disabled</c> on the input.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Inputs.TextField.Rounding">
@@ -1155,13 +1641,41 @@
             element already has.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Link">
+            <summary>
+            BeerCSS's link: an <c>a</c> with the <c>link</c> class.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Link.Href">
             <summary>The anchor's destination.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Link.ChildContent">
+            <summary>The link's content.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.List">
+            <summary>
+            A BeerCSS list: a <c>ul.list</c>, optionally bordered with <see cref="P:BeerCss.Blazor.Components.List.Border"/>, with its row
+            spacing from the spacing helper — <see cref="F:BeerCss.Blazor.Common.Space.None"/> by default, the list's own 2.5rem
+            rows.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.List.Spacing">
             <summary>
             Spacing between the rows. <see cref="F:BeerCss.Blazor.Common.Space.None"/> is the height the list always had, so it
             keeps its 2.5rem rows.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.List.Border">
+            <summary>Adds BeerCSS's <c>border</c>. Off by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.List.ChildContent">
+            <summary>The list's rows, usually <c>ListItem</c>s.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.ListItem">
+            <summary>
+            A BeerCSS list row (<c>li</c>), wrapping its content with <see cref="P:BeerCss.Blazor.Components.ListItem.Wave"/>, the rounding
+            helper and <see cref="P:BeerCss.Blazor.Components.ListItem.Active"/> for the selected state — the site's <c>wave round</c> drawer
+            rows and selected menu rows.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.ListItem.Rounding">
@@ -1177,10 +1691,42 @@
         <member name="P:BeerCss.Blazor.Components.ListItem.Active">
             <summary>Adds BeerCSS's <c>active</c> state class to the list item. Off by default.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Margin">
+            <summary>
+            A <c>div</c> carrying BeerCSS's <c>margin</c> class plus the margin-size helper; the default
+            adds no size class.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Margin.Size">
             <summary>
             BeerCSS's margin helper. <see cref="F:BeerCss.Blazor.Common.MarginSize.Default"/> is the 1rem a bare
             <c>.margin</c> already applies, so it adds no class.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Menu">
+            <summary>
+            A trigger button with BeerCSS's <c>menu</c> popup. The popup's items are given as
+            <see cref="P:BeerCss.Blazor.Components.Menu.MenuItems"/> — a <see cref="T:BeerCss.Blazor.Common.LinkMenuItem"/> navigates and an
+            <see cref="T:BeerCss.Blazor.Common.ActionMenuItem"/> runs its delegate — or as arbitrary markup in
+            <see cref="P:BeerCss.Blazor.Components.Menu.MenuContent"/>, which replaces the list.
+            <para>
+            BeerCSS positions the popup absolutely, so an open one is drawn outside the button's box, over
+            whatever follows it. <see cref="P:BeerCss.Blazor.Components.Menu.PopupRoom"/> leaves that room in the flow — a
+            <c>margin-block-end</c> below the button, or a <c>margin-block-start</c> when
+            <see cref="P:BeerCss.Blazor.Components.Menu.Vertical"/> is <see cref="F:BeerCss.Blazor.Common.VerticalPosition.Top"/>, the side the popup opens
+            towards — and is only written while the menu is <see cref="P:BeerCss.Blazor.Components.Menu.Active"/>, because a closed popup
+            takes no space. It takes any CSS length, since how tall the popup is depends on how many items
+            it holds.
+            </para>
+            <para>
+            <see cref="P:BeerCss.Blazor.Components.Menu.Active"/> itself is BeerCSS's <c>active</c> class, the state <c>beer.js</c> toggles on
+            click, so a menu can be open before anyone has clicked it; a menu with neither renders closed
+            and reserves nothing. <see cref="P:BeerCss.Blazor.Components.Menu.Unstyled"/> drops the trigger's <c>button</c> class,
+            <see cref="P:BeerCss.Blazor.Components.Menu.PopupColor"/> paints the popup without painting the trigger, and
+            <see cref="P:BeerCss.Blazor.Components.Menu.Rounding"/> rounds the trigger. <see cref="P:BeerCss.Blazor.Components.Menu.Nested"/> renders only the popup, for a
+            menu inside another menu's content, and takes the same popup parameters including
+            <see cref="P:BeerCss.Blazor.Components.Menu.PopupColor"/>.
+            </para>
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Menu.Color">
@@ -1215,12 +1761,27 @@
             these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Fill">
+            <summary>Adds BeerCSS's <c>fill</c> to the trigger.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Border">
+            <summary>Adds BeerCSS's <c>border</c> to the trigger.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Transparent">
+            <summary>Adds BeerCSS's <c>transparent</c> to the popup. Off by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Disabled">
+            <summary>Sets <c>disabled</c> on the trigger button.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Menu.Docked">
             <summary>
             No BeerCSS stylesheet or script defines <c>docked</c>, so this renders nothing. It is kept
             so markup that sets it still compiles; put <c>class="docked"</c> on the menu yourself if
             you styled it.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.FullScreen">
+            <summary>Adds BeerCSS's <c>max</c> to the popup, making it fill the screen.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Menu.Group">
             <summary>
@@ -1288,10 +1849,31 @@
             items it holds.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Vertical">
+            <summary>
+            The side of the trigger the popup opens towards. <see cref="F:BeerCss.Blazor.Common.VerticalPosition.Bottom"/> is
+            the default; <see cref="F:BeerCss.Blazor.Common.VerticalPosition.Top"/> opens upwards, which also moves the margin
+            <see cref="P:BeerCss.Blazor.Components.Menu.PopupRoom"/> writes to the button's top.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.Horizontal">
+            <summary>
+            How the popup aligns across the trigger. <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Center"/> is the
+            default and adds no alignment class; <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Left"/> adds <c>left</c>
+            and <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Right"/> adds <c>right</c> and <c>right-align</c>.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Menu.ChildContent">
             <summary>
             The trigger's content. Ignored when <see cref="P:BeerCss.Blazor.Components.Menu.Nested"/> is set, because a nested menu has
             no trigger.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Menu.MenuItems">
+            <summary>
+            The popup's items. A <see cref="T:BeerCss.Blazor.Common.LinkMenuItem"/> navigates to its href when chosen and an
+            <see cref="T:BeerCss.Blazor.Common.ActionMenuItem"/> invokes its delegate. Replaced by <see cref="P:BeerCss.Blazor.Components.Menu.MenuContent"/> when
+            that is set.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Menu.Style">
@@ -1299,6 +1881,23 @@
             The room, and the caller's own <c>style</c> beside it: the attribute below overrides the one
             the splatted attributes would have written, so the caller's declarations have to be merged in
             rather than dropped.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.NavBar">
+            <summary>
+            BeerCSS's two page navigations from one component: the rail the page grid sets beside
+            <c>main</c> (<c>nav.m.l.left</c>, with a header whose button expands and collapses it) and the
+            mobile bar below it (<c>nav.s.bottom</c>).
+            <para>
+            <see cref="P:BeerCss.Blazor.Components.NavBar.ChildContent"/> is the rail's items, and the mobile bar shows them too unless
+            <see cref="P:BeerCss.Blazor.Components.NavBar.BottomContent"/> gives it a list of its own — how beercss.com's home page has an
+            index of sections above and five destinations below. <see cref="P:BeerCss.Blazor.Components.NavBar.Expanded"/> starts the rail at
+            BeerCSS's <c>max</c>, the wide rail with its labels, instead of the <c>min</c> the header's
+            button expands it from, and <see cref="P:BeerCss.Blazor.Components.NavBar.Scroll"/> keeps an index taller than the viewport
+            inside it. Both are the rail's alone: the bar has one shape. Unmatched attributes land on the
+            rail, which is where a page's <c>id</c> belongs; the mobile bar takes its own id through
+            <see cref="P:BeerCss.Blazor.Components.NavBar.BarId"/>.
+            </para>
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.NavBar.ChildContent">
@@ -1345,11 +1944,25 @@
         <member name="P:BeerCss.Blazor.Components.NavBar.BarId">
             <summary>Optional id for the mobile bar.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.NavBar.AdditionalAttributes">
+            <summary>
+            Unmatched attributes land on the rail — which is where a page's <c>id</c> belongs. The
+            mobile bar has its own <see cref="P:BeerCss.Blazor.Components.NavBar.BarId"/>.
+            </summary>
+        </member>
         <member name="M:BeerCss.Blazor.Components.NavBar.Attributes">
             <summary>
             The caller's attributes without their <c>class</c>, which <see cref="P:BeerCss.Blazor.Components.NavBar.CssClass"/> has already
             merged. An attribute splat holding <c>class</c> beside the explicit one would otherwise leave
             only one of the two on the rail.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Navigation">
+            <summary>
+            A BeerCSS <c>nav</c>: links or buttons in any of BeerCSS's forms — grouped, tabbed, a toolbar,
+            a layout rail — chosen by its flag parameters, each adding the matching class. It also takes
+            the colour, rounding, size and spacing helpers; <see cref="P:BeerCss.Blazor.Components.Navigation.Vertical"/> stacks the items in a
+            column.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Navigation.Spacing">
@@ -1376,6 +1989,12 @@
             BeerCSS's size helper. <see cref="F:BeerCss.Blazor.Common.Size.Medium"/> adds no class, because it is the size the
             element already has.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Navigation.Align">
+            <summary>Aligns the items horizontally; unset adds no class.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Navigation.Wrap">
+            <summary>Adds BeerCSS's <c>wrap</c>, letting the items flow onto more lines. Off by default.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Navigation.Vertical">
             <summary>
@@ -1424,10 +2043,26 @@
         <member name="P:BeerCss.Blazor.Components.Navigation.Bottom">
             <summary>Places the nav in BeerCSS's <c>bottom</c> layout area. Off by default.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Navigation.ChildContent">
+            <summary>The nav's items, usually links or buttons.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Overlay">
+            <summary>
+            BeerCSS's overlay backdrop: a <c>div.overlay</c> that stays in the document but remains hidden
+            and never catches a click until <see cref="P:BeerCss.Blazor.Components.Overlay.Active"/> is set.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Overlay.Active">
             <summary>
             Shows the overlay. An inactive overlay is still in the document but has no opacity and no
             visibility, so it never catches a click.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Padding">
+            <summary>
+            A padded panel: a <c>div</c> carrying BeerCSS's <c>padding</c> — or <c>small-padding</c> /
+            <c>large-padding</c> — together with the colour, text-colour, rounding and palette helpers, so a
+            padded, coloured, rounded panel is one component instead of a hand-written <c>div</c>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Padding.TextColor">
@@ -1471,6 +2106,25 @@
             paints its blurred and shadowed panels. Off by default.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Page">
+            <summary>
+            BeerCSS's page panel: a <c>div.page</c>, active by default, that enters from
+            <see cref="P:BeerCss.Blazor.Components.Page.Direction"/>.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Page.Direction">
+            <summary>The side the page enters from; <see cref="F:BeerCss.Blazor.Common.Direction.Default"/> adds no class.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Page.IsActive">
+            <summary>Adds BeerCSS's <c>active</c> state class. On by default.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Position">
+            <summary>
+            A BeerCSS positioned box: absolutely positioned by default — or fixed — and placed with its
+            vertical and horizontal positions. It can add padding, lay its children out in a row, take
+            one of BeerCSS's gradient shadows and use the text-colour, colour and rounding helpers.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Position.TextColor">
             <summary>
             BeerCSS's text-colour helper. <see cref="F:BeerCss.Blazor.Common.TextColor.Default"/> leaves the text the colour it
@@ -1490,6 +2144,18 @@
             <see cref="F:BeerCss.Blazor.Common.Rounding.Default"/> adds no class.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Position.Fixed">
+            <summary>Fixes the box to the viewport instead of positioning it absolutely.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Position.Vertical">
+            <summary>The box's vertical position in its container.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Position.Horizontal">
+            <summary>The box's horizontal position in its container.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Position.Padding">
+            <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Position.Row">
             <summary>Adds BeerCSS's <c>row</c>, so the positioned box lays its children out in a row.</summary>
         </member>
@@ -1506,14 +2172,82 @@
             class.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Progress">
+            <summary>
+            A BeerCSS progress bar: a native <c>progress</c> element at a percentage, or an indeterminate bar
+            when nothing is set. The text-colour helper tints it, and <see cref="P:BeerCss.Blazor.Components.Progress.Circle"/>, <see cref="P:BeerCss.Blazor.Components.Progress.Wavy"/>,
+            <see cref="P:BeerCss.Blazor.Components.Progress.Size"/> and <see cref="P:BeerCss.Blazor.Components.Progress.Max"/> shape it.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Progress.TextColor">
             <summary>
             BeerCSS's text-colour helper. <see cref="F:BeerCss.Blazor.Common.TextColor.Default"/> leaves the text the colour it
             inherits, which is what an element without one of these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Progress.Circle">
+            <summary>Renders BeerCSS's <c>circle</c> progress instead of the bar.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Progress.Wavy">
+            <summary>Adds BeerCSS's <c>wavy</c> animation.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Progress.ProgressPercentage">
+            <summary>The progress from 0 to 100; leave it unset for an indeterminate bar.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Progress.Size">
+            <summary>Sizes the progress with the size helper; <c>Size.Medium</c> adds no class.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Progress.Max">
             <summary>Stretches the bar across its container, BeerCSS's <c>max</c>.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Row">
+            <summary>
+            A <c>div.row</c> flex row, with horizontal alignment from <see cref="P:BeerCss.Blazor.Components.Row.Align"/> and
+            <see cref="P:BeerCss.Blazor.Components.Row.Wrap"/> letting its children flow onto more lines.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Row.Align">
+            <summary>Aligns the row's children horizontally; unset adds no class.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Row.Wrap">
+            <summary>Adds BeerCSS's <c>wrap</c>, letting the children flow onto more lines.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Row.ChildContent">
+            <summary>The row's children.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Scroll">
+            <summary>
+            BeerCSS's scroll container: a <c>nav.scroll</c>, optionally laid out as a <c>row</c> with
+            <see cref="P:BeerCss.Blazor.Components.Scroll.Row"/>.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Shape">
+            <summary>
+            A BeerCSS shape. It adds its shape class and size by rewriting the one literal element put
+            inside it:
+            <c>&lt;Shape ShapeType="@ShapeTypes.Puffy" Size="Size.Medium"&gt;&lt;div&gt;&lt;/div&gt;&lt;/Shape&gt;</c>.
+            The class goes on the first top-level element, so keep exactly one element in there; when that
+            is not possible, put the class on the element yourself, such as
+            <c>&lt;div class="medium shape puffy"&gt;&lt;/div&gt;</c>.
+            <para>
+            The child has to arrive as markup, because there is nothing else to rewrite: a child component
+            is a frame with no markup of its own, and an element built with <c>OpenElement</c> is element
+            frames rather than markup. Both throw an <c>InvalidOperationException</c> naming the component
+            and the class it wanted, as does plain text; a fragment built with <c>AddMarkupContent</c>
+            works.
+            </para>
+            <para>
+            <see cref="P:BeerCss.Blazor.Components.Shape.Size"/> is nullable: unset adds no size class (the bare 3.5rem shape), while
+            <see cref="F:BeerCss.Blazor.Common.Size.Small"/>, <see cref="F:BeerCss.Blazor.Common.Size.Medium"/>, <see cref="F:BeerCss.Blazor.Common.Size.Large"/>
+            and <see cref="F:BeerCss.Blazor.Common.Size.Extra"/> add their matching classes, including <c>medium</c> for the
+            4.5rem shape. Shape is the only component that rewrites its child: <c>Wave</c> and <c>Ripple</c>
+            are parameters on <see cref="T:BeerCss.Blazor.Components.Buttons.Button"/> and <see cref="T:BeerCss.Blazor.Components.Chip"/>, and a class on anything
+            else.
+            </para>
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Shape.ShapeType">
+            <summary>The shape class, one of the <see cref="T:BeerCss.Blazor.Components.ShapeTypes"/> values, such as <see cref="F:BeerCss.Blazor.Components.ShapeTypes.Puffy"/>.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Shape.Size">
             <summary>
@@ -1559,15 +2293,38 @@
             selector; only this constant's name is spelled correctly.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.SideContent">
+            <summary>
+            BeerCSS's side content: an <c>aside</c> beside the main content, with optional padding, a
+            direction, a <c>small-width</c> size and the height helper.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.SideContent.Height">
             <summary>
             BeerCSS's height helper: <c>small-height</c> is 12rem, <c>medium-height</c> 24rem and
             <c>large-height</c> 36rem. <see cref="F:BeerCss.Blazor.Common.HeightSize.Default"/> leaves the height alone.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.SideContent.Padding">
+            <summary>Adds BeerCSS's <c>padding</c>. Off by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.SideContent.Direction">
+            <summary>Places the aside on a side of the content. <see cref="F:BeerCss.Blazor.Common.Direction.Default"/> adds no class.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.SideContent.SmallWidth">
             <summary>
             Adds BeerCSS's <c>small-width</c>, the 12rem inline size. Off by default.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.SideContent.ChildContent">
+            <summary>The side content's content.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Snackbar">
+            <summary>
+            A snackbar mounted by its <see cref="T:BeerCss.Blazor.Components.SnackbarProvider"/>: it shows when created, stays for
+            <see cref="P:BeerCss.Blazor.Components.Snackbar.Timeout"/>, and closes after the timeout, a click or a direct call to
+            <see cref="M:BeerCss.Blazor.Components.Snackbar.Close"/>. <see cref="P:BeerCss.Blazor.Components.Snackbar.OnClose"/> runs once after it finishes closing, so a caller can
+            mount a fresh snackbar the next time it is shown.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Snackbar.Color">
@@ -1584,16 +2341,32 @@
             these classes already has.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Snackbar.Timeout">
+            <summary>
+            How long the snackbar stays open before it closes. Ten seconds by default; a negative value
+            throws.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Snackbar.Top">
             <summary>
             Adds BeerCSS's <c>top</c> position, which places the snackbar at the top of the screen
             instead of the bottom. Off by default.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Snackbar.ChildContent">
+            <summary>The snackbar's message.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Snackbar.Actions">
+            <summary>
+            Optional actions shown beside the message. When set, the message is wrapped in a
+            <c>max</c> element and the actions follow it.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Snackbar.OnClose">
             <summary>
             Runs once after the snackbar finishes closing, whether the timeout, a click or a direct
-            <see cref="M:BeerCss.Blazor.Components.Snackbar.Close"/> call closed it.
+            <see cref="M:BeerCss.Blazor.Components.Snackbar.Close"/> call closed it. Use it to mount a fresh snackbar the next time one is
+            needed. Its default is unchanged.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Snackbar.CloseRequested">
@@ -1614,6 +2387,24 @@
             later call returns the same task instead of running it again.
             </summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.SnackbarProvider">
+            <summary>
+            Mounts and removes snackbars. Every <see cref="T:BeerCss.Blazor.Components.Snackbar"/> rendered inside it is shown at once,
+            closes after its timeout — or on a click or a direct <c>Close</c> call — and then raises its
+            <c>OnClose</c>. A snackbar needs a provider above it.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.SnackbarProvider.ChildContent">
+            <summary>The content the provider wraps; snackbars can be mounted anywhere inside it.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Spacer">
+            <summary>
+            A flexible spacer: a <c>div</c> taking BeerCSS's spacing helper as a block size, optionally
+            <see cref="P:BeerCss.Blazor.Components.Spacer.Max"/> to fill the free space of a flex row. Give it <see cref="P:BeerCss.Blazor.Components.Spacer.ChildContent"/> to
+            wrap content inside it; pass <c>Spacing="Space.Default"</c> with content to leave out the
+            spacer's default <c>no-space</c>.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Spacer.Spacing">
             <summary>
             The block size of the gap. <see cref="F:BeerCss.Blazor.Common.Space.None"/> draws no height, so a spacer with no
@@ -1629,9 +2420,37 @@
         <member name="P:BeerCss.Blazor.Components.Spacer.ChildContent">
             <summary>The optional content the spacer wraps. Leave it out for an empty flex spacer.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Stepper">
+            <summary>
+            A row of numbered step buttons joined by dividers, one per <see cref="T:BeerCss.Blazor.Components.Stepper.Step"/>, ordered by each
+            step's <c>Index</c>. <see cref="P:BeerCss.Blazor.Components.Stepper.Fill"/> passes BeerCSS's <c>fill</c> to every step button and
+            <see cref="P:BeerCss.Blazor.Components.Stepper.Orientation"/> places the titles beside or under the buttons.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Stepper.Color">
+            <summary>Paints the step buttons with the colour helper; <see cref="F:BeerCss.Blazor.Common.Color.Default"/> adds no class.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Stepper.Fill">
             <summary>
             Adds BeerCSS's <c>fill</c> to every step's button, for the filled button colour.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Stepper.Orientation">
+            <summary>
+            <see cref="F:BeerCss.Blazor.Common.Orientation.Horizontal"/> places a step's title beside its button and
+            <see cref="F:BeerCss.Blazor.Common.Orientation.Vertical"/> places it under the button.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Stepper.Steps">
+            <summary>The steps to show, in any order; each step's <c>Index</c> decides the order.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Stepper.OnStepSelected">
+            <summary>Raised when a step button is clicked.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.StepperButton">
+            <summary>
+            One circle button of a <see cref="T:BeerCss.Blazor.Components.Stepper"/>, showing its step's index or a <c>done</c> icon
+            when the step is complete. It takes the colour and palette helpers.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.StepperButton.Color">
@@ -1653,10 +2472,41 @@
             Adds BeerCSS's <c>fill</c> to the button, for the filled button colour.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.StepperButton.Step">
+            <summary>The step this button renders.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.StepperButton.OnStepSelect">
+            <summary>Raised when the button is clicked.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Tab">
+            <summary>
+            One page of <see cref="T:BeerCss.Blazor.Components.Tabs"/>: <see cref="P:BeerCss.Blazor.Components.Tab.Title"/> is the link in the strip and
+            <see cref="P:BeerCss.Blazor.Components.Tab.Content"/> is the page shown while that link is active. <see cref="P:BeerCss.Blazor.Components.Tab.Align"/> chooses
+            the side the page enters from.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tab.Title">
+            <summary>The link's label in the parent strip.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tab.Content">
+            <summary>The page's content, shown while this tab is active.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tab.Active">
+            <summary>Makes this the active tab when the tabs first render.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Tab.Align">
             <summary>
             The side the page enters from: <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Left"/> adds <c>left</c>,
             <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Right"/> adds <c>right</c>, and null — the default — adds nothing.
+            </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Table`1">
+            <summary>
+            A BeerCSS table bound to a list of rows: <see cref="P:BeerCss.Blazor.Components.Table`1.Rows"/> and <see cref="P:BeerCss.Blazor.Components.Table`1.ItemTemplate"/> render
+            the body, optional <see cref="P:BeerCss.Blazor.Components.Table`1.Header"/> and <see cref="P:BeerCss.Blazor.Components.Table`1.Footer"/> render the header and footer
+            rows, and <see cref="P:BeerCss.Blazor.Components.Table`1.Stripes"/>, <see cref="P:BeerCss.Blazor.Components.Table`1.Border"/>, <see cref="P:BeerCss.Blazor.Components.Table`1.Fixed"/>, <see cref="P:BeerCss.Blazor.Components.Table`1.Align"/>
+            and <see cref="P:BeerCss.Blazor.Components.Table`1.Scroll"/> shape it. Its spacing comes from the spacing helper and defaults to
+            <see cref="F:BeerCss.Blazor.Common.Space.Small"/>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Table`1.Spacing">
@@ -1667,11 +2517,32 @@
             adds no class and keeps the element's own gap or padding; <c>Navigation</c> defaults to it.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Rows">
+            <summary>The rows to show.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.ItemTemplate">
+            <summary>Renders the cells of each row.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Header">
+            <summary>Optional cells for the header row.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Footer">
+            <summary>Optional cells for the footer row.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Stripes">
+            <summary>Adds BeerCSS's <c>stripes</c>.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Border">
+            <summary>Adds BeerCSS's <c>border</c>.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Table`1.Fixed">
             <summary>
             Takes the column widths from the first row and keeps them, so a later row with longer cells
             does not move the columns.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.Scroll">
+            <summary>Wraps the table in a <c>div.scroll</c> and virtualizes its rows.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Table`1.Align">
             <summary>
@@ -1679,6 +2550,34 @@
             <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Right"/> adds <c>right-align</c> to the table.
             <see cref="F:BeerCss.Blazor.Common.HorizontalPosition.Left"/> adds nothing, which is the table's own alignment.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.ScrollCssClass">
+            <summary>Class hook for the <c>div.scroll</c> wrapper that <see cref="P:BeerCss.Blazor.Components.Table`1.Scroll"/> renders.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.VisibleItems">
+            <summary>The height of each virtualized row, in pixels; used only when <see cref="P:BeerCss.Blazor.Components.Table`1.Scroll"/> is set.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Table`1.KeyExpression">
+            <summary>Selects a key for each row so Blazor can match rows when the list changes.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Tabs">
+            <summary>
+            A BeerCSS tab strip and its pages. Each <see cref="T:BeerCss.Blazor.Components.Tab"/> child adds a link to the strip and a
+            page below it, and clicking a link shows that page. <see cref="P:BeerCss.Blazor.Components.Tabs.Pills"/> renders the strip as a
+            <c>nav.tabbed</c> pill navigation instead of a plain <c>div.tabs</c> strip.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tabs.ChildContent">
+            <summary>The tab strip's <see cref="T:BeerCss.Blazor.Components.Tab"/> children.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tabs.OnTabChanged">
+            <summary>Raised when the active tab changes, with the tab that became active.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tabs.Pills">
+            <summary>Renders the strip as a <c>nav.tabbed</c> pill navigation instead of a <c>div.tabs</c> strip.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tabs.Size">
+            <summary>Sizes the strip with the size helper; null adds no class.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Tabs.Direction">
             <summary>
@@ -1705,6 +2604,14 @@
         <member name="P:BeerCss.Blazor.Components.Tabs.Max">
             <summary>Stretches the strip across its container.</summary>
         </member>
+        <member name="T:BeerCss.Blazor.Components.Toolbar">
+            <summary>
+            BeerCSS's toolbar: a <c>nav.toolbar</c> holding the toolbar's controls, optionally filled,
+            shrunk to its content with <c>Min</c>, or stacked vertically. It takes the colour and elevation
+            helpers. <see cref="P:BeerCss.Blazor.Components.Toolbar.Floating"/> renders it in BeerCSS's floating bottom shell instead of in the
+            flow.
+            </summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Toolbar.Color">
             <summary>
             BeerCSS's colour helper. <see cref="F:BeerCss.Blazor.Common.Color.Default"/> leaves the element the colours it
@@ -1714,6 +2621,16 @@
         <member name="P:BeerCss.Blazor.Components.Toolbar.Elevation">
             <summary>
             BeerCSS's elevation helper. <see cref="F:BeerCss.Blazor.Common.Elevation.NoElevate"/> adds no class.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Toolbar.Docked">
+            <summary>Adds BeerCSS's <c>max</c> to the toolbar, its docked width.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Toolbar.Floating">
+            <summary>
+            Renders the toolbar floating at the bottom of the viewport inside a fixed
+            <see cref="T:BeerCss.Blazor.Components.Position"/> with BeerCSS's <c>tiny-space</c> wrapper, the site's floating toolbar
+            shell, instead of in the flow.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Toolbar.Fill">
@@ -1727,6 +2644,29 @@
             Stacks the bar's controls when <see cref="F:BeerCss.Blazor.Common.Orientation.Vertical"/>, which adds BeerCSS's
             <c>vertical</c> class to the bar. <see cref="F:BeerCss.Blazor.Common.Orientation.Horizontal"/> adds nothing.
             </summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Tooltip">
+            <summary>
+            A BeerCSS tooltip: a <c>chip</c> trigger with the tooltip text shown on hover or focus.
+            <see cref="P:BeerCss.Blazor.Components.Tooltip.Round"/> makes the trigger a <c>chip round</c> text chip instead of the default
+            <c>chip circle</c>, and <see cref="P:BeerCss.Blazor.Components.Tooltip.Wrapped"/> puts the trigger and tooltip side by side inside a
+            <c>div</c> for the wrapped and rich tooltips. Both default off.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tooltip.ChildContent">
+            <summary>The trigger's content, usually an icon.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tooltip.Text">
+            <summary>The tooltip's content: plain text, or markup such as a rich tooltip's title and paragraph.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tooltip.Space">
+            <summary>The spacing helper on the tooltip popup; <see cref="F:BeerCss.Blazor.Common.Space.Default"/> adds no class.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tooltip.Direction">
+            <summary>Which side of the trigger the tooltip appears on. <see cref="F:BeerCss.Blazor.Common.Direction.Top"/> by default.</summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Tooltip.Max">
+            <summary>Adds BeerCSS's <c>max</c>, for a wider, richer tooltip.</summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Tooltip.Round">
             <summary>
@@ -1841,6 +2781,13 @@
         </member>
         <member name="T:BeerCss.Blazor.Components.Typography.H6">
             <summary>The <c>h6</c> element, at the level 6 heading scale.</summary>
+        </member>
+        <member name="T:BeerCss.Blazor.Components.Typography.Paragraph">
+            <summary>
+            A <c>p</c> with BeerCSS's typography helpers: the formatting flags, a text size from
+            <see cref="T:BeerCss.Blazor.Common.TextSize"/> and a line height from <see cref="P:BeerCss.Blazor.Components.Typography.Paragraph.LineHeight"/>. Every default adds no
+            class.
+            </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Typography.Paragraph.Italic">
             <summary>

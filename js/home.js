@@ -48,8 +48,26 @@ function applyFrameTheme(isDark) {
     }
 }
 
+function readQueryDark() {
+    const value = new URLSearchParams(window.location.search).get("theme");
+    if (value === null) {
+        return null;
+    }
+
+    const mode = value.toLowerCase();
+    if (mode === "dark") {
+        return true;
+    }
+
+    if (mode === "light") {
+        return false;
+    }
+
+    return null;
+}
+
 function restoreFrameTheme() {
-    const dark = readDark();
+    const dark = readQueryDark() ?? readDark();
     if (dark !== null) {
         applyFrameTheme(dark);
     }
