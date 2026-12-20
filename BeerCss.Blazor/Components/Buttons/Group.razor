@@ -7,12 +7,17 @@
     [Parameter]
     public bool Connected { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>wrap</c>, letting the buttons flow onto more lines. Off by default.</summary>
+    [Parameter]
+    public bool Wrap { get; set; }
+
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object> AdditionalAttributes { get; set; } = new Dictionary<string, Object>();
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("group")
         .AddClass("connected", Connected)
+        .AddClass("wrap", Wrap)
         .AddClassFromAttributes(AdditionalAttributes);
 }
 

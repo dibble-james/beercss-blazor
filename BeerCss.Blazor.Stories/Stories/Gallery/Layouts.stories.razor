@@ -24,6 +24,13 @@
 <Stories TComponent="LayoutsGallery">
     <Story Name="Layouts">
         <Template>
+            <style>
+                @@media (max-width: 23rem) {
+                    #empty-state article > div,
+                    #empty-state .field { min-inline-size: 0; }
+                }
+            </style>
+
             <div>
                 <div id="layouts">
                 <Spacer Spacing="Space.Large" />

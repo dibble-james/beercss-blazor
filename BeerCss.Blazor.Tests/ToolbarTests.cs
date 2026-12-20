@@ -16,13 +16,15 @@ public sealed class ToolbarTests : BunitContext
         Color color = Color.Default,
         Elevation elevation = Elevation.NoElevate,
         Orientation direction = Orientation.Horizontal,
-        bool min = false) =>
+        bool min = false,
+        bool wrap = false) =>
         Render<Toolbar>(toolbar => toolbar
             .Add(p => p.Fill, fill)
             .Add(p => p.Color, color)
             .Add(p => p.Elevation, elevation)
             .Add(p => p.Direction, direction)
             .Add(p => p.Min, min)
+            .Add(p => p.Wrap, wrap)
             .AddChildContent("Toolbar"));
 
     [Fact]
@@ -71,6 +73,14 @@ public sealed class ToolbarTests : BunitContext
         var bar = RenderToolbar(direction: Orientation.Horizontal).Find("nav.toolbar");
 
         Assert.DoesNotContain("vertical", bar.ClassList);
+    }
+
+    [Fact]
+    public void AWrappedToolbarLetsItsControlsFlow()
+    {
+        var bar = RenderToolbar(wrap: true).Find("nav.toolbar");
+
+        Assert.Contains("wrap", bar.ClassList);
     }
 
     [Fact]

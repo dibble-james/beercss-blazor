@@ -10,7 +10,7 @@
     fieldset with an input, a select and a textarea, and a fieldset with an input and a select in a
     `row` of two `max` cells.
 
-    The columns are `Column` at `s12 m6 l6`; `Grid` takes `Spacing="Space.Default"` so it keeps
+    The columns are `Column` at `s12 m12 l6`; `Grid` takes `Spacing="Space.Default"` so it keeps
     the bare `grid` the site uses instead of adding its default `space`. The fieldsets are
     `Fieldset` with their `Legend`, the checkbox rows are `Navigation`, and the stacked rows are
     `Navigation` with `Vertical`. The radios are `InputRadioGroup` and `Radio`. The fields are
@@ -38,9 +38,9 @@
 
                 <EditForm Context="form" EditContext="_editContext">
                     <Grid Spacing="Space.Default">
-                        <Column Small="12" Medium="6" Large="6">
+                        <Column Small="12" Medium="12" Large="6">
                             <Fieldset Legend="Select one or more">
-                                <Navigation>
+                                <Navigation Wrap>
                                     <Checkbox @bind-Value="_check1"><Label>Item 1</Label></Checkbox>
                                     <Checkbox @bind-Value="_check2"><Label>Item 2</Label></Checkbox>
                                     <Checkbox @bind-Value="_check3"><Label>Item 3</Label></Checkbox>
@@ -56,10 +56,10 @@
                             </Fieldset>
                         </Column>
 
-                        <Column Small="12" Medium="6" Large="6">
+                        <Column Small="12" Medium="12" Large="6">
                             <Fieldset Legend="Select one or more">
                                 <InputRadioGroup TValue="string" @bind-Value="_radio">
-                                    <Navigation>
+                                    <Navigation Wrap>
                                         <Radio TValue="string" Value="@("Item 1")"><Label>Item 1</Label></Radio>
                                         <Radio TValue="string" Value="@("Item 2")"><Label>Item 2</Label></Radio>
                                         <Radio TValue="string" Value="@("Item 3")"><Label>Item 3</Label></Radio>
@@ -78,7 +78,7 @@
                             </Fieldset>
                         </Column>
 
-                        <Column Small="12" Medium="6" Large="6">
+                        <Column Small="12" Medium="12" Large="6">
                             <Fieldset Legend="Fill all fields">
                                 <TextField Border Label="Input" aria-hidden="true" @bind-Value="_input" />
                                 <SelectField TValue="string" Border Label="Select" aria-hidden="true" NoArrow @bind-Value="_select">
@@ -90,9 +90,9 @@
                             </Fieldset>
                         </Column>
 
-                        <Column Small="12" Medium="6" Large="6">
+                        <Column Small="12" Medium="12" Large="6">
                             <Fieldset Legend="Fill all fields">
-                                <Row>
+                                <Row Wrap>
                                     <Spacer Max Spacing="Space.Default">
                                         <TextField Border Label="Input" aria-hidden="true" @bind-Value="_rowInput" />
                                     </Spacer>

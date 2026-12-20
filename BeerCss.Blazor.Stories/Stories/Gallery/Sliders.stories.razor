@@ -21,6 +21,12 @@
 <Stories TComponent="SlidersGallery">
     <Story Name="Sliders">
         <Template>
+            <style>
+                @@media (max-width: 23rem), (min-width: 601px) and (max-width: 38rem) {
+                    #sliders .grid.large-space { --_gap: 1rem; }
+                }
+            </style>
+
             <div id="sliders">
                 <Spacer Spacing="Space.Large" />
 

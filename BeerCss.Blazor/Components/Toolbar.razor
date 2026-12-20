@@ -26,6 +26,10 @@
   [Parameter]
   public Orientation Direction { get; set; }
 
+  /// <summary>Adds BeerCSS's <c>wrap</c>, letting the controls flow onto more lines. Off by default.</summary>
+  [Parameter]
+  public bool Wrap { get; set; }
+
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
 
@@ -38,6 +42,7 @@
   .AddClass("fill", Fill)
   .AddClass("min", Min)
   .AddClass("vertical", Direction == Orientation.Vertical)
+  .AddClass("wrap", Wrap)
   .AddClassFromAttributes(AdditionalAttributes);
 }
 

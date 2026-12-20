@@ -14,6 +14,8 @@
 
     The site's theme controls are drawn as the site draws them; the storybook takes its mode from
     the canvas URL, so clicking a swatch or the mode chip does not change the theme here. The
+    theme columns stay one column through the medium breakpoint, so they stay on one column while
+    the page rail narrows the content. The
     site's colors dialog, which holds the code sample and the full palette, is its sample dialog
     and is left out, as in the other galleries.
 *@
@@ -62,7 +64,7 @@
                 <Spacer Spacing="Space.Large" />
 
                 <Grid Spacing="Space.Default">
-                    <Column Small="12" Medium="6" Large="3">
+                    <Column Small="12" Medium="12" Large="3">
                         <H5 Scale="6">Primary</H5>
                         <Spacer Spacing="Space.Small" />
                         <Padding Color="Color.Primary">
@@ -72,7 +74,7 @@
                         </Padding>
                         <Padding Color="Color.PrimaryContainer">primary-container</Padding>
                     </Column>
-                    <Column Small="12" Medium="6" Large="3">
+                    <Column Small="12" Medium="12" Large="3">
                         <H5 Scale="6">Secondary</H5>
                         <Spacer Spacing="Space.Small" />
                         <Padding Color="Color.Secondary">
@@ -82,7 +84,7 @@
                         </Padding>
                         <Padding Color="Color.SecondaryContainer">secondary-container</Padding>
                     </Column>
-                    <Column Small="12" Medium="6" Large="3">
+                    <Column Small="12" Medium="12" Large="3">
                         <H5 Scale="6">Tertiary</H5>
                         <Spacer Spacing="Space.Small" />
                         <Padding Color="Color.Tertiary">
@@ -92,7 +94,7 @@
                         </Padding>
                         <Padding Color="Color.TertiaryContainer">tertiary-container</Padding>
                     </Column>
-                    <Column Small="12" Medium="6" Large="3">
+                    <Column Small="12" Medium="12" Large="3">
                         <H5 Scale="6">Error</H5>
                         <Spacer Spacing="Space.Small" />
                         <Padding Color="Color.Error">
@@ -107,7 +109,7 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <Grid Spacing="Space.Default">
-                    <Column Small="12" Medium="6">
+                    <Column Small="12" Medium="12" Large="6">
                         <H5 Scale="6">Neutral</H5>
                         <Grid Spacing="Space.Default">
                             <Column Small="12" Large="6">
@@ -127,7 +129,7 @@
                             </Column>
                         </Grid>
                     </Column>
-                    <Column Small="12" Medium="6" Large="3">
+                    <Column Small="12" Medium="12" Large="3">
                         <H5 Scale="6">Other</H5>
                         <Grid Spacing="Space.Default">
                             <Column Small="12">

@@ -19,6 +19,12 @@
 <Stories TComponent="ShapesGallery">
     <Story Name="Shapes">
         <Template>
+            <style>
+                @@media (max-width: 64rem) {
+                    #shapes #default-shapes nav > *:last-child { margin-inline: 2.5rem !important; }
+                }
+            </style>
+
             <div id="shapes">
                 <Spacer Spacing="Space.Large" />
 
