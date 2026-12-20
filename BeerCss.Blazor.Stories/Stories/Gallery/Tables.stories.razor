@@ -22,6 +22,12 @@
 <Stories TComponent="TablesGallery">
     <Story Name="Tables">
         <Template>
+            <style>
+                @@media (max-width: 23rem), (min-width: 601px) and (max-width: 38rem) {
+                    #tables .grid.large-space { --_gap: 1rem; }
+                }
+            </style>
+
             <div id="tables">
                 <Spacer Spacing="Space.Large" />
 

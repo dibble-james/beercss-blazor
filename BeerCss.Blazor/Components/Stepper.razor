@@ -16,6 +16,10 @@
     [Parameter]
     public Orientation Orientation { get; set; }
 
+    /// <summary>Adds BeerCSS's <c>wrap</c>, letting the steps flow onto more lines. Off by default.</summary>
+    [Parameter]
+    public bool Wrap { get; set; }
+
     /// <summary>The steps to show, in any order; each step's <c>Index</c> decides the order.</summary>
     [Parameter, EditorRequired]
     public required Step[] Steps { get; set; }
@@ -27,7 +31,7 @@
     public record Step(int Index, string? Title, bool Disabled, bool Complete);
 }
 
-<nav>
+<nav class="@(Wrap ? "wrap" : null)">
     @{
         // Callers may hand the steps over in any order, so both the order and the divider placement
         // come from this sequence rather than from the array the steps arrived in.

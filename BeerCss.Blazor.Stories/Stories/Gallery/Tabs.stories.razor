@@ -15,6 +15,12 @@
 <Stories TComponent="TabsGallery">
     <Story Name="Tabs">
         <Template>
+            <style>
+                @@media (max-width: 23rem) {
+                    #tabs .tabs > a { padding-inline: .5rem; }
+                }
+            </style>
+
             <div id="tabs">
                 <Spacer Spacing="Space.Large" />
 

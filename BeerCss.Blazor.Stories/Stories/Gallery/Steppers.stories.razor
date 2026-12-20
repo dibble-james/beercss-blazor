@@ -15,7 +15,8 @@
 
     Each arrangement is one `Stepper` over the same three steps: titles left out for the bare
     circles, titles set for the horizontal layout, and `Orientation.Vertical` for the centered
-    blocks. The first step is complete, the second is current and the third is disabled.
+    blocks. The steppers take `Wrap` so their steps flow onto another line on a narrow page. The
+    first step is complete, the second is current and the third is disabled.
 *@
 
 <Stories TComponent="SteppersGallery">
@@ -43,15 +44,15 @@
 
                 <Spacer Spacing="Space.Medium" />
 
-                <Stepper Steps="_plainSteps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+                <Stepper Wrap Steps="_plainSteps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
 
                 <Spacer Spacing="Space.Medium" />
 
-                <Stepper Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+                <Stepper Wrap Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
 
                 <Spacer Spacing="Space.Medium" />
 
-                <Stepper Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
+                <Stepper Wrap Orientation="Orientation.Vertical" Steps="_steps" OnStepSelected="StepSelected" Fill="@Fill" Color="@StepColor" />
             </div>
         </Template>
     </Story>

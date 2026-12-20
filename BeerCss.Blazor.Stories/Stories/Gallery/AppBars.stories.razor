@@ -15,7 +15,8 @@
     add button with the theme colour itself, so that button takes `Button.Color`.
 
     The site's flex spacers are `Spacer` with `Max` and `Spacing="Space.Default"`, which renders the
-    bare `div.max` without the spacer's default `no-space`. The small area under the last two headers
+    bare `div.max` without the spacer's default `no-space`. The bars' rows take `Wrap`, so their
+    controls flow onto more lines on a narrow page instead of clipping. The small area under the last two headers
     is a `Padding` with `Small`, the site's `small-padding`.
 *@
 
@@ -48,7 +49,7 @@
                     <Spacer Spacing="Space.Small" />
 
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
-                        <Navigation>
+                        <Navigation Wrap>
                             <Button Circle Transparent><Icon>menu</Icon></Button>
                             <H6 Max Alignment="HeadingAlignment.Center" aria-hidden="true">Headline</H6>
                             <Button Circle Transparent aria-hidden="true"><Image Src="favicon.png" Alt="" Responsive /></Button>
@@ -58,7 +59,7 @@
                     <Spacer Spacing="Space.Small" />
 
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
-                        <Navigation>
+                        <Navigation Wrap>
                             <Button Circle Transparent><Icon>arrow_back</Icon></Button>
                             <H6 Max aria-hidden="true">Headline</H6>
                             <Button Circle Transparent><Icon>attach_file</Icon></Button>
@@ -70,7 +71,7 @@
                     <Spacer Spacing="Space.Small" />
 
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
-                        <Navigation>
+                        <Navigation Wrap>
                             <Button Circle Transparent><Icon>arrow_back</Icon></Button>
                             <Spacer Max Spacing="Space.Default" />
                             <Button Circle Transparent><Icon>attach_file</Icon></Button>
@@ -85,7 +86,7 @@
                     <Spacer Spacing="Space.Small" />
 
                     <AppBar Fill="@TopBarFill" Color="@TopBarColor">
-                        <Navigation>
+                        <Navigation Wrap>
                             <Button Circle Transparent><Icon>arrow_back</Icon></Button>
                             <Spacer Max Spacing="Space.Default" />
                             <Button Circle Transparent><Icon>attach_file</Icon></Button>
@@ -121,7 +122,7 @@
                     <Spacer Spacing="Space.Small" />
 
                     <AppBar Position="AppBarPosition.Bottom" Fill="@BottomBarFill" Color="@BottomBarColor">
-                        <Navigation>
+                        <Navigation Wrap>
                             <Button Circle Transparent><Icon>check_box</Icon></Button>
                             <Button Circle Transparent><Icon>brush</Icon></Button>
                             <Button Circle Transparent><Icon>mic</Icon></Button>

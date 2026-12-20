@@ -20,7 +20,8 @@
     beside their label; `MenuItem` names the label only, so these items are labels alone.
 
     The group buttons are bare `button` elements, which is `Button Unstyled`, and the picked one
-    takes `Active`.     The split buttons are a `Split` whose second half is a plain button, which is
+    takes `Active`. The groups take `Wrap`, so the buttons flow onto more lines on a narrow page
+    instead of clipping. The split buttons are a `Split` whose second half is a plain button, which is
     what the site draws there; the row draws the default, secondary and tertiary groups through
     `Split.Color`.
 *@
@@ -470,21 +471,21 @@
 
                     <H3 Scale="6">Standard</H3>
 
-                    <Group>
+                    <Group Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                     </Group>
 
-                    <Group>
+                    <Group Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon></Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon></Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon></Button>
                         <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon></Button>
                     </Group>
 
-                    <Group>
+                    <Group Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon><span>Button</span></Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon><span>Button</span></Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon><span>Button</span></Button>
@@ -495,21 +496,21 @@
 
                     <H3 Scale="6">Connected</H3>
 
-                    <Group Connected>
+                    <Group Connected Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                         <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)">Button</Button>
                     </Group>
 
-                    <Group Connected>
+                    <Group Connected Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon></Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon></Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon></Button>
                         <Button Unstyled Rounding="Rounding.RightRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>front_hand</Icon></Button>
                     </Group>
 
-                    <Group Connected>
+                    <Group Connected Wrap>
                         <Button Unstyled Rounding="Rounding.LeftRound" Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mic</Icon><span>Button</span></Button>
                         <Button Unstyled Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>videocam</Icon><span>Button</span></Button>
                         <Button Unstyled Active Color="@ToColor(_groupColor)" Size="@ToSize(_groupSize)"><Icon>mood</Icon><span>Button</span></Button>

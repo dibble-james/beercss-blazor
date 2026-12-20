@@ -20,9 +20,16 @@
     puts them; the storybook layout already supplies a <Beer> around the canvas, hence the inset.
     Mode comes from the shared StoryThemeState, which starts from the canvas URL or the saved browser
     choice, so the dark capture still renders a dark page and the header button can switch it live.
+    On phone widths a scoped style drops the mobile bar's gap, so its five links stay inside the
+    page instead of being clipped by the page's overflow clip.
 *@
 
 <Beer Mode="@StoryTheme.Mode" Theme="_lightTheme" DarkTheme="_darkTheme" NavBar="_drawer" AppBar="_pill">
+    <style>
+        @@media (max-width: 23rem) {
+            #navigation-bar1 { gap: 0; }
+        }
+    </style>
     <CascadingValue Value="_navState">
         <DialogProvider>
             <SnackbarProvider>

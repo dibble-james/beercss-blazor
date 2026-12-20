@@ -22,7 +22,10 @@
 <Stories TComponent="GridsGallery">
     <Story Name="Grids">
         <Template>
-            <style>#grids .grid>*{border:.0625rem solid var(--outline)}</style>
+            <style>
+                #grids .grid>*{border:.0625rem solid var(--outline)}
+                @@media (max-width: 23rem) { #grids .grid:not(.no-space) { --_gap: .5rem; } }
+            </style>
 
             <div id="grids">
                 <Spacer Spacing="Space.Large" />

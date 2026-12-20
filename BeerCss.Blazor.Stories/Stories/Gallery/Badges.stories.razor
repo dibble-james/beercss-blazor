@@ -19,7 +19,8 @@
     The position radios are `Badge.Position` with a `BadgePosition`: `Default` adds no class, and a
     corner value writes both side classes, such as `bottom left`. The two no-round badges are
     `Badge.Rounding` at `Rounding.NoRound`. The common badges row is a `Navigation` with
-    `Spacing="Space.Large"`, the site's `wrap large-space` gap. `Button Unstyled` keeps the bare
+    `Spacing="Space.Large"`, the site's `wrap large-space` gap. Its trailing inline-end padding
+    keeps a badge on the row's last item inside the page; the inline badge row also wraps. `Button Unstyled` keeps the bare
     `circle` and chip-less button shapes, and `Chip` keeps the chip shapes.
 *@
 
@@ -56,7 +57,7 @@
                     </Navigation>
                 </EditForm>
 
-                <Navigation Wrap Spacing="Space.Large" id="default-badges">
+                <Navigation Wrap Spacing="Space.Large" id="default-badges" style="padding-inline-end: 2rem">
                     <a href="@BeginHref"><Icon>home</Icon><Badge Min Position="@BadgeCorner" Color="@BadgeColours.Fill" /></a>
                     <a href="@BeginHref"><Icon>home</Icon><Badge Position="@BadgeCorner" Color="@BadgeColours.Fill">1</Badge></a>
                     <a href="@BeginHref"><Icon>home</Icon><Badge Position="@BadgeCorner" Color="@BadgeColours.Fill">10</Badge></a>
@@ -79,7 +80,7 @@
                     <Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                 </H3>
 
-                <Navigation id="inline-badges">
+                <Navigation Wrap id="inline-badges">
                     <Button Unstyled><Icon>home</Icon><Badge None Position="BadgePosition.Default">1</Badge></Button>
                     <Button Unstyled><span>Button</span><Badge None Position="BadgePosition.Default">1</Badge></Button>
                     <Chip><Icon>home</Icon><Badge None Position="BadgePosition.Default">1</Badge></Chip>

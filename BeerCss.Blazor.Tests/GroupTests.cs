@@ -27,6 +27,17 @@ public sealed class GroupTests : BunitContext
     }
 
     [Fact]
+    public void WrapAddsTheClassToTheGroup()
+    {
+        var nav = Render<Group>(group => group
+                .Add(x => x.ChildContent, Child)
+                .Add(x => x.Wrap, true))
+            .Find("nav");
+
+        Assert.Contains("wrap", nav.ClassList);
+    }
+
+    [Fact]
     public void ConnectedStaysBesideTheCallersClass()
     {
         var nav = Render<Group>(group => group

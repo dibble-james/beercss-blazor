@@ -14,7 +14,8 @@
     pages are `Page` wrappers so the page-position radios drive `Page.Direction`; the live page's
     `padding` sits inside each page as a `Padding`, since `Page` has no padding parameter. The
     rail/bar radios move the home page's rail or bar through the shared HomeNavigationState. On
-    narrow layouts the top and bottom radios replace left and right and move the bottom bar.
+    narrow layouts the top and bottom radios replace left and right and move the bottom bar. The
+    default navigations take `Wrap` so their items flow onto another line on a narrow page.
 *@
 
 <Stories TComponent="NavigationsGallery">
@@ -90,14 +91,14 @@
                 <Spacer Spacing="Space.Medium" />
 
                 <div id="navigation-default">
-                    <Navigation Align="@NavAlign">
+                    <Navigation Wrap Align="@NavAlign">
                         <Button>Button</Button>
                         <Chip>Chip</Chip>
                         <Icon>home</Icon>
                         <Image Src="beer-and-woman.svg" Alt="" Circle />
                     </Navigation>
                     <Divider Spacing="Space.Small" />
-                    <Navigation Align="@NavAlign">
+                    <Navigation Wrap Align="@NavAlign">
                         <Button>Button</Button>
                         <Chip>Chip</Chip>
                         <Icon>home</Icon>
@@ -105,7 +106,7 @@
                         <Image Src="beer-and-woman.svg" Alt="" Circle />
                     </Navigation>
                     <Divider Spacing="Space.Small" />
-                    <Navigation Align="@NavAlign">
+                    <Navigation Wrap Align="@NavAlign">
                         <Button>Button</Button>
                         <Chip>Chip</Chip>
                         <Spacer Max Spacing="Space.Default">max</Spacer>
@@ -113,7 +114,7 @@
                         <Image Src="beer-and-woman.svg" Alt="" Circle />
                     </Navigation>
                     <Divider Spacing="Space.Small" />
-                    <Navigation Align="@NavAlign">
+                    <Navigation Wrap Align="@NavAlign">
                         <Button>Button</Button>
                         <Spacer Max Spacing="Space.Default">max</Spacer>
                         <Chip>Chip</Chip>
@@ -121,7 +122,7 @@
                         <Image Src="beer-and-woman.svg" Alt="" Circle />
                     </Navigation>
                     <Divider Spacing="Space.Small" />
-                    <Navigation Align="@NavAlign">
+                    <Navigation Wrap Align="@NavAlign">
                         <Spacer Max Spacing="Space.Default">max</Spacer>
                         <Button>Button</Button>
                         <Chip>Chip</Chip>
@@ -187,7 +188,7 @@
                     <Spacer Spacing="Space.Medium" />
 
                     <div id="navigation-tabbed-example">
-                        <Navigation Tabbed Size="@TabbedSize">
+                        <Navigation Tabbed Wrap Size="@TabbedSize">
                             <Button Unstyled Href="javascript:;" Active="@(_tabbedTab == "overview")" data-ui="#page-overview" tabindex="0" @onclick='() => SelectTab("overview")'>
                                 <Icon>info</Icon>
                                 <span>Overview</span>

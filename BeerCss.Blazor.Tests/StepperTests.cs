@@ -33,12 +33,14 @@ public sealed class StepperTests : BunitContext
         Orientation orientation = Orientation.Horizontal,
         Color color = Color.Default,
         bool fill = false,
+        bool wrap = false,
         EventCallback<Stepper.Step> onStepSelected = default) =>
         Render<Stepper>(stepper => stepper
             .Add(p => p.Steps, steps)
             .Add(p => p.Orientation, orientation)
             .Add(p => p.Color, color)
             .Add(p => p.Fill, fill)
+            .Add(p => p.Wrap, wrap)
             .Add(p => p.OnStepSelected, onStepSelected));
 
     [Fact]
@@ -120,6 +122,22 @@ public sealed class StepperTests : BunitContext
 
         // The step itself travels, not a copy: the caller matches it against its own array.
         Assert.Same(steps[1], selected);
+    }
+
+    [Fact]
+    public void WrapAddsTheClassToTheNav()
+    {
+        var cut = RenderStepper(ThreeSteps(), wrap: true);
+
+        Assert.Contains("wrap", cut.Find("nav").ClassList);
+    }
+
+    [Fact]
+    public void NoWrapLeavesTheNavClassEmpty()
+    {
+        var cut = RenderStepper(ThreeSteps());
+
+        Assert.Null(cut.Find("nav").GetAttribute("class"));
     }
 
     [Fact]

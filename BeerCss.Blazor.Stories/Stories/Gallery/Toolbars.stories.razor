@@ -13,7 +13,9 @@
 
     The site draws two bars per demo — an icon-only one for narrow screens and a labelled one for
     `m l` — and those breakpoint classes have no wrapper, so they are a class hook on `Navigation`
-    or `Toolbar`, listed with the other exceptions in the gallery README. The floating demo's
+    or `Toolbar`, listed with the other exceptions in the gallery README. The bars' rows and
+    toolbars take `Wrap`, and each toolbar also carries the `auto-width` class hook, so a toolbar
+    shrinks inside its flex row and wraps its controls instead of clipping at medium widths. The floating demo's
     outer `Navigation` also carries the site's `tiny-space` helper as a class hook, the docked demo
     keeps the site's two empty `div` siblings, and the default labelled bar's first label is a
     `div` rather than a `span`.
@@ -62,8 +64,8 @@
                         </Navigation>
                     </EditForm>
 
-                    <Navigation Align="HorizontalPosition.Center">
-                        <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
+                    <Navigation Wrap Align="HorizontalPosition.Center">
+                        <Toolbar Wrap class="auto-width" Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
                             <a href="@BeginHref"><Icon>videocam_off</Icon></a>
                             <a href="@BeginHref"><Icon>mic</Icon></a>
                             <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
@@ -71,8 +73,8 @@
                         </Toolbar>
                     </Navigation>
 
-                    <Navigation Align="HorizontalPosition.Center" class="m l">
-                        <Toolbar Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
+                    <Navigation Wrap Align="HorizontalPosition.Center" class="m l">
+                        <Toolbar Wrap class="auto-width" Fill="@(_color == "fill")" Color="@BarColor" Direction="@BarDirection" Elevation="@BarElevation">
                             <a href="@BeginHref"><Icon>videocam_off</Icon><div>Video</div></a>
                             <a href="@BeginHref"><Icon>mic</Icon><span>Speech</span></a>
                             <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
@@ -88,8 +90,8 @@
                         <span>Floating</span><Chip Circle Prefix="code" Href="@DocsHref" target="_top" />
                     </H5>
 
-                    <Navigation Align="HorizontalPosition.Center" class="tiny-space">
-                        <Toolbar>
+                    <Navigation Wrap Align="HorizontalPosition.Center" class="tiny-space">
+                        <Toolbar Wrap class="auto-width">
                             <a href="@BeginHref"><Icon>videocam_off</Icon></a>
                             <a href="@BeginHref"><Icon>mic</Icon></a>
                             <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
@@ -101,8 +103,8 @@
                         </Button>
                     </Navigation>
 
-                    <Navigation Align="HorizontalPosition.Center" class="tiny-space m l">
-                        <Toolbar>
+                    <Navigation Wrap Align="HorizontalPosition.Center" class="tiny-space m l">
+                        <Toolbar Wrap class="auto-width">
                             <a href="@BeginHref"><Icon>videocam_off</Icon><div>Video</div></a>
                             <a href="@BeginHref"><Icon>mic</Icon><span>Mic</span></a>
                             <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>
@@ -124,7 +126,7 @@
 
                     <div></div>
 
-                    <Toolbar Docked>
+                    <Toolbar Docked Wrap class="auto-width">
                         <a href="@BeginHref"><Icon>videocam_off</Icon></a>
                         <a href="@BeginHref"><Icon>mic</Icon></a>
                         <a href="@BeginHref" class="active"><Icon>front_hand</Icon></a>
@@ -133,7 +135,7 @@
 
                     <div></div>
 
-                    <Toolbar Docked class="m l">
+                    <Toolbar Docked Wrap class="m l auto-width">
                         <a href="@BeginHref"><Icon>videocam_off</Icon><span>Video</span></a>
                         <a href="@BeginHref"><Icon>mic</Icon><span>Mic</span></a>
                         <a href="@BeginHref" class="active"><Icon>front_hand</Icon><span>Attention</span></a>

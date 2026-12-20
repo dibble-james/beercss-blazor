@@ -10,13 +10,21 @@
     three border buttons and a strip of three tab links.
 
     `Button.Direction` and `Chip.Direction` take the picked orientation; horizontal adds nothing and
-    vertical adds BeerCSS's `vertical`. The tab links have no bare row wrapper, so they stay a
+    vertical adds BeerCSS's `vertical`. The connected group also takes `Wrap` and the `auto-width`
+    class hook, so it shrinks inside the wrapping row and wraps its own buttons instead of clipping.
+    The tab links have no bare row wrapper, so they stay a
     `div.tabs` with the same `active`/`vertical` state classes, listed in the gallery README.
 *@
 
 <Stories TComponent="DirectionsGallery">
     <Story Name="Directions">
         <Template>
+            <style>
+                @@media (max-width: 23rem) {
+                    #direction .tabs > a { padding-inline: .5rem; }
+                }
+            </style>
+
             <div id="directions">
                 <Spacer Spacing="Space.Large" />
 
@@ -40,7 +48,7 @@
                     <Button Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
                     <Chip Direction="@ButtonDirection"><Icon>home</Icon><span>Chip</span></Chip>
 
-                    <Navigation Group Connected>
+                    <Navigation Group Connected Wrap class="auto-width">
                         <Button Border Rounding="Rounding.LeftRound" Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
                         <Button Border Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
                         <Button Border Rounding="Rounding.RightRound" Direction="@ButtonDirection"><Icon>home</Icon><span>Button</span></Button>
