@@ -824,6 +824,9 @@
         <member name="P:BeerCss.Blazor.Components.Buttons.Group.Connected">
             <summary>Adds BeerCSS's <c>connected</c> form to the group.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Buttons.Group.Wrap">
+            <summary>Adds BeerCSS's <c>wrap</c>, letting the buttons flow onto more lines. Off by default.</summary>
+        </member>
         <member name="T:BeerCss.Blazor.Components.Buttons.Split">
             <summary>
             BeerCSS's split button: a <c>nav.group.split</c> holding the main <see cref="P:BeerCss.Blazor.Components.Buttons.Split.Button"/> and its
@@ -2441,6 +2444,9 @@
             <see cref="F:BeerCss.Blazor.Common.Orientation.Vertical"/> places it under the button.
             </summary>
         </member>
+        <member name="P:BeerCss.Blazor.Components.Stepper.Wrap">
+            <summary>Adds BeerCSS's <c>wrap</c>, letting the steps flow onto more lines. Off by default.</summary>
+        </member>
         <member name="P:BeerCss.Blazor.Components.Stepper.Steps">
             <summary>The steps to show, in any order; each step's <c>Index</c> decides the order.</summary>
         </member>
@@ -2644,6 +2650,9 @@
             Stacks the bar's controls when <see cref="F:BeerCss.Blazor.Common.Orientation.Vertical"/>, which adds BeerCSS's
             <c>vertical</c> class to the bar. <see cref="F:BeerCss.Blazor.Common.Orientation.Horizontal"/> adds nothing.
             </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Toolbar.Wrap">
+            <summary>Adds BeerCSS's <c>wrap</c>, letting the controls flow onto more lines. Off by default.</summary>
         </member>
         <member name="T:BeerCss.Blazor.Components.Tooltip">
             <summary>
