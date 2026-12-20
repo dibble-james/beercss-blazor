@@ -5,6 +5,9 @@ is the only copy of the section's markup. The build copies the markup into a com
 `GalleryDemo` renders, so the gallery on the page and the story in the storybook are the same markup,
 and the story's **Show code** prints it.
 
+`Stories/Home.stories.razor` is the `Gallery/Home` story: it renders `GalleryDemo`, the whole page that
+composes every section. It stays outside `Stories/Gallery/`, so the build does not copy its markup.
+
 ## The convention
 
 - One file per section: `Stories/Gallery/<Section>.stories.razor`, with kind

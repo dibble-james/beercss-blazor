@@ -1,5 +1,5 @@
 ---
-$attribute: CustomPage("Docs/Helper classes")
+$attribute: CustomPage("Helper classes")
 ---
 
 # Helper classes

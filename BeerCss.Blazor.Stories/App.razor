@@ -1,4 +1,7 @@
-﻿<BlazingStoryApp Assemblies="[typeof(App).Assembly]" DefaultLayout="typeof(DefaultLayout)" Title="BeerCss.Blazor">
+﻿@using static BlazingStory.Types.NavigationTreeOrderBuilder
+
+<BlazingStoryApp Assemblies="[typeof(App).Assembly]" DefaultLayout="typeof(DefaultLayout)" Title="BeerCss.Blazor"
+    NavigationTreeOrder="@N["Welcome", "Getting started", "Helper classes", "Theming guide", "Components", "Gallery", "Examples"]">
     <BrandLogoArea>
         <BrandLogo IconUrl="favicon.png" />
     </BrandLogoArea>

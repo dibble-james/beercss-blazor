@@ -1,5 +1,5 @@
 ---
-$attribute: CustomPage("Docs/Theming")
+$attribute: CustomPage("Theming guide")
 ---
 
 # Theming
