@@ -22,10 +22,11 @@ export interface Capture {
 export const defaultViewport = { width: 1280, height: 800 };
 
 /**
- * The kinds captured full-page as well as at the fold: Pages/Home and every Gallery section.
+ * The kinds captured full-page as well as at the fold: the Gallery home story and every Gallery
+ * section.
  */
 const fullPageKinds = new Set<string>([
-  'Pages/Home',
+  'Gallery/Home',
   'Gallery/App bars',
   'Gallery/Badges',
   'Gallery/Buttons',

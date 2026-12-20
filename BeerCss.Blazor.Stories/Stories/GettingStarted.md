@@ -1,5 +1,5 @@
 ---
-$attribute: CustomPage("Docs/Getting started")
+$attribute: CustomPage("Getting started")
 ---
 
 # Getting started
@@ -63,7 +63,7 @@ BeerCSS 5.0.3 can load only the modules a page uses. `beer.loader.js` fetches th
 <script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form"></script>
 ```
 
-The demo's `wwwroot/modules.html` is a form built that way, and the storybook shows it as the [Modules story](iframe.html?id=modules--loading&viewMode=story). It asks for three settings modules, the button, field, typography and media elements, and the form helper — which is where `round`, `circle`, `square` and `border` live — so:
+The demo's `wwwroot/modules.html` is a form built that way, and the storybook shows it as the [Modules story](iframe.html?id=examples-modules--loading&viewMode=story). It asks for three settings modules, the button, field, typography and media elements, and the form helper — which is where `round`, `circle`, `square` and `border` live — so:
 
 | What | Size |
 |---|---|
@@ -74,7 +74,7 @@ The demo's `wwwroot/modules.html` is a form built that way, and the storybook sh
 
 The last row is the caveat: loading everything is larger than the bundle, so modules only pay off for a page that needs a few elements. **The all-in-one bundle stays the default** — link `beer.scoped.min.css` and load `beer.min.js`, as the demo's `iframe.html` does. Reach for the loader when a page needs a small subset.
 
-`media.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The [Media story](iframe.html?id=media--elements&viewMode=story) renders those plain elements on their own canvas, so the visual suite covers them.
+`media.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The [Media story](iframe.html?id=examples-media--elements&viewMode=story) renders those plain elements on their own canvas, so the visual suite covers them.
 
 `libman.json` vendors those nine files plus `helpers/margin.min.css`, which `<Margin>` needs, so a module added to the query string needs its files added there too. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404.
 

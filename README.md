@@ -34,9 +34,9 @@ The wrapper targets **BeerCSS 5.0.3**. Use the 5.0.3 assets: the `Rounding` side
 
 The storybook is the documentation: <https://dibble-james.github.io/beercss-blazor/>.
 
-- [Getting started](https://dibble-james.github.io/beercss-blazor/?path=/custom/docs-getting-started): installation, BeerCSS version, modules, icons and images.
-- [Theming](https://dibble-james.github.io/beercss-blazor/?path=/custom/docs-theming): modes, palettes and `prefers-color-scheme`.
-- [Helper classes](https://dibble-james.github.io/beercss-blazor/?path=/custom/docs-helper-classes): the shared helper parameters and their rules.
+- [Getting started](https://dibble-james.github.io/beercss-blazor/?path=/custom/getting-started): installation, BeerCSS version, modules, icons and images.
+- [Theming guide](https://dibble-james.github.io/beercss-blazor/?path=/custom/theming-guide): modes, palettes and `prefers-color-scheme`.
+- [Helper classes](https://dibble-james.github.io/beercss-blazor/?path=/custom/helper-classes): the shared helper parameters and their rules.
 - [Component pages](https://dibble-james.github.io/beercss-blazor/): one playground story per component, with its parameters on the Docs tab.
 - [Gallery](https://dibble-james.github.io/beercss-blazor/?path=/story/gallery-app-bars--app-bars): beercss.com's showcase sections, built from the components.
 
