@@ -3,7 +3,9 @@
 Additive releases, apart from the removals listed under 0.4.0: nothing else is removed or renamed between
 minor versions, and existing shorthand parameters keep working.
 
-## 0.4.0 — unreleased
+## 0.4.0 — 2026-12-21
+
+The helper contract, dark mode, the home page rebuilt from components, and the documented removals.
 
 ### The helper contract
 
@@ -463,16 +465,16 @@ base rule that a `:not(.light,.dark)` rule cancels, so the page behind the compo
 the area around and below the content was the browser's canvas. It is now `--surface`, which for the
 built-in light palette is `#fdf8fd` rather than white.
 
-  No API changed. The shift is small enough to sit below the visual gate's per-pixel tolerance, so no
-  committed baseline moved: the comparison cannot demonstrate this one, and the change shows up on a
+  The shift is small enough to sit below the visual gate's per-pixel tolerance, so no committed
+  baseline moved: the comparison cannot demonstrate this one, and the change shows up on a
   page whose own background differs from the surface. `color-scheme` also brings the native pieces
   Blazor does not draw — the page scrollbar, the `Switch` checkbox, range inputs — into the light
   scheme explicitly instead of leaving it unset.
 
 - **`BeerTheme.GetTheme()`** writes its tokens twice, at `:root` and at `.beer.light`. BeerCSS defines
 the same token names at element scope, which outranks `:root`, so a consumer palette would otherwise be
-replaced by the built-in one for everything inside the component. The signature is unchanged and the
-output is a superset of what it wrote before.
+replaced by the built-in one for everything inside the component. The output is a superset of what it
+wrote before.
 
 - **`<Beer>` dark blur panels** — the scoped BeerCSS build nests its `.dark [class*=blur]` rule under
 `:is(.beer, beer-css)`, so the mode class on the root element did not count as an ancestor of a blurred
@@ -501,7 +503,8 @@ and writes the matching `color-scheme`, so the scrollbar and the native controls
 follow the mode. `DarkTheme` left out falls back to the built-in `BeerTheme.Dark`: `<Beer Mode="Dark">`
 works on its own, and a branded light palette never gets the dark class over light tokens.
 - **`BeerTheme.GetTheme()`** — takes an optional `BeerMode` so it writes `.beer.dark` and
-`color-scheme: dark` for a dark palette. Existing calls compile and render unchanged.
+`color-scheme: dark` for a dark palette. Existing source calls compile and render unchanged, but the
+method signature changed: a precompiled caller must be rebuilt against 0.4.0.
 
 A `BeerTheme` is one palette, not a mode: a branded dark mode means supplying both.
 
