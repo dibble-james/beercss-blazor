@@ -98,7 +98,7 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
 
 for (const story of selected) {
   for (const capture of capturesFor(story)) {
-    test(captureTitle(story, capture), { tag: captureTag(capture) }, async ({ page }) => {
+    test(captureTitle(story, capture), { tag: captureTag(capture) }, async ({ page }, testInfo) => {
       // The viewport belongs to the profile, so it is set before the first render rather than after.
       await page.setViewportSize(capture.viewport);
       await openStory(page, story, capture);
@@ -106,10 +106,103 @@ for (const story of selected) {
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
       // mid-render can never become a baseline. Full-page captures are tall enough that two
       // consecutive captures can exceed the 5 s default, so they get a longer budget.
-      await expect(page).toHaveScreenshot(baselineName(story, capture), {
-        fullPage: capture.fullPage,
-        timeout: capture.fullPage ? 30_000 : 5_000,
-      });
+      try {
+        await expect(page).toHaveScreenshot(baselineName(story, capture), {
+          fullPage: capture.fullPage,
+          timeout: capture.fullPage ? 30_000 : 5_000,
+        });
+      } catch (error) {
+        if (capture.fullPage && story.id === 'gallery-home--home' && process.env.CI) {
+          const fs = await import('node:fs/promises');
+          const metrics = await page.evaluate(() => {
+            const rect = (selector: string) => {
+              const el = document.querySelector(selector);
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              const s = getComputedStyle(el);
+              return {
+                top: r.top, bottom: r.bottom, height: r.height,
+                padding: s.padding, margin: s.margin, overflow: s.overflow,
+                fontFamily: s.fontFamily, fontSize: s.fontSize, lineHeight: s.lineHeight,
+              };
+            };
+            const animations = document.getAnimations().map((a) => {
+              const effect = a.effect as KeyframeEffect | null;
+              const target = effect?.target as Element | null;
+              return {
+                name: (a as CSSAnimation).animationName, playState: a.playState, currentTime: a.currentTime,
+                pseudo: effect?.pseudoElement ?? null,
+                tag: target ? target.tagName : null,
+                cls: target ? String(target.className).slice(0, 80) : null,
+              };
+            });
+            return {
+              dpr: devicePixelRatio, innerWidth, innerHeight,
+              scrollHeight: document.documentElement.scrollHeight,
+              bodyScrollHeight: document.body.scrollHeight,
+              bodyOffsetHeight: document.body.offsetHeight,
+              bodyClientHeight: document.body.clientHeight,
+              htmlOffsetHeight: document.documentElement.offsetHeight,
+              htmlClientHeight: document.documentElement.clientHeight,
+              rootScrollWidth: document.documentElement.scrollWidth,
+              fontsStatus: document.fonts.status,
+              outerMain: rect('main.no-padding'),
+              beer: rect('.preview-story-area .beer'),
+              innerMain: rect('.preview-story-area .beer main'),
+              begin: rect('#begin'),
+              lastSection: rect('#waves-and-ripples'),
+              lastHeading: rect('#waves-and-ripples h4'),
+              lastNav: rect('#waves-and-ripples-example nav'),
+              lastButton: rect('#waves-and-ripples-example button'),
+              animations,
+            };
+          });
+          const snapshot = () => page.evaluate(() =>
+            [...document.querySelectorAll('body *')].map((el) => {
+              const r = el.getBoundingClientRect();
+              return {
+                key: `${el.tagName}#${el.id}.${String(el.className).slice(0, 40)}`,
+                top: r.top, bottom: r.bottom, height: r.height, width: r.width,
+              };
+            }),
+          );
+          const shots = [];
+          let previous = await snapshot();
+          for (let i = 0; i < 4; i++) {
+            const before = await page.evaluate(() => ({
+              scrollHeight: document.documentElement.scrollHeight,
+              bodyScrollHeight: document.body.scrollHeight,
+              bodyOffsetHeight: document.body.offsetHeight,
+              innerMainHeight: document.querySelector('.preview-story-area .beer main')?.getBoundingClientRect().height,
+            }));
+            const buffer = await page.screenshot({ fullPage: true, animations: 'disabled' });
+            const after = await snapshot();
+            const changed = [];
+            for (let j = 0; j < Math.min(previous.length, after.length); j++) {
+              const a = previous[j];
+              const b = after[j];
+              if (Math.abs(a.top - b.top) > 0.001 || Math.abs(a.height - b.height) > 0.001) {
+                changed.push({ key: b.key, beforeTop: a.top, top: b.top, beforeHeight: a.height, height: b.height });
+              }
+            }
+            shots.push({
+              width: buffer.readUInt32BE(16),
+              height: buffer.readUInt32BE(20),
+              before,
+              changed: changed.slice(0, 40),
+              changedCount: changed.length,
+            });
+            previous = after;
+            await page.waitForTimeout(50);
+          }
+          const name = capture.id === 'default' ? `${story.id}.png` : `${story.id}--${capture.id}.png`;
+          await fs.writeFile(
+            testInfo.outputPath('diagnostics.json'),
+            JSON.stringify({ error: String(error), snapshot: name, metrics, shots }, null, 2),
+          );
+        }
+        throw error;
+      }
     });
   }
 }
