@@ -28,38 +28,90 @@ export async function freezeAnimatedImages(): Promise<void> {
   const rules: string[] = [];
   const frozen = new Map<string, string | null>();
 
+  async function freezeSource(source: string): Promise<string | null> {
+    if (frozen.has(source)) return frozen.get(source) ?? null;
+
+    let data: string | null = null;
+    if (/\.svg(\?|$)/i.test(source)) {
+      try {
+        const text = await (await fetch(source)).text();
+        const still = text
+          .replace(/<animate[\s\S]*?(?:\/>|<\/animate>)/gi, '')
+          .replace(/<animateTransform[\s\S]*?(?:\/>|<\/animateTransform>)/gi, '')
+          .replace(/<animateMotion[\s\S]*?(?:\/>|<\/animateMotion>)/gi, '');
+        data = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(still);
+      } catch {
+        // Leave a cross-origin or missing image alone.
+      }
+    }
+    frozen.set(source, data);
+    return data;
+  }
+
   for (const element of document.querySelectorAll<HTMLElement>('*')) {
+    const style = getComputedStyle(element);
     for (const property of ['maskImage', 'backgroundImage'] as const) {
-      const style = getComputedStyle(element);
       const value = property === 'maskImage' ? style.maskImage : style.backgroundImage;
       const url = /url\("?'?([^"')]+)"?'?\)/.exec(value ?? '');
       if (!url) continue;
 
-      const source = url[1];
-      if (!frozen.has(source)) {
-        let data: string | null = null;
-        if (/\.svg(\?|$)/i.test(source)) {
-          try {
-            const text = await (await fetch(source)).text();
-            const still = text
-              .replace(/<animate[\s\S]*?(?:\/>|<\/animate>)/gi, '')
-              .replace(/<animateTransform[\s\S]*?(?:\/>|<\/animateTransform>)/gi, '')
-              .replace(/<animateMotion[\s\S]*?(?:\/>|<\/animateMotion>)/gi, '');
-            data = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(still);
-          } catch {
-            // Leave a cross-origin or missing image alone.
-          }
-        }
-        frozen.set(source, data);
-      }
-
-      const data = frozen.get(source);
+      const data = await freezeSource(url[1]);
       if (!data) continue;
 
       const index = rules.length;
       element.setAttribute('data-frozen-image', String(index));
       const cssProperty = property === 'maskImage' ? 'mask-image' : 'background-image';
       rules.push(`[data-frozen-image="${index}"]{${cssProperty}:url("${data}")!important}`);
+    }
+  }
+
+  // getComputedStyle does not expose every pseudo-element, notably `::-webkit-progress-value`, so
+  // read the stylesheet rules too: BeerCSS puts the wavy progress mask on that pseudo-element and
+  // on `::after`, where a computed-style pass alone would miss the measured bar.
+  const seen = new Set<string>();
+  async function freezeRule(rule: CSSStyleRule, base: string): Promise<void> {
+    if (!rule.selectorText.includes('::')) return;
+
+    for (const property of ['maskImage', 'backgroundImage'] as const) {
+      const value = rule.style.getPropertyValue(
+        property === 'maskImage' ? 'mask-image' : 'background-image',
+      );
+      const url = /url\("?'?([^"')]+)"?'?\)/.exec(value ?? '');
+      if (!url) continue;
+
+      let source: string;
+      try {
+        source = new URL(url[1], base).href;
+      } catch {
+        continue;
+      }
+      const data = await freezeSource(source);
+      if (!data) continue;
+
+      const cssProperty = property === 'maskImage' ? 'mask-image' : 'background-image';
+      const cssRule = `${rule.selectorText}{${cssProperty}:url("${data}")!important}`;
+      if (seen.has(cssRule)) continue;
+      seen.add(cssRule);
+      rules.push(cssRule);
+    }
+  }
+
+  async function freezeRules(list: CSSRuleList | undefined, base: string): Promise<void> {
+    if (!list) return;
+    for (const rule of list) {
+      if (rule instanceof CSSStyleRule) {
+        await freezeRule(rule, base);
+      } else if ('cssRules' in rule) {
+        await freezeRules((rule as CSSGroupingRule).cssRules, base);
+      }
+    }
+  }
+
+  for (const sheet of document.styleSheets) {
+    try {
+      await freezeRules(sheet.cssRules, sheet.href ?? document.baseURI);
+    } catch {
+      // Leave a cross-origin stylesheet alone.
     }
   }
 
