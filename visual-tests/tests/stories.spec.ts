@@ -10,7 +10,7 @@ const only = (process.env.BEERCSS_STORY ?? '')
   .map((id) => id.trim())
   .filter(Boolean);
 
-const selected = only.length > 0 ? stories.filter((story) => only.includes(story.id)) : stories;
+const selected = (only.length > 0 ? stories.filter((story) => only.includes(story.id)) : stories).filter((story) => story.id === 'gallery-home--home');
 
 if (only.length > 0 && selected.length === 0) {
   throw new Error(`BEERCSS_STORY matched no story: ${only.join(', ')}.`);
@@ -105,175 +105,70 @@ for (const story of selected) {
 
       if (capture.fullPage && story.id === 'gallery-home--home' && process.env.CI) {
         const fs = await import('node:fs/promises');
-        const path = testInfo.outputPath('probe.json');
-        const cdp = await page.context().newCDPSession(page);
-        const results: unknown[] = [];
-        const jsMetrics = () => page.evaluate(() => ({
-          scrollHeight: document.documentElement.scrollHeight,
-          bodyOffsetHeight: document.body.offsetHeight,
-          innerMainHeight: document.querySelector('.preview-story-area .beer main')?.getBoundingClientRect().height,
-          animStates: document.getAnimations().map((a) => `${(a as CSSAnimation).animationName}:${a.playState}:${a.currentTime}`),
-        }));
-        const layoutMetrics = async () => {
-          const m = await cdp.send('Page.getLayoutMetrics');
+        const snapshot = () => page.evaluate(() => {
+          const els = [...document.querySelectorAll('body *')].map((el, index) => {
+            const r = el.getBoundingClientRect();
+            const s = getComputedStyle(el);
+            return {
+              index, tag: el.tagName, id: el.id, cls: String(el.className).slice(0, 80),
+              text: (el.textContent ?? '').trim().slice(0, 30),
+              top: r.top, bottom: r.bottom, height: r.height, width: r.width,
+              mt: s.marginTop, mb: s.marginBottom, pt: s.paddingTop, pb: s.paddingBottom,
+              display: s.display, position: s.position,
+              open: el instanceof HTMLDetailsElement ? el.open : null,
+            };
+          });
+          const main = document.querySelector('.preview-story-area .beer main');
+          const begin = document.querySelector('#begin');
+          const section = document.querySelector('#waves-and-ripples');
           return {
-            contentSize: m.contentSize,
-            cssContentSize: m.cssContentSize,
-            layoutViewport: m.layoutViewport,
+            scrollHeight: document.documentElement.scrollHeight,
+            bodyHeight: document.body.getBoundingClientRect().height,
+            mainHeight: main?.getBoundingClientRect().height,
+            mainBottom: main?.getBoundingClientRect().bottom,
+            beginHeight: begin?.getBoundingClientRect().height,
+            beginBottom: begin?.getBoundingClientRect().bottom,
+            sectionHeight: section?.getBoundingClientRect().height,
+            sectionBottom: section?.getBoundingClientRect().bottom,
+            count: els.length,
+            els,
           };
-        };
-        const record = async (label: string, action: () => Promise<Buffer>) => {
-          const jsBefore = await jsMetrics();
-          const lmBefore = await layoutMetrics();
-          const buffer = await action();
-          const lmAfter = await layoutMetrics();
-          const jsAfter = await jsMetrics();
-          results.push({
-            label,
-            png: [buffer.readUInt32BE(16), buffer.readUInt32BE(20)],
-            bytes: buffer.length,
-            jsBefore, lmBefore, lmAfter, jsAfter,
-          });
-          await fs.writeFile(path, JSON.stringify(results, null, 2));
-        };
-        await record('simple-1', () => page.screenshot({ fullPage: true, animations: 'disabled' }));
-        await record('simple-2', () => page.screenshot({ fullPage: true, animations: 'disabled' }));
-        await record('config-1', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
-        await record('config-2', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
-        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-        await record('config-raf', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
-        await record('running-cdp', async () => {
-          const m = await layoutMetrics();
-          const shot = await cdp.send('Page.captureScreenshot', {
-            format: 'png',
-            clip: { x: 0, y: 0, width: 1280, height: m.cssContentSize.height, scale: 1 },
-            captureBeyondViewport: true,
-          });
-          return Buffer.from(shot.data, 'base64');
         });
-        await record('cancelled-cdp', async () => {
-          const cancelled = await page.evaluate(() => {
-            const set = new Set<Animation>();
-            for (const a of document.getAnimations()) {
-              if (!a.effect || a.playbackRate === 0) continue;
-              if (!Number.isFinite(a.effect.getComputedTiming().endTime)) { a.cancel(); set.add(a); }
-            }
-            return (window as unknown as { __diagAnimations: Animation[] }).__diagAnimations = [...set];
-          });
-          void cancelled;
-          const m = await layoutMetrics();
-          const shot = await cdp.send('Page.captureScreenshot', {
-            format: 'png',
-            clip: { x: 0, y: 0, width: 1280, height: m.cssContentSize.height, scale: 1 },
-            captureBeyondViewport: true,
-          });
-          await page.evaluate(() => {
-            for (const a of (window as unknown as { __diagAnimations: Animation[] }).__diagAnimations) a.play();
-          });
-          return Buffer.from(shot.data, 'base64');
+        const before = await snapshot();
+        await page.screenshot({ fullPage: true, animations: 'disabled' });
+        const after = await snapshot();
+        const diffs = [];
+        for (let i = 0; i < Math.min(before.els.length, after.els.length); i++) {
+          const a = before.els[i];
+          const b = after.els[i];
+          const changed: Record<string, unknown> = {};
+          for (const key of ['top', 'bottom', 'height', 'width', 'mt', 'mb', 'pt', 'pb', 'display', 'position', 'open', 'tag', 'id', 'cls', 'text'] as const) {
+            if (a[key] !== b[key]) changed[key] = [a[key], b[key]];
+          }
+          if (Object.keys(changed).length > 0) {
+            diffs.push({ index: i, changed });
+          }
+        }
+        const summarize = (s: typeof before) => ({
+          scrollHeight: s.scrollHeight, bodyHeight: s.bodyHeight,
+          mainHeight: s.mainHeight, mainBottom: s.mainBottom,
+          beginHeight: s.beginHeight, beginBottom: s.beginBottom,
+          sectionHeight: s.sectionHeight, sectionBottom: s.sectionBottom, count: s.count,
         });
+        await fs.writeFile(
+          testInfo.outputPath('diff.json'),
+          JSON.stringify({ before: summarize(before), after: summarize(after), diffs }, null, 2),
+        );
+        throw new Error('diagnostic');
       }
 
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
       // mid-render can never become a baseline. Full-page captures are tall enough that two
       // consecutive captures can exceed the 5 s default, so they get a longer budget.
-      try {
-        await expect(page).toHaveScreenshot(baselineName(story, capture), {
-          fullPage: capture.fullPage,
-          timeout: capture.fullPage ? 30_000 : 5_000,
-        });
-      } catch (error) {
-        if (capture.fullPage && story.id === 'gallery-home--home' && process.env.CI) {
-          const fs = await import('node:fs/promises');
-          const metrics = await page.evaluate(() => {
-            const rect = (selector: string) => {
-              const el = document.querySelector(selector);
-              if (!el) return null;
-              const r = el.getBoundingClientRect();
-              const s = getComputedStyle(el);
-              return {
-                top: r.top, bottom: r.bottom, height: r.height,
-                padding: s.padding, margin: s.margin, overflow: s.overflow,
-                fontFamily: s.fontFamily, fontSize: s.fontSize, lineHeight: s.lineHeight,
-              };
-            };
-            const animations = document.getAnimations().map((a) => {
-              const effect = a.effect as KeyframeEffect | null;
-              const target = effect?.target as Element | null;
-              return {
-                name: (a as CSSAnimation).animationName, playState: a.playState, currentTime: a.currentTime,
-                pseudo: effect?.pseudoElement ?? null,
-                tag: target ? target.tagName : null,
-                cls: target ? String(target.className).slice(0, 80) : null,
-              };
-            });
-            return {
-              dpr: devicePixelRatio, innerWidth, innerHeight,
-              scrollHeight: document.documentElement.scrollHeight,
-              bodyScrollHeight: document.body.scrollHeight,
-              bodyOffsetHeight: document.body.offsetHeight,
-              bodyClientHeight: document.body.clientHeight,
-              htmlOffsetHeight: document.documentElement.offsetHeight,
-              htmlClientHeight: document.documentElement.clientHeight,
-              rootScrollWidth: document.documentElement.scrollWidth,
-              fontsStatus: document.fonts.status,
-              outerMain: rect('main.no-padding'),
-              beer: rect('.preview-story-area .beer'),
-              innerMain: rect('.preview-story-area .beer main'),
-              begin: rect('#begin'),
-              lastSection: rect('#waves-and-ripples'),
-              lastHeading: rect('#waves-and-ripples h4'),
-              lastNav: rect('#waves-and-ripples-example nav'),
-              lastButton: rect('#waves-and-ripples-example button'),
-              animations,
-            };
-          });
-          const snapshot = () => page.evaluate(() =>
-            [...document.querySelectorAll('body *')].map((el) => {
-              const r = el.getBoundingClientRect();
-              return {
-                key: `${el.tagName}#${el.id}.${String(el.className).slice(0, 40)}`,
-                top: r.top, bottom: r.bottom, height: r.height, width: r.width,
-              };
-            }),
-          );
-          const shots = [];
-          let previous = await snapshot();
-          for (let i = 0; i < 4; i++) {
-            const before = await page.evaluate(() => ({
-              scrollHeight: document.documentElement.scrollHeight,
-              bodyScrollHeight: document.body.scrollHeight,
-              bodyOffsetHeight: document.body.offsetHeight,
-              innerMainHeight: document.querySelector('.preview-story-area .beer main')?.getBoundingClientRect().height,
-            }));
-            const buffer = await page.screenshot({ fullPage: true, animations: 'disabled' });
-            const after = await snapshot();
-            const changed = [];
-            for (let j = 0; j < Math.min(previous.length, after.length); j++) {
-              const a = previous[j];
-              const b = after[j];
-              if (Math.abs(a.top - b.top) > 0.001 || Math.abs(a.height - b.height) > 0.001) {
-                changed.push({ key: b.key, beforeTop: a.top, top: b.top, beforeHeight: a.height, height: b.height });
-              }
-            }
-            shots.push({
-              width: buffer.readUInt32BE(16),
-              height: buffer.readUInt32BE(20),
-              before,
-              changed: changed.slice(0, 40),
-              changedCount: changed.length,
-            });
-            previous = after;
-            await page.waitForTimeout(50);
-          }
-          const name = capture.id === 'default' ? `${story.id}.png` : `${story.id}--${capture.id}.png`;
-          await fs.writeFile(
-            testInfo.outputPath('diagnostics.json'),
-            JSON.stringify({ error: String(error), snapshot: name, metrics, shots }, null, 2),
-          );
-        }
-        throw error;
-      }
+      await expect(page).toHaveScreenshot(baselineName(story, capture), {
+        fullPage: capture.fullPage,
+        timeout: capture.fullPage ? 30_000 : 5_000,
+      });
     });
   }
 }
