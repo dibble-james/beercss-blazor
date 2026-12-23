@@ -103,6 +103,77 @@ for (const story of selected) {
       await page.setViewportSize(capture.viewport);
       await openStory(page, story, capture);
 
+      if (capture.fullPage && story.id === 'gallery-home--home' && process.env.CI) {
+        const fs = await import('node:fs/promises');
+        const path = testInfo.outputPath('probe.json');
+        const cdp = await page.context().newCDPSession(page);
+        const results: unknown[] = [];
+        const jsMetrics = () => page.evaluate(() => ({
+          scrollHeight: document.documentElement.scrollHeight,
+          bodyOffsetHeight: document.body.offsetHeight,
+          innerMainHeight: document.querySelector('.preview-story-area .beer main')?.getBoundingClientRect().height,
+          animStates: document.getAnimations().map((a) => `${(a as CSSAnimation).animationName}:${a.playState}:${a.currentTime}`),
+        }));
+        const layoutMetrics = async () => {
+          const m = await cdp.send('Page.getLayoutMetrics');
+          return {
+            contentSize: m.contentSize,
+            cssContentSize: m.cssContentSize,
+            layoutViewport: m.layoutViewport,
+          };
+        };
+        const record = async (label: string, action: () => Promise<Buffer>) => {
+          const jsBefore = await jsMetrics();
+          const lmBefore = await layoutMetrics();
+          const buffer = await action();
+          const lmAfter = await layoutMetrics();
+          const jsAfter = await jsMetrics();
+          results.push({
+            label,
+            png: [buffer.readUInt32BE(16), buffer.readUInt32BE(20)],
+            bytes: buffer.length,
+            jsBefore, lmBefore, lmAfter, jsAfter,
+          });
+          await fs.writeFile(path, JSON.stringify(results, null, 2));
+        };
+        await record('simple-1', () => page.screenshot({ fullPage: true, animations: 'disabled' }));
+        await record('simple-2', () => page.screenshot({ fullPage: true, animations: 'disabled' }));
+        await record('config-1', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
+        await record('config-2', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await record('config-raf', () => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' }));
+        await record('running-cdp', async () => {
+          const m = await layoutMetrics();
+          const shot = await cdp.send('Page.captureScreenshot', {
+            format: 'png',
+            clip: { x: 0, y: 0, width: 1280, height: m.cssContentSize.height, scale: 1 },
+            captureBeyondViewport: true,
+          });
+          return Buffer.from(shot.data, 'base64');
+        });
+        await record('cancelled-cdp', async () => {
+          const cancelled = await page.evaluate(() => {
+            const set = new Set<Animation>();
+            for (const a of document.getAnimations()) {
+              if (!a.effect || a.playbackRate === 0) continue;
+              if (!Number.isFinite(a.effect.getComputedTiming().endTime)) { a.cancel(); set.add(a); }
+            }
+            return (window as unknown as { __diagAnimations: Animation[] }).__diagAnimations = [...set];
+          });
+          void cancelled;
+          const m = await layoutMetrics();
+          const shot = await cdp.send('Page.captureScreenshot', {
+            format: 'png',
+            clip: { x: 0, y: 0, width: 1280, height: m.cssContentSize.height, scale: 1 },
+            captureBeyondViewport: true,
+          });
+          await page.evaluate(() => {
+            for (const a of (window as unknown as { __diagAnimations: Animation[] }).__diagAnimations) a.play();
+          });
+          return Buffer.from(shot.data, 'base64');
+        });
+      }
+
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
       // mid-render can never become a baseline. Full-page captures are tall enough that two
       // consecutive captures can exceed the 5 s default, so they get a longer budget.
