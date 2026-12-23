@@ -103,62 +103,56 @@ for (const story of selected) {
       await page.setViewportSize(capture.viewport);
       await openStory(page, story, capture);
 
-      if (capture.fullPage && story.id === 'gallery-home--home' && process.env.CI) {
+      if (capture.fullPage && story.id === 'gallery-home--home') {
         const fs = await import('node:fs/promises');
-        const snapshot = () => page.evaluate(() => {
-          const els = [...document.querySelectorAll('body *')].map((el, index) => {
-            const r = el.getBoundingClientRect();
-            const s = getComputedStyle(el);
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('DOM.enable');
+        await cdp.send('CSS.enable');
+        const read = async () => {
+          const info = await page.evaluate(() => {
+            const el = document.querySelector('#typography pre code') ?? document.querySelector('#typography code');
+            const r = el?.getBoundingClientRect();
+            const s = el ? getComputedStyle(el) : null;
             return {
-              index, tag: el.tagName, id: el.id, cls: String(el.className).slice(0, 80),
-              text: (el.textContent ?? '').trim().slice(0, 30),
-              top: r.top, bottom: r.bottom, height: r.height, width: r.width,
-              mt: s.marginTop, mb: s.marginBottom, pt: s.paddingTop, pb: s.paddingBottom,
-              display: s.display, position: s.position,
-              open: el instanceof HTMLDetailsElement ? el.open : null,
+              height: document.documentElement.scrollHeight,
+              fontsStatus: document.fonts.status,
+              fonts: [...document.fonts].map((f) => `${f.family}:${f.weight}:${f.style}:${f.status}`),
+              code: el && s && r ? {
+                text: (el.textContent ?? '').slice(0, 30),
+                width: r.width, height: r.height,
+                fontFamily: s.fontFamily, fontSize: s.fontSize, lineHeight: s.lineHeight,
+                zoom: s.zoom, letterSpacing: s.letterSpacing,
+              } : null,
             };
           });
-          const main = document.querySelector('.preview-story-area .beer main');
-          const begin = document.querySelector('#begin');
-          const section = document.querySelector('#waves-and-ripples');
-          return {
-            scrollHeight: document.documentElement.scrollHeight,
-            bodyHeight: document.body.getBoundingClientRect().height,
-            mainHeight: main?.getBoundingClientRect().height,
-            mainBottom: main?.getBoundingClientRect().bottom,
-            beginHeight: begin?.getBoundingClientRect().height,
-            beginBottom: begin?.getBoundingClientRect().bottom,
-            sectionHeight: section?.getBoundingClientRect().height,
-            sectionBottom: section?.getBoundingClientRect().bottom,
-            count: els.length,
-            els,
-          };
-        });
-        const before = await snapshot();
-        await page.screenshot({ fullPage: true, animations: 'disabled' });
-        const after = await snapshot();
-        const diffs = [];
-        for (let i = 0; i < Math.min(before.els.length, after.els.length); i++) {
-          const a = before.els[i];
-          const b = after.els[i];
-          const changed: Record<string, unknown> = {};
-          for (const key of ['top', 'bottom', 'height', 'width', 'mt', 'mb', 'pt', 'pb', 'display', 'position', 'open', 'tag', 'id', 'cls', 'text'] as const) {
-            if (a[key] !== b[key]) changed[key] = [a[key], b[key]];
+          let platformFonts: string[] = [];
+          try {
+            const { root } = await cdp.send('DOM.getDocument');
+            const { nodeId } = await cdp.send('DOM.querySelector', {
+              nodeId: root.nodeId,
+              selector: '#typography pre code, #typography code',
+            });
+            if (nodeId) {
+              const result = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+              platformFonts = result.fonts.map((f) => `${f.familyName}:${f.glyphCount}:${f.isCustomFont}`);
+            }
+          } catch (error) {
+            platformFonts = [`error: ${String(error)}`];
           }
-          if (Object.keys(changed).length > 0) {
-            diffs.push({ index: i, changed });
-          }
+          return { ...info, platformFonts };
+        };
+        const timeline: unknown[] = [];
+        const start = Date.now();
+        timeline.push({ t: Date.now() - start, ...(await read()) });
+        for (const ms of [100, 300, 700, 1500]) {
+          await page.waitForTimeout(ms);
+          timeline.push({ t: Date.now() - start, ...(await read()) });
         }
-        const summarize = (s: typeof before) => ({
-          scrollHeight: s.scrollHeight, bodyHeight: s.bodyHeight,
-          mainHeight: s.mainHeight, mainBottom: s.mainBottom,
-          beginHeight: s.beginHeight, beginBottom: s.beginBottom,
-          sectionHeight: s.sectionHeight, sectionBottom: s.sectionBottom, count: s.count,
-        });
-        await fs.writeFile(
-          testInfo.outputPath('diff.json'),
-          JSON.stringify({ before: summarize(before), after: summarize(after), diffs }, null, 2),
-        );
+        const t0 = Date.now();
+        await page.screenshot({ fullPage: true, animations: 'disabled' });
+        const shotMs = Date.now() - t0;
+        timeline.push({ t: Date.now() - start, shotMs, ...(await read()) });
+        await fs.writeFile(testInfo.outputPath('timeline.json'), JSON.stringify(timeline, null, 2));
         throw new Error('diagnostic');
       }
 
