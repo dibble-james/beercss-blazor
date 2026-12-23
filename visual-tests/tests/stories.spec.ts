@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { baselineName, captureTag, captureTitle, capturesFor, type Capture } from '../support/captures';
 import { chooseFiles } from '../support/files';
-import { freezeAnimatedImages, freezeMedia } from '../support/freeze';
+import { freezeAnimatedImages, freezeMedia, pinMonospaceFont } from '../support/freeze';
 import { stories, type Story } from '../support/stories';
 
 // Every story, or just the ones named in BEERCSS_STORY (comma separated ids) while iterating.
@@ -10,7 +10,7 @@ const only = (process.env.BEERCSS_STORY ?? '')
   .map((id) => id.trim())
   .filter(Boolean);
 
-const selected = (only.length > 0 ? stories.filter((story) => only.includes(story.id)) : stories).filter((story) => story.id === 'gallery-home--home');
+const selected = only.length > 0 ? stories.filter((story) => only.includes(story.id)) : stories;
 
 if (only.length > 0 && selected.length === 0) {
   throw new Error(`BEERCSS_STORY matched no story: ${only.join(', ')}.`);
@@ -91,6 +91,7 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
 
   await page.evaluate(freezeMedia);
   await page.evaluate(freezeAnimatedImages);
+  await page.evaluate(pinMonospaceFont);
 
   // Last thing before the capture: a crashed render must fail the story, never become a baseline.
   await failOnErrorBanner(page, storyId);
@@ -98,63 +99,10 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
 
 for (const story of selected) {
   for (const capture of capturesFor(story)) {
-    test(captureTitle(story, capture), { tag: captureTag(capture) }, async ({ page }, testInfo) => {
+    test(captureTitle(story, capture), { tag: captureTag(capture) }, async ({ page }) => {
       // The viewport belongs to the profile, so it is set before the first render rather than after.
       await page.setViewportSize(capture.viewport);
       await openStory(page, story, capture);
-
-      if (capture.fullPage && story.id === 'gallery-home--home') {
-        const fs = await import('node:fs/promises');
-        const cdp = await page.context().newCDPSession(page);
-        await cdp.send('DOM.enable');
-        await cdp.send('CSS.enable');
-        const read = async () => {
-          const info = await page.evaluate(() => {
-            const el = document.querySelector('#typography pre code') ?? document.querySelector('#typography code');
-            const r = el?.getBoundingClientRect();
-            const s = el ? getComputedStyle(el) : null;
-            return {
-              height: document.documentElement.scrollHeight,
-              fontsStatus: document.fonts.status,
-              fonts: [...document.fonts].map((f) => `${f.family}:${f.weight}:${f.style}:${f.status}`),
-              code: el && s && r ? {
-                text: (el.textContent ?? '').slice(0, 30),
-                width: r.width, height: r.height,
-                fontFamily: s.fontFamily, fontSize: s.fontSize, lineHeight: s.lineHeight,
-                zoom: s.zoom, letterSpacing: s.letterSpacing,
-              } : null,
-            };
-          });
-          let platformFonts: string[] = [];
-          try {
-            const { root } = await cdp.send('DOM.getDocument');
-            const { nodeId } = await cdp.send('DOM.querySelector', {
-              nodeId: root.nodeId,
-              selector: '#typography pre code, #typography code',
-            });
-            if (nodeId) {
-              const result = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
-              platformFonts = result.fonts.map((f) => `${f.familyName}:${f.glyphCount}:${f.isCustomFont}`);
-            }
-          } catch (error) {
-            platformFonts = [`error: ${String(error)}`];
-          }
-          return { ...info, platformFonts };
-        };
-        const timeline: unknown[] = [];
-        const start = Date.now();
-        timeline.push({ t: Date.now() - start, ...(await read()) });
-        for (const ms of [100, 300, 700, 1500]) {
-          await page.waitForTimeout(ms);
-          timeline.push({ t: Date.now() - start, ...(await read()) });
-        }
-        const t0 = Date.now();
-        await page.screenshot({ fullPage: true, animations: 'disabled' });
-        const shotMs = Date.now() - t0;
-        timeline.push({ t: Date.now() - start, shotMs, ...(await read()) });
-        await fs.writeFile(testInfo.outputPath('timeline.json'), JSON.stringify(timeline, null, 2));
-        throw new Error('diagnostic');
-      }
 
       // Playwright retries the screenshot until two consecutive captures match, so a frame taken
       // mid-render can never become a baseline. Full-page captures are tall enough that two

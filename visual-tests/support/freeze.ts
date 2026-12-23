@@ -1,4 +1,17 @@
 /**
+ * Chromium on the CI image resolves the generic `monospace` family in two steps: layout first uses
+ * DejaVu Sans Mono, then a full-page capture rasterizes the page with Liberation Mono. The swap
+ * changes code line boxes and makes the Gallery/Home page 3 px taller during the first capture, so
+ * the screenshot retries and times out. Pin the family the baselines use before capturing.
+ */
+export function pinMonospaceFont(): void {
+  const style = document.createElement('style');
+  style.textContent =
+    'code, kbd, pre, samp, tt { font-family: "Liberation Mono", monospace !important; }';
+  document.head.append(style);
+}
+
+/**
  * A stylesheet cannot stop a playing video, and the shapes story embeds one. Pausing and rewinding
  * every media element pins it to a single frame, so the capture no longer depends on how far
  * playback happened to get.
