@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { baselineName, captureTag, captureTitle, capturesFor, type Capture } from '../support/captures';
 import { chooseFiles } from '../support/files';
-import { freezeAnimatedImages, freezeMedia } from '../support/freeze';
+import { freezeAnimatedImages, freezeMedia, pinMonospaceFont } from '../support/freeze';
 import { stories, type Story } from '../support/stories';
 
 // Every story, or just the ones named in BEERCSS_STORY (comma separated ids) while iterating.
@@ -91,6 +91,7 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
 
   await page.evaluate(freezeMedia);
   await page.evaluate(freezeAnimatedImages);
+  await page.evaluate(pinMonospaceFont);
 
   // Last thing before the capture: a crashed render must fail the story, never become a baseline.
   await failOnErrorBanner(page, storyId);
