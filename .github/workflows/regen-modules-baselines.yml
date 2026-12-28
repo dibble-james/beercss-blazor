@@ -1,0 +1,74 @@
+name: Regenerate Modules baselines
+
+# Temporary workflow for PR #151. It captures the two Modules baselines on the CI
+# image after the story copy change, updates the changelog wording, removes itself
+# and pushes the commit to the branch.
+
+on:
+  push:
+    paths:
+      - .github/workflows/regen-modules-baselines.yml
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: visual-tests
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: visual-tests/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Regenerate the Modules baselines
+        run: BEERCSS_STORY=examples-modules--loading npx playwright test --update-snapshots=all
+      - name: Update the changelog wording
+        working-directory: .
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("CHANGELOG.md")
+          text = path.read_text(encoding="utf-8")
+          edits = [
+              (
+                  "- **External CDN.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes.",
+                  "- **External CDN and libman.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes, and a `libman.json` example that restores the scoped files.",
+              ),
+              (
+                  "(24,303 B for the nine module files; 111,680 B for every scoped module)",
+                  "(24,303 B for the module files; 111,680 B for every scoped module)",
+              ),
+          ]
+          for old, new in edits:
+              assert text.count(old) == 1, old
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+      - name: Commit the generated baselines
+        working-directory: .
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/regen-modules-baselines.yml
+          git config user.name "James Dibble"
+          git config user.email "11923585+dibble-james@users.noreply.github.com"
+          git add -A
+          git commit -m "Regenerate Modules baselines and update changelog wording" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          echo "LIGHT_PNG=$(git hash-object visual-tests/baselines/examples-modules--loading.png)"
+          echo "DARK_PNG=$(git hash-object visual-tests/baselines/examples-modules--loading--dark.png)"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
