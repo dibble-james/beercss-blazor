@@ -53,6 +53,38 @@ To load BeerCSS yourself instead of using the bundled copy, pin jsDelivr to `bee
 
 Load BeerCSS once. Do not load the bundled copy and an external copy together — one scoped stylesheet and one `beer.min.js`. The bundled assets include the outlined Material Symbols font; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs.
 
+### libman
+
+To fetch the scoped files with [LibMan](https://learn.microsoft.com/aspnet/core/client-side/libman/), pin `beercss@5.0.3` in `libman.json`:
+
+```json
+{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "beercss@5.0.3",
+      "destination": "wwwroot/lib/beercss",
+      "files": [
+        "dist/cdn/beer.scoped.min.css",
+        "dist/cdn/beer.min.js",
+        "dist/cdn/*.svg",
+        "dist/cdn/material-symbols-outlined.woff2"
+      ]
+    }
+  ]
+}
+```
+
+`libman restore` saves the files under `wwwroot/lib/beercss/dist/cdn/`. Link the stylesheet and load the module script from there:
+
+```html
+<link rel="stylesheet" href="lib/beercss/dist/cdn/beer.scoped.min.css" />
+<script type="module" src="lib/beercss/dist/cdn/beer.min.js"></script>
+```
+
+The stylesheet reads the SVG masks and the outlined icon font from the same folder; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs. With `MapStaticAssets()`, use `@Assets["lib/beercss/dist/cdn/beer.scoped.min.css"]` and `@Assets["lib/beercss/dist/cdn/beer.min.js"]` as above.
+
 ## Modules
 
 BeerCSS 5.0.3 can load only the modules a page uses through `beer.loader.js`. The package ships only the all-in-one scoped bundle, so vendor the loader and module files from `beercss@5.0.3`. Add `&scoped=true` so the loader fetches the `*.scoped.min.css` files, and put the page content inside a `.beer` root (or `<beer-css>`):

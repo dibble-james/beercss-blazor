@@ -53,6 +53,38 @@ To load BeerCSS yourself instead of using the bundled copy, pin jsDelivr to `bee
 
 Load BeerCSS once. Do not load the bundled copy and an external copy together — one scoped stylesheet and one `beer.min.js`. The bundled assets include the outlined Material Symbols font; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs.
 
+### libman
+
+To fetch the scoped files with [LibMan](https://learn.microsoft.com/aspnet/core/client-side/libman/), pin `beercss@5.0.3` in `libman.json`:
+
+```json
+{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "beercss@5.0.3",
+      "destination": "wwwroot/lib/beercss",
+      "files": [
+        "dist/cdn/beer.scoped.min.css",
+        "dist/cdn/beer.min.js",
+        "dist/cdn/*.svg",
+        "dist/cdn/material-symbols-outlined.woff2"
+      ]
+    }
+  ]
+}
+```
+
+`libman restore` saves the files under `wwwroot/lib/beercss/dist/cdn/`. Link the stylesheet and load the module script from there:
+
+```html
+<link rel="stylesheet" href="lib/beercss/dist/cdn/beer.scoped.min.css" />
+<script type="module" src="lib/beercss/dist/cdn/beer.min.js"></script>
+```
+
+The stylesheet reads the SVG masks and the outlined icon font from the same folder; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs. With `MapStaticAssets()`, use `@Assets["lib/beercss/dist/cdn/beer.scoped.min.css"]` and `@Assets["lib/beercss/dist/cdn/beer.min.js"]` as above.
+
 ### Nav-group markup
 
 v5 rounds the buttons inside a `nav.group` itself, so the ones in the middle no longer carry `no-round`:
@@ -100,7 +132,7 @@ The demo's `wwwroot/modules.html` is a form built that way, and the storybook sh
 
 | What | Size |
 |---|---|
-| The 9 scoped module files that page asks for | 24,303 B |
+| The scoped module files that page asks for | 24,303 B |
 | `beer.loader.js` | 10,429 B |
 | All-in-one: `beer.scoped.min.css` + `beer.min.js` | 106,949 B |
 | Every scoped module, `.scoped.min.css` and `.min.js` | 111,680 B |
@@ -109,7 +141,7 @@ The last row is the caveat: loading everything is larger than the bundled scoped
 
 `media.scoped.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The [Media story](iframe.html?id=examples-media--elements&viewMode=story) renders those plain elements on their own canvas, so the visual suite covers them.
 
-`libman.json` in the stories project lists exactly those nine scoped module files plus `beer.loader.js`. A module added to the query string needs its `*.scoped.min.css` file (and `.min.js` if the loader has JS for it) added there too. The scoped module files are published beside the unscoped ones in `beercss@5.0.3`'s `dist/cdn/`. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404 — and is part of the all-in-one bundle, so the demo does not vendor it separately.
+`libman.json` in the stories project lists exactly those scoped module files plus `beer.loader.js`. A module added to the query string needs its `*.scoped.min.css` file (and `.min.js` if the loader has JS for it) added there too. The scoped module files are published beside the unscoped ones in `beercss@5.0.3`'s `dist/cdn/`. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404 — and is part of the all-in-one bundle, so the demo does not vendor it separately.
 
 ## Icons
 
