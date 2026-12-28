@@ -8,7 +8,19 @@ Source is available on [GitHub](https://github.com/dibble-james/beercss-blazor).
 
 Grab the package from NuGet [![NuGet Version](https://img.shields.io/nuget/v/BeerCss.Blazor)](https://www.nuget.org/packages/BeerCss.Blazor).
 
-Install the BeerCSS CSS and JavaScript files into your app in your favourite way (CDN, libman and so on).
+The package ships the pinned BeerCSS 5.0.3 scoped build as static web assets. The package does not auto-load them; add the stylesheet and module script to your host page:
+
+```html
+<link rel="stylesheet" href="_content/BeerCss.Blazor/beer/beer.scoped.min.css" />
+<script type="module" src="_content/BeerCss.Blazor/beer/beer.min.js"></script>
+```
+
+In a Razor host with `MapStaticAssets()` (for example a .NET 10 Blazor Web App), use `@Assets` so the files get their content hash:
+
+```razor
+<link rel="stylesheet" href="@Assets["_content/BeerCss.Blazor/beer/beer.scoped.min.css"]" />
+<script type="module" src="@Assets["_content/BeerCss.Blazor/beer/beer.min.js"]"></script>
+```
 
 Add the namespaces to your `_Imports.razor`:
 
@@ -28,7 +40,34 @@ Add the root component to your `_MainLayout.razor`:
 
 ## BeerCSS version
 
-The wrapper targets **BeerCSS 5.0.3**. Use the 5.0.3 assets: the `Rounding` side values (`NoRoundLeft`, `NoRoundRight`) rely on the order v5 emits its rounding classes in.
+The wrapper targets **BeerCSS 5.0.3** and supports the **scoped** build only: unscoped BeerCSS CSS is not supported. `<Beer>` renders the `.beer` root the scoped selectors target. Use the 5.0.3 assets: the `Rounding` side values (`NoRoundLeft`, `NoRoundRight`) rely on the order v5 emits its rounding classes in.
+
+### External CDN
+
+To load BeerCSS yourself instead of using the bundled copy, pin jsDelivr to `beercss@5.0.3` and verify the files with SRI:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.scoped.min.css" integrity="sha384-6FjgBPRNQK5nxyciHdoyukmcO9oVTltfGqQlNQPmoOl2rR9Xvxuw9mZ6UY4Sl5zd" crossorigin="anonymous" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js" integrity="sha384-7xZPd8qp8XUHrLKlKeZKr5yHcqeQ0Juz7GLT0AOsAIMhtHNqKJg5bfFCj782KnFh" crossorigin="anonymous"></script>
+```
+
+Load BeerCSS once. Do not load the bundled copy and an external copy together — one scoped stylesheet and one `beer.min.js`. The bundled assets include the outlined Material Symbols font; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs.
+
+## Modules
+
+BeerCSS 5.0.3 can load only the modules a page uses through `beer.loader.js`. The package ships only the all-in-one scoped bundle, so vendor the loader and module files from `beercss@5.0.3`. Add `&scoped=true` so the loader fetches the `*.scoped.min.css` files, and put the page content inside a `.beer` root (or `<beer-css>`):
+
+```html
+<script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form&scoped=true"></script>
+```
+
+```html
+<div class="beer light">
+    <!-- page content -->
+</div>
+```
+
+Do not load the all-in-one bundle (`beer.scoped.min.css` and `beer.min.js`) on the same page as the loader. See [Getting started](https://dibble-james.github.io/beercss-blazor/?path=/custom/getting-started) for the full modules example and file sizes.
 
 ## Documentation
 

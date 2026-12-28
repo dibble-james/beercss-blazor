@@ -8,7 +8,19 @@ $attribute: CustomPage("Getting started")
 
 Grab the package from NuGet [![NuGet Version](https://img.shields.io/nuget/v/BeerCss.Blazor)](https://www.nuget.org/packages/BeerCss.Blazor).
 
-Install the BeerCSS CSS and JavaScript files into your app in your favourite way (CDN, libman and so on).
+The package ships the pinned BeerCSS 5.0.3 scoped build as static web assets. The package does not auto-load them; add the stylesheet and module script to your host page:
+
+```html
+<link rel="stylesheet" href="_content/BeerCss.Blazor/beer/beer.scoped.min.css" />
+<script type="module" src="_content/BeerCss.Blazor/beer/beer.min.js"></script>
+```
+
+In a Razor host with `MapStaticAssets()` (for example a .NET 10 Blazor Web App), use `@Assets` so the files get their content hash:
+
+```razor
+<link rel="stylesheet" href="@Assets["_content/BeerCss.Blazor/beer/beer.scoped.min.css"]" />
+<script type="module" src="@Assets["_content/BeerCss.Blazor/beer/beer.min.js"]"></script>
+```
 
 Add the namespaces to your `_Imports.razor`:
 
@@ -28,7 +40,18 @@ Add the root component to your `_MainLayout.razor`:
 
 ## BeerCSS version
 
-The wrapper targets **BeerCSS 5.0.3**, the version the demo vendors under `wwwroot/beer/dist/cdn`. Use the 5.0.3 assets: the `Rounding` side values (`NoRoundLeft`, `NoRoundRight`) rely on the order v5 emits its rounding classes in.
+The wrapper targets **BeerCSS 5.0.3** and supports the **scoped** build only: unscoped BeerCSS CSS is not supported. `<Beer>` renders the `.beer` root the scoped selectors target. Use the 5.0.3 assets: the `Rounding` side values (`NoRoundLeft`, `NoRoundRight`) rely on the order v5 emits its rounding classes in.
+
+### External CDN
+
+To load BeerCSS yourself instead of using the bundled copy, pin jsDelivr to `beercss@5.0.3` and verify the files with SRI:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.scoped.min.css" integrity="sha384-6FjgBPRNQK5nxyciHdoyukmcO9oVTltfGqQlNQPmoOl2rR9Xvxuw9mZ6UY4Sl5zd" crossorigin="anonymous" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js" integrity="sha384-7xZPd8qp8XUHrLKlKeZKr5yHcqeQ0Juz7GLT0AOsAIMhtHNqKJg5bfFCj782KnFh" crossorigin="anonymous"></script>
+```
+
+Load BeerCSS once. Do not load the bundled copy and an external copy together — one scoped stylesheet and one `beer.min.js`. The bundled assets include the outlined Material Symbols font; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs.
 
 ### Nav-group markup
 
@@ -57,26 +80,36 @@ For fully square corners, every button takes `no-round`, and the outer two keep 
 
 ## Modules
 
-BeerCSS 5.0.3 can load only the modules a page uses. `beer.loader.js` fetches the modules named in its own query string, from the folders next to itself:
+BeerCSS 5.0.3 can load only the modules a page uses. `beer.loader.js` fetches the modules named in its own query string, from the folders next to itself. The package ships only the all-in-one scoped bundle, so vendor the loader and module files from `beercss@5.0.3` when you use modules:
 
 ```html
-<script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form"></script>
+<script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form&scoped=true"></script>
 ```
 
-The demo's `wwwroot/modules.html` is a form built that way, and the storybook shows it as the [Modules story](iframe.html?id=examples-modules--loading&viewMode=story). It asks for three settings modules, the button, field, typography and media elements, and the form helper — which is where `round`, `circle`, `square` and `border` live — so:
+The `&scoped=true` query makes the loader fetch the `*.scoped.min.css` module files. The page content must sit inside a `.beer` root (or `<beer-css>`), the root the scoped selectors target:
+
+```html
+<div class="beer light">
+    ...
+</div>
+```
+
+Do not load the all-in-one bundle (`beer.scoped.min.css` and `beer.min.js`) on the same page as the loader.
+
+The demo's `wwwroot/modules.html` is a form built that way, and the storybook shows it as the [Modules story](iframe.html?id=examples-modules--loading&viewMode=story). Its content sits in a `.beer light` root, and the stories project vendors the loader with the matching scoped module files. It asks for three settings modules, the button, field, typography and media elements, and the form helper — which is where `round`, `circle`, `square` and `border` live — so:
 
 | What | Size |
 |---|---|
-| The 9 module files that page asks for | 23,876 B |
+| The 9 scoped module files that page asks for | 24,303 B |
 | `beer.loader.js` | 10,429 B |
 | All-in-one: `beer.scoped.min.css` + `beer.min.js` | 106,949 B |
-| Every module, `.min.css` and `.min.js` | 110,356 B |
+| Every scoped module, `.scoped.min.css` and `.min.js` | 111,680 B |
 
-The last row is the caveat: loading everything is larger than the bundle, so modules only pay off for a page that needs a few elements. **The all-in-one bundle stays the default** — link `beer.scoped.min.css` and load `beer.min.js`, as the demo's `iframe.html` does. Reach for the loader when a page needs a small subset.
+The last row is the caveat: loading everything is larger than the bundled scoped build, so modules only pay off for a page that needs a few elements. **The all-in-one bundle stays the default** — link the bundled `beer.scoped.min.css` and load `beer.min.js`, as the demo's `iframe.html` does from `_content/BeerCss.Blazor/beer/`. Reach for the loader when a page needs a small subset.
 
-`media.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The [Media story](iframe.html?id=examples-media--elements&viewMode=story) renders those plain elements on their own canvas, so the visual suite covers them.
+`media.scoped.min.css` sizes `<img>`, `<svg>` and `<video>` elements through the `tiny`–`extra`, `responsive` and `empty-state` classes. `<Image>` covers the `img` half of that, below, while `<svg>` and `<video>` have no wrapper type, so those are written as plain markup in your own components. Its `round`, `circle` and `square` modifiers only take effect with the form helper loaded, which is where those border-radius rules are. The [Media story](iframe.html?id=examples-media--elements&viewMode=story) renders those plain elements on their own canvas, so the visual suite covers them.
 
-`libman.json` vendors those nine files plus `helpers/margin.min.css`, which `<Margin>` needs, so a module added to the query string needs its files added there too. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404.
+`libman.json` in the stories project lists exactly those nine scoped module files plus `beer.loader.js`. A module added to the query string needs its `*.scoped.min.css` file (and `.min.js` if the loader has JS for it) added there too. The scoped module files are published beside the unscoped ones in `beercss@5.0.3`'s `dist/cdn/`. The margin module is published under `helpers/`, not `elements/` — `elements/margin.min.css` is a 404 — and is part of the all-in-one bundle, so the demo does not vendor it separately.
 
 ## Icons
 

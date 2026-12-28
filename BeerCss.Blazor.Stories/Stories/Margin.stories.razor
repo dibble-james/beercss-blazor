@@ -1,9 +1,9 @@
 @attribute [Stories("Components/Margin")]
 
 @*
-    Provenance: the module is published as helpers/margin.min.css (636 B) and vendored from there.
-    Only the elements/ path is a 404, so nothing here is hand-extracted from the bundle; a modular
-    page that uses Margin loads it with &helpers=margin.
+    Margin renders BeerCSS's margin helper classes. The helper is published under helpers/ as
+    margin.min.css (636 B; 657 B scoped), not under elements/ (a 404). This story's canvas loads the
+    bundled all-in-one scoped stylesheet, so the module is not vendored separately.
 *@
 <Stories TComponent="Margin">
     <Story Name="Sizes">

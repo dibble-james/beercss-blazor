@@ -3,6 +3,18 @@
 Additive releases, apart from the removals listed under 0.4.0: nothing else is removed or renamed between
 minor versions, and existing shorthand parameters keep working.
 
+## 0.5.0 — 2026-12-28
+
+Pinned BeerCSS 5.0.3 scoped assets in the package, with a scoped-only setup, a scoped modules demo and updated docs.
+
+### BeerCSS assets
+
+- **Bundled scoped build.** `BeerCss.Blazor` now ships `beer.scoped.min.css`, `beer.min.js`, the 38 SVG masks and `material-symbols-outlined.woff2` from npm `beercss@5.0.3` as Razor Class Library static web assets under `_content/BeerCss.Blazor/beer/`. The outlined icon font is bundled; the rounded, sharp and subset faces still fall back to the pinned jsDelivr URLs. The package adds no JavaScript interop and auto-loads nothing: the host page adds the tags, using `@Assets` with `MapStaticAssets()` when needed.
+- **Scoped only.** The docs now say plainly that the unscoped BeerCSS build is not supported, because `<Beer>` renders the `.beer` root the scoped selectors target, and warn hosts not to load the bundled copy and an external copy together.
+- **External CDN.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes.
+- **Notice and manifest.** The BeerCSS MIT notice sits in `BeerCss.Blazor/wwwroot/beer/LICENSE` and ships in the NuGet package under `staticwebassets/beer/LICENSE`; the project `LICENSE` is unchanged. `BeerCss.Blazor/beer-assets.json` records the npm version, tarball integrity and SHA-256 of every shipped file, and a new test checks each file. The NuGet workflow checks that the packed `.nupkg` contains `staticwebassets/beer/...`.
+- **Scoped modules demo.** `BeerCss.Blazor.Stories/wwwroot/modules.html` now loads `beer.loader.js` with `&scoped=true` inside a `.beer light` root. The stories project vendors the loader, the matching `*.scoped.min.css` files and `elements/field.min.js` only; `libman.json` lists those files, and the unused unscoped module CSS and other vendored copies are removed from the demo. `iframe.html` loads the CSS and JS from `_content/BeerCss.Blazor/beer/`. The Modules story copy now quotes the scoped sizes (24,303 B for the nine module files; 111,680 B for every scoped module).
+
 ## 0.4.0 — 2026-12-21
 
 The helper contract, dark mode, the home page rebuilt from components, and the documented removals.

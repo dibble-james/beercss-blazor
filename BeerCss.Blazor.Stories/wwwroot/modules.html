@@ -6,17 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BeerCSS modules &mdash; BeerCss.Blazor</title>
     <!-- beer.loader.js fetches the modules named in its own query string from the folders next to
-         itself, so these paths stay relative and work at "/" and under the Pages base path. -->
-    <script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form"></script>
+         itself. &scoped=true selects the *.scoped.min.css files, which target the .beer root below.
+         These paths stay relative and work at "/" and under the Pages base path. -->
+    <script type="module" src="beer/dist/cdn/beer.loader.js?settings=global,light,reset&elements=button,field,typography,media&helpers=form&scoped=true"></script>
     <style>
-        body { padding: 1rem 1.5rem; }
-        form { max-inline-size: 22rem; }
-        .actions { display: flex; gap: 0.5rem; margin-block-start: 1.5rem; }
-        video.empty-state { border: 1px dashed currentColor; }
+        body { margin: 0; padding: 1rem 1.5rem; }
+        /* The scoped reset is :is(.beer, beer-css) *, so page rules need a class to outrank it. */
+        .beer form { max-inline-size: 22rem; }
+        .beer .actions { display: flex; gap: 0.5rem; margin-block-start: 1.5rem; }
+        .beer video.empty-state { border: 1px dashed currentColor; }
     </style>
 </head>
 
-<body>
+<body class="beer light">
+  <main>
     <h5>Create an account</h5>
     <p>Settings, and the button, field, typography and media elements.</p>
 
@@ -70,6 +73,7 @@
 
     <img class="responsive small" src="favicon.png" alt="Responsive small" />
     <video class="empty-state" title="Empty state"></video>
+  </main>
 </body>
 
 </html>
