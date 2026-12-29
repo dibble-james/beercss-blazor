@@ -17,6 +17,15 @@
     [Parameter]
     public bool Max { get; set; }
 
+    /// <summary>
+    /// Loads the bundled scoped BeerCSS stylesheet and script. On by default. Set to <c>false</c>
+    /// when the host page loads BeerCSS itself, for example from the CDN or libman, so the files
+    /// do not load twice. Pages rendered without Blazor interactivity get the stylesheet but not
+    /// the script.
+    /// </summary>
+    [Parameter]
+    public bool AutoLoad { get; set; } = true;
+
     /// <summary>The palette rendered in light mode. <see cref="BeerTheme.Light"/> by default.</summary>
     [Parameter]
     public BeerTheme Theme { get; set; } = BeerTheme.Light;
@@ -51,6 +60,10 @@
 }
 
 <HeadContent>
+    @if (AutoLoad)
+    {
+        <link rel="stylesheet" href="_content/BeerCss.Blazor/beer/beer.scoped.min.css" />
+    }
     <style>
         @Palette.GetTheme(Mode)
         @* The scoped BeerCSS build nests its \`.dark [class*=blur]\` rule under the root, so the

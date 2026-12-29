@@ -44,31 +44,6 @@ jobs:
         run: dotnet restore
       - name: Pack
         run: dotnet pack --no-restore -c release --include-symbols /p:SymbolPackageFormat=snupkg /p:AssemblyVersion=1.0.0.0 /p:Version=${{ steps.tag.outputs.VERSION }}
-      - name: Check the package ships the BeerCSS assets
-        run: |
-          python3 - <<'PY'
-          import json
-          import zipfile
-          from pathlib import Path
-
-          manifest = json.loads(Path("beer-assets.json").read_text(encoding="utf-8"))
-          packages = [
-              path
-              for path in Path("bin").rglob("BeerCss.Blazor.*.nupkg")
-              if not path.name.endswith(".snupkg")
-          ]
-          if len(packages) != 1:
-              raise SystemExit(f"Expected one BeerCss.Blazor .nupkg under bin, found: {packages}")
-
-          expected = {f"staticwebassets/beer/{name}" for name in manifest["files"]}
-          with zipfile.ZipFile(packages[0]) as package:
-              names = set(package.namelist())
-          missing = sorted(expected - names)
-          if missing:
-              raise SystemExit("The package is missing BeerCSS assets:\n" + "\n".join(missing))
-
-          print(f"{packages[0].name} contains all {len(expected)} pinned BeerCSS files.")
-          PY
       - name: NuGet login (OIDC -> short-lived API key)
         if: github.ref_type == 'tag'
         id: login

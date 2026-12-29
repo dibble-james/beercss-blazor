@@ -8,7 +8,7 @@ A Blazor wrapper for [BeerCSS](https://www.beercss.com/), the Material Design CS
 
 ## Documentation
 
-- [Getting started](?path=/custom/getting-started): installation, BeerCSS version, modules, icons and images.
+- [Getting started](?path=/custom/getting-started): installation, BeerCSS version, icons and images.
 - [Theming guide](?path=/custom/theming-guide): modes, palettes and `prefers-color-scheme`.
 - [Helper classes](?path=/custom/helper-classes): the shared helper parameters and their rules.
 - [Gallery](?path=/story/gallery-app-bars--app-bars): beercss.com's showcase sections, built from the components.

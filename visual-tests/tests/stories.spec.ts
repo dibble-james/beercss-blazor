@@ -65,7 +65,7 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
 
   await page.waitForLoadState('networkidle', { timeout: 60_000 });
 
-  // A story may embed another page (the modules demo) that fetches and injects its own styles.
+  // A story may embed another page that fetches and injects its own styles.
   for (const frame of page.frames().filter((frame) => frame !== page.mainFrame())) {
     await frame.waitForLoadState('networkidle', { timeout: 60_000 });
   }
