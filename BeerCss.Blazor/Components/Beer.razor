@@ -37,21 +37,27 @@
     /// <summary>
     /// Which variant of the palette to render. <see cref="BeerMode.Light"/> is the default and
     /// renders the <c>light</c> class; <see cref="BeerMode.Dark"/> renders the <c>dark</c> class and
-    /// <see cref="DarkTheme"/>. The mode comes from the component, not the operating system:
-    /// BeerCSS ships no <c>prefers-color-scheme</c> rules, so read the preference yourself and set
-    /// <see cref="Mode"/>. The rendered palette also paints the page background and writes the
-    /// matching <c>color-scheme</c>.
+    /// <see cref="DarkTheme"/>. <see cref="BeerMode.System"/> renders the <c>system</c> class and
+    /// follows the operating system's <c>prefers-color-scheme</c> with CSS, switching between
+    /// <see cref="Theme"/> and <see cref="DarkTheme"/> live as the preference changes. The rendered
+    /// palette also paints the page background and writes the matching <c>color-scheme</c>.
     /// </summary>
     [Parameter]
     public BeerMode Mode { get; set; } = BeerMode.Light;
 
     /// <summary>
-    /// The palette in effect. One property decides it, so the tokens written to the page, the class on
-    /// the root and the cascaded value can never disagree about which mode is being rendered.
+    /// The palette in effect for an explicit mode, and the light palette while
+    /// <see cref="BeerMode.System"/> lets CSS choose between both. The tokens, the class on the root
+    /// and the cascaded value all come from here so an explicit mode cannot disagree with itself.
     /// </summary>
     private BeerTheme Palette => Mode == BeerMode.Dark ? DarkTheme ?? BeerTheme.Dark : Theme;
 
-    private string ModeClass => Mode == BeerMode.Dark ? "dark" : "light";
+    private string ModeClass => Mode switch
+    {
+        BeerMode.Dark => "dark",
+        BeerMode.System => "system",
+        _ => "light",
+    };
 
     private CssBuilder CssClass => new CssBuilder()
         .AddClass("responsive", Responsive)
@@ -66,12 +72,19 @@
         <style>@@import url("_content/BeerCss.Blazor/beer/beer.scoped.min.css") layer(beer);</style>
     }
     <style>
-        @Palette.GetTheme(Mode)
+        @Palette.GetTheme(Mode, DarkTheme)
     </style>
     @* The scoped BeerCSS build nests its \`.dark [class*=blur]\` rule under the root, so the
        mode class on this element is no longer an ancestor of the blurred element. Repeat the
-       same rule in the beer layer here so dark blur panels match the unscoped stylesheet. *@
+       same rule in the beer layer here so dark blur panels match the unscoped stylesheet.
+       System mode has neither class, so it repeats both blur colours under the media query;
+       the explicit light rule also overrides a body .dark class that beer.min.js set once at
+       load and does not update when the system preference changes. *@
     <style>@@layer beer { .beer.dark [class*=blur] { background-color: rgba(0, 0, 0, .5) !important; } }</style>
+    @if (Mode == BeerMode.System)
+    {
+        <style>@@layer beer { @@media (prefers-color-scheme: light) { .beer.system [class*=blur] { background-color: hsla(0, 0%, 100%, .5) !important; } } @@media (prefers-color-scheme: dark) { .beer.system [class*=blur] { background-color: rgba(0, 0, 0, .5) !important; } } }</style>
+    }
 </HeadContent>
 
 <CascadingValue Value="Palette">

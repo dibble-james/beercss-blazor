@@ -14,6 +14,11 @@ Pinned BeerCSS 5.0.3 scoped assets in the package, with `<Beer>` loading them by
 - **External CDN and libman.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes, and a `libman.json` example that restores the scoped files; both set `AutoLoad="false"` on `<Beer>` so the bundled copy is not loaded.
 - **Notice.** The BeerCSS MIT notice sits in `BeerCss.Blazor/wwwroot/beer/LICENSE` and ships in the NuGet package under `staticwebassets/beer/LICENSE`; the project `LICENSE` is unchanged.
 
+### Theming
+
+- **`BeerMode.System`** — `<Beer Mode="BeerMode.System">` follows the operating system's `prefers-color-scheme`, switching between `Theme` and `DarkTheme` (or the built-in `BeerTheme.Dark`) live as the preference changes. The component writes both palettes and a `prefers-color-scheme: dark` media query into the page head, so it works without JavaScript, including on static pages. The root renders the `system` class; `<Beer>` also repeats BeerCSS's dark blur and progress-image rules under the media query so the system dark mode matches explicit `BeerMode.Dark`.
+- **`BeerTheme.GetTheme()`** — a second overload takes a `darkTheme`, so `GetTheme(BeerMode.System, brandDark)` can write both palettes of a branded pair. The existing `GetTheme(mode)` signature and its output for `Light` and `Dark` are unchanged; for `System` it falls back to `BeerTheme.Dark`.
+
 ## 0.4.0 — 2026-12-21
 
 The helper contract, dark mode, the home page rebuilt from components, and the documented removals.
