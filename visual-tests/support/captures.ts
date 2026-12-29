@@ -11,15 +11,11 @@ export interface Capture {
   fullPage: boolean;
   /**
    * The mode the canvas renders in, passed to the story as `theme=`. Left out for light, which is every
-   * capture except the `dark` profile, so a light URL keeps the shape it has always had.
+   * capture except the `dark` profile, so a light URL keeps the shape it has always had. A story that
+   * renders `BeerMode.System` ignores that query; the dark profiles emulate a dark system preference for
+   * it so those stories show their dark palette in the dark captures too.
    */
   mode?: 'light' | 'dark';
-  /**
-   * The browser's preferred colour scheme, for a story that follows the operating system
-   * (`BeerMode.System`). Left out for the light default the config sets; the dark profiles emulate dark
-   * so such a story renders its dark palette in the dark captures.
-   */
-  colorScheme?: 'light' | 'dark';
   /** The `[Stories("Kind")]` groups this profile covers. Left out for the profile every story gets. */
   kinds?: ReadonlySet<string>;
 }
@@ -111,7 +107,6 @@ export const captures: readonly Capture[] = [
     viewport: defaultViewport,
     fullPage: false,
     mode: 'dark',
-    colorScheme: 'dark',
   },
   {
     // The full page in dark too: on a page or gallery story the sections below the fold are half of
@@ -120,7 +115,6 @@ export const captures: readonly Capture[] = [
     viewport: defaultViewport,
     fullPage: true,
     mode: 'dark',
-    colorScheme: 'dark',
     kinds: fullPageKinds,
   },
 ];

@@ -11,20 +11,10 @@
         <Card>
             <Title>Brand palette</Title>
             <Content>
-                @if (Mode is BeerMode.System)
-                {
-                    <text>
-                        Every token here comes from a <code>BeerTheme</code> this story supplies, not from
-                        the palette the library ships, and follows the operating system's colour scheme.
-                    </text>
-                }
-                else
-                {
-                    <text>
-                        Every token here comes from a <code>BeerTheme</code> this story supplies, not from the
-                        palette the library ships, in both modes.
-                    </text>
-                }
+                Every token here comes from a <code>BeerTheme</code> this story supplies, not from the
+                palette the library ships, @(Mode is BeerMode.System
+                    ? "and follows the operating system's colour scheme."
+                    : "in both modes.")
             </Content>
         </Card>
         <nav>

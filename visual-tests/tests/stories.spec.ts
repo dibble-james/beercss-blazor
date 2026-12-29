@@ -39,12 +39,6 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
   // URL it always had, so nothing about the existing baselines depends on this parameter.
   const theme = capture.mode === 'dark' ? '&theme=dark' : '';
 
-  // A story using BeerMode.System follows the browser instead of the `theme` query, so the dark
-  // profiles tell the browser the system prefers dark. Explicit dark stories keep reading `theme`.
-  if (capture.colorScheme) {
-    await page.emulateMedia({ colorScheme: capture.colorScheme });
-  }
-
   await page.goto(`/iframe.html?id=${encodeURIComponent(storyId)}&viewMode=story${theme}`, {
     waitUntil: 'load',
     timeout: 60_000,
@@ -87,6 +81,13 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
     timeout: 30_000,
   });
   await page.evaluate(() => window.BlazingStory!.readyView());
+
+  // A story rendering BeerMode.System follows the browser's colour-scheme preference and ignores the
+  // `theme` query, so the dark capture emulates a dark system preference for it. Explicit dark
+  // stories keep the light browser preference they have always been captured with.
+  if (capture.mode === 'dark' && (await page.locator('.beer.system').count()) > 0) {
+    await page.emulateMedia({ colorScheme: 'dark' });
+  }
 
   // A file input has no value until a file is chosen, so the kinds that show a chosen file pick it
   // here: the field only shows a name once its input holds a file.
