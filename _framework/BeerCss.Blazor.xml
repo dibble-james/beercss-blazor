@@ -635,7 +635,17 @@
             The app's root: renders BeerCSS's page grid with an optional navigation rail and app bar,
             paints the selected palette into the page and cascades it to its content. <see cref="P:BeerCss.Blazor.Components.Beer.Mode"/>
             defaults to <see cref="F:BeerCss.Blazor.Common.BeerMode.Light"/>; with <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/>, <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>
-            is the palette, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>.
+            is the palette, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>. With
+            <see cref="P:BeerCss.Blazor.Components.Beer.AutoLoad"/> on (the default) the component also adds the bundled scoped stylesheet to
+            the page head and imports <c>beer.min.js</c> after the first render.
+            </summary>
+        </member>
+        <member name="P:BeerCss.Blazor.Components.Beer.AutoLoad">
+            <summary>
+            Loads the bundled scoped BeerCSS stylesheet and script. On by default. Set to <c>false</c>
+            when the host page loads BeerCSS itself, for example from the CDN or libman, so the files
+            do not load twice. Pages rendered without Blazor interactivity get the stylesheet but not
+            the script.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Beer.Theme">
