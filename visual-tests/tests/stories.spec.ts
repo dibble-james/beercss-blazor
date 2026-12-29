@@ -39,6 +39,12 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
   // URL it always had, so nothing about the existing baselines depends on this parameter.
   const theme = capture.mode === 'dark' ? '&theme=dark' : '';
 
+  // A story using BeerMode.System follows the browser instead of the `theme` query, so the dark
+  // profiles tell the browser the system prefers dark. Explicit dark stories keep reading `theme`.
+  if (capture.colorScheme) {
+    await page.emulateMedia({ colorScheme: capture.colorScheme });
+  }
+
   await page.goto(`/iframe.html?id=${encodeURIComponent(storyId)}&viewMode=story${theme}`, {
     waitUntil: 'load',
     timeout: 60_000,

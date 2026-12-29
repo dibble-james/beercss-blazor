@@ -75,6 +75,10 @@ scrollable page) exists for layout-critical kinds and covers `Components/Inputs/
 stories have a `<story id>--narrow.png` baseline beside their canonical one. A kind that has not
 opted in adds no captures and no baselines.
 
+The `dark` and `full-dark` profiles pass `theme=dark` to the canvas and emulate the browser's
+`prefers-color-scheme: dark`, so a story that follows the operating system (`BeerMode.System`)
+renders its dark palette in those captures as well.
+
 ### Page stories are captured full-page
 
 The canonical 1280×800 capture only shows the fold, and `Gallery/Home` and each `Gallery/*` section

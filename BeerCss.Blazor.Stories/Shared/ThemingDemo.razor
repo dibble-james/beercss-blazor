@@ -4,14 +4,27 @@
 @implements IDisposable
 @* Host for the story: a palette the library does not ship, and its dark counterpart. BeerCSS sets the
    same token names at element scope, which outranks :root, so a mode class that did not carry the
-   palette with it would hand the built-in one back — and this canvas would stop looking teal. *@
-<Beer Theme="_brandLight" DarkTheme="_brandDark" Mode="@StoryTheme.Mode">
+   palette with it would hand the built-in one back — and this canvas would stop looking teal.
+   Mode is fixed by the System story; left out, the demo follows the storybook theme control. *@
+<Beer Theme="_brandLight" DarkTheme="_brandDark" Mode="@ActiveMode">
     <main class="responsive">
         <Card>
             <Title>Brand palette</Title>
             <Content>
-                Every token here comes from a <code>BeerTheme</code> this story supplies, not from the
-                palette the library ships, in both modes.
+                @if (Mode is BeerMode.System)
+                {
+                    <text>
+                        Every token here comes from a <code>BeerTheme</code> this story supplies, not from
+                        the palette the library ships, and follows the operating system's colour scheme.
+                    </text>
+                }
+                else
+                {
+                    <text>
+                        Every token here comes from a <code>BeerTheme</code> this story supplies, not from the
+                        palette the library ships, in both modes.
+                    </text>
+                }
             </Content>
         </Card>
         <nav>
@@ -23,8 +36,22 @@
 </Beer>
 
 @code {
+    /// <summary>
+    /// The mode to render. Left out, the demo follows the storybook theme control; the System story
+    /// sets it to <see cref="BeerMode.System"/> so the operating system chooses the palette.
+    /// </summary>
+    [Parameter]
+    public BeerMode? Mode { get; set; }
+
+    private BeerMode ActiveMode => Mode ?? StoryTheme.Mode;
+
     protected override async Task OnInitializedAsync()
     {
+        if (Mode is not null)
+        {
+            return;
+        }
+
         StoryTheme.Changed += OnThemeChanged;
         await StoryTheme.InitializeAsync(JS, Navigation);
     }
