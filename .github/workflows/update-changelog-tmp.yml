@@ -1,0 +1,50 @@
+name: Update changelog (temporary)
+
+on:
+  push:
+    paths:
+      - .github/workflows/update-changelog-tmp.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Rewrite the 0.5.0 changelog section
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          path = Path("CHANGELOG.md")
+          text = path.read_text(encoding="utf-8")
+          section = """## 0.5.0 — 2026-12-28
+
+Pinned BeerCSS 5.0.3 scoped assets in the package, with `<Beer>` loading them by default, a scoped-only setup and updated docs.
+
+### BeerCSS assets
+
+- **Bundled scoped build.** `BeerCss.Blazor` now ships `beer.scoped.min.css`, `beer.min.js`, the 38 SVG masks and `material-symbols-outlined.woff2` from npm `beercss@5.0.3` as Razor Class Library static web assets under `_content/BeerCss.Blazor/beer/`. The outlined icon font is bundled; the rounded, sharp and subset faces still fall back to the pinned jsDelivr URLs. `<Beer>` loads the bundled copy by default: it writes the stylesheet link into the page head with `<HeadContent>` and imports `beer.min.js` from a JS file next to the component after the first render. `AutoLoad` is `true` by default; set it to `false` when the host page loads the files itself. Pages rendered without Blazor interactivity get the stylesheet but not the script.
+- **Scoped only.** The docs now say plainly that the unscoped BeerCSS build is not supported, because `<Beer>` renders the `.beer` root the scoped selectors target, and warn hosts not to load the bundled copy and an external copy together.
+- **External CDN and libman.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes, and a `libman.json` example that restores the scoped files; both set `AutoLoad="false"` on `<Beer>` so the bundled copy is not loaded.
+- **Notice.** The BeerCSS MIT notice sits in `BeerCss.Blazor/wwwroot/beer/LICENSE` and ships in the NuGet package under `staticwebassets/beer/LICENSE`; the project `LICENSE` is unchanged.
+
+"""
+          pattern = re.compile(r"^## 0\.5\.0 — 2026-12-28\n.*?(?=^## 0\.4\.0 — 2026-12-21\n)", re.S | re.M)
+          updated, count = pattern.subn(lambda _: section, text, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the 0.5.0 changelog section")
+          path.write_text(updated, encoding="utf-8")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "Update the 0.5.0 changelog for Beer auto-loading"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
