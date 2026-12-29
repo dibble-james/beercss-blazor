@@ -8,7 +8,7 @@ Source is available on [GitHub](https://github.com/dibble-james/beercss-blazor).
 
 Grab the package from NuGet [![NuGet Version](https://img.shields.io/nuget/v/BeerCss.Blazor)](https://www.nuget.org/packages/BeerCss.Blazor).
 
-The package ships the pinned BeerCSS 5.0.3 scoped build as static web assets. `<Beer>` loads them by default: it writes the scoped stylesheet link into the page head with `<HeadContent>` and imports `beer.min.js` after the first render. The app needs a `<HeadOutlet>`: `<HeadOutlet />` in `App.razor` for a Blazor Web App, or `builder.RootComponents.Add<HeadOutlet>("head::after");` in a Blazor WebAssembly host.
+The package ships the pinned BeerCSS 5.0.3 scoped build as static web assets. `<Beer>` loads them by default: it adds the scoped stylesheet to the page head with `<HeadContent>` in its own CSS layer and imports `beer.min.js` after the first render. The app needs a `<HeadOutlet>`: `<HeadOutlet />` in `App.razor` for a Blazor Web App, or `builder.RootComponents.Add<HeadOutlet>("head::after");` in a Blazor WebAssembly host.
 
 `beer.min.js` is an ES module. Pages rendered without Blazor interactivity get the stylesheet but not the script; add the module `<script>` to the host page for those pages.
 
@@ -61,7 +61,7 @@ Load BeerCSS once. Do not load the bundled copy and an external copy together â€
 
 ### libman
 
-To load BeerCSS yourself instead of using the bundled copy, set `AutoLoad="false"` on `<Beer>`. To fetch the scoped files with [LibMan](https://learn.microsoft.com/aspnet/core/client-side/libman/), pin `beercss@5.0.3` in `libman.json`:
+To load BeerCSS yourself instead of the bundled copy, set `AutoLoad="false"` on `<Beer>`. To fetch the scoped files with [LibMan](https://learn.microsoft.com/aspnet/core/client-side/libman/), pin `beercss@5.0.3` in `libman.json`:
 
 ```json
 {

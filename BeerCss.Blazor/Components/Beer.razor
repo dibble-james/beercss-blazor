@@ -62,7 +62,8 @@
 <HeadContent>
     @if (AutoLoad)
     {
-        <link rel="stylesheet" href="_content/BeerCss.Blazor/beer/beer.scoped.min.css" />
+        @* Layering keeps the scoped reset from overriding the host's own styles, such as icon fonts. *@
+        <style>@@import url("_content/BeerCss.Blazor/beer/beer.scoped.min.css") layer(beer);</style>
     }
     <style>
         @Palette.GetTheme(Mode)
