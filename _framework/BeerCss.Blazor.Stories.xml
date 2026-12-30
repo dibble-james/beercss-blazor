@@ -76,6 +76,12 @@
         <member name="M:BeerCss.Blazor.Stories.StoryThemeState.ToggleAsync">
             <summary>Switches between light and dark mode.</summary>
         </member>
+        <member name="P:BeerCss.Blazor.Stories.Shared.ThemingDemo.Mode">
+            <summary>
+            The mode to render. Left out, the demo follows the storybook theme control; the System story
+            sets it to <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> so the operating system chooses the palette.
+            </summary>
+        </member>
         <member name="F:BeerCss.Blazor.Stories.Gallery.AppBarsGalleryBase.DocsHref">
             <summary>
             The docs page of this section's story, where each code chip goes. The storybook's canvas runs

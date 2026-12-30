@@ -22,10 +22,9 @@
             Which of a theme's two variants <c>Beer</c> renders.
             </summary>
             <remarks>
-            A <see cref="T:BeerCss.Blazor.Common.BeerTheme"/> is one palette, not a mode; say which variant of it you want here. There is
-            deliberately no automatic value: BeerCSS's dark mode is the <c>dark</c> class and it ships no
-            <c>prefers-color-scheme</c> rules, so following the operating system would mean this library
-            reimplementing those rules. Write that query yourself for now.
+            A <see cref="T:BeerCss.Blazor.Common.BeerTheme"/> is one palette, not a mode; say which variant of it you want here.
+            <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> follows the operating system's <c>prefers-color-scheme</c> with the CSS
+            <c>Beer</c> writes into the page head, so it also works on pages without Blazor interactivity.
             </remarks>
         </member>
         <member name="F:BeerCss.Blazor.Common.BeerMode.Light">
@@ -33,6 +32,40 @@
         </member>
         <member name="F:BeerCss.Blazor.Common.BeerMode.Dark">
             <summary>Renders the <c>dark</c> class and the <c>DarkTheme</c>, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>.</summary>
+        </member>
+        <member name="F:BeerCss.Blazor.Common.BeerMode.System">
+            <summary>
+            Renders the <c>system</c> class and follows <c>prefers-color-scheme</c>: the light
+            <see cref="T:BeerCss.Blazor.Common.BeerTheme"/> normally, and the <c>DarkTheme</c> while the operating system
+            prefers dark. Changes to the preference apply live, without a reload or JavaScript.
+            </summary>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.BeerTheme.GetTheme(BeerCss.Blazor.Common.BeerMode)">
+            <summary>
+            Builds the CSS that paints the document and the component root for <paramref name="mode"/>.
+            </summary>
+            <param name="mode">
+            The variant to write. <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> writes this palette as the default and
+            repeats both blocks for <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/> inside a <c>prefers-color-scheme: dark</c> media
+            query.
+            </param>
+        </member>
+        <member name="M:BeerCss.Blazor.Common.BeerTheme.GetTheme(BeerCss.Blazor.Common.BeerMode,BeerCss.Blazor.Common.BeerTheme)">
+            <summary>
+            Builds the CSS that paints the document and the component root for <paramref name="mode"/>,
+            pairing the palette with <paramref name="darkTheme"/> when a second palette is needed.
+            </summary>
+            <param name="mode">
+            The variant to write. <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> writes this palette as the default and
+            repeats both blocks for <paramref name="darkTheme"/> inside a
+            <c>prefers-color-scheme: dark</c> media query.
+            </param>
+            <param name="darkTheme">
+            The dark palette to use when <paramref name="mode"/> is <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/>
+            (falling back to <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>) or when a dark palette is supplied for an explicit
+            <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/>. Left out for <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/>, the palette this
+            method is called on is written, as before.
+            </param>
         </member>
         <member name="T:BeerCss.Blazor.Common.Color">
             <summary>
@@ -635,7 +668,8 @@
             The app's root: renders BeerCSS's page grid with an optional navigation rail and app bar,
             paints the selected palette into the page and cascades it to its content. <see cref="P:BeerCss.Blazor.Components.Beer.Mode"/>
             defaults to <see cref="F:BeerCss.Blazor.Common.BeerMode.Light"/>; with <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/>, <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>
-            is the palette, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>. With
+            is the palette, falling back to the built-in <see cref="F:BeerCss.Blazor.Common.BeerTheme.Dark"/>. <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/>
+            follows the operating system's <c>prefers-color-scheme</c> between the same two palettes. With
             <see cref="P:BeerCss.Blazor.Components.Beer.AutoLoad"/> on (the default) the component also adds the bundled scoped stylesheet to
             the page head and imports <c>beer.min.js</c> after the first render.
             </summary>
@@ -658,16 +692,17 @@
             <summary>
             Which variant of the palette to render. <see cref="F:BeerCss.Blazor.Common.BeerMode.Light"/> is the default and
             renders the <c>light</c> class; <see cref="F:BeerCss.Blazor.Common.BeerMode.Dark"/> renders the <c>dark</c> class and
-            <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>. The mode comes from the component, not the operating system:
-            BeerCSS ships no <c>prefers-color-scheme</c> rules, so read the preference yourself and set
-            <see cref="P:BeerCss.Blazor.Components.Beer.Mode"/>. The rendered palette also paints the page background and writes the
-            matching <c>color-scheme</c>.
+            <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/>. <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> renders the <c>system</c> class and
+            follows the operating system's <c>prefers-color-scheme</c> with CSS, switching between
+            <see cref="P:BeerCss.Blazor.Components.Beer.Theme"/> and <see cref="P:BeerCss.Blazor.Components.Beer.DarkTheme"/> live as the preference changes. The rendered
+            palette also paints the page background and writes the matching <c>color-scheme</c>.
             </summary>
         </member>
         <member name="P:BeerCss.Blazor.Components.Beer.Palette">
             <summary>
-            The palette in effect. One property decides it, so the tokens written to the page, the class on
-            the root and the cascaded value can never disagree about which mode is being rendered.
+            The palette in effect for an explicit mode, and the light palette while
+            <see cref="F:BeerCss.Blazor.Common.BeerMode.System"/> lets CSS choose between both. The tokens, the class on the root
+            and the cascaded value all come from here so an explicit mode cannot disagree with itself.
             </summary>
         </member>
         <member name="T:BeerCss.Blazor.Components.Buttons.Button">
