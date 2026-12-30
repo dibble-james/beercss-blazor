@@ -33,11 +33,11 @@ Load `beer.min.js` once: do not load the bundled copy and an external copy toget
 | `ColorField` | Mirror `value` property copied from the colour input and `readOnly = true` | Script | Probed in browser: the mirror has no `value` attribute and shows `#6750a4` |
 | `ColorField` | Mirror `readonly` attribute and `placeholder=" "` | Blazor renders both; the script also sets `readOnly` to `true` | Probed in browser; bUnit |
 | `SelectField` | `placeholder` property (`" "`) on focus and blur; no `placeholder` attribute | Script | Probed in browser: after focus and blur `select.placeholder` is `" "` and the attribute is absent |
-| `Button`, `Chip` with `Ripple` | Appends a `.ripple-js` child element on pointer press or Space key and removes it on `animationend` | Script | From source |
+| `Button`, `Chip` with `Ripple` | Appends a `.ripple-js` child element on pointer press or Space key and removes it on `animationend` | Script | Probed in browser |
 | `Button`, `Chip` with `Wave`; `ListItem` with `Wave` | None; `wave` is a CSS-only animation | CSS | From source; `ListItem` has no script write |
 | `Menu`, dialogs, snackbars, pages | None; the components render no `data-ui`, so the script's `[data-ui]` handlers apply only to raw markup | Blazor | From source; 2026-12-27 check |
 
-Evidence: **probed in browser** means checked in Chromium with the bundled scoped files and `beer.min.js`. Field rows and the `SelectField` row were probed on 2026-12-30 with the storybook stories, in default Linux Chromium and a macOS Chrome user agent. The `Progress` and `Slider` rows and the `<Beer Mode>` root class were checked on 2026-12-27 and again on 2026-12-30; the `body` mode class was probed on 2026-12-27. **From source** means read from the bundled BeerCSS 5.0.3 `beer.min.js`. **bUnit** means the component markup test in `BeerCss.Blazor.Tests`.
+Evidence: **probed in browser** means checked in Chromium with the bundled scoped files and `beer.min.js`. Field rows and the `SelectField` row were probed on 2026-12-30 with the storybook stories, in default Linux Chromium and a macOS Chrome user agent. The `Button` and `Chip` ripple row was probed on 2026-12-30 with their `Wave and ripple` stories: a pointer press on the `Ripple` control added a `.ripple-js` child, which the script removed after the 600 ms animation, and the Space key added the same child. The `Progress` and `Slider` rows and the `<Beer Mode>` root class were checked on 2026-12-27 and again on 2026-12-30; the `body` mode class was probed on 2026-12-27. **From source** means read from the bundled BeerCSS 5.0.3 `beer.min.js`. **bUnit** means the component markup test in `BeerCss.Blazor.Tests`.
 
 ## What Blazor and the script each own
 
