@@ -82,6 +82,13 @@ async function openStory(page: Page, story: Story, capture: Capture): Promise<vo
   });
   await page.evaluate(() => window.BlazingStory!.readyView());
 
+  // A story rendering BeerMode.System follows the browser's colour-scheme preference and ignores the
+  // `theme` query, so the dark capture emulates a dark system preference for it. Explicit dark
+  // stories keep the light browser preference they have always been captured with.
+  if (capture.mode === 'dark' && (await page.locator('.beer.system').count()) > 0) {
+    await page.emulateMedia({ colorScheme: 'dark' });
+  }
+
   // A file input has no value until a file is chosen, so the kinds that show a chosen file pick it
   // here: the field only shows a name once its input holds a file.
   await chooseFiles(page, story.kind);

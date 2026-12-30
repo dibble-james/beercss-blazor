@@ -8,7 +8,8 @@ using Microsoft.JSInterop;
 /// The app's root: renders BeerCSS's page grid with an optional navigation rail and app bar,
 /// paints the selected palette into the page and cascades it to its content. <see cref="Mode"/>
 /// defaults to <see cref="BeerMode.Light"/>; with <see cref="BeerMode.Dark"/>, <see cref="DarkTheme"/>
-/// is the palette, falling back to the built-in <see cref="BeerTheme.Dark"/>. With
+/// is the palette, falling back to the built-in <see cref="BeerTheme.Dark"/>. <see cref="BeerMode.System"/>
+/// follows the operating system's <c>prefers-color-scheme</c> between the same two palettes. With
 /// <see cref="AutoLoad"/> on (the default) the component also adds the bundled scoped stylesheet to
 /// the page head and imports <c>beer.min.js</c> after the first render.
 /// </summary>

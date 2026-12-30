@@ -43,69 +43,141 @@ public class BeerTheme
     public required string SurfaceContainerHighest { get; init; }
     public string Font { get; init; } = @"Inter, Roboto, ""Helvetica Neue"", ""Arial Nova"", ""Nimbus Sans"", Noto Sans, Arial, sans-serif";
 
-    public string GetTheme(BeerMode mode = BeerMode.Light)
+    /// <summary>
+    /// Builds the CSS that paints the document and the component root for <paramref name="mode"/>.
+    /// </summary>
+    /// <param name="mode">
+    /// The variant to write. <see cref="BeerMode.System"/> writes this palette as the default and
+    /// repeats both blocks for <see cref="Dark"/> inside a <c>prefers-color-scheme: dark</c> media
+    /// query.
+    /// </param>
+    public string GetTheme(BeerMode mode = BeerMode.Light) => GetTheme(mode, null);
+
+    /// <summary>
+    /// Builds the CSS that paints the document and the component root for <paramref name="mode"/>,
+    /// pairing the palette with <paramref name="darkTheme"/> when a second palette is needed.
+    /// </summary>
+    /// <param name="mode">
+    /// The variant to write. <see cref="BeerMode.System"/> writes this palette as the default and
+    /// repeats both blocks for <paramref name="darkTheme"/> inside a
+    /// <c>prefers-color-scheme: dark</c> media query.
+    /// </param>
+    /// <param name="darkTheme">
+    /// The dark palette to use when <paramref name="mode"/> is <see cref="BeerMode.System"/>
+    /// (falling back to <see cref="Dark"/>) or when a dark palette is supplied for an explicit
+    /// <see cref="BeerMode.Dark"/>. Left out for <see cref="BeerMode.Dark"/>, the palette this
+    /// method is called on is written, as before.
+    /// </param>
+    public string GetTheme(BeerMode mode, BeerTheme? darkTheme)
     {
         var theme = new StringBuilder();
+
+        if (mode == BeerMode.System)
+        {
+            AppendSystemTheme(theme, darkTheme ?? BeerTheme.Dark);
+            return theme.ToString();
+        }
+
+        var palette = mode == BeerMode.Dark && darkTheme is not null ? darkTheme : this;
 
         // Written twice on purpose. The first block carries the document surface, so the page behind
         // the component is painted instead of being left as the browser's canvas. The second repeats
         // the tokens on the root element's mode class, because BeerCSS sets the same names at element
         // scope, where it outranks :root (0,2,0 against 0,1,0). Both blocks have the same specificity
         // as BeerCSS's and this one is injected after its stylesheet, so it wins on document order.
-        AppendPalette(theme, ":root", mode, painted: true);
-        AppendPalette(theme, mode == BeerMode.Dark ? ".beer.dark" : ".beer.light", mode, painted: false);
+        AppendPalette(theme, palette, ":root", painted: true, colorScheme: mode == BeerMode.Dark ? "dark" : "light");
+        AppendPalette(theme, palette, mode == BeerMode.Dark ? ".beer.dark" : ".beer.light", painted: false);
 
         return theme.ToString();
     }
 
-    private void AppendPalette(StringBuilder theme, string selector, BeerMode mode, bool painted)
+    private void AppendSystemTheme(StringBuilder theme, BeerTheme dark)
     {
-        theme.AppendLine(CultureInfo.InvariantCulture, $"{selector} {{");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--primary: {this.Primary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-primary: {this.OnPrimary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--primary-container: {this.PrimaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-primary-container: {this.OnPrimaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--secondary: {this.Secondary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-secondary: {this.OnSecondary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--secondary-container: {this.SecondaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-secondary-container: {this.OnSecondaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--tertiary: {this.Tertiary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-tertiary: {this.OnTertiary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--tertiary-container: {this.TertiaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-tertiary-container: {this.OnTertiaryContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--error: {this.Error};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-error: {this.OnError};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--error-container: {this.ErrorContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-error-container: {this.OnErrorContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--background: {this.Background};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-background: {this.OnBackground};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface: {this.Surface};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-surface: {this.OnSurface};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-variant: {this.SurfaceVariant};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--on-surface-variant: {this.OnSurfaceVariant};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--outline: {this.Outline};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--outline-variant: {this.OutlineVariant};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--shadow: {this.Shadow};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--scrim: {this.Scrim};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--inverse-surface: {this.InverseSurface};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--inverse-on-surface: {this.InverseOnSurface};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--inverse-primary: {this.InversePrimary};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-dim: {this.SurfaceDim};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-bright: {this.SurfaceBright};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-container-lowest: {this.SurfaceContainerLowest};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-container-low: {this.SurfaceContainerLow};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-container: {this.SurfaceContainer};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-container-high: {this.SurfaceContainerHigh};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--surface-container-highest: {this.SurfaceContainerHighest};");
-        theme.AppendLine(CultureInfo.InvariantCulture, $"--font: {this.Font};");
-        if (painted)
-        {
-            theme.AppendLine("background: var(--background);");
-            theme.AppendLine(mode == BeerMode.Dark ? "color-scheme: dark;" : "color-scheme: light;");
-        }
+        // BeerCSS keys its dark tokens off the dark class, which a CSS-only system mode cannot add.
+        // The same two blocks are written for the light palette and repeated under the media query,
+        // so the browser switches them live when the operating system preference changes. The root
+        // carries the system class instead of light or dark, so it repeats the surface background
+        // BeerCSS removes from a root with neither mode class, and the dark block restores the
+        // progress image BeerCSS sets on .dark.
+        AppendPalette(theme, this, ":root", painted: true, colorScheme: "light dark");
+        AppendPalette(theme, this, ".beer.system", painted: false, paintsSurface: true);
 
+        theme.AppendLine("@media (prefers-color-scheme: dark) {");
+        AppendPalette(theme, dark, ":root", painted: true, colorScheme: "dark", indent: "  ");
+        AppendPalette(theme, dark, ".beer.system", painted: false, paintsSurface: true, darkImage: true, indent: "  ");
         theme.AppendLine("}");
     }
+
+    private static void AppendPalette(
+        StringBuilder theme,
+        BeerTheme palette,
+        string selector,
+        bool painted,
+        string? colorScheme = null,
+        bool paintsSurface = false,
+        bool darkImage = false,
+        string indent = "")
+    {
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}{selector} {{");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--primary: {palette.Primary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-primary: {palette.OnPrimary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--primary-container: {palette.PrimaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-primary-container: {palette.OnPrimaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--secondary: {palette.Secondary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-secondary: {palette.OnSecondary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--secondary-container: {palette.SecondaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-secondary-container: {palette.OnSecondaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--tertiary: {palette.Tertiary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-tertiary: {palette.OnTertiary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--tertiary-container: {palette.TertiaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-tertiary-container: {palette.OnTertiaryContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--error: {palette.Error};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-error: {palette.OnError};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--error-container: {palette.ErrorContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-error-container: {palette.OnErrorContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--background: {palette.Background};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-background: {palette.OnBackground};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface: {palette.Surface};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-surface: {palette.OnSurface};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-variant: {palette.SurfaceVariant};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--on-surface-variant: {palette.OnSurfaceVariant};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--outline: {palette.Outline};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--outline-variant: {palette.OutlineVariant};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--shadow: {palette.Shadow};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--scrim: {palette.Scrim};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--inverse-surface: {palette.InverseSurface};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--inverse-on-surface: {palette.InverseOnSurface};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--inverse-primary: {palette.InversePrimary};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-dim: {palette.SurfaceDim};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-bright: {palette.SurfaceBright};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-container-lowest: {palette.SurfaceContainerLowest};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-container-low: {palette.SurfaceContainerLow};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-container: {palette.SurfaceContainer};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-container-high: {palette.SurfaceContainerHigh};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--surface-container-highest: {palette.SurfaceContainerHighest};");
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--font: {palette.Font};");
+        if (painted)
+        {
+            theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}background: var(--background);");
+            theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}color-scheme: {colorScheme ?? "light"};");
+        }
+
+        if (paintsSurface)
+        {
+            theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}background-color: var(--surface);");
+        }
+
+        if (darkImage)
+        {
+            theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}--image: {DarkImage};");
+        }
+
+        theme.AppendLine(CultureInfo.InvariantCulture, $"{indent}}}");
+    }
+
+    // BeerCSS sets this token on .dark, for the indeterminate progress track. In System mode no
+    // element carries .dark, so the dark palette block repeats the same pixel for the token.
+    private const string DarkImage = "url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWL6//+/FAAAAP//qSv5QwAAAAZJREFUAwAJIAMaJWjIvQAAAABJRU5ErkJggg==)";
 
     public static readonly BeerTheme Dark = new()
     {
