@@ -1,5 +1,5 @@
 ---
-$attribute: CustomPage("BeerCSS script and Blazor")
+$attribute: CustomPage("BeerCSS script")
 ---
 
 # BeerCSS script and Blazor

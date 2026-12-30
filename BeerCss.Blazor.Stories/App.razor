@@ -1,4 +1,6 @@
 ﻿@using static BlazingStory.Types.NavigationTreeOrderBuilder
+@inject NavigationManager Navigation
+@implements IDisposable
 
 <BlazingStoryApp Assemblies="[typeof(App).Assembly]" DefaultLayout="typeof(DefaultLayout)" Title="BeerCss.Blazor"
     NavigationTreeOrder="@N["Welcome", "Getting started", "Helper classes", "Theming guide", "Components", "Gallery", "Examples"]">
@@ -6,3 +8,37 @@
         <BrandLogo IconUrl="favicon.png" />
     </BrandLogoArea>
 </BlazingStoryApp>
+
+@code {
+    private const string ScriptPagePath = "/custom/beercss-script";
+    private const string LegacyScriptPagePath = "/custom/beercss-script-and-blazor";
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        RedirectLegacyScriptPage();
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => RedirectLegacyScriptPage();
+
+    // Blazing Story builds a custom page's URL from its sidebar title. The script page has a
+    // shorter sidebar title, so its former URL redirects to keep the existing links working.
+    private void RedirectLegacyScriptPage()
+    {
+        var query = Navigation.ToAbsoluteUri(Navigation.Uri).Query;
+        var isLegacyPath = query
+            .TrimStart('?')
+            .Split('&', StringSplitOptions.RemoveEmptyEntries)
+            .Select(parameter => parameter.Split('=', 2))
+            .Any(parts => parts.Length == 2
+                && Uri.UnescapeDataString(parts[0]) == "path"
+                && Uri.UnescapeDataString(parts[1]) == LegacyScriptPagePath);
+        if (!isLegacyPath) return;
+
+        var scriptPageUri = Navigation.GetUriWithQueryParameter("path", ScriptPagePath)
+            .Replace(Uri.EscapeDataString(ScriptPagePath), ScriptPagePath, StringComparison.Ordinal);
+        Navigation.NavigateTo(scriptPageUri, replace: true);
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}
