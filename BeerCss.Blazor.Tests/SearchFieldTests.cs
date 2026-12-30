@@ -52,6 +52,16 @@ public sealed class SearchFieldTests : BunitContext
     }
 
     [Fact]
+    public void TheCallerPlaceholderIsKeptOnBothInputs()
+    {
+        var cut = RenderField(extra: field => field.AddUnmatched("placeholder", "Find a drink"));
+
+        Assert.All(
+            cut.FindAll("input"),
+            input => Assert.Equal("Find a drink", input.GetAttribute("placeholder")));
+    }
+
+    [Fact]
     public void FullScreenMakesTheMenuMax()
     {
         var cut = RenderField(extra: field => field.Add(x => x.FullScreen, true));

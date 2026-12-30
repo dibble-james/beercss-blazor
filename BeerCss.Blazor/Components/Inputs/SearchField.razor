@@ -36,8 +36,10 @@
     .AddClass(RootClass);
 
     private CssBuilder MenuCss => new CssBuilder()
-    .AddClass("max", FullScreen)
-    .AddClass("min", !FullScreen);
+        .AddClass("max", FullScreen)
+        .AddClass("min", !FullScreen);
+
+    private string Placeholder => FieldPlaceholder.ValueOrDefault(AdditionalAttributes);
 
     protected override void OnParametersSet()
     {
@@ -114,7 +116,7 @@
     {
         <i class="front">search</i>
     }
-    <input type="text" value="@criteria" placeholder=" " />
+    <input type="text" value="@criteria" placeholder="@Placeholder" />
     <menu class="@MenuCss">
         <li>
             <div class="field large prefix">
@@ -123,7 +125,7 @@
                 {
                     <Progress Circle />
                 }
-                <input type="text" placeholder=" " @bind:event="oninput" @bind:get="criteria" @bind:set="@OnCriteriaChanged" />
+                <input type="text" placeholder="@Placeholder" @bind:event="oninput" @bind:get="criteria" @bind:set="@OnCriteriaChanged" />
             </div>
         </li>
         @foreach (var result in Results)

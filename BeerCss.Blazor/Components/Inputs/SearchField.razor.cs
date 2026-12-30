@@ -10,8 +10,9 @@ using Microsoft.AspNetCore.Components;
 /// search page and the size and rounding helpers shape the field.
 /// </summary>
 /// <remarks>
-/// Both text inputs render <c>placeholder=" "</c> themselves, so the placeholder <c>beer.js</c> adds
-/// to an input without one does nothing. See
+/// Both text inputs render the caller's placeholder, or <c>placeholder=" "</c> when the caller
+/// gives none or an empty one, so the placeholder <c>beer.js</c> adds to an input without one does
+/// nothing. See
 /// <see href="https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor">BeerCSS script and Blazor</see>
 /// for who owns each element.
 /// </remarks>

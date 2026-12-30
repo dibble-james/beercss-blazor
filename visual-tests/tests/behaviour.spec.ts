@@ -1,11 +1,13 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // The consumer-facing side of #149: `beer.min.js` changes a few page elements that Blazor renders,
-// so these checks pin only what a user can see, not the script's inline writes or the accepted
-// limits. The storybook layout's `<Beer>` loads the bundled scoped stylesheet and `beer.min.js` by
-// default, so the checks run against the same files consumers get; no story or page is added. The
-// spec is untagged on purpose: the light CI job runs it once and the dark job (`--grep @dark`)
-// skips it.
+// so these checks pin what a user can see with the `<Beer>`-loaded `beer.min.js`: the root mode
+// class, the native indeterminate Progress markup, the Slider track value, the Button and Chip
+// ripple child, and the system theme palette. They do not pin the accepted limits or the script's
+// other inline writes. The storybook layout's `<Beer>` loads the bundled scoped stylesheet and
+// `beer.min.js` by default, so the checks run against the same files consumers get; no story or
+// page is added. The spec is untagged on purpose: the light CI job runs it once and the dark job
+// (`--grep @dark`) skips it.
 
 /** Opens a story's canvas and waits until its `<Beer>` root has rendered. */
 async function openCanvas(page: Page, storyId: string, theme?: 'dark'): Promise<void> {
@@ -19,12 +21,18 @@ async function openCanvas(page: Page, storyId: string, theme?: 'dark'): Promise<
   });
 }
 
-/** Presses the centre of an element and reports whether the press added a `.ripple-js` child. */
-async function pressAddsRipple(page: Page, target: Locator): Promise<boolean> {
+/** Presses the centre of an element with the mouse and reports whether it had a box. */
+async function pressCentreDown(page: Page, target: Locator): Promise<boolean> {
   const box = await target.boundingBox();
   if (!box) return false;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
+  return true;
+}
+
+/** Presses the centre of an element and reports whether the press added a `.ripple-js` child. */
+async function pressAddsRipple(page: Page, target: Locator): Promise<boolean> {
+  if (!(await pressCentreDown(page, target))) return false;
   const added = (await target.locator(':scope > .ripple-js').count()) === 1;
   await page.mouse.up();
   return added;
@@ -110,9 +118,7 @@ test.describe('BeerCSS script and Blazor', () => {
       await expect(ripple).toHaveCount(0);
 
       // A pointer press adds one child, and Space does the same for the focused control.
-      const box = (await control.boundingBox())!;
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-      await page.mouse.down();
+      expect(await pressCentreDown(page, control)).toBe(true);
       await expect(ripple).toHaveCount(1);
       await page.mouse.up();
       await expect(ripple).toHaveCount(0);

@@ -22,7 +22,7 @@ Load `beer.min.js` once: do not load the bundled copy and an external copy toget
 | `Progress` | `value` attribute (omitted when no percentage is set) and `max="100"` | Blazor | Probed in browser; bUnit |
 | `Progress` | Inline `--_value` on `<progress>`, outside Chrome for Windows, Linux and Android | Script | Probed in browser: macOS Chrome user agent writes `--_value: 0` on the circle; Linux Chromium writes nothing |
 | `Slider` | Whole inline style of `label.slider`: `--_start`, `--_end`, `--_value1`, `--_value2` | Script | Probed in browser: the default story writes `--_value1: '10'`; ArrowRight updates it to `'11'` |
-| `TextField`, `NumberField`, `DateField`, `SearchField` | `placeholder=" "` when the input has none | Blazor renders it by default: `TextField`, `NumberField` and `DateField` keep a caller's placeholder, while `SearchField` sets it on both inputs. The script leaves it alone | Probed in browser; bUnit |
+| `TextField`, `NumberField`, `DateField`, `SearchField` | `placeholder=" "` when the input has none | Blazor renders it by default: `TextField`, `NumberField` and `DateField` keep a caller's placeholder, and `SearchField` does the same on both inputs. The script leaves it alone | Probed in browser; bUnit |
 | `NumberField` | Empty number input `value` property set to `""` at setup | Script | From source |
 | `TextArea` | `placeholder=" "` when the textarea has none | Blazor renders it by default when the caller gives no placeholder or an empty one; the script leaves it alone | Probed in browser; bUnit |
 | `TextArea` | Inline `block-size` after setup and each input, outside Chrome for Windows, Linux and Android | Script | Probed in browser: Linux Chromium has no inline style; macOS Chrome user agent gets `block-size: 30px` |
@@ -41,7 +41,7 @@ Evidence: **probed in browser** means checked in Chromium with the bundled scope
 
 ## What Blazor and the script each own
 
-- The field components render `placeholder=" "` by default: `TextField`, `NumberField` and `DateField` keep a caller's placeholder or use `" "` for an empty one, and `SearchField` renders it on both inputs. The script leaves that attribute alone.
+- The field components render `placeholder=" "` by default: `TextField`, `NumberField` and `DateField` keep a caller's placeholder or use `" "` for an empty one, and `SearchField` does the same on both inputs. The script leaves that attribute alone.
 - `FileField` and `ColorField` render their read-only mirror inputs without a `value` attribute. The script fills the mirrors and clears them. `FileField.FileName` is still set by the change handler for callers; it is not rendered.
 - `Button` and `Chip` with `Ripple` accept the script's `.ripple-js` child, which removes itself when its animation ends. `Wave` and `ListItem` have no script write.
 - The `<Beer>` root's mode class and the page-head styles belong to Blazor. The `light` or `dark` class the script puts on `<body>` is script-owned and ignored by the scoped CSS.

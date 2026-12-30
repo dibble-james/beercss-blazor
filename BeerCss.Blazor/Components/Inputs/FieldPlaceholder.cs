@@ -9,15 +9,26 @@ internal static class FieldPlaceholder
     public static IReadOnlyDictionary<string, object> WithDefault(
         IReadOnlyDictionary<string, object>? attributes)
     {
+        if (HasPlaceholder(attributes))
+        {
+            return attributes!;
+        }
+
         var copy = attributes is not null
             ? new Dictionary<string, object>(attributes)
             : new Dictionary<string, object>();
 
-        if (!copy.TryGetValue("placeholder", out var placeholder) || string.IsNullOrEmpty(placeholder?.ToString()))
-        {
-            copy["placeholder"] = " ";
-        }
-
+        copy["placeholder"] = " ";
         return copy;
     }
+
+    public static string ValueOrDefault(IReadOnlyDictionary<string, object>? attributes) =>
+        HasPlaceholder(attributes)
+            ? attributes!["placeholder"].ToString()!
+            : " ";
+
+    private static bool HasPlaceholder(IReadOnlyDictionary<string, object>? attributes) =>
+        attributes is not null
+        && attributes.TryGetValue("placeholder", out var placeholder)
+        && !string.IsNullOrEmpty(placeholder?.ToString());
 }

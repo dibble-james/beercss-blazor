@@ -16,7 +16,7 @@ Pinned BeerCSS 5.0.3 scoped assets in the package, with `<Beer>` loading them by
 
 ### BeerCSS script
 
-- **No shared DOM writes.** `TextField`, `NumberField`, `DateField`, `SearchField` (both inputs) and `TextArea` render `placeholder=" "` by default: `TextField`, `NumberField`, `DateField` and `TextArea` keep a caller's placeholder or use `" "` for an empty one, and `SearchField` sets it on both inputs. `beer.min.js` leaves the attribute alone. The `FileField` and `ColorField` mirror inputs no longer render `value`; the script fills them. `FileField.FileName` is still set by the change handler and is not rendered.
+- **No shared DOM writes.** `TextField`, `NumberField`, `DateField`, `SearchField` (both inputs) and `TextArea` render `placeholder=" "` by default: `TextField`, `NumberField`, `DateField` and `TextArea` keep a caller's placeholder or use `" "` for an empty one, and `SearchField` does the same on both inputs. `beer.min.js` leaves the attribute alone. The `FileField` and `ColorField` mirror inputs no longer render `value`; the script fills them. `FileField.FileName` is still set by the change handler and is not rendered.
 - **Docs and notes.** New "BeerCSS script and Blazor" docs page with the ownership table and accepted limits. Component XML docs note the script-owned elements, and README and Getting started link to the page.
 - **Browser checks.** A Playwright behaviour spec pins the consumer-facing rules with the `<Beer>`-loaded `beer.min.js`: `<Beer Mode>` root class, indeterminate `Progress` without `value`, `Slider` track update on user input, the `Button` and `Chip` `.ripple-js` child added on press or Space and removed when its animation ends, and `BeerMode.System`.
 
