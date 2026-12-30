@@ -62,7 +62,8 @@ public sealed class ColorFieldTests : BunitContext
         Assert.Equal("#336699", inputs[0].GetAttribute("value"));
         Assert.Equal("text", inputs[1].GetAttribute("type"));
         Assert.True(inputs[1].HasAttribute("readonly"));
-        Assert.Equal("#336699", inputs[1].GetAttribute("value"));
+        Assert.Equal(" ", inputs[1].GetAttribute("placeholder"));
+        Assert.False(inputs[1].HasAttribute("value"));
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
     }

@@ -47,7 +47,9 @@
     protected override void OnParametersSet()
     {
         base.OnParametersSet();
-        
+
+        this.AdditionalAttributes = FieldPlaceholder.WithDefault(this.AdditionalAttributes);
+
         if (this.Disabled && this.AdditionalAttributes is null)
         {
             this.AdditionalAttributes = new Dictionary<string, object> { { "disabled", "disabled" } };

@@ -14,6 +14,12 @@ Pinned BeerCSS 5.0.3 scoped assets in the package, with `<Beer>` loading them by
 - **External CDN and libman.** README and Getting started show the jsDelivr URLs pinned to `beercss@5.0.3` with SHA-384 SRI hashes, and a `libman.json` example that restores the scoped files; both set `AutoLoad="false"` on `<Beer>` so the bundled copy is not loaded.
 - **Notice.** The BeerCSS MIT notice sits in `BeerCss.Blazor/wwwroot/beer/LICENSE` and ships in the NuGet package under `staticwebassets/beer/LICENSE`; the project `LICENSE` is unchanged.
 
+### BeerCSS script
+
+- **No shared DOM writes.** `TextField`, `NumberField`, `DateField`, `SearchField` (both inputs) and `TextArea` render `placeholder=" "` by default: `TextField`, `NumberField`, `DateField` and `TextArea` keep a caller's placeholder or use `" "` for an empty one, and `SearchField` does the same on both inputs. `beer.min.js` leaves the attribute alone. The `FileField` and `ColorField` mirror inputs no longer render `value`; the script fills them. `FileField.FileName` is still set by the change handler and is not rendered.
+- **Docs and notes.** New "BeerCSS script and Blazor" docs page with the ownership table and accepted limits. Component XML docs note the script-owned elements, and README and Getting started link to the page.
+- **Browser checks.** A Playwright behaviour spec pins the consumer-facing rules with the `<Beer>`-loaded `beer.min.js`: `<Beer Mode>` root class, indeterminate `Progress` without `value`, `Slider` track update on user input, the `Button` and `Chip` `.ripple-js` child added on press or Space and removed when its animation ends, and `BeerMode.System`.
+
 ### Theming
 
 - **`BeerMode.System`** — `<Beer Mode="BeerMode.System">` follows the operating system's `prefers-color-scheme`, switching between `Theme` and `DarkTheme` (or the built-in `BeerTheme.Dark`) live as the preference changes. The component writes both palettes and a `prefers-color-scheme: dark` media query into the page head, so it works without JavaScript, including on static pages. The root renders the `system` class; `<Beer>` also repeats BeerCSS's dark blur and progress-image rules under the media query so the system dark mode matches explicit `BeerMode.Dark`.

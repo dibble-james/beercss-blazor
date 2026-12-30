@@ -57,6 +57,7 @@ public sealed class TextFieldTests : BunitContext
 
         var input = cut.Find("input");
         Assert.Equal("Ada", input.GetAttribute("value"));
+        Assert.Equal(" ", input.GetAttribute("placeholder"));
         Assert.Single(root.Children);
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
@@ -143,6 +144,14 @@ public sealed class TextFieldTests : BunitContext
         var output = cut.Find("output");
         Assert.Contains("invalid", output.ClassList);
         Assert.Equal("Name is required.", output.TextContent.Trim());
+    }
+
+    [Fact]
+    public void TheCallerPlaceholderIsKept()
+    {
+        var cut = RenderField(field => field.AddUnmatched("placeholder", "Type here"));
+
+        Assert.Equal("Type here", cut.Find("input").GetAttribute("placeholder"));
     }
 
     [Fact]

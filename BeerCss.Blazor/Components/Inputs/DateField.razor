@@ -40,6 +40,13 @@
         .AddClass("label", Label is not null)
         .AddClass(RootClass);
 
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        this.AdditionalAttributes = FieldPlaceholder.WithDefault(this.AdditionalAttributes);
+    }
+
     private RenderFragment RenderInput() => (builder) => base.BuildRenderTree(builder);
 }
 

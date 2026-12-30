@@ -59,9 +59,18 @@ public sealed class DateFieldTests : BunitContext
         var input = cut.Find("input");
         Assert.Equal("date", input.GetAttribute("type"));
         Assert.Equal("2026-12-22", input.GetAttribute("value"));
+        Assert.Equal(" ", input.GetAttribute("placeholder"));
         Assert.Single(root.Children);
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
+    }
+
+    [Fact]
+    public void TheCallerPlaceholderIsKept()
+    {
+        var cut = RenderField(field => field.AddUnmatched("placeholder", "Pick a day"));
+
+        Assert.Equal("Pick a day", cut.Find("input").GetAttribute("placeholder"));
     }
 
     [Theory]

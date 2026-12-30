@@ -3,12 +3,13 @@ namespace BeerCss.Blazor.Tests;
 using Bunit;
 using BeerCss.Blazor.Components.Inputs;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Xunit;
 
 /// <summary>
 /// The file field: BeerCSS's <c>field</c> around Blazor's <c>InputFile</c> with the read-only text
-/// input that mirrors the file name. The tests cover both inputs, the file name mirror, the flag
-/// classes, the markup order and the progress state.
+/// input that mirrors the file name. The tests cover both inputs, the file name mirror, the change
+/// handler, the flag classes, the markup order and the progress state.
 /// </summary>
 public sealed class FileFieldTests : BunitContext
 {
@@ -23,6 +24,16 @@ public sealed class FileFieldTests : BunitContext
         builder.AddContent(1, text);
         builder.CloseElement();
     };
+
+    private sealed class FakeFile(string name) : IBrowserFile
+    {
+        public string Name { get; } = name;
+        public DateTimeOffset LastModified => DateTimeOffset.UnixEpoch;
+        public long Size => 0;
+        public string ContentType => "application/octet-stream";
+        public Stream OpenReadStream(long maxAllowedSize = 512000, CancellationToken cancellationToken = default) =>
+            Stream.Null;
+    }
 
     private IRenderedComponent<FileField> RenderField(
         Action<ComponentParameterCollectionBuilder<FileField>>? extra = null) =>
@@ -41,19 +52,28 @@ public sealed class FileFieldTests : BunitContext
         Assert.Equal("file", inputs[0].GetAttribute("type"));
         Assert.Equal("text", inputs[1].GetAttribute("type"));
         Assert.True(inputs[1].HasAttribute("readonly"));
+        Assert.Equal(" ", inputs[1].GetAttribute("placeholder"));
+        Assert.False(inputs[1].HasAttribute("value"));
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
     }
 
     [Fact]
-    public void TheFileNameShowsInTheMirror()
+    public async Task ChoosingAFileSetsFileNameAndRaisesOnFileChanged()
     {
-        var cut = RenderField();
+        InputFileChangeEventArgs? raised = null;
+        var cut = RenderField(field => field.Add(
+            x => x.OnFileChanged,
+            EventCallback.Factory.Create<InputFileChangeEventArgs>(this, args => { raised = args; })));
 
-        cut.Instance.FileName = "report.pdf";
+        await cut.InvokeAsync(() => cut.Instance.OnChange.InvokeAsync(
+            new InputFileChangeEventArgs([new FakeFile("report.pdf")])));
         cut.Render();
 
-        Assert.Equal("report.pdf", cut.FindAll("input")[1].GetAttribute("value"));
+        Assert.Equal("report.pdf", cut.Instance.FileName);
+        Assert.NotNull(raised);
+        Assert.Equal("report.pdf", raised!.File.Name);
+        Assert.False(cut.FindAll("input")[1].HasAttribute("value"));
     }
 
     [Fact]

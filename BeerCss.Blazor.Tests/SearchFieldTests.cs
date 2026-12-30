@@ -43,11 +43,22 @@ public sealed class SearchFieldTests : BunitContext
         Assert.Contains("round", root.ClassList);
         Assert.Equal("search", cut.Find("i.front").TextContent.Trim());
         Assert.Equal(2, cut.FindAll("input").Count);
+        Assert.All(cut.FindAll("input"), input => Assert.Equal(" ", input.GetAttribute("placeholder")));
 
         var menu = cut.Find("menu");
         Assert.Contains("min", menu.ClassList);
         Assert.DoesNotContain("max", menu.ClassList);
         Assert.Single(cut.FindAll("menu li"));
+    }
+
+    [Fact]
+    public void TheCallerPlaceholderIsKeptOnBothInputs()
+    {
+        var cut = RenderField(extra: field => field.AddUnmatched("placeholder", "Find a drink"));
+
+        Assert.All(
+            cut.FindAll("input"),
+            input => Assert.Equal("Find a drink", input.GetAttribute("placeholder")));
     }
 
     [Fact]
