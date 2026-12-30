@@ -23,6 +23,13 @@ using BeerCss.Blazor.Common;
 /// <code>
 /// &lt;DateField TValue="TimeOnly" Type="InputDateType.Time" @bind-Value="_start" Label="Start" /&gt;
 /// </code>
+/// <para>
+/// <c>beer.js</c> adds <c>placeholder=" "</c> when the input has none. The field renders
+/// <c>placeholder=" "</c> itself when the caller gives none (or an empty one), so Blazor owns that
+/// attribute and the script leaves it alone. See
+/// <see href="https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor">BeerCSS script and Blazor</see>
+/// for who owns each element.
+/// </para>
 /// </remarks>
 /// <typeparam name="TValue">
 /// <c>DateTime</c>, <c>DateTimeOffset</c>, <c>DateOnly</c> or <c>TimeOnly</c>, or a nullable form of

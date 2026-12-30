@@ -91,6 +91,12 @@ To load BeerCSS yourself instead of the bundled copy, set `AutoLoad="false"` on 
 
 The stylesheet reads the SVG masks and the outlined icon font from the same folder; the rounded, sharp and subset icon faces still fall back to the pinned jsDelivr URLs. With `MapStaticAssets()`, use `@Assets["lib/beercss/dist/cdn/beer.scoped.min.css"]` and `@Assets["lib/beercss/dist/cdn/beer.min.js"]` as above.
 
+## BeerCSS script
+
+The components rely on the bundled `beer.min.js` for ripples, the `Slider` track fill, `TextArea` height and the `FileField` and `ColorField` value boxes. Blazor renders the markup; the script owns only the writes it needs. For example, the field components render `placeholder=" "` by default and the mirror inputs render no `value`, so the script fills them without a shared write.
+
+See [BeerCSS script and Blazor](https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor) for the ownership table and accepted limits.
+
 ## Documentation
 
 The storybook is the documentation: <https://dibble-james.github.io/beercss-blazor/>.
@@ -98,6 +104,7 @@ The storybook is the documentation: <https://dibble-james.github.io/beercss-blaz
 - [Getting started](https://dibble-james.github.io/beercss-blazor/?path=/custom/getting-started): installation, BeerCSS version, icons and images.
 - [Theming guide](https://dibble-james.github.io/beercss-blazor/?path=/custom/theming-guide): modes, palettes and `prefers-color-scheme`.
 - [Helper classes](https://dibble-james.github.io/beercss-blazor/?path=/custom/helper-classes): the shared helper parameters and their rules.
+- [BeerCSS script and Blazor](https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor): how `beer.min.js` and Blazor share the page, who owns which element, and the accepted limits.
 - [Component pages](https://dibble-james.github.io/beercss-blazor/): one playground story per component, with its parameters on the Docs tab.
 - [Gallery](https://dibble-james.github.io/beercss-blazor/?path=/story/gallery-app-bars--app-bars): beercss.com's showcase sections, built from the components.
 

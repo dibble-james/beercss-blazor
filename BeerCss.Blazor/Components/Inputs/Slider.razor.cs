@@ -10,6 +10,13 @@ using Microsoft.AspNetCore.Components;
 /// the surrounding field. <see cref="Size"/> defaults to <c>Size.Tiny</c>, the thin 1rem track;
 /// <c>Size.Medium</c> adds BeerCSS's <c>medium</c> track, which the size helper cannot name.
 /// </summary>
+/// <remarks>
+/// <c>beer.js</c> writes the slider label's whole inline style with the track variables
+/// (<c>--_start</c>, <c>--_end</c>, <c>--_value1</c>, <c>--_value2</c>) and recalculates it on user
+/// input or a DOM insertion. A value changed in code can lag until then. See
+/// <see href="https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor">BeerCSS script and Blazor</see>
+/// for who owns each element.
+/// </remarks>
 [RootClassOnly]
 public partial class Slider<T> : IHaveSize
 {

@@ -58,6 +58,7 @@ public sealed class NumberFieldTests : BunitContext
         var input = cut.Find("input");
         Assert.Equal("number", input.GetAttribute("type"));
         Assert.Equal("7", input.GetAttribute("value"));
+        Assert.Equal(" ", input.GetAttribute("placeholder"));
         Assert.Single(root.Children);
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
@@ -129,6 +130,14 @@ public sealed class NumberFieldTests : BunitContext
         var output = cut.Find("output");
         Assert.Contains("invalid", output.ClassList);
         Assert.Equal("Quantity is required.", output.TextContent.Trim());
+    }
+
+    [Fact]
+    public void TheCallerPlaceholderIsKept()
+    {
+        var cut = RenderField(field => field.AddUnmatched("placeholder", "Quantity"));
+
+        Assert.Equal("Quantity", cut.Find("input").GetAttribute("placeholder"));
     }
 
     [Fact]

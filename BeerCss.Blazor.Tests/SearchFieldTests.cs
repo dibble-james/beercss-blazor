@@ -43,6 +43,7 @@ public sealed class SearchFieldTests : BunitContext
         Assert.Contains("round", root.ClassList);
         Assert.Equal("search", cut.Find("i.front").TextContent.Trim());
         Assert.Equal(2, cut.FindAll("input").Count);
+        Assert.All(cut.FindAll("input"), input => Assert.Equal(" ", input.GetAttribute("placeholder")));
 
         var menu = cut.Find("menu");
         Assert.Contains("min", menu.ClassList);

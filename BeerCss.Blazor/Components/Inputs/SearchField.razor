@@ -114,7 +114,7 @@
     {
         <i class="front">search</i>
     }
-    <input type="text" value="@criteria" />
+    <input type="text" value="@criteria" placeholder=" " />
     <menu class="@MenuCss">
         <li>
             <div class="field large prefix">
@@ -123,7 +123,7 @@
                 {
                     <Progress Circle />
                 }
-                <input type="text" @bind:event="oninput" @bind:get="criteria" @bind:set="@OnCriteriaChanged" />
+                <input type="text" placeholder=" " @bind:event="oninput" @bind:get="criteria" @bind:set="@OnCriteriaChanged" />
             </div>
         </li>
         @foreach (var result in Results)

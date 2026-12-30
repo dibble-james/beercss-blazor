@@ -41,19 +41,22 @@ public sealed class FileFieldTests : BunitContext
         Assert.Equal("file", inputs[0].GetAttribute("type"));
         Assert.Equal("text", inputs[1].GetAttribute("type"));
         Assert.True(inputs[1].HasAttribute("readonly"));
+        Assert.Equal(" ", inputs[1].GetAttribute("placeholder"));
+        Assert.False(inputs[1].HasAttribute("value"));
         Assert.Empty(cut.FindAll("label"));
         Assert.Empty(cut.FindAll("output"));
     }
 
     [Fact]
-    public void TheFileNameShowsInTheMirror()
+    public void TheMirrorRendersNoValueAndIsFilledByTheScript()
     {
         var cut = RenderField();
 
         cut.Instance.FileName = "report.pdf";
         cut.Render();
 
-        Assert.Equal("report.pdf", cut.FindAll("input")[1].GetAttribute("value"));
+        Assert.False(cut.FindAll("input")[1].HasAttribute("value"));
+        Assert.Equal("report.pdf", cut.Instance.FileName);
     }
 
     [Fact]

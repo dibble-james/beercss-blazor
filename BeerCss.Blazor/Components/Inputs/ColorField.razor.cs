@@ -20,6 +20,13 @@ using BeerCss.Blazor.Common;
 /// <code>
 /// &lt;ColorField @bind-Value="_brand" Label="Brand colour" HelpText="Any hex value." /&gt;
 /// </code>
+/// <para>
+/// The read-only text input is script-owned: it renders no <c>value</c>, and <c>beer.js</c> copies
+/// the colour input's value into it at setup and on change. A value changed in code can wait for
+/// the next script run. See
+/// <see href="https://dibble-james.github.io/beercss-blazor/?path=/custom/beercss-script-and-blazor">BeerCSS script and Blazor</see>
+/// for who owns each element.
+/// </para>
 /// </remarks>
 [RootClassOnly]
 public partial class ColorField : IHaveRounding, IHaveSize

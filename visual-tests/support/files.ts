@@ -29,8 +29,8 @@ const sampleFilesByKind: ReadonlyMap<string, SampleFile> = new Map([
 
 /**
  * Picks the kind's sample file in every file input the story rendered, then waits until each field
- * shows the name. The twin is filled by the input's `change` handler and by Blazor's render of the
- * story's `FileName`, so capturing straight after the selection could catch the empty field.
+ * shows the name. The twin is filled by `beer.js` on the input's `change` handler, so capturing
+ * straight after the selection could catch the empty field.
  */
 export async function chooseFiles(page: Page, kind: string): Promise<void> {
   const file = sampleFilesByKind.get(kind);
